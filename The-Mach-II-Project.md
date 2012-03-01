@@ -3,7 +3,7 @@
 
 ### Framework
 
-* Quickstart
+* [Quickstart](https://github.com/Mach-II/Mach-II-Framework/wiki/Mach-II-Quick-Start)
 * Documentation - Including XML quick reference, What's New in Mach-II... documents and all framework related documentation.
 * FAQs
 * Screencasts
