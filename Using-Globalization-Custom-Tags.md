@@ -10,9 +10,31 @@ You can use the Globalization custom tags by just importing the Mach-II view tag
 
 ### Format Number
 
-Formats a number using an optional pattern.
+Formats a number using an optional pattern and rounding mode.
 
-`<view:formatnumber value="" pattern="" />`
+`<view:formatnumber
+  value="12345.96"
+  pattern=__,___.__"
+  roundingMode="UP|DOWN|CEILING|FLOOR|HALF_UP|HALF_DOWN|HALF_EVEN|UNNECESSARY"
+  var=""
+  display="true|false" />`
+
+Also allows to nest the value between a start and closing tag:
+
+<view:formatnumber>12345.96</view:formatnumber>`
+
+**Attributes**
+
+* `value` - required - The value to format.
+* `pattern` - optional - string - The pattern to use in the formatter. Defaults to the default pattern for the current or passed locale.
+* `var` - optional - string -The variable to assign the output of the formatter to. Defaults to outputting to screen and not to a variable. Be sure to use a fully qualified variables (i.e. `variables.something`).
+* `display` - optional - boolean - Outputs to screen. Defaults to true.
+* `locale` - optional - string - The locale to use. Defaults to the current request locale.
+
+
+**Using Patterns**
+
+The optional `pattern` attribute takes a the pattern for formatting otherwise it will default the Java pattern for current locale. We use the [Java Decimal Pattern Format](http://docs.oracle.com/javase/tutorial/i18n/format/decimalFormat.html) for all patterns except we use `_` (underscored) instead of `#` (pound sign) because of the special meaning of pounds in CFML.
 
 ### Format Currency
 
