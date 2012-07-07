@@ -157,6 +157,11 @@ Introduction to Subroutines
 
 Using Mach-II Exception Handling
 
+## Internationalization / Globalization (i18n / g11n)
+
+* Introduction to Internationalization Support
+* Using Globalization Custom Tags
+
 ## Utilities and Toolkit
 
 ### Pattern Matching
@@ -176,7 +181,6 @@ Mach-II comes bundled with utilities that can help you do perform complex patter
 ## Using Advanced Features and Utilities
 
 * Introduction to Message / Subscriber Listener Notification
-* Introduction to Internationalization Support
 * Using the Threading Adapter
 * Using the Utility Connector
 * Using the CFC Metadata Introspector
