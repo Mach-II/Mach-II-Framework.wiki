@@ -71,7 +71,7 @@ Also allows to nest the value between a start and closing tag:
 Formats a date/time.
 
     <view:formatdatetime value="#variables.someDatetime"
-        pattern="short|medium|long|full|custom pattern" />`
+        pattern="short|medium|long|full|custom pattern" />
 
 Also allows to nest the value between a start and closing tag:
 
@@ -80,7 +80,22 @@ Also allows to nest the value between a start and closing tag:
 **Attributes**
 
 * `value` - required - date - The value to format.
-* `pattern` - optional - list of value or custom pattern - The pattern to use for the formatting. Defaults to the default pattern for the current locale. Custom formats follow the Java [SimpleDateFormat](http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html) class.
+* `pattern` - optional - lists of values or custom patterns - The pattern to use for the formatting - takes a list or array (first position date, second position time). Defaults to the SHORT for the current locale. Custom formats follow the Java [SimpleDateFormat](http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html) class.
+
+** Examples **
+
+Same pattern for both date and time:
+
+       <view:formatdatetime value="#variables.someDatetime" pattern="full" />
+
+Different patterns for both date (full) and time (short):
+
+       <view:formatdatetime value="#variables.someDatetime" pattern="full,short" />
+
+Or using arrays:
+
+       <view:formatdatetime value="#variables.someDatetime" pattern="#['full', 'short']#" />
+
 
 ### Format Datetime
 
