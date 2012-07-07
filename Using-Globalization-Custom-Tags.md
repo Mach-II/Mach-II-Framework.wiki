@@ -12,16 +12,16 @@ You can use the Globalization custom tags by just importing the Mach-II view tag
 
 Formats a number using an optional pattern and rounding mode.
 
-`<view:formatnumber
-  value="12345.96"
-  pattern=__,___.__"
-  roundingMode="UP|DOWN|CEILING|FLOOR|HALF_UP|HALF_DOWN|HALF_EVEN|UNNECESSARY"
-  var=""
-  display="true|false" />`
+    <view:formatnumber
+         value="12345.96"
+         pattern=__,___.__"
+         roundingMode="UP|DOWN|CEILING|FLOOR|HALF_UP|HALF_DOWN|HALF_EVEN|UNNECESSARY"
+         var=""
+         display="true|false" />`
 
 Also allows to nest the value between a start and closing tag:
 
-<view:formatnumber>12345.96</view:formatnumber>`
+    <view:formatnumber>12345.96</view:formatnumber>
 
 **Attributes**
 
