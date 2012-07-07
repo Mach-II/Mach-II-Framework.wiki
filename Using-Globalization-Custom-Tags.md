@@ -42,22 +42,29 @@ The optional `pattern` attribute takes a the pattern for formatting otherwise it
 
 Formats currency.
 
-    <view:formatnumber
-         value="12345.96"
-         pattern=__,___.__"
-         roundingMode="UP|DOWN|CEILING|FLOOR|HALF_UP|HALF_DOWN|HALF_EVEN|UNNECESSARY"
-         var=""
-         display="true|false" />`
+    <view:formatcurrency value="12345.96" />
 
 Also allows to nest the value between a start and closing tag:
 
     <view:formatcurrency>12345.96</view:formatcurrency>
 
+**Attributes**
+
+* `value` - required - The value to format.
+
 ### Format Percent
 
 Formats a percentage.
 
-`<view:formatpercent value="" />`
+    <view:formatpercent value="12345.96" />
+
+Also allows to nest the value between a start and closing tag:
+
+    <view:formatpercent>12345.96</view:formatpercent>
+
+**Attributes**
+
+* `value` - required - The value to format.
 
 ### Format Datetime
 
