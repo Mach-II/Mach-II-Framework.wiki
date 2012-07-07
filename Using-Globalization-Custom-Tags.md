@@ -13,7 +13,7 @@ You can use the Globalization custom tags by just importing the Mach-II view tag
 * `var` - optional - string -The variable to assign the output of the formatter to. Defaults to outputting to screen and not to a variable. Be sure to use a fully qualified variables (i.e. `variables.something`).
 * `display` - optional - boolean - Outputs to screen. Defaults to true.
 * `locale` - optional - string - The locale to use. Defaults to the current request locale.
-* defaultValue - optional - string - The value to use if the length of `value` equals 0.
+* `defaultValue` - optional - string - The value to use if the length of `value` equals 0.
 
 ### Format Number
 
@@ -70,16 +70,46 @@ Also allows to nest the value between a start and closing tag:
 
 Formats a date/time.
 
-`<view:formatdatetime value="" datePattern="" timePatern="" />`
+    <view:formatdatetime value="#variables.someDatetime"
+        pattern="short|medium|long|full|custom pattern" />`
+
+Also allows to nest the value between a start and closing tag:
+
+    <view:formatdatetime>ts{2012-07-07 15:31:00}</view:formatdatetime>
+
+**Attributes**
+
+* `value` - required - date - The value to format.
+* `pattern` - optional - list of value or custom pattern - The pattern to use for the formatting. Defaults to the default pattern for the current locale. Custom formats follow the Java [SimpleDateFormat](http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html) class.
 
 ### Format Datetime
 
 Formats a date.
 
-`<view:formatdate value="" pattern="" />`
+    <view:formatdate value="#variables.someDatetime"
+        pattern="short|medium|long|full|custom pattern" />`
+
+Also allows to nest the value between a start and closing tag:
+
+    <view:formatdate>ts{2012-07-07 15:31:00}</view:formatdate>
+
+**Attributes**
+
+* `value` - required - date - The value to format.
+* `pattern` - optional - list of value or custom pattern - The pattern to use for the formatting. Defaults to the default pattern for the current locale. Custom formats follow the Java [SimpleDateFormat](http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html) class.
 
 ### Format time
 
 Formats a time.
 
-`<view:formattime value="" pattern="" />`
+    <view:formattime value="#variables.someDatetime"
+        pattern="short|medium|long|full|custom pattern" />`
+
+Also allows to nest the value between a start and closing tag:
+
+    <view:formattime>ts{2012-07-07 15:31:00}</view:formattime>
+
+**Attributes**
+
+* `value` - required - date - The value to format.
+* `pattern` - optional - list of value or custom pattern - The pattern to use for the formatting. Defaults to the default pattern for the current locale. Custom formats follow the Java [SimpleDateFormat](http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html) class.
