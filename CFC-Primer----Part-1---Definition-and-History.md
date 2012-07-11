@@ -1,20 +1,14 @@
-# ColdFusion Components (CFCs): A Primer - Part 1
-
-***Definition and History***
+# ColdFusion Components (CFCs): A Primer - Part 1 - Definition and History
 
 By Matt Woodward (matt@…)
 
 #### Table of Contents
-
-1.  [CFCs: Definition and Brief History](#CFCs:DefinitionandBriefHistory)
     1.  [<cfinclude\>](#cfinclude)
     2.  [Custom Tags](#CustomTags)
     3.  [User-Defined Functions (UDFs)](#User-DefinedFunctionsUDFs)
     4.  [CFCs](#CFCs)
 
-2.  [CFC Primer Sections](#CFCPrimerSections)
-
-
+## Introduction
 
 ColdFusion Components (CFCs) serve as the basis for object-oriented
 programming (OOP) in CFML. Since Mach-II is an OO-based framework,
