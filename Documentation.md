@@ -1,7 +1,6 @@
 ## Installation
 
 * [How do I install Mach-II?](How-Do-I-Install-Mach-II%3F)
-* Accessing our Subversion repository
 
 ## Quick Reference
 
@@ -11,7 +10,7 @@
 
 ## Mach-II Concepts and Introductions
 
-* An Introduction to Implicit Invocation Architectures
+* [An Introduction to Implicit Invocation Architectures](An-Introduction-to-Implicit-Invocation-Architectures)
 * Introduction to Beans (or Beans, Beans, the Musical Fruit)
 * Mach-II Development Guide
 
