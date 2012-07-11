@@ -3,7 +3,7 @@
 By Matt Woodward (matt at mach-ii.com)
 
 #### Table of Contents
-1.  <cfinclude\>
+1.  `<cfinclude\>`
 2.  Custom Tags
 3.  User-Defined Functions (UDFs)
 4.  CFCs
