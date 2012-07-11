@@ -11,6 +11,7 @@
 ## Mach-II Concepts and Introductions
 
 * [An Introduction to Implicit Invocation Architectures](An-Introduction-to-Implicit-Invocation-Architectures)
+* [CFCs - A Primer for CFML Developers](CFCs-A-Primer)
 * Introduction to Beans (or Beans, Beans, the Musical Fruit)
 * Mach-II Development Guide
 
