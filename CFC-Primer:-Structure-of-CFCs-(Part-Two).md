@@ -1,6 +1,6 @@
 # ColdFusion Components (CFCs): A Primer - Structure of CFCs - Part 2
 
-By Matt Woodward (matt@…)
+By Matt Woodward (matt at mach-ii.com)
 
 #### Table of Contents
 
@@ -110,26 +110,15 @@ follows:
 
 Note the attributes inside the `<cffunction\>` tag:
 
-**Attribute Name**
-**Description**
-Tip
-name
-Name of the function
-Name must be unique (start name with a verb)
-access
-Dictates how and from where the function may be accessed
-See discussion below
-output
-Similar to the output attribute of the <cfcomponent\>tag, this
-controls whether or not the contents of the function will generate
-any output
-Usually best to set this to "false" for all functions
-returntype
-The data type of what is returned when this function is called
-Constructors should always return the object itself
-hint
-Used for documentation purposes
-A great way to document an application
+<table class="wiki">
+<tr><td> <strong>Attribute Name</strong> </td><td> <strong>Description</strong> </td><td> Tip 
+</td></tr><tr><td> <tt>name</tt> </td><td> Name of the function </td><td> Name must be unique (start name with a verb) 
+</td></tr><tr><td> <tt>access</tt> </td><td> Dictates how and from where the function may be accessed </td><td> See discussion below 
+</td></tr><tr><td> <tt>output</tt> </td><td> Similar to the output attribute of the &lt;cfcomponent&gt;tag, this controls whether or not the contents of the function will generate any output </td><td> Usually best to set this to "false" for all functions 
+</td></tr><tr><td> <tt>returntype</tt> </td><td> The data type of what is returned when this function is called </td><td> Constructors should always return the object itself 
+</td></tr><tr><td> <tt>hint</tt> </td><td> Used for documentation purposes  </td><td> A great way to document an application 
+</td></tr></table>
+
 Now let's define what makes up the Person object. In this example,
 firstName, lastName, and birthdate will be used as pieces of data
 associated with a person. When a new Person CFC is created (or
@@ -167,25 +156,15 @@ Like the `<cfcomponent\>` and `<cffunction\>` tags, the `<cfargument\>`
 tag has attributes, most of which are optional (but it is
 recommended to use all the attributes):
 
-Attribute Name
-Description
-Tip
-name
-Name of the argument
-Use descriptive names and avoid ambiguous names like "a" or "z8"
-type
-Datatype of the argument
-String, numeric, struct, array, UUID, DotPathToCFC, any
-required
-Boolean indicating whether or not the argument is required
-If set to "true" and the argument is not passed in, an error will
-be thrown
-default
-Default value for the argument
-If required is set to "true," the default value will be ignored
-hint
-Used for documentation purposes
-A great way to document an application
+<table class="wiki">
+<tr><td> Attribute Name </td><td> Description </td><td> Tip 
+</td></tr><tr><td> <tt>name</tt> </td><td> Name of the argument </td><td> Use descriptive names and avoid ambiguous names like "a" or "z8" 
+</td></tr><tr><td> <tt>type</tt> </td><td> Datatype of the argument </td><td> String, numeric, struct, array, UUID, DotPathToCFC, any 
+</td></tr><tr><td> <tt>required</tt> </td><td> Boolean indicating whether or not the argument is required </td><td> If set to "true" and the argument is not passed in, an error will be thrown 
+</td></tr><tr><td> <tt>default</tt> </td><td> Default value for the argument </td><td> If required is set to "true," the default value will be ignored 
+</td></tr><tr><td> <tt>hint</tt> </td><td> Used for documentation purposes </td><td> A great way to document an application 
+</td></tr></table>
+
 The arguments that are passed into the cffunction are placed in the
 arguments scope, referred to by using arguments., which is then
 followed by the argument name. For example, the firstName argument
