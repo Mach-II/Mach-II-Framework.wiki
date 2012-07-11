@@ -1,6 +1,6 @@
 ## Installation
 
-* How do I install Mach-II?
+* [How do I install Mach-II?](How-Do-I-Install-Mach-II%3F)
 * Accessing our Subversion repository
 
 ## Quick Reference
