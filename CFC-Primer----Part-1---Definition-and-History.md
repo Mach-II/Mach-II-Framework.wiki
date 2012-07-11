@@ -3,10 +3,10 @@
 By Matt Woodward (matt@…)
 
 #### Table of Contents
-    1.  [<cfinclude\>](#cfinclude)
-    2.  [Custom Tags](#CustomTags)
-    3.  [User-Defined Functions (UDFs)](#User-DefinedFunctionsUDFs)
-    4.  [CFCs](#CFCs)
+    1.  <cfinclude\>
+    2.  Custom Tags
+    3.  User-Defined Functions (UDFs)
+    4.  CFCs
 
 ## Introduction
 
