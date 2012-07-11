@@ -1,12 +1,12 @@
 # ColdFusion Components (CFCs): A Primer - Part 1 - Definition and History
 
-By Matt Woodward (matt@…)
+By Matt Woodward (matt at mach-ii.com)
 
 #### Table of Contents
-    1.  <cfinclude\>
-    2.  Custom Tags
-    3.  User-Defined Functions (UDFs)
-    4.  CFCs
+1.  <cfinclude\>
+2.  Custom Tags
+3.  User-Defined Functions (UDFs)
+4.  CFCs
 
 ## Introduction
 
