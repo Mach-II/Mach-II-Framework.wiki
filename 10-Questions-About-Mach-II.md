@@ -1,31 +1,6 @@
 10 Questions About Mach-II
 ==========================
 
-Last Updated January 2009
-
-#### Table of Contents
-
-1.  Give your elevator pitch: summarize the essence of Mach-II in a sentence or two.
-2.  Let's dig a little deeper: tell us more about the main
-    features.
-3.  How did Mach-II come about and what was the reason for creating
-    it? How are you involved?
-4.  When should a developer seek out Mach-II? what has it got going
-    for it?
-    it?
-5.  What are the pre-requisites for using Mach-II? Is there any
-    prior knowledge that would help new users? Does it use any other frameworks that could simplify or complicate things?
-6.  What sets Mach-II apart from other
-    frameworks?
-7.  Are there any great examples of Mach-II "in the
-    wild"?
-8.  What about licensing, community, support and
-    documentation?
-9.  What's coming up in the future for
-    Mach-II?
-10. Where can people find more information about
-    Mach-II?
-
 1. Give your elevator pitch: summarize the essence of Mach-II in a sentence or two.
 -----------------------------------------------------------------------------------
 
