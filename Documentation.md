@@ -6,7 +6,7 @@
 
 * [Configuration File XML Quick Reference](XML-Configuration-File-Quick-Reference)
 * [Mach-II Expression Language (M2EL) Syntax Quick Reference](Using-Mach-II-Expression-Language-Syntax)
-* Answers to Frequently Asked Questions
+* [Answers to Frequently Asked Questions](FAQs)
 
 ## Mach-II Concepts and Introductions
 
