@@ -2,7 +2,7 @@
 
 Watching somebody do it is worth a thousand words. Just see how
 dead simple it is to install Mach-II and the application skeleton
-with Brian [FitzGerald?](/machii/wiki/FitzGerald):
+with Brian FitzGerald:
 
 [Mach-II Installation](http://vimeo.com/6375031) from
 [Brian FitzGerald](http://vimeo.com/user2241809) on
@@ -10,7 +10,7 @@ with Brian [FitzGerald?](/machii/wiki/FitzGerald):
 
 ## Railo
 
-For developer that us Railo, you can use the Rail Extension
+For developers that use Railo, you can use the Railo Extension
 Provider that is maintained by Lamoree Software. They offer the
 latest stable in addition to the nightly / BER via the Extension
 Provider. To install Mach-II using the Extension Provider, please
