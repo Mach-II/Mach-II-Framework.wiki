@@ -4,7 +4,7 @@
 
 ## Quick Reference
 
-* Configuration File XML Quick Reference
+* [Configuration File XML Quick Reference](XML-Configuration-File-Quick-Reference)
 * Mach-II Expression Language (M2EL) Syntax Quick Reference
 * Answers to Frequently Asked Questions
 
