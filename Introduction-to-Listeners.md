@@ -1,28 +1,3 @@
-Introduction to Listeners
-=========================
-
-#### Table of Contents
-
-1.  [Introduction](#Introduction)
-2.  [What are Listeners?](#WhatareListeners)
-    1.  [Listeners in Mach-II](#ListenersinMach-II)
-    2.  [Listeners in an Implicit Invocation
-        Architecture](#ListenersinanImplicitInvocationArchitecture)
-
-3.  [Anatomy of a Listener CFC](#AnatomyofaListenerCFC)
-    1.  [Example Listener File](#ExampleListenerFile)
-
-4.  [Registering and Configuring a
-    Listener](#RegisteringandConfiguringaListener)
-    1.  [Example Listener XML Code](#ExampleListenerXMLCode)
-
-5.  [Using a Listener](#UsingaListener)
-6.  [What Should (And Should Not) Go in a
-    Listener](#WhatShouldAndShouldNotGoinaListener)
-7.  [The Importance of var Scoping](#TheImportanceofvarScoping)
-8.  [Additional Information and
-    Considerations](#AdditionalInformationandConsiderations)
-
 Introduction
 ------------
 
