@@ -1,23 +1,6 @@
 Introduction to Beans (or Beans, Beans, the Musical Fruit)
 ==========================================================
 
-#### Table of Contents
-
-1.  [Introduction](#Introduction)
-2.  [Bean Best Practices](#BeanBestPractices)
-    1.  [A full bean example:](#Afullbeanexample:)
-
-3.  [Mach-II Bean Support](#Mach-IIBeanSupport)
-4.  [New in 1.8: Inner-Beans (Fruitier! More
-    Musical!)](#Newin1.8:Inner-BeansFruitierMoreMusical)
-    1.  [Recursive Inner-Beans (or More (More (More (More
-        Musical!))))](#RecursiveInner-BeansorMoreMoreMoreMoreMusical)
-    2.  [The AutoPopulate Attribute](#TheAutoPopulateAttribute)
-    3.  [The field tag](#Thefieldtag)
-    4.  [CF 9 ORM Notes](#CF9ORMNotes)
-
-5.  [Resources](#Resources)
-
 Introduction
 ------------
 
