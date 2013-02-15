@@ -1,22 +1,20 @@
-Introduction
-------------
+## Introduction
 
-Since its inception, part of the core mission of team Mach-II and the
+Since its inception, part of the core mission of team Mach-II and the 
 Mach-II framework has been to promote the development of flexible,
-powerful, and easily maintainable CFML applications. A significant part
-of the architecture which has made these goals reality is the
-mach-ii.xml configuration file, which serves as a centralized location
-to control application flow and behavior.
+powerful, and easily maintainable CFML applications. A significant part of
+the architecture which has made these goals reality is the mach-ii.xml
+configuration file, which serves as a centralized location to control
+application flow and behavior.
 
-The purpose of this document is to outline each of the available
-commands in the mach-ii.xml file, and to offer both a quick overview for
-new Mach-II developers, as well as a reference for existing developers.
+The purpose of this document is to outline each of the available commands
+in the mach-ii.xml file, and to offer both a quick overview for new Mach-II
+developers, as well as a reference for existing developers.
 
 This document was written against Mach-II 1.6. Tags and attributes that
 apply to higher versions are noted.
 
-The Importance of Being Valid - Use the DTD
--------------------------------------------
+## The Importance of Being Valid - Use the DTD
 
 Mach-II comes bundled with a DTD file so you can validate your XML
 configuration files against the official known schema. This is extremely
@@ -34,7 +32,7 @@ logical) that the `cache` command is dealing with a single block. A
 misconfiguration of the `cache-clear` command using the singular `alias`
 attribute (which is incorrect and will cause a malformed XML
 configuration file) will cause the entire cache to be cleared instead of
-a single element as the developer is trying to do
+a single element as the developer is trying to do.
 
 So if you will indulge us being on our soapbox a little longer, take our
 advice and add in a `<DOCTYPE>` declaration to your XML configuration
@@ -43,99 +41,96 @@ notepad do not support DTD validation so this is another excuse to use
 real XML editor). If you don't know how to add in the doctype, see our
 handy FAQ on [Using the DTD](/machii/wiki/FAQUsingDTD).
 
-Tag Overview
-------------
+## Tag Overview
 
-  ----------------------------------------------------------------------------- --------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------
-  **Element**                                                                   **Attributes**                                                                    **Description**
-  [announce](/machii/wiki/ConfigFileExplained#announce)                         event, module, [copyEventArgs]                                                    from within an event handler, adds a new event to the event queue for processing
-  [array](/machii/wiki/ConfigFileExplained#array)                                                                                                                 builds an array via xml
-  [cache](/machii/wiki/ConfigFileExplained#cache)                               [id, aliases, strategyName, criteria]                                             caches data and output nested inside the tag
-  [cache-clear](/machii/wiki/ConfigFileExplained#cache-clear)                   [ids, aliases, strategyNames, criteria, condition]                                clears a cache by id(s), alias(es) or strategy names by condition and/or criteria
-  [call-method](/machii/wiki/ConfigFileExplained#call-method)                   bean, method, [args, resultArg]                                                   calls a method in the service layer and optionally put the result in a event argument (1.8+)
-  [element](/machii/wiki/ConfigFileExplained#element)                           value                                                                             defines a value for an element in an xml built array |
-  [event-filter](/machii/wiki/ConfigFileExplained#event-filter)                 name, type, [mapping, overrideAction]                                             registers an event-filter CFC for use throughout the configuration file
-  [event-filters](/machii/wiki/ConfigFileExplained#event-filters)                                                                                                 parent node to one or more event-filter nodes
-  [event-handler](/machii/wiki/ConfigFileExplained#event-handler)               event, access, [mapping, overrideAction, secure]                                  defines the commands necessary to handle any event in the application
-  [event-handlers](/machii/wiki/ConfigFileExplained#event-handlers)             [secureDefault]                                                                   parent node to one or more event-handler nodes
-  [event-arg](/machii/wiki/ConfigFileExplained#event-arg)                       name, value, [variable], [overwrite]                                              sets an argument in the current event being handled
-  [event-bean](/machii/wiki/ConfigFileExplained#event-bean)                                                                                                       creates a bean in the event and populate the bean with properties from the event
-  [event-mapping](/machii/wiki/ConfigFileExplained#event-mapping)               event, mapping, [mappingModule]                                                   maps the announcement of an event to another event name
-  [execute](/machii/wiki/ConfigFileExplained#execute)                                                                                                             executes a subroutine
-  [filter](/machii/wiki/ConfigFileExplained#filter)                             name                                                                              runs an event-filter
-  [include](/machii/wiki/ConfigFileExplained#include)                           file                                                                              introduced in 1.5, includes an additional Mach-II configuration file
-  [includes](/machii/wiki/ConfigFileExplained#includes)                                                                                                           parent node to one or more include nodes
-  [key](/machii/wiki/ConfigFileExplained#key)                                   name, [value]                                                                     defines a name/value pair in an xml built struct
-  [listener](/machii/wiki/ConfigFileExplained#listener)                         name, type, [mapping, overrideAction]                                             registers a listener CFC to be referenced throughout the configuration file
-  [listeners](/machii/wiki/ConfigFileExplained#listeners)                                                                                                         parent node to one or more listener nodes
-  [mach-ii](/machii/wiki/ConfigFileExplained#mach-ii)                           version                                                                           root node of any Mach-II configuration file
-  [message](/machii/wiki/ConfigFileExplained#message)                           name                                                                              defines the message to be referenced throughout the configuration file
-  [message-subscribers](/machii/wiki/ConfigFileExplained#message-subscribers)                                                                                     parent node to one or more message nodes
-  [module](/machii/wiki/ConfigFileExplained#module)                             name, extends, file, mapping                                                      defines one or more pier or sub-applications to be used within the context of the current applicationv
-  [modules](/machii/wiki/ConfigFileExplained#modules)                           basename                                                                          parent node to one or more module nodes
-  [notify](/machii/wiki/ConfigFileExplained#notify)                             listener, method, [resultArg]                                                     calls a method from one listener registered in the listeners section of the configuration file
-  [page-view](/machii/wiki/ConfigFileExplained#page-view)                       name, page, [overrideAction, mapping, useParentAppRoot]                           registers a .cfm template for use throughout the configuration file
-  [page-views](/machii/wiki/ConfigFileExplained#page-views)                                                                                                       parent node to one or more page-view nodes
-  [parameter](/machii/wiki/ConfigFileExplained#parameter)                                                                                                         sends custom parameters to controller layer objects (Filters, Plugins, Listeners, Properties) for use within the CFC
-  [parameters](/machii/wiki/ConfigFileExplained#parameters)                                                                                                       parent node to one or more parameter nodes
-  [plugin](/machii/wiki/ConfigFileExplained#plugin)                             name, type, [mapping, overrideAction]                                             registers a plugin CFC to be processed by Mach-II at each of nine request plugin points
-  [plugins](/machii/wiki/ConfigFileExplained#plugins)                           [runParent]                                                                       parent node to one or more plugin nodes
-  [property](/machii/wiki/ConfigFileExplained#property)                         name, type, [mapping, overrideAction, value]                                      defines an property (variable) to be used throughout the application
-  [properties](/machii/wiki/ConfigFileExplained#properties)                                                                                                       parent node to one or more property nodes
-  [publish](/machii/wiki/ConfigFileExplained#publish)                           message                                                                           from within an event handler, publishes a message which typically executes a calls to or more listener objects
-  [redirect](/machii/wiki/ConfigFileExplained#redirect)                         event, [module, url, args, persist, persistArgs, persistArgsIngore, statusType]   redirect the request a new event
-  [struct](/machii/wiki/ConfigFileExplained#struct)                                                                                                               builds a struct via xml
-  [subroutine](/machii/wiki/ConfigFileExplained#subroutine)                     name, [mapping, overrideAction]                                                   defines a series of Mach-II configuration commands to be executed inline
-  [subroutines](/machii/wiki/ConfigFileExplained#subroutines)                                                                                                     parent node to one or more subroutine nodes
-  [subscriber](/machii/wiki/ConfigFileExplained#subscriber)                     listener, method, contentArg                                                      defines a listener and method as a subscriber to a particular message
-  [value](/machii/wiki/ConfigFileExplained#value)                                                                                                                 specifies the value of an array element or struct key
-  [view-loader](/machii/wiki/ConfigFileExplained#view-loader)                   type                                                                              specifies a view-load that loads view by convention over configuration (1.8+)
-  [view-page](/machii/wiki/ConfigFileExplained#view-page)                       name, [contentArg, append, prepend]                                               specifies a page-view to display
-  ----------------------------------------------------------------------------- --------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------
-
+| **Element**                                  | **Attributes**                                                                    | **Description**
+| -------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------
+| [announce](#announce)                        | event, module, [copyEventArgs]                                                    | from within an event handler, adds a new event to the event queue for processing
+| [array](#array)                              |                                                                                   | builds an array via xml
+| [cache](#cache)                              | [id, aliases, strategyName, criteria]                                             | caches data and output nested inside the tag
+| [cache-clear](#cache-clear)                  | [ids, aliases, strategyNames, criteria, condition]                                | clears a cache by id(s), alias(es) or strategy names by condition and/or criteria
+| [call-method](#call-method)                  | bean, method, [args, resultArg]                                                   | calls a method in the service layer and optionally put the result in a event argument (1.8+)
+| [element](#element)                          | value                                                                             | defines a value for an element in an xml built array |
+| [event-filter](#event-filter)                | name, type, [mapping, overrideAction]                                             | registers an event-filter CFC for use throughout the configuration file
+| [event-filters](#event-filters)              |                                                                                   | parent node to one or more event-filter nodes
+| [event-handler](#event-handler)              | event, access, [mapping, overrideAction, secure]                                  | defines the commands necessary to handle any event in the application
+| [event-handlers](#event-handlers)            | [secureDefault]                                                                   | parent node to one or more event-handler nodes
+| [event-arg](#event-arg)                      | name, value, [variable], [overwrite]                                              | sets an argument in the current event being handled
+| [event-bean](#event-bean)                    |                                                                                   | creates a bean in the event and populate the bean with properties from the event
+| [event-mapping](#event-mapping)              | event, mapping, [mappingModule]                                                   | maps the announcement of an event to another event name
+| [execute](#execute)                          |                                                                                   | executes a subroutine
+| [filter](#filter)                            | name                                                                              | runs an event-filter
+| [include](#include)                          | file                                                                              | introduced in 1.5, includes an additional Mach-II configuration file
+| [includes](#includes)                        |                                                                                   | parent node to one or more include nodes
+| [key](#key)                                  | name, [value]                                                                     | defines a name/value pair in an xml built struct
+| [listener](#listener)                        | name, type, [mapping, overrideAction]                                             | registers a listener CFC to be referenced throughout the configuration file
+| [listeners](#listeners)                      |                                                                                   | parent node to one or more listener nodes
+| [mach-ii](#mach-ii)                          | version                                                                           | root node of any Mach-II configuration file
+| [message](#message)                          | name                                                                              | defines the message to be referenced throughout the configuration file
+| [message-subscribers](#message-subscribers)  |                                                                                   | parent node to one or more message nodes
+| [module](#module)                            | name, extends, file, mapping                                                      | defines one or more pier or sub-applications to be used within the context of the current applicationv
+| [modules](#modules)                          | basename                                                                          | parent node to one or more module nodes
+| [notify](#notify)                            | listener, method, [resultArg]                                                     | calls a method from one listener registered in the listeners section of the configuration file
+| [page-view](#page-view)                      | name, page, [overrideAction, mapping, useParentAppRoot]                           | registers a .cfm template for use throughout the configuration file
+| [page-views](#page-views)                    |                                                                                   | parent node to one or more page-view nodes
+| [parameter](#parameter)                      |                                                                                   | sends custom parameters to controller layer objects (Filters, Plugins, Listeners, Properties) for use within the CFC
+| [parameters](#parameters)                    |                                                                                   | parent node to one or more parameter nodes
+| [plugin](#plugin)                            | name, type, [mapping, overrideAction]                                             | registers a plugin CFC to be processed by Mach-II at each of nine request plugin points
+| [plugins](#plugins)                          | [runParent]                                                                       | parent node to one or more plugin nodes
+| [property](#property)                        | name, type, [mapping, overrideAction, value]                                      | defines an property (variable) to be used throughout the application
+| [properties](#properties)                    |                                                                                   | parent node to one or more property nodes
+| [publish](#publish)                          | message                                                                           | from within an event handler, publishes a message which typically executes a calls to or more listener objects
+| [redirect](#redirect)                        | event, [module, url, args, persist, persistArgs, persistArgsIngore, statusType]   | redirect the request a new event
+| [struct](#struct)                            |                                                                                   | builds a struct via xml
+| [subroutine](#subroutine)                    | name, [mapping, overrideAction]                                                   | defines a series of Mach-II configuration commands to be executed inline
+| [subroutines](#subroutines)                  |                                                                                   | parent node to one or more subroutine nodes
+| [subscriber](#subscriber)                    | listener, method, contentArg                                                      | defines a listener and method as a subscriber to a particular message
+| [value](#value)                              |                                                                                   | specifies the value of an array element or struct key
+| [view-loader](#view-loader)                  | type                                                                              | specifies a view-load that loads view by convention over configuration (1.8+)
+| [view-page](#view-page)                      | name, [contentArg, append, prepend]                                               | specifies a page-view to display
+ 
 * * * * *
 
-Tag Detail
-==========
+# Tag Detail
 
-Commands
---------
+## Commands
 
-### announce
+### <a id="announce"></a>announce
 
 The `<announce>` command is called from within an
-[\<event-handler\>](/machii/wiki/ConfigFileExplained#event-handler)
+[\<event-handler\>](#event-handler)
 node, and adds a new event to the event queue for processing.
 
-  --------------- ---------------- -------------- ------------- --------------------------------------------------------------------------------
-  **Attribute**   **Values**       **Required**   **Default**   **Description**
-  event           name of event    required                     specifies which event to announce
-  module          name of module   optional                     specifies the module which the event is in
-  copyEventArgs   true,false       optional       true          specifies whether current event args should be copied into the announced event
-  --------------- ---------------- -------------- ------------- --------------------------------------------------------------------------------
+|  **Attribute** |  **Values**     |  **Required** |  **Default** |  **Description**
+| -------------- | --------------- | ------------- | ------------ | -----------------
+|  event         |  name of event  |  required     |              |  specifies which event to announce
+|  module        |  name of module |  optional     |              |  specifies the module which the event is in
+|  copyEventArgs |  true,false     |  optional     |  true        |  specifies whether current event args should be copied into the announced event
+
 ```xml
-    <event-handler>
-            <notify listener="myListener" method="myMethod" resultArg="myResult" />
-            <event-arg name="myArgName" value="myArgValue" />
-            <announce event="someOtherEvent" copyEventArgs="true" />
-    </event-handler>
+<event-handler>
+	<notify listener="myListener" method="myMethod" resultArg="myResult" />
+	<event-arg name="myArgName" value="myArgValue" />
+	<announce event="someOtherEvent" copyEventArgs="true" />
+</event-handler>
 ```
 
-### cache
+### <a id="cache"></a>cache
 
-  --------------- ------------------------------- -------------- ------------- ----------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**                      **Required**   **Default**   **Description**
-  id              unique id                       optional                     Unique id this cache block is to be known by
-  aliases         list of aliases                 optional                     List of aliases this cache can be reference by later on such as clearing the cache.
-  strategyName    name of cache strategy to use   optional                     The name of the cache strategy you wish to use as specified in the parameter for the Caching property. If left out, defaultCacheName will be used.
-  criteria                                        optional       true          Comma delimited list of optional criteria to further identify the storage of your data. See below for more information.
-  --------------- ------------------------------- -------------- ------------- ----------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**                      | **Required**   | **Default**   | **Description**
+| --------------- | ------------------------------- | -------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------
+| id              | unique id                       | optional       |               | Unique id this cache block is to be known by
+| aliases         | list of aliases                 | optional       |               | List of aliases this cache can be reference by later on such as clearing the cache.
+| strategyName    | name of cache strategy to use   | optional       |               | The name of the cache strategy you wish to use as specified in the parameter for the Caching property. If left out, defaultCacheName will be used.
+| criteria        |                                 | optional       | true          | Comma delimited list of optional criteria to further identify the storage of your data. See below for more information.
 
-    <event-handler name="home" access="public">
-            <cache>
-                    <view-page name="home" />
-            </cache>
-    </event-handler>
+```xml
+	<event-handler name="home" access="public">
+		<cache>
+		        <view-page name="home" />
+		</cache>
+	</event-handler>
+```
 
 The `<cache>` command only caches data that is located in the event
 that:
@@ -152,16 +147,15 @@ The `<cache>` command does not cache data that:
     (this affects users of the deprecated `resultKey` and `contentKey`
     features)
 
-### cache-clear
+### <a id="cache-clear"></a>cache-clear
 
-  --------------- ------------------------------ -------------- ------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**                     **Required**   **Default**   **Description**
-  ids             unique ids                     optional                     List of unique ids to clear (can be a Mach-II expression that resolves to a list or array - Mach-II 1.8+)
-  aliases         list of aliases                optional                     List of aliases to clear (can be a Mach-II expression that resolves to a list or array - Mach-II 1.8+)
-  strategyNames   list of cache strategy names   optional                     A list of the cache strategies you wish to clear as specified in the parameter for the Caching property. If left out, defaultCacheName will be used.
-  criteria                                       optional                     Comma delimited list of optional criteria to further identify which items in the cache you want to clear. See below for more information.
-  condition       expression                     optional       true          A expression that must be met in order for the cache to be cleared.
-  --------------- ------------------------------ -------------- ------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**                     | **Required**   | **Default**   | **Description**
+| --------------- | ------------------------------ | -------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------
+| ids             | unique ids                     | optional       |               | List of unique ids to clear (can be a Mach-II expression that resolves to a list or array - Mach-II 1.8+)
+| aliases         | list of aliases                | optional       |               | List of aliases to clear (can be a Mach-II expression that resolves to a list or array - Mach-II 1.8+)
+| strategyNames   | list of cache strategy names   | optional       |               | A list of the cache strategies you wish to clear as specified in the parameter for the Caching property. If left out, defaultCacheName will be used.
+| criteria        |                                | optional       |               | Comma delimited list of optional criteria to further identify which items in the cache you want to clear. See below for more information.
+| condition       | expression                     | optional       | true          | A expression that must be met in order for the cache to be cleared.
 
 **N.B. A few attribute names differ from the attributes available in the
 `cache` command. Those attributes are `aliases`, `ids` and
@@ -181,54 +175,66 @@ an example event-handler with cache-clear:
 Clears cache blocks by alias `acctNav` where the criteria is `user_id`
 key is value returned from an event arg named `userId`:
 
+	```xml
     <event-handler event="logout">
             <cache-clear aliases="acctNav" criteria="user_Id=${event.userId}" />
             <notify listener="AccountListener" method="logoutUser" />
             <announce event="home" copyEventArgs="true" />
     </event-handler>
+	```
 
 Clears an entire cache strategy by name of `general`:
 
+```xml
     <event-handler event="logout">
             <cache-clear strategyNames="general" />
             <notify listener="AccountListener" method="logoutUser" />
             <announce event="home" copyEventArgs="true" />
     </event-handler>
+```
 
 Clears a cache block with id of `home` when the condition evaluates to
 true:
 
+```xml
     <event-handler event="logout">
             <cache-clear ids="home" condition="${event.someArg} EQ 1" />
             <notify listener="AccountListener" method="logoutUser" />
             <announce event="home" copyEventArgs="true" />
     </event-handler>
+```
 
 Clears the entire default cache strategy:
 
+```xml
     <event-handler event="logout">
             <cache-clear />
             <notify listener="AccountListener" method="logoutUser" />
             <announce event="home" copyEventArgs="true" />
     </event-handler>
+```
 
 Using an expression to dynamically indicate the ids to clear (1.8+).
 Must resolve to an array or comma delimited list (`event.clearIds`):
 
+```xml
     <event-handler event="logout">
             <cache-clear ids="home" ids="${event.clearIds}" />
             <notify listener="AccountListener" method="logoutUser" />
             <announce event="home" copyEventArgs="true" />
     </event-handler>
+```
 
 Using an expression to dynamically indicate the aliases to clear (1.8+).
 Must resolve to an array or comma delimited list (`event.clearAliases`):
 
+```xml
     <event-handler event="logout">
             <cache-clear ids="home" aliases="${event.clearAliases}" />
             <notify listener="AccountListener" method="logoutUser" />
             <announce event="home" copyEventArgs="true" />
     </event-handler>
+```
 
 #### criterion
 
@@ -241,24 +247,29 @@ tags with the `criteria` attributes. Only one collections is allowed to
 be looped over in a single cache-clear. More complex cases required you
 to call the cache API manually from filter or listener code.
 
+```xml
     <event-handler event="logout">
       <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
         <criterion name="pid" collection="${event.pidList}"/>
         <criterion name="type" value="foobar" />
       </cache-clear>
     </event-handler>
+```
 
 If you have a static list, you may do this:
 
+```xml
     <event-handler event="logout">
       <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
         <criterion name="pid" collection="a,b,c,d"/>
         <criterion name="type" value="foobar" />
       </cache-clear>
     </event-handler>
+```
 
 If you have a static array, you may do this:
 
+```xml
     <event-handler event="logout">
       <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
         <criterion name="pid">
@@ -272,30 +283,30 @@ If you have a static array, you may do this:
         <criterion name="type" value="foobar" />
       </cache-clear>
     </event-handler>
+```
 
-  --------------- ------------ -------------- ----------------------------- -------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Default**                   **Description**
-  name                         required                                     the name of the criterion
-  value                        optional       the value of name attribute   can also be a M2 EL expression
-  collection                   optional                                     use this attribute to specify a M2 EL expression that will contain a list or array of items or you may directly write a list inside
-  --------------- ------------ -------------- ----------------------------- -------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Default**                   | **Description**
+| --------------- | ------------ | -------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------
+| name            |              | required       |                               | the name of the criterion
+| value           |              | optional       | the value of name attribute   | can also be a M2 EL expression
+| collection      |              | optional       |                               | use this attribute to specify a M2 EL expression that will contain a list or array of items or you may directly write a list inside
 
-### call-method
+### <a id="call-method"></a>call-method
 
 Calls a method in the service layer and optionally put the result in a
 event argument. **This command is available starting in Mach-II 1.8+.**
 ColdSpring or other IoC dependency injection framework is required to
 use this feature.
 
-  --------------- ------------ -------------- ----------------------------------------------------------------------- -----------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Default**                                                             **Description**
-  bean                         required                                                                               specifies the name of the bean (service object) to use (corresponds to the bean id when using ColdSpring)
-  method                       required       specifies the name of the method to call in the bean (service object)
-  args                         optional                                                                               arguments to be passed into the method as a comma delimited list of values or a list of name value pairs
-  resultArg                    optional                                                                               the name of the event-arg to place the result of the method call (do not use if returns void
-  overwrite       true,false   optional       true                                                                    whether or not to overwrite a bean of the same name if it already exists in the event object
-  --------------- ------------ -------------- ----------------------------------------------------------------------- -----------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Default**                                                             | **Description**
+| --------------- | ------------ | -------------- | ----------------------------------------------------------------------- | -----------------------------------------------------------------------------------------------------------
+| bean            |              | required       |                                                                         | specifies the name of the bean (service object) to use (corresponds to the bean id when using ColdSpring)
+| method          |              | required       | specifies the name of the method to call in the bean (service object)   | 
+| args            |              | optional       |                                                                         | arguments to be passed into the method as a comma delimited list of values or a list of name value pairs
+| resultArg       |              | optional       |                                                                         | the name of the event-arg to place the result of the method call (do not use if returns void
+| overwrite       | true,false   | optional       | true                                                                    | whether or not to overwrite a bean of the same name if it already exists in the event object
 
+```xml
     <!-- Using name value pairs for arguments -->
     <call-method bean="fantasyTeamService" method="getFantasyTeam"
        args="fantasyteam_id=${event.id}" resultArg="fantasyTeam" />
@@ -311,18 +322,22 @@ use this feature.
     <!-- Setting an optional default of '0' -->
     <call-method bean="fantasyTeamService" method="getFantasyTeams"
        args="${event.id:0}" resultArg="fantasyTeams" />
+```
 
 Call-method can also pass in an argument collection in two ways:
 
+```xml
     <call-method bean="playerService" method="getPlayers"
             args="${event.getArgs()}" resultArg="players" />
 
     <call-method bean="fantasyTeamService" method="searchFantasyTeams"
             args="argumentCollection=${event.getArgs()}" resultArg="fantasyTeams" />
+```
 
 Call-method supports a nested `arg` tags to alleviate the problem of the
 `args` attribute being a mile long with configuration:
 
+```xml
     <!-- Using name value pairs for arguments -->
     <call-method bean="fantasyTeamService" method="getFantasyTeam" resultArg="fantasyTeam">
        <arg name="fantasyteam_id" value="${event.id}"/>
@@ -334,12 +349,13 @@ Call-method supports a nested `arg` tags to alleviate the problem of the
        <arg value="${event.id}"/>
        <arg value="${event.foobar}"/>
     </call-method>
+```
 
 If you use nested `arg` tags within the `call-method` command, you must
 either choose name/value pairs or positional arguments. A combination of
 both is not supported.
 
-### event-arg
+### <a id="event-arg"></a>event-arg
 
 An `<event-arg>` node sets an argument in the current event being
 handled. This event argument can then be accessed throughout the life of
@@ -353,30 +369,34 @@ event-arg:
 2.  Defining a `value` attribute will override any nested XML
 3.  Nested XML is used last
 
-  --------------- ------------ -------------- ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Default**   **Description**
-  name                         required                     specifies the variable name for the event argument
-  value                        optional                     specifies the value of the event-arg (also supports EL expressions and complext datatypes in XML starting in 1.8+)
-  variable                     optional                     Defines a variable to set as the value in the event. This must be a variable with scope. This attribute is for legacy integration only. This attribute is mutually exclusive with the value attribute.
-  overwrite       boolean      optional       true          If set to false, event-arg works like `<cfparam>` and will not overwrite an existing event-arg
-  --------------- ------------ -------------- ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Default**   | **Description**
+| --------------- | ------------ | -------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| name            |              | required       |               | specifies the variable name for the event argument
+| value           |              | optional       |               | specifies the value of the event-arg (also supports EL expressions and complext datatypes in XML starting in 1.8+)
+| variable        |              | optional       |               | Defines a variable to set as the value in the event. This must be a variable with scope. This attribute is for legacy integration only. This attribute is mutually exclusive with the value attribute.
+| overwrite       | boolean      | optional       | true          | If set to false, event-arg works like `<cfparam>` and will not overwrite an existing event-arg
 
 Static value for event-arg:
 
+```xml
     <event-handler event="myEvent" access="public">
        <event-arg name="pageTitle" value="This is my page title!" />
        <view-page name="myPage" />
     </event-handler>
+```
 
 Using EL expressions (1.8+):
 
+```xml
     <event-handler event="myEvent" access="public">
        <event-arg name="id" value="${event.someBean.id}" />
        <view-page name="myPage" />
     </event-handler>
+```
 
 Defining complex datatypes (1.8+) - struct:
 
+```xml
     <event-handler event="myEvent" access="public">
        <event-arg name="ids">
           <struct>
@@ -385,9 +405,11 @@ Defining complex datatypes (1.8+) - struct:
           </struct>
        </event-arg>
     </event-handler>
+```
 
 Defining complex datatypes (1.8+) - array:
 
+```xml
     <event-handler event="myEvent" access="public">
        <event-arg name="ids">
           <array>
@@ -396,47 +418,48 @@ Defining complex datatypes (1.8+) - array:
           </array>
        </event-arg>
     </event-handler>
+```
 
 N.B. As of Mach-II 1.9, you can nest M2EL syntax in complex datatypes
 like structs and arrays.
 
-### event-bean
+### <a id="event-bean"></a>event-bean
 
 An `<event-bean>` node creates a bean in the event and populate the bean
 with properties from the event.
 
-  --------------- ------------ -------------- ------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Default**   **Description**
-  name                         required                     the name of the bean in the event
-  type                         optional\*                   the type of the bean to create
-  fields                       optional                     the fields in the event to set in the bean
-  reinit          boolean      optional       true          allows you to reuse and repopulate the bean if it is available in the Event object. Will not create a new bean if a bean already exists in the Event with the name specified.
-  autopopulate    boolean      optional       false         if true the event-bean command will inspect the bean and automatically setup any inner-beans and fields to be populated by this command
-  --------------- ------------ -------------- ------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Default**   | **Description**
+| --------------- | ------------ | -------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| name            |              | required       |               | the name of the bean in the event
+| type            |              | optional\*     |               | the type of the bean to create
+| fields          |              | optional       |               | the fields in the event to set in the bean
+| reinit          | boolean      | optional       | true          | allows you to reuse and repopulate the bean if it is available in the Event object. Will not create a new bean if a bean already exists in the Event with the name specified.
+| autopopulate    | boolean      | optional       | false         | if true the event-bean command will inspect the bean and automatically setup any inner-beans and fields to be populated by this command
 
+```xml
     <event-handler event="myEvent" access="public">
        <event-bean name="person" type="path.to.User">
             <inner-bean name="address" prefix="address" />
        </event-bean>
     </event-handler>
+```
 
 **The `type` attribute is only optional if you want to use a bean from
 an event-arg. Omitting the `type` attribute automatically sets the
 `reinit` attribute to `false`.**
 
-#### inner-bean
+#### <a id="inner-bean"></a>inner-bean
 
 New in Mach II 1.8 is the ability to handle beans composed of other
 beans. This done using the inner-bean tag in the xml file. This feature
 works in conjunction with the form tags which allow binding to a cfc and
 any children cfcs.
 
-  --------------- ------------ -------------- ----------------------------- -------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Default**                   **Description**
-  name                         required                                     the name of the inner bean
-  prefix                       optional       the value of name attribute   this is what each field in the form should be prefixed with
-  fields                       optional                                     the fields in the event to set in the bean
-  --------------- ------------ -------------- ----------------------------- -------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Default**                   | **Description**
+| --------------- | ------------ | -------------- | ----------------------------- | -------------------------------------------------------------
+| name            |              | required       |                               | the name of the inner bean
+| prefix          |              | optional       | the value of name attribute   | this is what each field in the form should be prefixed with
+| fields          |              | optional       |                               | the fields in the event to set in the bean
 
 You can also use the field tag below to specify specific field you want
 to ignore or to provide a value for using Mach II's Expression Language
@@ -444,10 +467,12 @@ to ignore or to provide a value for using Mach II's Expression Language
 some data to a bean via a form field or url var. You can do this by
 using the field tag below.
 
-    <event-bean name="user" type="project.model.UserModel" autopopulate="true">
-       <field name="id" ignore="true" />
-       <field name="birthdate" value="${event.birthmonth}/${event.birthday}/${event.birthyear}" />
-    </event-bean>
+```xml
+	<event-bean name="user" type="project.model.UserModel" autopopulate="true">
+	   <field name="id" ignore="true" />
+	   <field name="birthdate" value="${event.birthmonth}/${event.birthday}/${event.birthyear}" />
+	</event-bean>
+```
 
 #### field
 
@@ -457,43 +482,45 @@ bean. In addition to data from the event object you can also pull
 information from the the Mach II properties scope. You can also use the
 field tag inside of an inner-bean tag.
 
-  --------------- ------------ -------------- ------------- -------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Default**   **Description**
-  name                         required                     the name of the field
-  ignore                       optional       false         ensure that this field is not populated by the event-bean command
-  value                        optional                     the value to place in the field which can be an expression or a static string value
-  --------------- ------------ -------------- ------------- -------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Default**   | **Description**
+| --------------- | ------------ | -------------- | ------------- | -------------------------------------------------------------------------------------
+| name            |              | required       |               | the name of the field
+| ignore          |              | optional       | false         | ensure that this field is not populated by the event-bean command
+| value           |              | optional       |               | the value to place in the field which can be an expression or a static string value
 
 For more information on beans, see our [Introduction to
 Beans](/machii/wiki/IntroductionToBeans)
 
-### event-mapping
+### <a id="event-mapping"></a>event-mapping
 
-  --------------- ------------ -------------- ------------- -------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Default**   **Description**
-  event                        required                     the "event name" of the mapping to be referenced
-  module                       optional                     the module in which the actual event to map to exists
-  mapping                      required                     the actual event to map to
-  --------------- ------------ -------------- ------------- -------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Default**   | **Description**
+| --------------- | ------------ | -------------- | ------------- | -------------------------------------------------------
+| event           |              | required       |               | the "event name" of the mapping to be referenced
+| module          |              | optional       |               | the module in which the actual event to map to exists
+| mapping         |              | required       |               | the actual event to map to
 
 The `<event-mapping>` command is used to map an event name to an actual
 existing event in the config file. This is how you would set up an
 event-mappings in your event-handler.
 
-    <event-handler event="myEvent" access="public">
-       <event-mapping event="loginSucceeded" mapping="home" />
-       <event-mapping event="loginFailed" mapping="login" />
-       <notify listener="loginListener" method="processLoginAttempt" />
-    </event-handler>
+```xml
+	<event-handler event="myEvent" access="public">
+	   <event-mapping event="loginSucceeded" mapping="home" />
+	   <event-mapping event="loginFailed" mapping="login" />
+	   <notify listener="loginListener" method="processLoginAttempt" />
+	</event-handler>
+```
 
 Then, in your `LoginListener` you could reference the mappings you
 created like this:
 
-    <cfif loginIsSuccessful>
-      <cfset announceEvent("loginSucceeded", arguments.event.getArgs()) />
-    <cfelse>
-      <cfset announceEvent("loginFailed", arguments.event.getArgs()) />
-    </cfif>
+```xml
+	<cfif loginIsSuccessful>
+	  <cfset announceEvent("loginSucceeded", arguments.event.getArgs()) />
+	<cfelse>
+	  <cfset announceEvent("loginFailed", arguments.event.getArgs()) />
+	</cfif>
+```
 
 The announceEvent() methods would then actually announce the "home" or
 "login" events as defined in your mach-ii.xml config file. Of course,
@@ -508,54 +535,60 @@ preference.
 As of Mach-II 1.9+, we support M2EL syntax in the value of `event` and
 `module` nodes.
 
-    <event-handler event="myEvent" access="public">
-       <event-mapping event="${properties.validLoginEvent:loginSucceeded}" mapping="home" />
-       <event-mapping event="${properties.invalidLoginEvent:loginFailed}" mapping="login" />
-       <notify listener="loginListener" method="processLoginAttempt" />
-    </event-handler>
+```xml
+	<event-handler event="myEvent" access="public">
+	   <event-mapping event="${properties.validLoginEvent:loginSucceeded}" mapping="home" />
+	   <event-mapping event="${properties.invalidLoginEvent:loginFailed}" mapping="login" />
+	   <notify listener="loginListener" method="processLoginAttempt" />
+	</event-handler>
+```
 
 Remember, commands within event-handlers and subroutines are processed
 in the order they are defined. Place event-mapping commands before any
 code they may announce an event that relies on the event-mapping.
 
-### execute
+### <a id="execute"></a>execute
 
 An `<execute>` command is defined within an `<event-handler>` node, and
-executes a [subroutine](/machii/wiki/ConfigFileExplained#subroutine)
+executes a [subroutine](#subroutine)
 
-  --------------- ------------ -------------- -----------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  subroutine                   required       name of the subroutine to execute
-  --------------- ------------ -------------- -----------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | -----------------------------------
+| subroutine      |              | required       | name of the subroutine to execute
 
+```xml
     <event-handler event="myEvent" access="public">
        <execute subroutine="mySubroutine" />
     </properties>
+```
 
-### filter
+### <a id="filter"></a>filter
 
 An `<filter>` command is defined within an `<event-handler>` node and
-runs an [event-filter](/machii/wiki/ConfigFileExplained#event-filter)
+runs an [event-filter](#event-filter)
 where defined.
 
-  --------------- ------------ -------------- -------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  name                         required       name of the event-filter to execute
-  --------------- ------------ -------------- -------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | -------------------------------------
+| name            |              | required       | name of the event-filter to execute
 
+```xml
     <event-handler event="myEvent" access="public">
        <filter name="someRegisteredFilter">
     </properties>
+```
 
 If needed, run-time parameters can be defined right within filter
 command inside the event handler.
 
+```xml
     <event-handler name="someEvent" access="public">
       <filter name="someFilter">
         <parameter name="myRunTimeParamName" value="myParamValue" />
       </filter>
       <page-view name="somePage">
     </event-handler>
+```
 
 The first thing to note is that when created at run-time within a
 `<filter>` command, rather than when defined as configure-time
@@ -570,12 +603,14 @@ method by Mach-II.
 As of Mach-II 1.9+, we support M2EL syntax in the value of `parameter`
 nodes.
 
+```xml
     <event-handler name="someEvent" access="public">
       <filter name="someFilter">
         <parameter name="userId" value="${event.user.id:0}" />
       </filter>
       <page-view name="somePage">
     </event-handler>
+```
 
 For more information on filters, see [Introduction to
 Event-Filters](/machii/wiki/IntroToFilters).
@@ -584,81 +619,90 @@ Event-Filters](/machii/wiki/IntroToFilters).
 as they will be ignored. The only child nodes filter commands can
 contain is are `<parameter>` nodes.**
 
-### notify
+### <a id="notify"></a>notify
 
 The `<notify>` command is called from within an `<event-handler>` node
 and is used to call one method from one listener. Note that one event
 handler can call multiple `<notify>` commands.
 
-  --------------- ------------ -------------- ----------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  listener                     required       specifies which listener to call
-  method                       required       specifies which method in the listener to call
-  resultArg                    optional       specifies the event-arg name to place in the Event for the result sent back by the listener method
-  --------------- ------------ -------------- ----------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | ----------------------------------------------------------------------------------------------------
+| listener        |              | required       | specifies which listener to call
+| method          |              | required       | specifies which method in the listener to call
+| resultArg       |              | optional       | specifies the event-arg name to place in the Event for the result sent back by the listener method
 
+```xml
     <event-handler>
             <notify listener="myListener" method="myMethod" resultArg="myResult" />
             <notify listener="myListener2" method="myMethod2" resultArg="myResult2" />
             <view-page name="myArgName" />
     </event-handler>
+```
 
-### publish
+### <a id="publish"></a>publish
 
 From within an event handler `<publish>` publishes a message to its
 subscribers which typically executes a call to one or more listener
 objects
 
-  --------------- ------------ -------------- ------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  message                      required       specifies which message to publish
-  --------------- ------------ -------------- ------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | ------------------------------------
+| message         |              | required       | specifies which message to publish
 
+```xml
     <event-handler event="myEvent">
             <publish message="myMessage" />
             <view-page name="myPage" />
     </event-handler>
+```
 
-### redirect
+### <a id="redirect"></a>redirect
 
 The `<redirect>` command redirects the request to a new event
 
-  ------------------- ------------------------- ----------------------- ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**       **Values**                **Required**            **Default**   **Description**
-  event                                         required (or `route`)                 the event the redirect will relocate to (also supports EL expression in 1.8+)
-  module                                        optional                              the module the redirect will relocate to (also supports EL expression in 1.8+)
-  route                                         required (or `event`)                 the URL route you want to redirect to (also supports EL expression in 1.8+). Does **not** support redirect persist if not using cookie as persist id storage
-  url                                           optional                              the url to redirect to (also supports EL expression in 1.8+)
-  args                                          optional                              a comma-delimited list of event args to attach to the redirect url (also supports EL expression in 1.8+)
-  persist             true,false                optional                false         a boolean that allows you to persist complex event arguments across a redirect
-  persistArgs                                   optional                              a list of event args to persist across a redirect (if empty quotes or not defined - entire event is persisted) (also supports EL expression in 1.8+)
-  persistArgsIgnore                             optional                              a list of event args to ***not*** persist across a redirect (this attribute is ignored if `persistArg` is defined)
-  statusType          permanent,temporary,prg   optional                temporary     the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)
-  ------------------- ------------------------- ----------------------- ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**       | **Values**                | **Required**            | **Default**   | **Description**
+| ------------------- | ------------------------- | ----------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------
+| event               |                           | required (or `route`)   |               | the event the redirect will relocate to (also supports EL expression in 1.8+)
+| module              |                           | optional                |               | the module the redirect will relocate to (also supports EL expression in 1.8+)
+| route               |                           | required (or `event`)   |               | the URL route you want to redirect to (also supports EL expression in 1.8+). Does **not** support redirect persist if not using cookie as persist id storage
+| url                 |                           | optional                |               | the url to redirect to (also supports EL expression in 1.8+)
+| args                |                           | optional                |               | a comma-delimited list of event args to attach to the redirect url (also supports EL expression in 1.8+)
+| persist             | true,false                | optional                | false         | a boolean that allows you to persist complex event arguments across a redirect
+| persistArgs         |                           | optional                |               | a list of event args to persist across a redirect (if empty quotes or not defined - entire event is persisted) (also supports EL expression in 1.8+)
+| persistArgsIgnore   |                           | optional                |               | a list of event args to ***not*** persist across a redirect (this attribute is ignored if `persistArg` is defined)
+| statusType          | permanent,temporary,prg   | optional                | temporary     | the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)
 
 Simple redirect:
 
+```xml
     <event-handler>
             <redirect event="someOtherEvent" />
     </event-handler>
+```
 
 Simple redirect to another module:
 
+```xml
     <event-handler>
             <redirect event="someOtherEvent" module="myModule" />
     </event-handler>
+```
 
 Simple redirect an URL route (redirecting to a "products" page):
 
+```xml
     <event-handler>
             <redirect event="p" args="productId" />
     </event-handler>
+```
 
 Dynamic event name (1.8+):
 
+```xml
     <event-handler>
             <redirect event="${event.nameOfEventArgWithEventNameInIt}" />
     </event-handler>
+```
 
 For more information on URL routes, please read about [SES Improvements
 in Mach-II 1.8](/machii/wiki/MachII1.8SESImprovements).
@@ -702,34 +746,36 @@ append to the URL, redirect persist will not work with URL routes. You
 must either use redirect persist using the cookies option or not just
 use redirect persist in conjunction with URL routes.**
 
-### view-page
+### <a id="view-page"></a>view-page
 
-Specifies a [\<page-view\>](/machii/wiki/ConfigFileExplained#page-view)
+Specifies a [\<page-view\>](#page-view)
 to display and optionally place in an event-arg.
 
+```xml
     <event-handler>
             <view-page name="pageName" contentArg="eventArgName" append="false"/>
     </event-handler>
+```
 
-  --------------- ------------ -------------- ------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  name                         required       name of page-view to display
-  contentArg                   optional       name of event-arg to place the rendered output of the page into, otherwise it outputs directly
-  append          boolean      optional       specifies if the rendered output should be appended to the contentArg
-  prepend         boolean      optional       specifies if the rendered output should be prepended to the contentArg (Mach-II 1.9+ only)
-  --------------- ------------ -------------- ------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | ------------------------------------------------------------------------------------------------
+| name            |              | required       | name of page-view to display
+| contentArg      |              | optional       | name of event-arg to place the rendered output of the page into, otherwise it outputs directly
+| append          | boolean      | optional       | specifies if the rendered output should be appended to the contentArg
+| prepend         | boolean      | optional       | specifies if the rendered output should be prepended to the contentArg (Mach-II 1.9+ only)
 
 * * * * *
 
 Properties
 ----------
 
-### array
+### <a id="array"></a>array
 
 An `<array>` node is defined within a
-[\<property\>](/machii/wiki/ConfigFileExplained#property) node, and
+[\<property\>](#property) node, and
 creates an array to store as an application property.
 
+```xml
     <properties>
        <property>
           <array>
@@ -739,18 +785,19 @@ creates an array to store as an application property.
           </array>
        </property>
     </properties>
+```
 
-### element
+### <a id="element"></a>element
 
 An `<element>` node is defined within an
-[\<array\>](/machii/wiki/ConfigFileExplained#array) node, and creates a
+[\<array\>](#array) node, and creates a
 new item in the array
 
-  --------------- ------------ ------------------------------------------------------------------------------------ --------------------------------------------
-  **Attribute**   **Values**   **Required**                                                                         **Description**
-  value                        required if not using a nested [\<value\>](/machii/wiki/ConfigFileExplained#value)   specifies value for an element in an array
-  --------------- ------------ ------------------------------------------------------------------------------------ --------------------------------------------
+| **Attribute**   | **Values**   | **Required**                                                                         | **Description**
+| --------------- | ------------ | ------------------------------------------------------------------------------------ | --------------------------------------------
+| value           |              | required if not using a nested [\<value\>](#value)                                   |  specifies value for an element in an array
 
+```xml
     <properties>
        <property>
           <array>
@@ -760,19 +807,20 @@ new item in the array
           </array>
        </property>
     </properties>
+```
 
-### key
+### <a id="key"></a>key
 
 The `<key>` node is defined within a `<struct>` node, and creates a new
-[key](/machii/wiki/ConfigFileExplained#key) in the
-[struct](/machii/wiki/ConfigFileExplained#struct)
+[key](#key) in the
+[struct](#struct)
 
-  --------------- ------------ ------------------------------------------ --------------------------------
-  **Attribute**   **Values**   **Required**                               **Description**
-  name                         required                                   specifies the name of the key
-  value                        required if not using a nested `<value>`   specifies the value of the key
-  --------------- ------------ ------------------------------------------ --------------------------------
+| **Attribute**   | **Values**   | **Required**                               | **Description**
+| --------------- | ------------ | ------------------------------------------ | --------------------------------
+| name            |              | required                                   | specifies the name of the key
+| value           |              | required if not using a nested `<value>`   | specifies the value of the key
 
+```xml
     <properties>
        <property>
           <struct>
@@ -782,25 +830,27 @@ The `<key>` node is defined within a `<struct>` node, and creates a new
           </struct>
        </property>
     </properties>
+```
 
-### property
+### <a id="property"></a>property
 
 A `<property>` node defines an property (variable) to be used throughout
 the application. This can be a name/value pair, struct or array, or CFC
 
-  ---------------- ------------------------------ -------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**    **Values**                     **Required**   **Description**
-  name                                            required       specifies a name for the property to be used throughout the application
-  value                                           optional       specifies a value for a simple name/value pair property
-  type                                            optional       specifies the dot delimited path to a property CFC
-  overrideAction   `useParent`, `addFromParent`   optional       Used to override a module property with a parent property. A value of `useParent` removes the property from the module and effectively any references to the property name in the module will reference the parent property via inheritance. A value of `addFromParent` allows you to copy a property into the module context and optionally use the `mapping` attribute. Only valid if used in a Mach-II module XML configuration file and has not effect if used in the base application.
-  mapping                                         optional       Used in conjunction with `addFromParent` value of `overrideAction` attribute to map a property in the parent to the property in the module. Only valid when used with `overrideAction="addFromParent"` in a Mach-II module XML configuration file.
-  ---------------- ------------------------------ -------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**    | **Values**                     | **Required**   | **Description**
+| ---------------- | ------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| name             |                                | required       | specifies a name for the property to be used throughout the application
+| value            |                                | optional       | specifies a value for a simple name/value pair property
+| type             |                                | optional       | specifies the dot delimited path to a property CFC
+| overrideAction   | `useParent`, `addFromParent`   | optional       | Used to override a module property with a parent property. A value of `useParent` removes the property from the module and effectively any references to the property name in the module will reference the parent property via inheritance. A value of `addFromParent` allows you to copy a property into the module context and optionally use the `mapping` attribute. Only valid if used in a Mach-II module XML configuration file and has not effect if used in the base application.
+| mapping          |                                | optional       | Used in conjunction with `addFromParent` value of `overrideAction` attribute to map a property in the parent to the property in the module. Only valid when used with `overrideAction="addFromParent"` in a Mach-II module XML configuration file.
 
+```xml
     <properties>
             <property name="appName" value="myAppName" />
             <property name="myPropCFC" type="path.to.myPropertyCFC" />
     </properties>
+```
 
 #### Property Type Shortcuts
 
@@ -808,28 +858,28 @@ As of Mach-II 1.9, you can use a shortcut for the property type when
 referencing Mach-II property files that are shipped with the core
 framework.
 
-  ------------------------------- ----------------------------------------------------
-  **Shortcut Name**               **Value Substituted at Runtime**
-  `ColdspringProperty`            `MachII.properties.ColdspringProperty`
-  `EnvironmentProperty`           `MachII.properties.EnvironmentProperty`
-  `HtmlHelperLoaderProperty`      `MachII.properties.HtmlHelperLoaderProperty`
-  `HtmlHelperProperty`            `MachII.properties.HtmlHelperProperty`
-  `UrlRoutesProperty`             `MachII.properties.UrlRoutesProperty`
-  `CachingProperty`               `MachII.caching.CachingProperty`
-  `LoggingProperty`               `MachII.logging.LoggingProperty`
-  `GlobalizationLoaderProperty`   `MachII.globalization.GlobalizationLoaderProperty`
-  ------------------------------- ----------------------------------------------------
+| **Shortcut Name**               | **Value Substituted at Runtime**
+| ------------------------------- | ----------------------------------------------------
+| `ColdspringProperty`            | `MachII.properties.ColdspringProperty`
+| `EnvironmentProperty`           | `MachII.properties.EnvironmentProperty`
+| `HtmlHelperLoaderProperty`      | `MachII.properties.HtmlHelperLoaderProperty`
+| `HtmlHelperProperty`            | `MachII.properties.HtmlHelperProperty`
+| `UrlRoutesProperty`             | `MachII.properties.UrlRoutesProperty`
+| `CachingProperty`               | `MachII.caching.CachingProperty`
+| `LoggingProperty`               | `MachII.logging.LoggingProperty`
+| `GlobalizationLoaderProperty`   | `MachII.globalization.GlobalizationLoaderProperty`
 
-### properties
+### <a id="properties"></a>properties
 
 The `<properties>` node is the parent node to all `<property>` nodes
 within the configuration file.
 
-### struct
+### <a id="struct"></a>struct
 
 A `<struct>` element builds a struct of key value pairs via xml. Note
 this struct does support nested structs and arrays.
 
+```xml
     <struct>
             <key name="key1" value="value1" />
             <key name="key2" value="value2" />
@@ -842,15 +892,17 @@ this struct does support nested structs and arrays.
                     </array>
             </key>
     </struct>
+```
 
-### value
+### <a id="value"></a>value
 
 The `<value>` node specifies the value of an
-[array](/machii/wiki/ConfigFileExplained#array)
-[element](/machii/wiki/ConfigFileExplained#element) or
-[struct](/machii/wiki/ConfigFileExplained#struct)
-[key](/machii/wiki/ConfigFileExplained#key)
+[array](#array)
+[element](#element) or
+[struct](#struct)
+[key](#key)
 
+```xml
     <array>
             <element>
                     <value>myValue1</value>
@@ -864,59 +916,62 @@ The `<value>` node specifies the value of an
             <key name="key1"><value>Value1</value></key>
             <key name="key2"><value>Value2</value></key>
     </struct>
+```
 
 * * * * *
 
 Plugins & Filters
 -----------------
 
-### plugin
+### <a id="plugin"></a>plugin
 
 The `<plugin>` command registers a plugin CFC to be processed by Mach-II
 at each of nine request plugin points
 
-  ---------------- --------------- -------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**    **Values**      **Required**   **Description**
-  name                             required       specifies the name of the plugin to be referenced throughout the configuration file
-  type                             required       specifies the dot delimited path to the plugin CFC
-  overrideAction   addFromParent   optional       Used to add or override a plugin defined in a module using module override XML. Plugins are not inherited in the traditional way so the value of `addFromParent` is not supported in plugins (unlike listeners, filters and properties).
-  mapping                          optional       Used exclusively with overrideAction and indicates the name of the parent plugin to use.
-  ---------------- --------------- -------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**    | **Values**      | **Required**   | **Description**
+| ---------------- | --------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| name             |                 | required       | specifies the name of the plugin to be referenced throughout the configuration file
+| type             |                 | required       | specifies the dot delimited path to the plugin CFC
+| overrideAction   | addFromParent   | optional       | Used to add or override a plugin defined in a module using module override XML. Plugins are not inherited in the traditional way so the value of `addFromParent` is not supported in plugins (unlike listeners, filters and properties).
+| mapping          |                 | optional       | Used exclusively with overrideAction and indicates the name of the parent plugin to use.
 
+```xml
     <plugins>
             <plugin name="myPlugin" type="path.to.myPlugin" />
     </plugins>
+```
 
-### plugins
+### <a id="plugins"></a>plugins
 
 The `<plugins>` node is the parent node to all `<plugins>` nodes within
 the configuration file.
 
-  --------------- ------------------------------------------------- -------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**                                        **Required**   **Description**
-  runParent       `after`, `before`, `none` (defaults to `after`)   false          Defines if or when parent (base application) plugins should be run. This attribute **only** applies to Mach-II module XML configuration files and has no effect if defined in a base application. A value of `after` will run the defined module plugins first then the parent plugins, a value of `before` will run the parent plugins first then the module plugins and a value of `none` will run only the module plugins with no parent plugins whatsoever. The default value is `after` if not defined and the XML configuration file is a module.
-  --------------- ------------------------------------------------- -------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**                                        | **Required**   | **Description**
+| --------------- | ------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| runParent       | `after`, `before`, `none` (defaults to `after`)   | false          | Defines if or when parent (base application) plugins should be run. This attribute **only** applies to Mach-II module XML configuration files and has no effect if defined in a base application. A value of `after` will run the defined module plugins first then the parent plugins, a value of `before` will run the parent plugins first then the module plugins and a value of `none` will run only the module plugins with no parent plugins whatsoever. The default value is `after` if not defined and the XML configuration file is a module.
 
-### event-filter
+### <a id="event-filter"></a>event-filter
 
 An `<event-filter>` node registers an event-filter CFC for use
 throughout the configuration file.
 
-  ---------------- ------------------------- -------------- ---------------------------------------------------------------------------------
-  **Attribute**    **Values**                **Required**   **Description**
-  name                                       required       specifies the handle to reference the event filter by in the configuration file
-  type                                       required       specifies the path to the CFC for the event filter
-  overrideAction   useParent,addFromParent   optional       Specifies what type of override action to take when overriding this element
-  ---------------- ------------------------- -------------- ---------------------------------------------------------------------------------
+| **Attribute**    | **Values**                | **Required**   | **Description**
+| ---------------- | ------------------------- | -------------- | ---------------------------------------------------------------------------------
+| name             |                           | required       | specifies the handle to reference the event filter by in the configuration file
+| type             |                           | required       | specifies the path to the CFC for the event filter
+| overrideAction   | useParent,addFromParent   | optional       | Specifies what type of override action to take when overriding this element
 
 Without configure parameters:
 
+```xml
     <event-filters>
        <event-filter name="myFilter" type="dot.delimited.path.to.myFilter" />
     </event-filters>
+```
 
 With configure parameters:
 
+```xml
     <event-filters>
        <event-filter name="myFilter" type="dot.delimited.path.to.myFilter">
           <parameters>
@@ -930,11 +985,12 @@ With configure parameters:
           </parameters>
        </event-filter>
     </event-filters>
+```
 
-### event-filters
+### <a id="event-filters"></a>event-filters>
 
 `<element-filters>` is the parent node node for all
-[\`\<element-filter\>\`](/machii/wiki/ConfigFileExplained#event-filters)
+[\`\<element-filter\>\`](#event-filters)
 nodes.
 
 * * * * *
@@ -942,28 +998,30 @@ nodes.
 Listeners
 ---------
 
-### listener
+### <a id="listener"></a>listener
 
 A `<listener>` node registers a
-[listener](/machii/wiki/ConfigFileExplained#listener) for use throughout
+[listener](#listener) for use throughout
 the mach-ii.xml configuration file.
 
-  ---------------- ------------------------------ -------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**    **Values**                     **Required**   **Description**
-  name                                            required       specifies which handle for the listener throughout the configuration file
-  type                                            required       specifies the dot delimited path to the listener CFC
-  overrideAction   `useParent`, `addFromParent`   optional       Used in override XML for Mach-II modules to override module listeners with listeners that exist in the parent (base application). Only valid when used in Mach-II module XML configuration files. A value of `useParent` will remove the listener from module context which effectively will cause any references to that listener in the module to use the parent listener. While similar, a value of `addFromParent` copies a listener from the parent into the module context. This value can be used in conjunction with the `mapping` attribute.
-  mapping                                         optional       Used with the `addFromParent` value of the `overrideAction` attribute and allows you to mapping a parent listener name to the module listener.
-  ---------------- ------------------------------ -------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**    | **Values**                     | **Required**   | **Description**
+| ---------------- | ------------------------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| name             |                                | required       | specifies which handle for the listener throughout the configuration file
+| type             |                                | required       | specifies the dot delimited path to the listener CFC
+| overrideAction   | `useParent`, `addFromParent`   | optional       | Used in override XML for Mach-II modules to override module listeners with listeners that exist in the parent (base application). Only valid when used in Mach-II module XML configuration files. A value of `useParent` will remove the listener from module context which effectively will cause any references to that listener in the module to use the parent listener. While similar, a value of `addFromParent` copies a listener from the parent into the module context. This value can be used in conjunction with the `mapping` attribute.
+| mapping          |                                | optional       | Used with the `addFromParent` value of the `overrideAction` attribute and allows you to mapping a parent listener name to the module listener.
 
 Without configure time parameters:
 
+```xml
     <listeners>
        <listener name="myListener" type="path.to.myListener" />
     </listeners>
+```
 
 With configure time parameters:
 
+```xml
     <listeners>
        <listener name="myListener" type="path.to.myListener">
           <parameters>
@@ -977,11 +1035,12 @@ With configure time parameters:
           </parameters>
        </listener>
     </listeners>
+```
 
-### listeners
+### <a id="listeners"></a>listeners
 
 The `<listeners>` node is the parent to all
-[\`\<listener\>\`](/machii/wiki/ConfigFileExplained#listener) nodes
+[\`\<listener\>\`](#listener) nodes
 within the configuration file.
 
 * * * * *
@@ -989,58 +1048,59 @@ within the configuration file.
 Event-Handlers
 --------------
 
-### event-handler
+### <a id="event-handler"></a>event-handler
 
 An `<event-handler>` node defines the commands necessary to handle any
 event in the application.
 
-  ---------------- ------------------------------ -------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------
-  **Attribute**    **Values**                     **Required**   **Default**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      **Description**
-  event                                           required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        specifies the event to handle
-  access           `public`, `private`            optional       public                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           specifies whether the event should be able to be called from the URL
-  mapping                                         optional       Used in conjunction with the `overrideAction` attribute with the value of `addFormParent` to map a differently named parent event-handler to this event-handler declaration. Only applies to Mach-II module XML configuration files.
-  overrideAction   `useParent`, `addFromParent`   optional       Used in override XML in Mach-II modules override a module event-handler with an event-handler that exists in the parent. A value of `useParent` removes the event-handler from module context. While modules do inherit parent event-handlers, you cannot directly invoked an in inherited event-handler in the context of a module via the URL. Effectively, `useParent` does not allow you to announce an event handler in the context of the module and forces you to use the URL to the parent event-handler. A value of `addFromParent` "copies" the parent event-handler into the module context. This value can be used in conjunction with the `mapping` attribute. See [IncludesAndModules\#OverridingdefaultmodulebehaviorwithuseParentandaddFromParent](/machii/wiki/IncludesAndModules#OverridingdefaultmodulebehaviorwithuseParentandaddFromParent) for examples.
-  secure           true, false                    optional       null                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Defines whether this event-handler contained should be secure or non-secures (http/https).
-  ---------------- ------------------------------ -------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------
+| **Attribute**    | **Values**                     | **Required**   | **Default**  | **Description**
+| ---------------- | ------------------------------ | -------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| event            |                                | required       |              | specifies the event to handle
+| access           | `public`, `private`            | optional       | public       | specifies whether the event should be able to be called from the URL
+| mapping          |                                | optional       |              | Used in conjunction with the `overrideAction` attribute with the value of `addFormParent` to map a differently named parent event-handler to this event-handler declaration. Only applies to Mach-II module XML configuration files.
+| overrideAction   | `useParent`, `addFromParent`   | optional       |              | Used in override XML in Mach-II modules override a module event-handler with an event-handler that exists in the parent. A value of `useParent` removes the event-handler from module context. While modules do inherit parent event-handlers, you cannot directly invoked an in inherited event-handler in the context of a module via the URL. Effectively, `useParent` does not allow you to announce an event handler in the context of the module and forces you to use the URL to the parent event-handler. A value of `addFromParent` "copies" the parent event-handler into the module context. This value can be used in conjunction with the `mapping` attribute. See [IncludesAndModules\#OverridingdefaultmodulebehaviorwithuseParentandaddFromParent](/machii/wiki/IncludesAndModules#OverridingdefaultmodulebehaviorwithuseParentandaddFromParent) for examples.
+| secure           | true, false                    | optional       | null         | Defines whether this event-handler contained should be secure or non-secures (http/https)
 
+```xml
     <event-handler event="myEvent" access="public">
        <notify listener="myListener" method="myMethod" resultArg="myResult" />
        <event-arg name="myArgName" value="myArgValue" />
        <execute subroutine="mainLayout" />
     </event-handler>
+```
 
-### event-handlers
+### <a id="event-handlers"></a>event-handlers
 
 `<event-handlers>` is the parent node node for all
-[\`\<event-handler\>\`](/machii/wiki/ConfigFileExplained#event-hanlder)
+[\`\<event-handler\>\`](#event-hanlder)
 nodes.
 
-  --------------- ------------- -------------- ------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**    **Required**   **Default**   **Description**
-  secureDefault   true, false   optional       null          Defines whether the event-handlers contained within this node should be secure or non-secures (http/https). This is a global setting unless set individually by the event-handler node.
-  --------------- ------------- -------------- ------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**    | **Required**   | **Default**   | **Description**
+| --------------- | ------------- | -------------- | ------------- | -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| secureDefault   | true, false   | optional       | null          | Defines whether the event-handlers contained within this node should be secure or non-secures (http/https). This is a global setting unless set individually by the event-handler node.
 
 * * * * *
 
 Includes & Modules
 ------------------
 
-### include
+### <a id="include"></a>include
 
 The `<include>` command is called from within an `<includes>` node, and
 includes another Mach-II configuration file into another `mach-ii.xml`
 configuration file. Use `./` to indicate a relative path. Also supports
 `../` to move up a directory.
 
-  --------------- ------------- -------------- ------------- ---------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**    **Required**   **Default**   **Description**
-  file            string path   required                     path to .xml file to include
-  override        boolean       optional       false         Sets directive on whether to override elements with a namespace conflict or to throw an exception
-  --------------- ------------- -------------- ------------- ---------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**    | **Required**   | **Default**   | **Description**
+| --------------- | ------------- | -------------- | ------------- | ---------------------------------------------------------------------------------------------------
+| file            | string path   | required       |               | path to .xml file to include
+| override        | boolean       | optional       | false         | Sets directive on whether to override elements with a namespace conflict or to throw an exception
 
+```xml
     <includes>
        <include file="./myOtherFile.xml" override="false" />
     </includes>
+```
 
 Must use absolute paths, CFML mapped path or relative paths. Relative
 paths are relative from the `mach-ii.xml` configuration file that makes
@@ -1057,41 +1117,45 @@ listeners / plugins -- it is not required that all nodes are present).
 
 **Incorrect Syntax:**
 
+```xml
     <properties>
       <property name="foo" value="1"/>
       <property name="bar" value="2"/>
     </properties>
+```
 
 **Correct Syntax:**
 
+```xml
     <mach-ii>
       <properties>
         <property name="foo" value="1"/>
         <property name="bar" value="2"/>
       </properties>
     </mach-ii>
-
-### includes
+```
+### <a id="includes"></a>includes
 
 `<includes>` is the parent node node for all
-[\`\<include\>\`](/machii/wiki/ConfigFileExplained#include) nodes.
+[\`\<include\>\`](#include) nodes.
 
-### module
+### <a id="module"></a>module
 
 An `<module>` node defines one or more pier or sub-applications to be
 used within the current application.
 
-  --------------- ------------ -------------- --------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  name                         required       specifies which handle to use for the module throughout the configuration file
-  file                         required       specifies the path to the configuration file for the module
-  --------------- ------------ -------------- --------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | --------------------------------------------------------------------------------
+| name            |              | required       | specifies which handle to use for the module throughout the configuration file
+| file            |              | required       | specifies the path to the configuration file for the module
 
+```xml
     <modules>
        <module name="myModule" file="path.to.myModuleConfig.xml" />
     </modules>
+```
 
-### modules
+### <a id="modules"></a>modules
 
 The `<modules>` element is the parent node to all the `<module>` nodes
 within the application.
@@ -1101,21 +1165,21 @@ within the application.
 Message-Subscribers
 -------------------
 
-### message (in message-subscriber)
+### <a id="message"></a>message (in message-subscriber)
 
 The `<message>` node defines one or more listeners which will respond to
 a given publish command in any event handler.
 
-  ---------------- ------------------------- -------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**    **Values**                **Required**   **Description**
-  name                                       required       specifies which handle for the message throughout the configuration file
-  multithreaded    true,false                required       specifies whether or not the message will be multi-threaded
-  waitForThreads   true,false                required       specifies whether or not the message will wait for other threads to complete before processing. If nothing is specified, then wait until the request timeout is reached.
-  timeout          numeric                   optional       The time to wait to join threads in seconds before throwing an error (only applies in multi-thread environments when `waitForThreads` is true)
-  overrideAction   useParent,addFromParent   optional
-  mapping                                    optional
-  ---------------- ------------------------- -------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**    | **Values**                | **Required**   | **Description**
+| ---------------- | ------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| name             |                           | required       | specifies which handle for the message throughout the configuration file
+| multithreaded    | true,false                | required       | specifies whether or not the message will be multi-threaded
+| waitForThreads   | true,false                | required       | specifies whether or not the message will wait for other threads to complete before processing. If nothing is specified, then wait until the request timeout is reached.
+| timeout          | numeric                   | optional       | The time to wait to join threads in seconds before throwing an error (only applies in multi-thread environments when `waitForThreads` is true)
+| overrideAction   | useParent,addFromParent   | optional       | 
+| mapping          |                           | optional       | 
 
+```xml
     <message-subscribers>
        <message name="someMessage" multithreaded="true" waitForThreads="true">
            <subscribe listener="myListener1" method="someMethod1" resultArg="myVar1" />
@@ -1123,13 +1187,14 @@ a given publish command in any event handler.
            <subscribe listener="myListener3" method="someMethod3" resultArg="myVar3" />
        </message>
     </message-subscribers>
+```
 
-### message-subscribers
+### <a id="message-subscribers"></a>message-subscribers
 
 The `<message-subscribers>` element is the parent node to all the
 `<message>` nodes within the application.
 
-### subscribe
+### <a id="subscribe"></a>subscribe
 
 A `<subscribe>` node defines a listener or bean and method as a
 subscriber to a particular message. Support for beans (using
@@ -1141,15 +1206,15 @@ Using the bean attribute requires the use of
 be manually wired into subscribers using a custom property and the
 callback architecture provided by the framework.
 
-  --------------- ------------ -------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  listener                     optional       the listener to call
-  bean                         optional       the bean to use
-  method                       required       the method to call in the specified listener
-  args                         optional       a list of args to use when using the `bean` attribute or can optionally use nested `arg` nodes (cannot be used with the `listener` attribute and is mutally exclusive with the `bean` attribute
-  resultArg                    optional       the variable name of the return data from the method call in the listener / bean
-  --------------- ------------ -------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| listener        |              | optional       | the listener to call
+| bean            |              | optional       | the bean to use
+| method          |              | required       | the method to call in the specified listener
+| args            |              | optional       | a list of args to use when using the `bean` attribute or can optionally use nested `arg` nodes (cannot be used with the `listener` attribute and is mutally exclusive with the `bean` attribute
+| resultArg       |              | optional       | the variable name of the return data from the method call in the listener / bean
 
+```xml
     <message-subscribers>
             <message name="needInformation">
                     <subscribe listener="myListener1" method="myMethod1" resultArg="myVar1" />
@@ -1160,6 +1225,7 @@ callback architecture provided by the framework.
                     </subscribe>
             </message>
     </message-subscribers>
+```
 
 **N.B. Nested `<arg>` nodes are only supported in Mach-II Simplicity
 (1.8) and higher.**
@@ -1169,28 +1235,29 @@ callback architecture provided by the framework.
 Views
 -----
 
-### page-view
+### <a id="page-view"></a>page-view
 
 A `<page-view>` node registers a .cfm template for use throughout the
 configuration file.
 
-  --------------- ------------ -------------- ----------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  name                         required       specifies which handle for the page-view throughout the configuration file
-  page                         required       specifies a relative path to the actual .cfm template to be rendered
-  --------------- ------------ -------------- ----------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | ----------------------------------------------------------------------------
+| name            |              | required       | specifies which handle for the page-view throughout the configuration file
+| page            |              | required       | specifies a relative path to the actual .cfm template to be rendered
 
+```xml
     <page-views>
             <page-view name="myPageName" page="views/myPage.cfm" />
     </page-views>
+```
 
-### page-views
+### <a id="page-views"></a>page-views
 
 The `<page-views>` node is the parent node to all
-[\`\<page-view\>\`](/machii/wiki/ConfigFileExplained#page-view) nodes
+[\`\<page-view\>\`](#page-view) nodes
 within the configuration file.
 
-### view-loader
+### <a id="view-loader"></a>view-loader
 
 A `<view-loader>` node registers a component that loads page-views by
 convention to be used throughout the configuration file. Configuration
@@ -1199,17 +1266,19 @@ filters, listeners, plugins and properties) and configuration details
 depend on the loader defined. See documentation for your chosen
 view-loader for configuration parameter documentation.
 
-  --------------- ------------ -------------- ----------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  type                         required       specifies the dot path location of the view-loader
-  --------------- ------------ -------------- ----------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | ----------------------------------------------------
+| type            |              | required       | specifies the dot path location of the view-loader
 
 Simple registration example using the `PatternViewLoader`:
 
+```xml
     <view-loader type="MachII.framework.viewLoaders.PatternViewLoader" />
+```
 
 Complex registration example using the `PatternViewLoader`:
 
+```xml
     <view-loader type="MachII.framework.viewLoaders.PatternViewLoader">
        <parameters>
           <parameter name="pattern" value="/views/**/*.cfm"/>
@@ -1222,22 +1291,23 @@ Complex registration example using the `PatternViewLoader`:
           </parameter>
        </parameters>
     </view-loader>
+```
 
 * * * * *
 
 Subroutines
 -----------
 
-### subroutine
+### <a id="subroutine"></a>subroutine
 
 `<subroutines>` were introduced in Mach-II 1.5 and define a series of
 Mach-II configuration commands to be executed inline
 
-  --------------- ------------ -------------- -----------------------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  name                         required       specifies which handle to use for the subroutine throughout the application
-  --------------- ------------ -------------- -----------------------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | -----------------------------------------------------------------------------
+| name            |              | required       | specifies which handle to use for the subroutine throughout the application
 
+```xml
     <subroutines>
             <subroutine name="mySubroutine">
                     <publish message="myMessage" />
@@ -1246,8 +1316,9 @@ Mach-II configuration commands to be executed inline
                     <view-page name="myPage3" />
             </subroutine>
     </subroutines>
+```
 
-### subroutines
+### <a id="subroutines"></a>subroutines
 
 The `<subroutines>` node is the parent node to all `<subroutine>` nodes
 within the configuration file.
@@ -1262,37 +1333,34 @@ General
 The `<mach-ii>` command is root element for all Mach-II configuration
 files.
 
-  --------------- ------------ -------------- ---------------------------------------------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  version                      required       specifies the version of the DTD being used for configuration
-  --------------- ------------ -------------- ---------------------------------------------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | ---------------------------------------------------------------
+| version         |              | required       | specifies the version of the DTD being used for configuration
 
+```xml
     <mach-ii version="1.6">
             <!-- application configuration -->
     </mach-ii>
+```
 
-### parameter
+### <a id="parameter"></a>parameter
 
-The `<parameter>` node sends custom parameters to controller layer
-objects (Filters, Plugins, Listeners, Properties) for use within the
-CFC.
+The `<parameter>` node sends custom parameters to controller layer objects (Filters, Plugins, Listeners, Properties) for use within the CFC.
 
-  --------------- ------------ -------------- ----------------------------
-  **Attribute**   **Values**   **Required**   **Description**
-  name                         required       the name of the parameter
-  value                        required       the value of the parameter
-  --------------- ------------ -------------- ----------------------------
+| **Attribute**   | **Values**   | **Required**   | **Description**
+| --------------- | ------------ | -------------- | ----------------------------
+| name            |              | required       | the name of the parameter
+| value           |              | required       | the value of the parameter
 
+```xml
     <parameters>
             <parameter name="myParamName" value="myValue" />
     </parameters>
+```
 
-Parameters can also nest
-[struct](/machii/wiki/ConfigFileExplained#struct) and
-[array](/machii/wiki/ConfigFileExplained#array) datatypes.
+Parameters can also nest [struct](#struct) and [array](#array) datatypes.
 
-### parameters
 
-The `<parameters>` node is the parent node to all
-[\`\<parameter\>\`](/machii/wiki/ConfigFileExplained#parameter) nodes
-within the configuration file.
+### <a id="parameters"></a>parameters
+
+The `<parameters>` node is the parent node to all [\`\<parameter\>\`](#parameter) nodes within the configuration file.
