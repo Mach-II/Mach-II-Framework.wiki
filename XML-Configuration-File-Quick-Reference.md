@@ -113,12 +113,13 @@ node, and adds a new event to the event queue for processing.
   module          name of module   optional                     specifies the module which the event is in
   copyEventArgs   true,false       optional       true          specifies whether current event args should be copied into the announced event
   --------------- ---------------- -------------- ------------- --------------------------------------------------------------------------------
-
+```xml
     <event-handler>
             <notify listener="myListener" method="myMethod" resultArg="myResult" />
             <event-arg name="myArgName" value="myArgValue" />
             <announce event="someOtherEvent" copyEventArgs="true" />
     </event-handler>
+```
 
 ### cache
 
@@ -296,7 +297,7 @@ use this feature.
   --------------- ------------ -------------- ----------------------------------------------------------------------- -----------------------------------------------------------------------------------------------------------
 
     <!-- Using name value pairs for arguments -->
-    <call-method bean="fantasyTeamService" method="getFantasyTeam" 
+    <call-method bean="fantasyTeamService" method="getFantasyTeam"
        args="fantasyteam_id=${event.id}" resultArg="fantasyTeam" />
 
     <!-- Using positional arguments -->
@@ -304,19 +305,19 @@ use this feature.
        args="${event.id},'foobar'" resultArg="fantasyTeam" />
 
     <!-- A no argument method call -->
-    <call-method bean="fantasyTeamService" method="getFantasyTeams" 
+    <call-method bean="fantasyTeamService" method="getFantasyTeams"
        resultArg="fantasyTeams" />
 
     <!-- Setting an optional default of '0' -->
-    <call-method bean="fantasyTeamService" method="getFantasyTeams" 
+    <call-method bean="fantasyTeamService" method="getFantasyTeams"
        args="${event.id:0}" resultArg="fantasyTeams" />
 
 Call-method can also pass in an argument collection in two ways:
 
-    <call-method bean="playerService" method="getPlayers" 
+    <call-method bean="playerService" method="getPlayers"
             args="${event.getArgs()}" resultArg="players" />
 
-    <call-method bean="fantasyTeamService" method="searchFantasyTeams" 
+    <call-method bean="fantasyTeamService" method="searchFantasyTeams"
             args="argumentCollection=${event.getArgs()}" resultArg="fantasyTeams" />
 
 Call-method supports a nested `arg` tags to alleviate the problem of the
@@ -481,8 +482,8 @@ event-mappings in your event-handler.
 
     <event-handler event="myEvent" access="public">
        <event-mapping event="loginSucceeded" mapping="home" />
-       <event-mapping event="loginFailed" mapping="login" /> 
-       <notify listener="loginListener" method="processLoginAttempt" /> 
+       <event-mapping event="loginFailed" mapping="login" />
+       <notify listener="loginListener" method="processLoginAttempt" />
     </event-handler>
 
 Then, in your `LoginListener` you could reference the mappings you
@@ -492,7 +493,7 @@ created like this:
       <cfset announceEvent("loginSucceeded", arguments.event.getArgs()) />
     <cfelse>
       <cfset announceEvent("loginFailed", arguments.event.getArgs()) />
-    </cfif> 
+    </cfif>
 
 The announceEvent() methods would then actually announce the "home" or
 "login" events as defined in your mach-ii.xml config file. Of course,
@@ -509,8 +510,8 @@ As of Mach-II 1.9+, we support M2EL syntax in the value of `event` and
 
     <event-handler event="myEvent" access="public">
        <event-mapping event="${properties.validLoginEvent:loginSucceeded}" mapping="home" />
-       <event-mapping event="${properties.invalidLoginEvent:loginFailed}" mapping="login" /> 
-       <notify listener="loginListener" method="processLoginAttempt" /> 
+       <event-mapping event="${properties.invalidLoginEvent:loginFailed}" mapping="login" />
+       <notify listener="loginListener" method="processLoginAttempt" />
     </event-handler>
 
 Remember, commands within event-handlers and subroutines are processed
@@ -733,7 +734,7 @@ creates an array to store as an application property.
        <property>
           <array>
              <element value="value1" />
-             <element><value><![CDATA[I really need to use CDATA because I want to use characters that 
+             <element><value><![CDATA[I really need to use CDATA because I want to use characters that
                 invalid in normal XML such as < or > and should not be parsed]]></value></element>
           </array>
        </property>
@@ -754,7 +755,7 @@ new item in the array
        <property>
           <array>
              <element value="value1" />
-             <element><value><![CDATA[I really need to use CDATA because I want to use characters that 
+             <element><value><![CDATA[I really need to use CDATA because I want to use characters that
                 invalid in normal XML such as < or > and should not be parsed]]></value></element>
           </array>
        </property>
@@ -776,7 +777,7 @@ The `<key>` node is defined within a `<struct>` node, and creates a new
        <property>
           <struct>
              <key name="myKey1" value="value1" />
-             <key name="myKey1"><value><![CDATA[I really need to use CDATA because I want to use characters that 
+             <key name="myKey1"><value><![CDATA[I really need to use CDATA because I want to use characters that
                invalid in normal XML such as < or > and should not be parsed]]></value></key>
           </struct>
        </property>
@@ -1111,8 +1112,8 @@ a given publish command in any event handler.
   multithreaded    true,false                required       specifies whether or not the message will be multi-threaded
   waitForThreads   true,false                required       specifies whether or not the message will wait for other threads to complete before processing. If nothing is specified, then wait until the request timeout is reached.
   timeout          numeric                   optional       The time to wait to join threads in seconds before throwing an error (only applies in multi-thread environments when `waitForThreads` is true)
-  overrideAction   useParent,addFromParent   optional       
-  mapping                                    optional       
+  overrideAction   useParent,addFromParent   optional
+  mapping                                    optional
   ---------------- ------------------------- -------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     <message-subscribers>
@@ -1242,7 +1243,7 @@ Mach-II configuration commands to be executed inline
                     <publish message="myMessage" />
                     <view-page name="myPage1" />
                     <view-page name="myPage2" />
-                    <view-page name="myPage3" />            
+                    <view-page name="myPage3" />
             </subroutine>
     </subroutines>
 
