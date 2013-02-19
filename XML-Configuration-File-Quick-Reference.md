@@ -108,11 +108,11 @@ node, and adds a new event to the event queue for processing.
 |  copyEventArgs |  true,false     |  optional     |  true        |  specifies whether current event args should be copied into the announced event
 
 ```xml
-<event-handler>
-	<notify listener="myListener" method="myMethod" resultArg="myResult" />
-	<event-arg name="myArgName" value="myArgValue" />
-	<announce event="someOtherEvent" copyEventArgs="true" />
-</event-handler>
+    <event-handler>
+        <notify listener="myListener" method="myMethod" resultArg="myResult" />
+        <event-arg name="myArgName" value="myArgValue" />
+        <announce event="someOtherEvent" copyEventArgs="true" />
+    </event-handler>
 ```
 
 ### <a id="cache"></a>cache
@@ -125,11 +125,11 @@ node, and adds a new event to the event queue for processing.
 | criteria        |                                 | optional       | true          | Comma delimited list of optional criteria to further identify the storage of your data. See below for more information.
 
 ```xml
-	<event-handler name="home" access="public">
-		<cache>
-		        <view-page name="home" />
-		</cache>
-	</event-handler>
+    <event-handler name="home" access="public">
+        <cache>
+            <view-page name="home" />
+        </cache>
+    </event-handler>
 ```
 
 The `<cache>` command only caches data that is located in the event
@@ -175,21 +175,21 @@ an example event-handler with cache-clear:
 Clears cache blocks by alias `acctNav` where the criteria is `user_id`
 key is value returned from an event arg named `userId`:
 
-	```xml
+```xml
     <event-handler event="logout">
-            <cache-clear aliases="acctNav" criteria="user_Id=${event.userId}" />
-            <notify listener="AccountListener" method="logoutUser" />
-            <announce event="home" copyEventArgs="true" />
+        <cache-clear aliases="acctNav" criteria="user_Id=${event.userId}" />
+        <notify listener="AccountListener" method="logoutUser" />
+        <announce event="home" copyEventArgs="true" />
     </event-handler>
-	```
+```
 
 Clears an entire cache strategy by name of `general`:
 
 ```xml
     <event-handler event="logout">
-            <cache-clear strategyNames="general" />
-            <notify listener="AccountListener" method="logoutUser" />
-            <announce event="home" copyEventArgs="true" />
+        <cache-clear strategyNames="general" />
+        <notify listener="AccountListener" method="logoutUser" />
+        <announce event="home" copyEventArgs="true" />
     </event-handler>
 ```
 
@@ -198,9 +198,9 @@ true:
 
 ```xml
     <event-handler event="logout">
-            <cache-clear ids="home" condition="${event.someArg} EQ 1" />
-            <notify listener="AccountListener" method="logoutUser" />
-            <announce event="home" copyEventArgs="true" />
+        <cache-clear ids="home" condition="${event.someArg} EQ 1" />
+        <notify listener="AccountListener" method="logoutUser" />
+        <announce event="home" copyEventArgs="true" />
     </event-handler>
 ```
 
@@ -208,9 +208,9 @@ Clears the entire default cache strategy:
 
 ```xml
     <event-handler event="logout">
-            <cache-clear />
-            <notify listener="AccountListener" method="logoutUser" />
-            <announce event="home" copyEventArgs="true" />
+        <cache-clear />
+        <notify listener="AccountListener" method="logoutUser" />
+        <announce event="home" copyEventArgs="true" />
     </event-handler>
 ```
 
@@ -219,9 +219,9 @@ Must resolve to an array or comma delimited list (`event.clearIds`):
 
 ```xml
     <event-handler event="logout">
-            <cache-clear ids="home" ids="${event.clearIds}" />
-            <notify listener="AccountListener" method="logoutUser" />
-            <announce event="home" copyEventArgs="true" />
+        <cache-clear ids="home" ids="${event.clearIds}" />
+        <notify listener="AccountListener" method="logoutUser" />
+        <announce event="home" copyEventArgs="true" />
     </event-handler>
 ```
 
@@ -230,9 +230,9 @@ Must resolve to an array or comma delimited list (`event.clearAliases`):
 
 ```xml
     <event-handler event="logout">
-            <cache-clear ids="home" aliases="${event.clearAliases}" />
-            <notify listener="AccountListener" method="logoutUser" />
-            <announce event="home" copyEventArgs="true" />
+        <cache-clear ids="home" aliases="${event.clearAliases}" />
+        <notify listener="AccountListener" method="logoutUser" />
+        <announce event="home" copyEventArgs="true" />
     </event-handler>
 ```
 
@@ -249,39 +249,39 @@ to call the cache API manually from filter or listener code.
 
 ```xml
     <event-handler event="logout">
-      <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
-        <criterion name="pid" collection="${event.pidList}"/>
-        <criterion name="type" value="foobar" />
-      </cache-clear>
+        <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
+            <criterion name="pid" collection="${event.pidList}"/>
+            <criterion name="type" value="foobar" />
+        </cache-clear>
     </event-handler>
 ```
 
 If you have a static list, you may do this:
 
 ```xml
-    <event-handler event="logout">
-      <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
+<event-handler event="logout">
+    <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
         <criterion name="pid" collection="a,b,c,d"/>
         <criterion name="type" value="foobar" />
-      </cache-clear>
-    </event-handler>
+    </cache-clear>
+</event-handler>
 ```
 
 If you have a static array, you may do this:
 
 ```xml
     <event-handler event="logout">
-      <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
-        <criterion name="pid">
-          <array>
-            <element value="a"/>
-            <element value="b"/>
-            <element value="c"/>
-            <element value="d"/>
-          </array>
-        </criterion>
-        <criterion name="type" value="foobar" />
-      </cache-clear>
+        <cache-clear aliases="showAllRequestCache" condition="event.clearCache">
+            <criterion name="pid">
+                <array>
+                    <element value="a"/>
+                    <element value="b"/>
+                    <element value="c"/>
+                    <element value="d"/>
+                </array>
+            </criterion>
+            <criterion name="type" value="foobar" />
+        </cache-clear>
     </event-handler>
 ```
 
@@ -309,29 +309,29 @@ use this feature.
 ```xml
     <!-- Using name value pairs for arguments -->
     <call-method bean="fantasyTeamService" method="getFantasyTeam"
-       args="fantasyteam_id=${event.id}" resultArg="fantasyTeam" />
+        args="fantasyteam_id=${event.id}" resultArg="fantasyTeam" />
 
     <!-- Using positional arguments -->
     <call-method bean="fantasyteamService" method="getFantasyTeam"
-       args="${event.id},'foobar'" resultArg="fantasyTeam" />
+        args="${event.id},'foobar'" resultArg="fantasyTeam" />
 
     <!-- A no argument method call -->
     <call-method bean="fantasyTeamService" method="getFantasyTeams"
-       resultArg="fantasyTeams" />
+        resultArg="fantasyTeams" />
 
     <!-- Setting an optional default of '0' -->
     <call-method bean="fantasyTeamService" method="getFantasyTeams"
-       args="${event.id:0}" resultArg="fantasyTeams" />
+        args="${event.id:0}" resultArg="fantasyTeams" />
 ```
 
 Call-method can also pass in an argument collection in two ways:
 
 ```xml
     <call-method bean="playerService" method="getPlayers"
-            args="${event.getArgs()}" resultArg="players" />
+        args="${event.getArgs()}" resultArg="players" />
 
     <call-method bean="fantasyTeamService" method="searchFantasyTeams"
-            args="argumentCollection=${event.getArgs()}" resultArg="fantasyTeams" />
+        args="argumentCollection=${event.getArgs()}" resultArg="fantasyTeams" />
 ```
 
 Call-method supports a nested `arg` tags to alleviate the problem of the
@@ -340,14 +340,14 @@ Call-method supports a nested `arg` tags to alleviate the problem of the
 ```xml
     <!-- Using name value pairs for arguments -->
     <call-method bean="fantasyTeamService" method="getFantasyTeam" resultArg="fantasyTeam">
-       <arg name="fantasyteam_id" value="${event.id}"/>
-       <arg name="type" value="${event.foobar}"/>
+        <arg name="fantasyteam_id" value="${event.id}"/>
+        <arg name="type" value="${event.foobar}"/>
     </call-method>
 
     <!-- Using positional arguments -->
     <call-method bean="fantasyteamService" method="getFantasyTeam" resultArg="fantasyTeam">
-       <arg value="${event.id}"/>
-       <arg value="${event.foobar}"/>
+        <arg value="${event.id}"/>
+        <arg value="${event.foobar}"/>
     </call-method>
 ```
 
@@ -380,8 +380,8 @@ Static value for event-arg:
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <event-arg name="pageTitle" value="This is my page title!" />
-       <view-page name="myPage" />
+        <event-arg name="pageTitle" value="This is my page title!" />
+        <view-page name="myPage" />
     </event-handler>
 ```
 
@@ -389,8 +389,8 @@ Using EL expressions (1.8+):
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <event-arg name="id" value="${event.someBean.id}" />
-       <view-page name="myPage" />
+        <event-arg name="id" value="${event.someBean.id}" />
+        <view-page name="myPage" />
     </event-handler>
 ```
 
@@ -398,12 +398,12 @@ Defining complex datatypes (1.8+) - struct:
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <event-arg name="ids">
-          <struct>
-             <key name="a" value="1"/>
-             <key name="b" value="2"/>
-          </struct>
-       </event-arg>
+        <event-arg name="ids">
+            <struct>
+                <key name="a" value="1"/>
+                <key name="b" value="2"/>
+            </struct>
+        </event-arg>
     </event-handler>
 ```
 
@@ -411,12 +411,12 @@ Defining complex datatypes (1.8+) - array:
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <event-arg name="ids">
-          <array>
-             <element value="1"/>
-             <element value="2"/>
-          </array>
-       </event-arg>
+        <event-arg name="ids">
+            <array>
+                <element value="1"/>
+                <element value="2"/>
+            </array>
+        </event-arg>
     </event-handler>
 ```
 
@@ -438,9 +438,9 @@ with properties from the event.
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <event-bean name="person" type="path.to.User">
+        <event-bean name="person" type="path.to.User">
             <inner-bean name="address" prefix="address" />
-       </event-bean>
+        </event-bean>
     </event-handler>
 ```
 
@@ -468,10 +468,10 @@ some data to a bean via a form field or url var. You can do this by
 using the field tag below.
 
 ```xml
-	<event-bean name="user" type="project.model.UserModel" autopopulate="true">
-	   <field name="id" ignore="true" />
-	   <field name="birthdate" value="${event.birthmonth}/${event.birthday}/${event.birthyear}" />
-	</event-bean>
+    <event-bean name="user" type="project.model.UserModel" autopopulate="true">
+        <field name="id" ignore="true" />
+        <field name="birthdate" value="${event.birthmonth}/${event.birthday}/${event.birthyear}" />
+    </event-bean>
 ```
 
 #### field
@@ -504,22 +504,22 @@ existing event in the config file. This is how you would set up an
 event-mappings in your event-handler.
 
 ```xml
-	<event-handler event="myEvent" access="public">
-	   <event-mapping event="loginSucceeded" mapping="home" />
-	   <event-mapping event="loginFailed" mapping="login" />
-	   <notify listener="loginListener" method="processLoginAttempt" />
-	</event-handler>
+    <event-handler event="myEvent" access="public">
+        <event-mapping event="loginSucceeded" mapping="home" />
+        <event-mapping event="loginFailed" mapping="login" />
+        <notify listener="loginListener" method="processLoginAttempt" />
+    </event-handler>
 ```
 
 Then, in your `LoginListener` you could reference the mappings you
 created like this:
 
 ```xml
-	<cfif loginIsSuccessful>
-	  <cfset announceEvent("loginSucceeded", arguments.event.getArgs()) />
-	<cfelse>
-	  <cfset announceEvent("loginFailed", arguments.event.getArgs()) />
-	</cfif>
+    <cfif loginIsSuccessful>
+        <cfset announceEvent("loginSucceeded", arguments.event.getArgs()) />
+    <cfelse>
+        <cfset announceEvent("loginFailed", arguments.event.getArgs()) />
+    </cfif>
 ```
 
 The announceEvent() methods would then actually announce the "home" or
@@ -536,11 +536,11 @@ As of Mach-II 1.9+, we support M2EL syntax in the value of `event` and
 `module` nodes.
 
 ```xml
-	<event-handler event="myEvent" access="public">
-	   <event-mapping event="${properties.validLoginEvent:loginSucceeded}" mapping="home" />
-	   <event-mapping event="${properties.invalidLoginEvent:loginFailed}" mapping="login" />
-	   <notify listener="loginListener" method="processLoginAttempt" />
-	</event-handler>
+    <event-handler event="myEvent" access="public">
+        <event-mapping event="${properties.validLoginEvent:loginSucceeded}" mapping="home" />
+        <event-mapping event="${properties.invalidLoginEvent:loginFailed}" mapping="login" />
+        <notify listener="loginListener" method="processLoginAttempt" />
+    </event-handler>
 ```
 
 Remember, commands within event-handlers and subroutines are processed
@@ -558,7 +558,7 @@ executes a [subroutine](#subroutine)
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <execute subroutine="mySubroutine" />
+        <execute subroutine="mySubroutine" />
     </properties>
 ```
 
@@ -574,7 +574,7 @@ where defined.
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <filter name="someRegisteredFilter">
+        <filter name="someRegisteredFilter">
     </properties>
 ```
 
@@ -583,10 +583,10 @@ command inside the event handler.
 
 ```xml
     <event-handler name="someEvent" access="public">
-      <filter name="someFilter">
-        <parameter name="myRunTimeParamName" value="myParamValue" />
-      </filter>
-      <page-view name="somePage">
+        <filter name="someFilter">
+            <parameter name="myRunTimeParamName" value="myParamValue" />
+        </filter>
+        <page-view name="somePage">
     </event-handler>
 ```
 
@@ -605,10 +605,10 @@ nodes.
 
 ```xml
     <event-handler name="someEvent" access="public">
-      <filter name="someFilter">
-        <parameter name="userId" value="${event.user.id:0}" />
-      </filter>
-      <page-view name="somePage">
+        <filter name="someFilter">
+            <parameter name="userId" value="${event.user.id:0}" />
+        </filter>
+        <page-view name="somePage">
     </event-handler>
 ```
 
@@ -633,9 +633,9 @@ handler can call multiple `<notify>` commands.
 
 ```xml
     <event-handler>
-            <notify listener="myListener" method="myMethod" resultArg="myResult" />
-            <notify listener="myListener2" method="myMethod2" resultArg="myResult2" />
-            <view-page name="myArgName" />
+        <notify listener="myListener" method="myMethod" resultArg="myResult" />
+        <notify listener="myListener2" method="myMethod2" resultArg="myResult2" />
+        <view-page name="myArgName" />
     </event-handler>
 ```
 
@@ -651,8 +651,8 @@ objects
 
 ```xml
     <event-handler event="myEvent">
-            <publish message="myMessage" />
-            <view-page name="myPage" />
+        <publish message="myMessage" />
+        <view-page name="myPage" />
     </event-handler>
 ```
 
@@ -676,7 +676,7 @@ Simple redirect:
 
 ```xml
     <event-handler>
-            <redirect event="someOtherEvent" />
+        <redirect event="someOtherEvent" />
     </event-handler>
 ```
 
@@ -684,7 +684,7 @@ Simple redirect to another module:
 
 ```xml
     <event-handler>
-            <redirect event="someOtherEvent" module="myModule" />
+        <redirect event="someOtherEvent" module="myModule" />
     </event-handler>
 ```
 
@@ -692,7 +692,7 @@ Simple redirect an URL route (redirecting to a "products" page):
 
 ```xml
     <event-handler>
-            <redirect event="p" args="productId" />
+        <redirect event="p" args="productId" />
     </event-handler>
 ```
 
@@ -700,7 +700,7 @@ Dynamic event name (1.8+):
 
 ```xml
     <event-handler>
-            <redirect event="${event.nameOfEventArgWithEventNameInIt}" />
+        <redirect event="${event.nameOfEventArgWithEventNameInIt}" />
     </event-handler>
 ```
 
@@ -753,7 +753,7 @@ to display and optionally place in an event-arg.
 
 ```xml
     <event-handler>
-            <view-page name="pageName" contentArg="eventArgName" append="false"/>
+        <view-page name="pageName" contentArg="eventArgName" append="false"/>
     </event-handler>
 ```
 
@@ -777,13 +777,17 @@ creates an array to store as an application property.
 
 ```xml
     <properties>
-       <property>
-          <array>
-             <element value="value1" />
-             <element><value><![CDATA[I really need to use CDATA because I want to use characters that
-                invalid in normal XML such as < or > and should not be parsed]]></value></element>
-          </array>
-       </property>
+        <property>
+            <array>
+                <element value="value1" />
+                <element>
+                    <value>
+                        <![CDATA[I really need to use CDATA because I want to use characters that
+                        invalid in normal XML such as < or > and should not be parsed]]>
+                    </value>
+                </element>
+            </array>
+        </property>
     </properties>
 ```
 
@@ -802,8 +806,12 @@ new item in the array
        <property>
           <array>
              <element value="value1" />
-             <element><value><![CDATA[I really need to use CDATA because I want to use characters that
-                invalid in normal XML such as < or > and should not be parsed]]></value></element>
+             <element>
+                <value>
+                    <![CDATA[I really need to use CDATA because I want to use characters that
+                    invalid in normal XML such as < or > and should not be parsed]]>
+                </value>
+            </element>
           </array>
        </property>
     </properties>
@@ -822,13 +830,17 @@ The `<key>` node is defined within a `<struct>` node, and creates a new
 
 ```xml
     <properties>
-       <property>
-          <struct>
-             <key name="myKey1" value="value1" />
-             <key name="myKey1"><value><![CDATA[I really need to use CDATA because I want to use characters that
-               invalid in normal XML such as < or > and should not be parsed]]></value></key>
-          </struct>
-       </property>
+        <property>
+            <struct>
+                <key name="myKey1" value="value1" />
+                <key name="myKey1">
+                <value>
+                    <![CDATA[I really need to use CDATA because I want to use characters that
+                    invalid in normal XML such as < or > and should not be parsed]]>
+                </value>
+            </key>
+            </struct>
+        </property>
     </properties>
 ```
 
@@ -847,8 +859,8 @@ the application. This can be a name/value pair, struct or array, or CFC
 
 ```xml
     <properties>
-            <property name="appName" value="myAppName" />
-            <property name="myPropCFC" type="path.to.myPropertyCFC" />
+        <property name="appName" value="myAppName" />
+        <property name="myPropCFC" type="path.to.myPropertyCFC" />
     </properties>
 ```
 
@@ -881,16 +893,16 @@ this struct does support nested structs and arrays.
 
 ```xml
     <struct>
-            <key name="key1" value="value1" />
-            <key name="key2" value="value2" />
-            <key name="key3" value="value3" />
-            <key name="key4" value="value4" />
-            <key name="key5">
-                    <array>
-                            <element value="value1" />
-                            <element value="value2" />
-                    </array>
-            </key>
+        <key name="key1" value="value1" />
+        <key name="key2" value="value2" />
+        <key name="key3" value="value3" />
+        <key name="key4" value="value4" />
+        <key name="key5">
+            <array>
+                <element value="value1" />
+                <element value="value2" />
+            </array>
+        </key>
     </struct>
 ```
 
@@ -904,17 +916,17 @@ The `<value>` node specifies the value of an
 
 ```xml
     <array>
-            <element>
-                    <value>myValue1</value>
-            </element>
-            <element>
-                    <value>myValue2</value>
-            </element>
+        <element>
+                <value>myValue1</value>
+        </element>
+        <element>
+            <value>myValue2</value>
+        </element>
     </array>
 
     <struct>
-            <key name="key1"><value>Value1</value></key>
-            <key name="key2"><value>Value2</value></key>
+        <key name="key1"><value>Value1</value></key>
+        <key name="key2"><value>Value2</value></key>
     </struct>
 ```
 
@@ -937,7 +949,7 @@ at each of nine request plugin points
 
 ```xml
     <plugins>
-            <plugin name="myPlugin" type="path.to.myPlugin" />
+        <plugin name="myPlugin" type="path.to.myPlugin" />
     </plugins>
 ```
 
@@ -965,7 +977,7 @@ Without configure parameters:
 
 ```xml
     <event-filters>
-       <event-filter name="myFilter" type="dot.delimited.path.to.myFilter" />
+        <event-filter name="myFilter" type="dot.delimited.path.to.myFilter" />
     </event-filters>
 ```
 
@@ -973,17 +985,17 @@ With configure parameters:
 
 ```xml
     <event-filters>
-       <event-filter name="myFilter" type="dot.delimited.path.to.myFilter">
-          <parameters>
-             <parameter name="key1" value="valueA"/>
-             <parameter name="someStruct">
-                <struct>
-                   <key name="someKey" value="z"/>
-                   <key name="anotherKey" value="x"/>
-                </struct>
-             </parameter>
-          </parameters>
-       </event-filter>
+        <event-filter name="myFilter" type="dot.delimited.path.to.myFilter">
+            <parameters>
+                <parameter name="key1" value="valueA"/>
+                <parameter name="someStruct">
+                    <struct>
+                        <key name="someKey" value="z"/>
+                        <key name="anotherKey" value="x"/>
+                    </struct>
+                </parameter>
+            </parameters>
+        </event-filter>
     </event-filters>
 ```
 
@@ -1015,7 +1027,7 @@ Without configure time parameters:
 
 ```xml
     <listeners>
-       <listener name="myListener" type="path.to.myListener" />
+        <listener name="myListener" type="path.to.myListener" />
     </listeners>
 ```
 
@@ -1023,17 +1035,17 @@ With configure time parameters:
 
 ```xml
     <listeners>
-       <listener name="myListener" type="path.to.myListener">
-          <parameters>
-             <parameter name="key1" value="valueA"/>
-             <parameter name="someStruct">
+        <listener name="myListener" type="path.to.myListener">
+            <parameters>
+                <parameter name="key1" value="valueA"/>
+                <parameter name="someStruct">
                 <array>
-                   <element value="z"/>
-                   <element><value>x</value></element>
+                    <element value="z"/>
+                    <element><value>x</value></element>
                 </array>
-             </parameter>
-          </parameters>
-       </listener>
+                </parameter>
+            </parameters>
+        </listener>
     </listeners>
 ```
 
@@ -1063,9 +1075,9 @@ event in the application.
 
 ```xml
     <event-handler event="myEvent" access="public">
-       <notify listener="myListener" method="myMethod" resultArg="myResult" />
-       <event-arg name="myArgName" value="myArgValue" />
-       <execute subroutine="mainLayout" />
+        <notify listener="myListener" method="myMethod" resultArg="myResult" />
+        <event-arg name="myArgName" value="myArgValue" />
+        <execute subroutine="mainLayout" />
     </event-handler>
 ```
 
@@ -1098,7 +1110,7 @@ configuration file. Use `./` to indicate a relative path. Also supports
 
 ```xml
     <includes>
-       <include file="./myOtherFile.xml" override="false" />
+        <include file="./myOtherFile.xml" override="false" />
     </includes>
 ```
 
@@ -1119,8 +1131,8 @@ listeners / plugins -- it is not required that all nodes are present).
 
 ```xml
     <properties>
-      <property name="foo" value="1"/>
-      <property name="bar" value="2"/>
+        <property name="foo" value="1"/>
+        <property name="bar" value="2"/>
     </properties>
 ```
 
@@ -1128,10 +1140,10 @@ listeners / plugins -- it is not required that all nodes are present).
 
 ```xml
     <mach-ii>
-      <properties>
+        <properties>
         <property name="foo" value="1"/>
         <property name="bar" value="2"/>
-      </properties>
+        </properties>
     </mach-ii>
 ```
 ### <a id="includes"></a>includes
@@ -1151,7 +1163,7 @@ used within the current application.
 
 ```xml
     <modules>
-       <module name="myModule" file="path.to.myModuleConfig.xml" />
+        <module name="myModule" file="path.to.myModuleConfig.xml" />
     </modules>
 ```
 
@@ -1181,11 +1193,11 @@ a given publish command in any event handler.
 
 ```xml
     <message-subscribers>
-       <message name="someMessage" multithreaded="true" waitForThreads="true">
-           <subscribe listener="myListener1" method="someMethod1" resultArg="myVar1" />
-           <subscribe listener="myListener2" method="someMethod2" resultArg="myVar2" />
-           <subscribe listener="myListener3" method="someMethod3" resultArg="myVar3" />
-       </message>
+        <message name="someMessage" multithreaded="true" waitForThreads="true">
+            <subscribe listener="myListener1" method="someMethod1" resultArg="myVar1" />
+            <subscribe listener="myListener2" method="someMethod2" resultArg="myVar2" />
+            <subscribe listener="myListener3" method="someMethod3" resultArg="myVar3" />
+        </message>
     </message-subscribers>
 ```
 
@@ -1215,16 +1227,16 @@ callback architecture provided by the framework.
 | resultArg       |              | optional       | the variable name of the return data from the method call in the listener / bean
 
 ```xml
-    <message-subscribers>
-            <message name="needInformation">
-                    <subscribe listener="myListener1" method="myMethod1" resultArg="myVar1" />
-                    <subscribe listener="myListener2" method="myMethod2" resultArg="myVar2" />
-                    <subscribe bean="userService" method="getUser" args="userId=${event.userId}" resultArg="myVar3" />
-                    <subscribe bean="orderService" method="getOrdersByUser" resultArg="myVar3">
-                            <arg name="userId" value="${event.userId}"/>
-                    </subscribe>
-            </message>
-    </message-subscribers>
+<message-subscribers>
+    <message name="needInformation">
+        <subscribe listener="myListener1" method="myMethod1" resultArg="myVar1" />
+        <subscribe listener="myListener2" method="myMethod2" resultArg="myVar2" />
+        <subscribe bean="userService" method="getUser" args="userId=${event.userId}" resultArg="myVar3" />
+        <subscribe bean="orderService" method="getOrdersByUser" resultArg="myVar3">
+                <arg name="userId" value="${event.userId}"/>
+        </subscribe>
+    </message>
+</message-subscribers>
 ```
 
 **N.B. Nested `<arg>` nodes are only supported in Mach-II Simplicity
@@ -1247,7 +1259,7 @@ configuration file.
 
 ```xml
     <page-views>
-            <page-view name="myPageName" page="views/myPage.cfm" />
+        <page-view name="myPageName" page="views/myPage.cfm" />
     </page-views>
 ```
 
@@ -1280,16 +1292,16 @@ Complex registration example using the `PatternViewLoader`:
 
 ```xml
     <view-loader type="MachII.framework.viewLoaders.PatternViewLoader">
-       <parameters>
-          <parameter name="pattern" value="/views/**/*.cfm"/>
-          <parameter name="exclude">
-             <array>
-                <element value="/views/productsServices/**"/>
-                <element value="/views/bizTools/**"/>
-                <element value="/views/register/**"/>
-             </array>
-          </parameter>
-       </parameters>
+        <parameters>
+            <parameter name="pattern" value="/views/**/*.cfm"/>
+            <parameter name="exclude">
+                <array>
+                    <element value="/views/productsServices/**"/>
+                    <element value="/views/bizTools/**"/>
+                    <element value="/views/register/**"/>
+                </array>
+            </parameter>
+        </parameters>
     </view-loader>
 ```
 
@@ -1309,12 +1321,12 @@ Mach-II configuration commands to be executed inline
 
 ```xml
     <subroutines>
-            <subroutine name="mySubroutine">
-                    <publish message="myMessage" />
-                    <view-page name="myPage1" />
-                    <view-page name="myPage2" />
-                    <view-page name="myPage3" />
-            </subroutine>
+        <subroutine name="mySubroutine">
+            <publish message="myMessage" />
+            <view-page name="myPage1" />
+            <view-page name="myPage2" />
+            <view-page name="myPage3" />
+        </subroutine>
     </subroutines>
 ```
 
@@ -1339,7 +1351,7 @@ files.
 
 ```xml
     <mach-ii version="1.6">
-            <!-- application configuration -->
+        <!-- application configuration -->
     </mach-ii>
 ```
 
@@ -1354,7 +1366,7 @@ The `<parameter>` node sends custom parameters to controller layer objects (Filt
 
 ```xml
     <parameters>
-            <parameter name="myParamName" value="myValue" />
+        <parameter name="myParamName" value="myValue" />
     </parameters>
 ```
 
