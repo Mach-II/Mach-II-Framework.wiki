@@ -1,18 +1,14 @@
-ColdFusion Components (CFCs): A Primer - Part 4
-===============================================
+# ColdFusion Components (CFCs): A Primer - Part 4 - Encapsulation and Information Hiding
 
-***Encapsulation and Information Hiding***
+By Matt Woodward (matt at mach-ii.com)
 
-By Matt Woodward (matt@…)
+### Table of Contents
 
-#### Table of Contents
+1.  [Encapsulation and Information Hiding][encapsulation]
 
-1.  [Encapsulation and Information
-    Hiding](#EncapsulationandInformationHiding)
-2.  [Next Parts](#NextParts)
+[encapsulation]: #encapsulation
 
-Encapsulation and Information Hiding
-------------------------------------
+## <a id="encapsulation"></a>Encapsulation and Information Hiding
 
 Encapsulation and information hiding are two very important concepts of
 object-oriented programming. Both of these are available to CFML
@@ -41,12 +37,12 @@ person's age.
 
 The getAge() method might look something like this:
 
-~~~~ {.wiki}
-<cffunction name="getAge" access="public" output="false" returntype="numeric"
-   hint="I return the age of the Person">
-   <cfreturn dateDiff("y", getBirthdate(), now()) />
-</cffunction>
-~~~~
+```cfm
+    <cffunction name="getAge" access="public" output="false" returntype="numeric"
+        hint="I return the age of the Person">
+        <cfreturn dateDiff("y", getBirthdate(), now()) />
+    </cffunction>
+```
 
 By wrapping the functionality to calculate the person's age in a
 `<cffunction>`, the implementation details (i.e., business logic) of
@@ -63,23 +59,26 @@ the salary variable is in the CFC's variables scope, a component within
 the application wanting to retrieve this information needs to go through
 the getter method to access it. This gives developers the opportunity to
 add security to the `getSalary()` method by requiring the caller to pass
-in the current user's user type, for example. In a real application,
+in the current user's user type, for example.
+
+In a real application,
 security responsibilities would likely fall elsewhere in the
 architecture (i.e., they would not exist directly in a single method in
 the Person CFC), but this example works well for illustrative purposes.
 
-~~~~ {.wiki}
-<cffunction name="getSalary" access="public" output="false" returntype="numeric"
-   hint="I return the Person's salary">
-   <cfargument name="userType" type="string" required="true" />
+```cfm
+    <cffunction name="getSalary" access="public" output="false" returntype="numeric"
+        hint="I return the Person's salary">
+        <cfargument name="userType" type="string" required="true" />
 
-   <cfif arguments.userType is not "manager">
-      <cfthrow type="securityError" message="Security Violation" detail="You do not have permission to access the salary." />
-   <cfelse>
-     <cfreturn variables.salary />
-   </cfif>
-</cffunction>
-~~~~
+        <cfif arguments.userType is not "manager">
+            <cfthrow type="securityError" message="Security Violation" 
+                detail="You do not have permission to access the salary." />
+        <cfelse>
+            <cfreturn variables.salary />
+        </cfif>
+    </cffunction>
+```
 
 If the type of user that can access salary data were to change, or if
 the way in which the user type was determined within the `getSalary`
@@ -91,13 +90,3 @@ be more easily maintained because a change to one piece of the
 application has little or no impact on any other part of the
 application.
 
-Next Parts
-----------
-
--   [Part 1 - Definition and History](/machii/wiki/CFCPrimerPart1)
--   [Part 2 - Structure of CFCs](/machii/wiki/CFCPrimerPart2)
--   [Part 3 - Variable Scopes](/machii/wiki/CFCPrimerPart3)
--   [Part 4 - Encapsulation and Information
-    Hiding](/machii/wiki/CFCPrimerPart4)
--   [Part 5 - Using the Person CFC and
-    Summary](/machii/wiki/CFCPrimerPart5)
