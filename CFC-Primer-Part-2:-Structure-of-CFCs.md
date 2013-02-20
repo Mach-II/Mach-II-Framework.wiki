@@ -10,6 +10,7 @@ By Matt Woodward (matt at mach-ii.com)
 4.  [The `<cffunction>`, `<cfargument>`, and `<cfreturn>` tags][cffunction]
 5.  [Getters and Setters][getters]
 6.  [Putting It All Together][together]
+7.  [Next parts of this primer][cfcprimernav]
 
 [structure]: #structure
 [cfcomponent]: #cfcomponent
@@ -17,6 +18,7 @@ By Matt Woodward (matt at mach-ii.com)
 [cffunction]: #cffunction
 [getters]: #getters
 [together]: #together
+[cfcprimernav]: #cfcprimernav
 
 ## <a id="structure"></a>The Structure of CFCs
 
@@ -231,3 +233,17 @@ The complete Person CFC, including all the getter and setter methods, is provide
 
     </cfcomponent>
 ```
+
+
+## <a id="cfcprimernav"></a>Next parts of this primer
+- [Part 1: Definition and History][1]
+- [Part 2: Structure of CFCs][2]
+- [Part 3: Variable Scopes in CFCs][3]
+- [Part 4: Encapsulation and Information Hiding][4]
+- [Part 5: Using the Person CFC][5]
+
+[1]: ./CFC-Primer-Part-1:-Definition-and-History
+[2]: ./CFC-Primer-Part-2:-Structure-of-CFCs
+[3]: ./CFC-Primer-Part-3:-Variable-Scopes-in-CFCs
+[4]: ./CFC-Primer-Part-4:-Encapsulation-and-Information-Hiding
+[5]: ./CFC-Primer-Part-5:-Using-the-Person-CFC
