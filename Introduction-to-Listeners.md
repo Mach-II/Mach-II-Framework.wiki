@@ -1,5 +1,37 @@
-Introduction
-------------
+### Table of Contents
+
+1.  [Introduction][introduction]
+2.  [What are Listeners?][whatarelisteners]
+    - [Listeners in Mach-II][listenersinmachii]
+    - [Listeners in an Implicit Invocation Architecture][listenersIIA]
+3.  [Anatomy of a Listener CFC][anatomyofalistener]
+    - [Example Listener File][examplelistenerfile]
+4.  [Registering and Configuring a Listener][registeringlistener]
+    - [Example Listener XML Code][examplelistenerxml]
+5.  [Using a Listener][usinglistener]
+6.  [What should (and should not) go in a Listener][whatshouldgoinalistener]
+7.  [The Importance of var Scoping][importancevarscoping]
+8.  [Additional Information and Considerations][additionalconsiderations]
+
+[introduction]: #introduction
+[whatarelisteners]: #whatarelisteners
+[listenersinmachii]: #listenersinmachii
+[listenersIIA]: #listenersIIA
+[anatomyofalistener]: #anatomyofalistener
+[examplelistenerfile]: #examplelistenerfile
+[registeringlistener]: #registeringlistener
+[examplelistenerxml]: #examplelistenerxml
+[usinglistener]: #usinglistener
+[whatshouldgoinalistener]: #whatshouldgoinalistener
+[importancevarscoping]: #importancevarscoping
+[additionalconsiderations]: #additionalconsiderations
+
+[idwiki_introImplicitInvocation]: /machii/wiki/IntroductionToImplicitInvocationArchitectures
+[idwiki_whatisMVC]: /machii/wiki/FAQWhatIsMVC
+[idwiki_callmethod]: /machii/wiki/MachII1.8CallMethodCommand
+[idwiki_varScoping]: /machii/wiki/CFCPrimerPart3#ThevarScope
+
+## <a id="introduction"></a>Introduction
 
 Mach-II is an object-oriented implementation of an implicit invocation
 architectural framework. You will need at least a basic understanding of
@@ -8,18 +40,17 @@ architectures. You don't need to be an expert on either OO or II, but
 being familiar with the concepts will be helpful. For a good
 introduction to these topics, check out my article called [An
 Introduction to Implicit Invocation
-Architectures](/machii/wiki/IntroductionToImplicitInvocationArchitectures).
+Architectures][idwiki_introImplicitInvocation].
 
 ***Okay, let's learn how to develop listeners.***
 
-What are Listeners?
--------------------
+## <a id="whatarelisteners"></a>What are Listeners?
 
-### Listeners in Mach-II
+### <a id="listenersinmachii"></a>Listeners in Mach-II
 
 A listener is a object that marshals data between the controller
 (Mach-II) and your model layer (core business logic/data persistence).
-See [what is MVC?](/machii/wiki/FAQWhatIsMVC) for more information on
+See [what is MVC?][idwiki_whatisMVC] for more information on
 how the model-view-controller architecture works. The listener is able
 to interact with MachII to be able to do things like get and set
 event-args and parameters, announce events, or clear the event queue;
@@ -48,7 +79,7 @@ related logic. Be aware that reusing your model for Flex or Flash based
 UI becomes nearly impossible to accomplish since they will not make use
 of the Mach-II specific logic.
 
-### Listeners in an Implicit Invocation Architecture
+### <a id="listenersIIA"></a>Listeners in an Implicit Invocation Architecture
 
 In practice, software architectures are commonly treated as a collection
 of components and connectors. Components are the system's functional
@@ -95,19 +126,16 @@ of that event are passed the event by means of a dynamically-determined
 method call. In this way, functions are implicitly invoked. This process
 of notifying listeners of an event is called event announcement.
 
-Anatomy of a Listener CFC
--------------------------
+## <a id="anatomyofalistener"></a>Anatomy of a Listener CFC
 
 From the perspective of the listener file, all it is is simply a cfc
-that extends `MachII.framework.Listener` ([CFCDocs for
-Listener](http://www.mach-ii.com/cfcdocs/1-6-0/MachII.framework/Listener.html))
-which in turn extends the `MachII.framework.BaseComponent` where a
+that extends `MachII.framework.Listener` which in turn extends the `MachII.framework.BaseComponent` where a
 majority of the available helper methods are located. If we were to
 graph the inheritance hierarchy, it would look like this:
 
-~~~~ {.wiki}
-Your Listener -> MachII.framework.Listener -> MachII.framework.BaseComponent
-~~~~
+```
+    Your Listener -> MachII.framework.Listener -> MachII.framework.BaseComponent
+```
 
 Each of your listeners must have a `configure()` function which Mach-II
 calls upon instantiating the object, which is used to run any code that
@@ -120,17 +148,14 @@ Listeners have several important functions used by the framework, and
 three methods that are particularly important for developers creating
 their own listeners:
 
--   `announceEvent(string eventName, [struct eventArgs])` – used to
-    announce a new event to the framework
--   `configure()` – called after a component is initialized, override to
-    specify configuration logic
--   `getParameter(string paramName)` – used to access configuration
-    parameters specified in the configuration XML
+-   `announceEvent(string eventName, [struct eventArgs])` - used to announce a new event to the framework
+-   `configure()` – called after a component is initialized, override to specify configuration logic
+-   `getParameter(string paramName)` – used to access configuration parameters specified in the configuration XML
 
-### Example Listener File
+### <a id="examplelistenerfile"></a>Example Listener File
 
-~~~~ {.wiki}
-<cfcomponent
+```cfm
+    <cfcomponent
         displayname="SampleListener"
         extends="MachII.framework.Listener"
         output="false"
@@ -144,28 +169,27 @@ their own listeners:
         CONFIGURATION / INITIALIZATION
         --->
         <cffunction name="configure" access="public" returntype="void" output="false"
-                    hint="Configures the listener.">
-                <!--- Put custom configuration for this listener here. --->
+            hint="Configures the listener.">
+            <!--- Put custom configuration for this listener here. --->
         </cffunction>
-       
+
         <!---
         PUBLIC FUNCTIONS
         --->
         <cffunction name="sampleFunction" output="false" access="public" returntype="void"
-                hint="I am a boilerplate function">
-                <cfargument name="event" type="MachII.framework.Event" required="true" />
-                <!--- Put logic here. --->
+            hint="I am a boilerplate function">
+            <cfargument name="event" type="MachII.framework.Event" required="true" />
+            <!--- Put logic here. --->
         </cffunction>
 
         <!---
         additional functions would be here
         --->
 
-</cfcomponent>
-~~~~
+    </cfcomponent>
+```
 
-Registering and Configuring a Listener
---------------------------------------
+## <a id="registeringlistener"></a>Registering and Configuring a Listener
 
 From the perspective of the config file, a listener is employed by
 Mach-II by defining it in the listeners section. Then in your
@@ -175,26 +199,26 @@ notify node will map directly to one of the functions inside that
 listener. Anything that gets returned by the function then gets placed
 inside of an event-arg that gets named by its `resultArg` attribute.
 
-### Example Listener XML Code
+### <a id="examplelistenerxml"></a>Example Listener XML Code
 
-~~~~ {.wiki}
-<listeners>
+```xml
+    <listeners>
         <listener name="SampleListener" type="listeners.SampleListener"/>
-</listeners>
+    </listeners>
 
-<event-handlers>
-        <notify listener="SampleListener" method="sampleFunction" resultArg="result"/>
-        <view-page name="somePage"/>
-</event-handlers>
-~~~~
+    <event-handlers>
+        <event-handler event="showSomePage" access="public">
+            <notify listener="SampleListener" method="sampleFunction" resultArg="result"/>
+            <view-page name="somePage"/>
+        </event-handler>
+    </event-handlers>
+```
 
-Using a Listener
-----------------
+## <a id="usinglistener"></a>Using a Listener
 
 TODO: show using a listener via the notify and publish commands
 
-What Should (And Should Not) Go in a Listener
----------------------------------------------
+## <a id="whatshouldgoinalistener"></a>What Should (and should not) go in a Listener
 
 The code you put in a specific listener function should focus on
 manipulating the current Mach-II event and data within the event, and
@@ -207,13 +231,11 @@ your listener. It's considered good practice to put your business logic
 in to your service layer, which should have no knowledge of the Mach-II
 framework.
 
-Things that can/should go in your listener:
+Things that can / should go in your listener:
 
 -   Calls to your service layer
--   Decision logic about what event should be called next based on
-    results returned from calls to your service layer
--   Decision logic about what event should be called next based on data
-    in the current event structure
+-   Decision logic about what event should be called next based on results returned from calls to your service layer
+-   Decision logic about what event should be called next based on data in the current event structure
 -   Manipulation of data within the event structure
 
 Things that should not go in your listener:
@@ -224,21 +246,17 @@ Things that should not go in your listener:
 -   Business logic (ie; calculating a tax rate, checking to see if a
     user already has an account in your system, etc.)
 
-If all a listener function is doing is making a one-line call to a
-function in your service layer, you can skip writing this method in your
-listener entirely by using the [call-method
-command](/machii/wiki/MachII1.8CallMethodCommand), introduced in Mach-II
-1.8.
+If all a listener function is doing is making a one-line call to a function in your service layer, you can skip writing this method in your listener entirely by using the [call-method command][idwiki_callmethod], introduced in Mach-II 1.8.
 
-The Importance of var Scoping
------------------------------
 
-Var-scoped variables are declared within \<cffunction\> tags, and they
-must be declared immediately following the \<cfargument\> tags. Unlike
+## <a id="importancevarscoping"></a>The Importance of var Scoping
+
+Var-scoped variables are declared within `<cffunction>` tags, and they
+must be declared immediately following the `<cfargument>` tags. Unlike
 variables in the variables scope, var-scoped variables are local to the
-\<cffunction\> within which they are declared and are not available
+`<cffunction>` within which they are declared and are not available
 throughout the CFC. This is important because two functions within a
-CFC, both of which contain a \<cfloop\> with an index variable of i, may
+CFC, both of which contain a `<cfloop>` with an index variable of i, may
 exist within a CFC. Keeping the variable i local to the function is
 crucial; otherwise, the value of i would be available to the two
 functions simultaneously, which would cause unexpected behavior.
@@ -252,10 +270,10 @@ they are global to the CFC.
 functions to be var scoped.****'*
 
 For more information, read the section on [var scoping in the CFCs: A
-Primer](/machii/wiki/CFCPrimerPart3#ThevarScope) series.
+Primer series][idwiki_varScoping].
 
-Additional Information and Considerations
------------------------------------------
+
+## <a id="additionalconsiderations"></a>Additional Information and Considerations
 
 -   All listeners must extend the `MachII.framework.Listener` base
     component which is included with the core framework files.
