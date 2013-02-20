@@ -5,8 +5,10 @@ By Matt Woodward (matt at mach-ii.com)
 ### Table of Contents
 
 1.  [Encapsulation and Information Hiding][encapsulation]
+2.  [Next parts of this primer][cfcprimernav]
 
 [encapsulation]: #encapsulation
+[cfcprimernav]: #cfcprimernav
 
 ## <a id="encapsulation"></a>Encapsulation and Information Hiding
 
@@ -90,3 +92,15 @@ be more easily maintained because a change to one piece of the
 application has little or no impact on any other part of the
 application.
 
+## <a id="cfcprimernav"></a>Next parts of this primer
+- [Part 1: Definition and History][1]
+- [Part 2: Structure of CFCs][2]
+- [Part 3: Variable Scopes in CFCs][3]
+- [Part 4: Encapsulation and Information Hiding][4]
+- [Part 5: Using the Person CFC][5]
+
+[1]: ./CFC-Primer-Part-1:-Definition-and-History
+[2]: ./CFC-Primer-Part-2:-Structure-of-CFCs
+[3]: ./CFC-Primer-Part-3:-Variable-Scopes-in-CFCs
+[4]: ./CFC-Primer-Part-4:-Encapsulation-and-Information-Hiding
+[5]: ./CFC-Primer-Part-5:-Using-the-Person-CFC
