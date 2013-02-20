@@ -1,4 +1,4 @@
-# ColdFusion Components (CFCs): A Primer - Structure of CFCs - Part 2
+# ColdFusion Components (CFCs): A Primer - Part 2 -Structure of CFCs
 
 By Matt Woodward (matt at mach-ii.com)
 
