@@ -1,21 +1,20 @@
-ColdFusion Components (CFCs): A Primer - Part 3
-===============================================
+# ColdFusion Components (CFCs): A Primer - Part 3 - Variable Scopes in CFCs
 
-***Variable Scopes***
+By Matt Woodward (matt at mach-ii.com)
 
-By Matt Woodward (matt@…)
+### Table of Contents
 
-#### Table of Contents
+1.  [Variable Scopes in CFCs][variablescopes]
+2.  [The `this` Scope][thisscope]
+3.  [The `variables` Scope][variablescope]
+4.  [The `var` Scope][varscope]
 
-1.  [Variable Scopes in CFCs](#VariableScopesinCFCs)
-    1.  [The `this` Scope](#ThethisScope)
-    2.  [The `variables` Scope](#ThevariablesScope)
-    3.  [The `var` Scope](#ThevarScope)
+[variablescopes]: #variablescopes
+[thisscope]: #thisscope
+[variablescope]: #variablescope
+[varscope]: #varscope
 
-2.  [Next Parts](#NextParts)
-
-Variable Scopes in CFCs
------------------------
+## <a id="variablescopes"></a>Variable Scopes in CFCs
 
 Since CFCs are modular software components that are accessed by other
 components within an application, it is very important to consider the
@@ -23,7 +22,7 @@ scope within which data are placed when developing CFCs. The main scopes
 used (or not used in the case of a particular scope!) within a CFC are
 the `this` scope, the `variables scope`, and `var`-scoped variables.
 
-### The `this` Scope
+## <a id="thisscope"></a>The `this` Scope
 
 The `this` scope is a global scope within the CFC. Any `this`-scoped
 variables are accessible directly both inside and outside the CFC. For
@@ -33,10 +32,10 @@ the `this` scope, it could be accessed directly by using dot notation.
 Let's create an instance of a Person CFC called `bob` and use the `this`
 scope to set the `firstName` attribute to "Bob":
 
-~~~~ {.wiki}
-<cfset bob = createObject("component", "Person") />
-<cfset bob.firstName = "Bob" />
-~~~~
+```cfm
+    <cfset bob = createObject("component", "Person") />
+    <cfset bob.firstName = "Bob" />
+```
 
 Note that by setting the value of `firstName` directly in this way, the
 `firstName` attribute is placed in the `this` scope. Within the CFC, the
@@ -44,25 +43,25 @@ word `this` is literally used to designate the `this` scope, so if
 `firstName` was being set within the CFC itself, the set statement would
 be as follows:
 
-~~~~ {.wiki}
-<cfset this.firstName = "Bob" />
-~~~~
+```cfm
+    <cfset this.firstName = "Bob" />
+```
 
 With the `firstName` attribute in the `this` scope it is accessed using
 simple dot notation. The following would return a value of "Bob":
 
-~~~~ {.wiki}
-<cfset bobsFirstName = bob.firstName />
-~~~~
+```cfm
+    <cfset bobsFirstName = bob.firstName />
+```
 
 Although the above code may be convenient, it provides no data
 protection whatsoever. If the getter and setter functions are
 eliminated, there is nothing to stop someone from doing this:
 
-~~~~ {.wiki}
-<cfset bob.firstName = "Bill" />
-<cfset bob.birthdate = "A long time ago!" />
-~~~~
+```cfm
+    <cfset bob.firstName = "Bill" />
+    <cfset bob.birthdate = "A long time ago!" />
+```
 
 These `<cfset>` statements would execute without throwing an error.
 Without using a setter function to protect the data, Bob's first name
@@ -81,7 +80,7 @@ that the `this` scope never be used. Many large-scale object-oriented
 CFML applications have been built since the addition of CFCs to CFML
 without ever using the `this` scope.
 
-### The `variables` Scope
+## <a id="variablescope"></a>The `variables` Scope
 
 Unlike the `this` scope, the `variables` scope is private to the CFC.
 For example, `<cfset bob.firstName = "Bill" />` cannot be called to set
@@ -106,7 +105,7 @@ data in the `variables` scope must be accessed using methods that are
 exposed publicly and that allow getting or setting data in the
 `variables` scope.
 
-### The `var` Scope
+## <a id="varscope"></a>The `var` Scope
 
 `Var`-scoped variables are declared within `<cffunction>` tags, and they
 must be declared immediately following the `<cfargument>` tags. Unlike
@@ -127,7 +126,9 @@ Moreover, errors or unexpected behavior may begin to appear only when
 the application is under heavy load.
 
 ***It is extremely important for ALL variables in CFCs that are local to
-functions to be var scoped.*** This may seem a simple thing to do at
+functions to be var scoped.***
+
+This may seem a simple thing to do at
 first, but keep in mind that this rule applies to all variables that are
 explicitly created as well as variables that are created as a result of
 calls to functions or the execution of CFML tags. Some of these cases
@@ -143,31 +144,31 @@ scoped.
 The following is an example of a `<cffunction>` that contains a
 `<cfquery>` and a `<cfloop>` and returns a simple string:
 
-~~~~ {.wiki}
-<cffunction name="varScopeFunc" access="public" output="false" returntype="string"
-   hint="I am a var scope example">
-   <!--- cfargument tags come first --->
-   <cfargument name="foo" type="string" required="false" default="" />
+```cfm
+    <cffunction name="varScopeFunc" access="public" output="false" returntype="string"
+        hint="I am a var scope example">
+        <!--- cfargument tags come first --->
+        <cfargument name="foo" type="string" required="false" default="" />
 
-   <!--- var scoped variables for the entire function must be declared immediately following the cfargument tags!!! --->
-   <cfset var i = 0 />
-   <cfset var myQuery = 0 />
-   <cfset var returnString = "" />
+        <!--- var scoped variables for the entire function must be declared immediately following the cfargument tags!!! --->
+        <cfset var i = 0 />
+        <cfset var myQuery = 0 />
+        <cfset var returnString = "" />
 
-   <!--- now with the var scoped variables declared, we can safely do our work --->
-   <cfquery name="myQuery" datasource="#myDSN#">
-      SELECT firstName, lastName
-      FROM person
-      WHERE id = <cfqueryparam value="1" cfsqltype="cf_sql_integer" />
-   </cfquery>
+        <!--- now with the var scoped variables declared, we can safely do our work --->
+        <cfquery name="myQuery" datasource="#myDSN#">
+            SELECT firstName, lastName
+            FROM person
+            WHERE id = <cfqueryparam value="1" cfsqltype="cf_sql_integer" />
+        </cfquery>
 
-   <cfloop index="i" from="1" to="10" step="1">
-      <cfset returnString = returnString & "Loop iteration #i#<br/>" />
-   </cfloop>
+        <cfloop index="i" from="1" to="10" step="1">
+            <cfset returnString = returnString & "Loop iteration #i#<br/>" />
+        </cfloop>
 
-   <cfreturn returnString />
-</cffunction>
-~~~~
+        <cfreturn returnString />
+    </cffunction>
+```
 
 Note that the loop counter `i`, the `myQuery` variable, and the
 `returnString` variable must be `var` scoped and set to a default value
@@ -180,13 +181,3 @@ the `<cfargument>` tags (trying to do so will throw a compiler error),
 developers need to do some planning before adding new variables to
 functions.
 
-Next Parts
-----------
-
--   [Part 1 - Definition and History](/machii/wiki/CFCPrimerPart1)
--   [Part 2 - Structure of CFCs](/machii/wiki/CFCPrimerPart2)
--   [Part 3 - Variable Scopes](/machii/wiki/CFCPrimerPart3)
--   [Part 4 - Encapsulation and Information
-    Hiding](/machii/wiki/CFCPrimerPart4)
--   [Part 5 - Using the Person CFC and
-    Summary](/machii/wiki/CFCPrimerPart5)
