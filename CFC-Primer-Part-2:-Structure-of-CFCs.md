@@ -5,7 +5,7 @@ By Matt Woodward (matt at mach-ii.com)
 ### Table of Contents
 
 1.  [The Structure of CFCs][structure]
-2.  [The cfcomponent tag][cfcomponent]
+2.  [The `cfcomponent` tag][cfcomponent]
 3.  [The Default Constructor][constructor]
 4.  [The `<cffunction>`, `<cfargument>`, and `<cfreturn>` tags][cffunction]
 5.  [Getters and Setters][getters]
