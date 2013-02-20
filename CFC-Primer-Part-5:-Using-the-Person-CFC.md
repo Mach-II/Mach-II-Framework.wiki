@@ -7,14 +7,16 @@ By Matt Woodward (matt at mach-ii.com)
 1.  [Using the Person CFC][usingpersoncfc]
     - [Pass Data to Methods with `init()`][passdatainit]
     - [Other Ways to Pass Data to Methods][passdataothers]
-4.  [Why Use CFCs?][whyusecfc]
-5.  [Summary][summary]
+2.  [Why Use CFCs?][whyusecfc]
+3.  [Summary][summary]
+4.  [Next parts of this primer][cfcprimernav]
 
 [usingpersoncfc]: #usingpersoncfc
 [passdatainit]: #passdatainit
 [passdataothers]: #passdataothers
 [whyusecfc]: #whyusecfc
 [summary]: #summary
+[cfcprimernav]: #cfcprimernav
 
 ## <a id="usingpersoncfc"></a>Using the Person CFC
 
@@ -120,3 +122,16 @@ easy to extend. By providing the foundation for modeling real-world
 objects as software components, CFCs also give developers the
 opportunity to be more expressive and to create larger and more complex
 applications.
+
+## <a id="cfcprimernav"></a>Next parts of this primer
+- [Part 1: Definition and History][1]
+- [Part 2: Structure of CFCs][2]
+- [Part 3: Variable Scopes in CFCs][3]
+- [Part 4: Encapsulation and Information Hiding][4]
+- [Part 5: Using the Person CFC][5]
+
+[1]: ./CFC-Primer-Part-1:-Definition-and-History
+[2]: ./CFC-Primer-Part-2:-Structure-of-CFCs
+[3]: ./CFC-Primer-Part-3:-Variable-Scopes-in-CFCs
+[4]: ./CFC-Primer-Part-4:-Encapsulation-and-Information-Hiding
+[5]: ./CFC-Primer-Part-5:-Using-the-Person-CFC
