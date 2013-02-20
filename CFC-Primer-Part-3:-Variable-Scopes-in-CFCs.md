@@ -8,11 +8,13 @@ By Matt Woodward (matt at mach-ii.com)
 2.  [The `this` Scope][thisscope]
 3.  [The `variables` Scope][variablescope]
 4.  [The `var` Scope][varscope]
+5.  [Next parts of this primer][cfcprimernav]
 
 [variablescopes]: #variablescopes
 [thisscope]: #thisscope
 [variablescope]: #variablescope
 [varscope]: #varscope
+[cfcprimernav]: #cfcprimernav
 
 ## <a id="variablescopes"></a>Variable Scopes in CFCs
 
@@ -181,3 +183,15 @@ the `<cfargument>` tags (trying to do so will throw a compiler error),
 developers need to do some planning before adding new variables to
 functions.
 
+## <a id="cfcprimernav"></a>Next parts of this primer
+- [Part 1: Definition and History][1]
+- [Part 2: Structure of CFCs][2]
+- [Part 3: Variable Scopes in CFCs][3]
+- [Part 4: Encapsulation and Information Hiding][4]
+- [Part 5: Using the Person CFC][5]
+
+[1]: ./CFC-Primer-Part-1:-Definition-and-History
+[2]: ./CFC-Primer-Part-2:-Structure-of-CFCs
+[3]: ./CFC-Primer-Part-3:-Variable-Scopes-in-CFCs
+[4]: ./CFC-Primer-Part-4:-Encapsulation-and-Information-Hiding
+[5]: ./CFC-Primer-Part-5:-Using-the-Person-CFC
