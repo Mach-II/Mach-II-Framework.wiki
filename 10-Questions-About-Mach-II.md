@@ -1,54 +1,91 @@
-10 Questions About Mach-II
-==========================
+# 10 Questions About Mach-II
 
-1. Give your elevator pitch: summarize the essence of Mach-II in a sentence or two.
------------------------------------------------------------------------------------
+### Table of Contents
+
+1.  [What is the essence of Mach-II in a sentence or two?][idtoc_essencse]
+2.  [Tell us more about the main features!][idtoc_morefeatures]
+3.  [How did Mach-II come about and what was the reason for creating it?][idtoc_howcomto]
+4.  [When should a developer seek out Mach-II?<br />What has it got going for it?][idtoc_devseekoutmachii]
+5.  [What are the pre-requisites for using Mach-II?<br /> Is there any prior knowledge that would help new users?<br />Does it use any other frameworks that could simplify or complicate things?][idtoc_prerequisites]
+6.  [What sets Mach-II apart from other frameworks?][idtoc_machiiapartothers]
+7.  [Are there any great examples of Mach-II "in the wild"?][idtoc_machiiinthewild]
+8.  [What about licensing, community, support and documentation?][idtoc_licensing]
+9.  [What's coming up in the future for Mach-II?][idtoc_machiifuture]
+10.  [Where can people find more information about Mach-II?][idtoc_moreinfo]
+
+[idtoc_essencse]: #idtoc_essencse
+[idtoc_morefeatures]: #idtoc_morefeatures
+[idtoc_howcomto]: #idtoc_howcomto
+[idtoc_devseekoutmachii]: #idtoc_devseekoutmachii
+[idtoc_prerequisites]: #idtoc_prerequisites
+[idtoc_machiiapartothers]: #idtoc_machiiapartothers
+[idtoc_machiiinthewild]: #idtoc_machiiinthewild
+[idtoc_licensing]: #idtoc_licensing
+[idtoc_machiifuture]: #idtoc_machiifuture
+[idtoc_moreinfo]: #idtoc_moreinfo
+
+[idext_machii_com]: http://www.mach-ii.com/
+[idext_greatbiztools]: http://www.greatbiztools.com/
+[idext_machii_workshops]: /machii/wiki/FAQOnSiteWorkshops/
+[idext_coldspringframework]: http://www.coldspringframework.org/
+[idext_adobecfusionchocase]: http://www.adobe.com/cfusion/showcase/index.cfm
+[idext_tunesbag]: http://www.tunesbag.com/
+[idext_forumcomm]: http://www.forumcomm.com/
+[idext_unitrinspecialty]: https://www.unitrinspecialty.com/us/public/
+[idext_alluradirect]: http://www.alluradirect.com/
+[idext_avonthor]: http://avonthor.com/
+[idext_monumentsnowboards]: http://www.monumentsnowboards.com/
+[idext_duro]: http://www.duro-design.com/
+[idext_seavees]: http://www.seavees.com/
+[idext_yourfriendorfoe]: http://www.yourfriendorfoe.com/
+[idext_apache_org_licenses_LICENSE_2_0]: http://www.apache.org/licenses/LICENSE-2.0.html
+[idext_maps_grida_no]: http://maps.grida.no/
+
+## <a id="idtoc_essencse"></a>What is the essence of Mach-II in a sentence or two?
 
 Mach-II is an event-driven, object-oriented, implicit invocation, MVC
-framework for CFML that is focused on handling the basic plumbing of
-CFML applications.
+framework for CFML that is focused on handling the basic plumbing of CFML
+applications.
 
-Buzzword overload? Let's try something simpler: Mach-II is designed to
-give CFML developers a high-performance, extensible, proven framework
-they can use build highly flexible, highly maintainable applications.
+Buzzword overload? Let's try something simpler: Mach-II is designed to give
+CFML developers a high-performance, extensible, proven framework they can
+use build highly flexible, highly maintainable applications.
 
-2. Let's dig a little deeper: tell us more about the main features.
--------------------------------------------------------------------
+
+## <a id="idtoc_morefeatures"></a>Tell us more about the main features!
 
 The main feature and characteristic of Mach-II is that it's an
 object-oriented (OO), event-driven framework. The event object is at the
-core of everything that happens in a Mach-II application. This makes
-things very handy for developers because all URL and form variables
-involved with any request automatically get put into a single event
-object, and data can also be put into the event object programmatically.
-The net result of this is that developers never have to worry about the
-scope in which their data will exist, because all data for the request
-is always going to be contained in this single event object.
+core of everything that happens in a Mach-II application. This makes things
+very handy for developers because all URL and form variables involved with
+any request automatically get put into a single event object, and data can
+also be put into the event object programmatically. The net result of this
+is that developers never have to worry about the scope in which their data
+will exist, because all data for the request is always going to be
+contained in this single event object.
 
 One thing that sets a Mach-II application apart from procedural CFML
 applications is that all actions in a Mach-II application are event
-announcements, so there is no concept in a Mach-II application of
-linking to a specific CFML file. The big advantage here is flexibility.
-Events are announced, either in the URL or programmatically, and this
-subsequently kicks off a series of developer-defined actions for that
-event, such as data processing or gathering data and displaying it to
-the user.
+announcements, so there is no concept in a Mach-II application of linking
+to a specific CFML file. The big advantage here is flexibility. Events are
+announced, either in the URL or programmatically, and this subsequently
+kicks off a series of developer-defined actions for that event, such as
+data processing or gathering data and displaying it to the user.
 
-As events are announced in the application, the developer has total
-control over what occurs during the course of the processing of that
-event, and the details of what occurs during the event are defined in
-XML configuration files. This gives developers a great deal of
-flexibility in the handling of events. The benefit of this approach is
-if something about the event handling needs to change, Mach-II is highly
-flexible and allows for what we like to call "low impact maintenance."
-What this means is that developers can make changes, even relatively
-major ones such as the flow of an event, without negatively impacting
-the application as a whole.
+As events are announced in the application, the developer has total control
+over what occurs during the course of the processing of that event, and the
+details of what occurs during the event are defined in XML configuration
+files. This gives developers a great deal of flexibility in the handling of
+events. The benefit of this approach is if something about the event
+handling needs to change, Mach-II is highly flexible and allows for what we
+like to call "low impact maintenance." What this means is that developers
+can make changes, even relatively major ones such as the flow of an event,
+without negatively impacting the application as a whole.
 
 Mach-II also has several extensibility features that allow developers to
 layer additional functionality in their applications in a highly modular
-way. Filters and plugins, for example, have been in Mach-II since the
-first version of the framework, and more recently we've added modules,
+way. Filters and plugins, for example, have been in Mach-II since the first
+version of the framework, and more recently we've added modules,
 subroutines, and XML includes for even greater extensibility.
 
 Filters can be applied on a per-event basis and allow for an event to be
@@ -76,7 +113,7 @@ Plugins also offer access to specific execution points during the course
 of an event, so developers have extremely granular access to be able to
 execute code and any point during the course of the event.
 
-Modules are a new extensibility feature of Mach-II and allow for entire
+Modules are a extensibility feature of Mach-II and allow for entire
 sections of applications to be built independently of one another, yet
 all still be part of the same parent application. This is a great way to
 build large-scale applications because independent teams can work on
@@ -91,8 +128,8 @@ architecture and its extensibility. This philosophy has allowed us to
 grow the framework over the years, and also allows developers to easily
 grow their Mach-II applications.
 
-3. How did Mach-II come about and what was the reason for creating it? How are you involved?
---------------------------------------------------------------------------------------------
+
+## <a id="idtoc_howcomto"></a>How did Mach-II come about and what was the reason for creating it?
 
 Mach-II was originally developed by Ben Edwards and Hal Helms in 2003,
 and is the original OO framework for CFML. Mach-II was originally called
@@ -113,8 +150,8 @@ We also added Kurt Wiersma to the core development team, and this team
 is responsible for all Mach-II releases since version 1.1.0, which was
 released in 2005.
 
-In 2007, Peter's company, [ GreatBizTools,
-LLC](http://www.greatbiztools.com/), became involved with the project
+In 2007, Peter's company, [GreatBizTools,
+LLC][idext_greatbiztools], became involved with the project
 and now offers commercial support and official training for Mach-II.
 Peter, Kurt, and Matt developed and delivered the first official Mach-II
 training prior to the cf.Objective() conference in 2008, and this
@@ -129,8 +166,8 @@ better community support and improve the quality and quantity of our
 documentation. For example, we added Brian FitzGerald as the Wiki
 Manager recently. We'll have even more to say about this soon.
 
-4. When should a developer seek out Mach-II? what has it got going for it?
---------------------------------------------------------------------------
+
+## <a id="idtoc_devseekoutmachii"></a>When should a developer seek out Mach-II?<br />What has it got going for it?
 
 Probably the biggest thing Mach-II has going for it is how much is eases
 the pain of maintenance. If we as developers do our jobs well, the
@@ -168,8 +205,8 @@ applications because they've become fragile, or they're concerned about
 how to expand their applications over time, Mach-II is designed to
 address these concerns.
 
-5. What are the pre-requisites for using Mach-II? Is there any prior knowledge that would help new users? Does it use any other frameworks that could simplify or complicate things?
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## <a id="idtoc_prerequisites"></a>What are the pre-requisites for using Mach-II?<br /> Is there any prior knowledge that would help new users?<br />Does it use any other frameworks that could simplify or complicate things?
 
 Developers coming to Mach-II should have a decent understanding of OO
 principles, because developing a Mach-II application more or less
@@ -186,14 +223,14 @@ up to speed very quickly with the fundamental OO knowledge we provide in
 our training courses.
 
 Mach-II does not rely on any other frameworks directly, but many
-developers leverage [ ColdSpring](http://www.coldspringframework.org/)
-in conjunction with Mach-II, and this is a very powerful combination.
+developers leverage [ColdSpring][idext_coldspringframework]
+in conjunction with Mach-II, and this is a very powerful combination
+
 Mach-II is specifically designed to be easily extensible, and this is
-illustrated through the ease with which other frameworks such as
-ColdSpring, and object-relational mapping (ORM) frameworks like
-[ Transfer](http://www.transfer-orm.com/) can be leveraged within
-Mach-II applications. To integrate ColdSpring with Mach-II, for example,
-it's as easy as enabling one of Mach-II's property CFCs.
+illustrated through the ease with which other frameworks such as ColdSpring
+can be leveraged within Mach-II applications. To integrate ColdSpring with
+Mach-II, for example, it's as easy as enabling one of Mach-II's property
+CFCs.
 
 In Mach-II 1.6 we added comprehensive and powerful caching and logging
 functionality that both can be used as standalone frameworks outside of
@@ -204,8 +241,8 @@ lightweight as possible while allowing for powerful extensibility, and
 things like caching and logging can be added without getting into the
 guts of the framework itself.
 
-6. What sets Mach-II apart from other frameworks?
--------------------------------------------------
+
+## <a id="idtoc_machiiapartothers"></a>What sets Mach-II apart from other frameworks?
 
 We think Mach-II's long history is a big thing that sets Mach-II apart
 from other frameworks. Mach-II is the original OO framework for CFML and
@@ -230,25 +267,25 @@ have them all interact as part of a single Mach-II applications. Mach-II
 users building large applications have told us time and again that
 modules are their favorite architectural feature of Mach-II.
 
-7. Are there any great examples of Mach-II "in the wild"?
----------------------------------------------------------
+
+## <a id="idtoc_machiiinthewild"></a>Are there any great examples of Mach-II "in the wild"?
 
 Plenty! Mach-II has been around for a long time now and has very wide
 adoption. To give some examples, parts of adobe.com are built in
-Mach-II, including the [ very high traffic "Site of the
-Day"](http://www.adobe.com/cfusion/showcase/index.cfm) section. Numerous
+Mach-II, including the [very high traffic "Site of the
+Day"][idext_adobecfusionchocase] section. Numerous
 internal applications at Adobe are also built on Mach-II.
 
 An example of a recent high-profile site launch is
-[ TunesBag.com](http://www.tunesbag.com/), which is an extremely
+[TunesBag.com][idext_tunesbag], which is an extremely
 high-traffic and innovative music sharing/social networking service
 based in Austria. It's received a lot of press recently in both the U.S.
 and Europe, and according to Hansjoerg Posch who created TunesBag.com,
 Mach-II "rocks!"
 
 Mach-II is also powering the ambitious ground-up creation of a content
-management system at [ Forum Communications Interactive -
-FCI](http://www.forumcomm.com/). Forum is media company with large
+management system at [Forum Communications Interactive -
+FCI][idext_forumcomm]. Forum is media company with large
 network of mid-western newspapers and few a radio/TV outlets. In the
 case of this, FCI is using Mach-II to build a custom CMS that will be
 used by all media properties websites for effective advertising and
@@ -258,10 +295,9 @@ caching features built into Mach-II 1.6.
 
 Mach-II is used heavily in numerous commercial applications,
 particularly where maintenance of large CFML applications had become an
-issue. One example of this is [ Unitrin
-Specialty](https://www.unitrinspecialty.com/us/public/), which is part
-of Unitrin Group, a company that had over \$3 billion in revenue in
-2006. Unitrin Specialty is a major high-risk auto insurance company.
+issue. One example of this is [Unitrin
+Specialty][idext_unitrinspecialty], which is part
+of Unitrin Group, a company that had over $3 billion in revenue in 2006. Unitrin Specialty is a major high-risk auto insurance company.
 They use Mach-II to handle their online payments and this accounts for
 65% of the company's total payments. Mach-II-powered applications also
 handle claims, reports, policy management, and numerous other processes.
@@ -288,31 +324,17 @@ professionals every year, helping to improve the quality of life for
 millions of people worldwide." We take great pride knowing that Mach-II
 is a part of this effort.
 
-UN Environment Programme is using Mach-II for their [ library/archive of
+UN Environment Programme is using Mach-II for their [library/archive of
 graphics on sustainable development and
-environment](http://maps.grida.no/). It is currently their most popular
-site and receives a fair bit of traffic. The application survived a
-[Reddit/Stumbleupon/Digg?](/machii/wiki/Reddit/Stumbleupon/Digg)
-onslaught earlier this year and we've been told the only problem that
-occurred was that the "[network] pipe got flooded for a few hours."
+environment][idext_maps_grida_no]. It is currently their most popular
+site and receives a fair bit of traffic.
 
-Other examples of Mach-II in the wild include [ Allura
-Direct](http://www.alluradirect.com/), a Canadian vacation rental portal
-with 70% of their applications currently on Mach-II 1.6 and plans to be
-100% on Mach-II by the end of 2008;
-[ avonthor.com](http://avonthor.com/), a rapidly developed Mach-II site
-that leverages modules for the secure administrative portion of the
-site; [ Monument Snowboards](http://www.monumentsnowboards.com/), which
-uses Mach-II to power their CMS; and DuroDesign Flooring, a [ specialty
-flooring company that manufactures green
-flooring](http://www.duro-design.com/) and uses Mach-II for their
-website, which serves over 3 million requests a year on a small VPS
-server.
+Other examples of Mach-II in the wild include [Allura Direct][idext_alluradirect], a Canadian vacation rental portal with 70% of their applications currently on Mach-II 1.6 and plans to be 100% on Mach-II by the end of 2008; [avonthor.com][idext_avonthor], a rapidly developed Mach-II site that leverages modules for the secure administrative portion of the site; [Monument Snowboards][idext_monumentsnowboards], which uses Mach-II to power their CMS; and DuroDesign Flooring, a [specialty flooring company that manufactures green flooring][idext_duro-design] and uses Mach-II for their website, which serves over 3 million requests a year on a small VPS server.
 
 To cite just a couple of other examples, Creori, Inc. uses Mach-II in
 the majority of their projects. Mach-II drives their ecommerce engine
-which powers sites such as [ SeaVees](http://www.seavees.com/) and
-[ Friend or Foe](http://www.yourfriendorfoe.com/). They are about to
+which powers sites such as [SeaVees][idext_seavees]) and
+[Friend or Foe](idext_yourfriendorfoe]. They are about to
 launch a completely rewritten version of the ecommerce engine using the
 new features of Mach-II 1.6. They also built a CMS in-house using
 Mach-II.
@@ -328,13 +350,10 @@ released as a beta. The early uptake was crucial in improving the
 framework during the development cycle and allowed us to catch any
 defects or edge cases early.
 
-8. What about licensing, community, support and documentation?
---------------------------------------------------------------
 
-Mach-II is completely open source and free to use, and is [ released
-under the Apache 2.0
-license](http://www.apache.org/licenses/LICENSE-2.0.html), which means
-CFML developers can use Mach-II on all types of projects, both
+## <a id="idtoc_licensing"></a>What about licensing, community, support and documentation?
+
+Mach-II is completely open source and free to use, and is [released under the Apache 2.0 license][idext_apache_org_licenses_LICENSE_2_0], which means CFML developers can use Mach-II on all types of projects, both
 commercial/closed source as well as open source. Open source licensing
 can get confusing, so the bottom line is Mach-II is free to use for any
 CFML application.
@@ -345,13 +364,10 @@ growing strong, and Team Mach-II provides as much support as we possibly
 can through the Google Group. We're also expanding Team Mach-II to
 include some of the community members that have done a fantastic amount
 of work on the documentation housed on our rapidly growing wiki.
-Documentation can always be improved of course, so once the final
-version of Mach-II 1.6 is released, we're beginning a "tools down" phase
-of the project and focusing exclusively on documentation and sample
-applications.
+Documentation can always be improved of course. Though, we are focusing on documentation and sample applications.
 
 As mentioned earlier, GreatBizTools also offers [commercial support and
-training for Mach-II](/machii/wiki/FAQOnSiteWorkshops), which in our
+training for Mach-II][idext_machii_workshops], which in our
 opinion is very important for both the Mach-II project and our users. In
 some corporate environments open source projects are seen as a negative
 due to the lack of commercial support, so making commercial support
@@ -361,8 +377,7 @@ with great success. The group and on-site training we offer is another
 aspect of this, because we want our users to be successful with Mach-II
 over the long term.
 
-9. What's coming up in the future for Mach-II?
-----------------------------------------------
+## <a id="idtoc_machiifuture"></a>What's coming up in the future for Mach-II?
 
 We're going to continue getting people information on new features as
 early as we can, which we feel is vital to the transparency and openness
@@ -393,15 +408,7 @@ features planned. We'll make our initial specifications on these new
 features available as soon as we work out some of the details, and then
 the all-important feedback loop with our users can begin.
 
-10. Where can people find more information about Mach-II?
----------------------------------------------------------
+## <a id="idtoc_moreinfo"></a>Where can people find more information about Mach-II?
 
-The official web site is at
-[http://www.mach-ii.com](http://www.mach-ii.com), where people will find
-great articles, tutorials, sample applications, and numerous other
-resources. We also have a Trac site, wiki, and Subversion repository
-available at [ http://trac.mach-ii.com](http://trac.mach-ii.com). We
-plan to transfer all our documentation to the wiki over time, so those
-interested in Mach-II will want to bookmark that site. People can also
-join the Mach-II Google Group. It's a low-traffic, high-quality group
-where people can feel free to ask any and all questions about Mach-II.
+The official web site is at [http://www.mach-ii.com][idext_machii_com], where people will find great articles, tutorials, sample applications, and numerous other resources. People can also join the Mach-II Google Group. It's a low-traffic, high-quality group where people can feel free to ask any and all questions about Mach-II.
+
