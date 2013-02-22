@@ -22,6 +22,7 @@
 6.  [Getting endpoint specific URLs](#idtoc_GettingendpointspecificURLs)
 7.  [Differences Between cfcontent and Apache mod\_xsendfile](#idtoc_DifferencesBetweencfcontentandApachemod_xsendfile)
 
+
 [idext_tn123_ath_cx_mod_xsendfile]: (http://tn123.ath.cx/mod_xsendfile/)
 [idwiki_SimplePatternmatcher]: /machii/wiki/SimplePatternMatcher
 

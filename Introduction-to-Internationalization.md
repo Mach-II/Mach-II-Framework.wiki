@@ -12,7 +12,6 @@
 4.  [Persisting Changes to Current Locale](#idtoc_PersistingChangestoCurrentLocale)
 5.  [But Wait, There's More!](#idtoc_ButWaitTheresMore)
 
-
 ## <a id="idtoc_Introduction"></a>Introduction
 
 Internationalization (or "i18n", since it starts with an 'i', ends with an 'n' and has 18 letters) is an important part of any framework. By allowing users to freely create multilingual and cross-cultural content, we're helping them to reach out to audiences that might otherwise be alienated or confused by the traditional single-locale website.

@@ -16,7 +16,6 @@
     - [Retry Task On Failure](#idtoc_RetryTaskOnFailure)
 7.  [Generating endpoint specific URLs](#idtoc_GeneratingendpointspecificURLs)
 
-
 [idwiki_MachII19Endpoints]: /machii/wiki/MachII1.9Endpoints
 
 ## <a id="idtoc_IntroductiontoEndpoints"></a>Introduction to Endpoints

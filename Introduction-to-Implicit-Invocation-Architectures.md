@@ -12,6 +12,7 @@ by Benjamin Edwards
 
 [idfootnote_1]: #idfootnote_1
 
+
 [idext_cs_cmu_edu_into_softarch]: /machii/wiki/FootNote(Available%20at%3A%20%5Bhttp%3A//www.cs.cmu.edu/afs/cs/project/able/ftp/intro_softarch/intro_softarch.pdf%5D)
 
 > **Form follows function - that has been misunderstood. Form and function should be one...**

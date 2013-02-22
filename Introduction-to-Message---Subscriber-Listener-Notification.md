@@ -14,7 +14,6 @@
 5.  [Additional Information and Considerations](#idtoc_AdditionalInformationandConsiderations)
 
 [idext_docs_google_com__dhjcwfn4_38gnmpfc]: http://docs.google.com/Doc?id=dhjcwfn4_38gnmpfc
-
 [idwiki_MachII18CallMethodCall]: /machii/wiki/MachII1.8CallMethodCommand
 [idwiki_FAQUsingThreadingAdapater]: /machii/wiki/FAQUsingThreadingAdapter
 

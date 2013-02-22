@@ -8,7 +8,6 @@
 4.  [A Few Good Practices When Building Applications with Many Modules](#idtoc_AFewGoodPracticesWhenBuildingApplicationswithManyModules)
 
 [idext_iterateme_com]: http://www.iterateme.com/
-
 [idwiki_includesAndModules]: /machii/wiki/IncludesAndModules
 [idwiki_configFileExplained]: /machii/wiki/ConfigFileExplained
 [idwiki_UsingColdSpringWithMach]: /machii/wiki/UsingColdSpringWithMach-II

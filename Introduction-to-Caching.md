@@ -1,6 +1,5 @@
 # Introduction to Caching
 
-
 #### Table of Contents
 
 1.  [Overview](#idtoc_Overview)

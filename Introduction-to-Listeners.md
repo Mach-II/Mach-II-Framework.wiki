@@ -13,6 +13,7 @@
 7.  [The Importance of var Scoping][importancevarscoping]
 8.  [Additional Information and Considerations][additionalconsiderations]
 
+
 [introduction]: #introduction
 [whatarelisteners]: #whatarelisteners
 [listenersinmachii]: #listenersinmachii

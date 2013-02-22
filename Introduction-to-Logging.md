@@ -23,6 +23,7 @@
 8.  [Multiple Loggers](#idtoc_MultipleLoggers)
 9.  [Additional Resources](#idtoc_AdditionalResources)
 
+
 [idwikiPicture_MachIILoggerOutputExample_png]: /machii/attachment/wiki/IntroToLogging/MachIILoggerOutputExample.png
 [idwiki_FAQUsingUtilityConnector]: /machii/wiki/FAQUsingUtilityConnector
 

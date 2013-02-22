@@ -12,6 +12,7 @@
 6.  [Halting Event Processing from the `PreEvent` Plugin Point][haltingEventProcessingfromthePreEventPluginPoint]
 7.  [Additional Notes and Considerations][additionalNotesandConsiderations]
 
+
 [typicalUsesforaPlugin]: #typicalUsesforaPlugin
 [registeringaPlugin]: #registeringaPlugin
 [configureTimeParameters]: #configureTimeParameters
