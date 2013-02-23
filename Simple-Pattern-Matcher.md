@@ -5,11 +5,11 @@
 #### Table of Contents
 
 1.  [Overview](#idtoc_Overview)
-    1.  [Example Patterns](#idtoc_ExamplePatterns)
+    -  [Example Patterns](#idtoc_ExamplePatterns)
 2.  [Public Methods](#idtoc_PublicMethods)
-    1.  [The `init` method](#idtoc_Theinitmethod)
-    2.  [The `isPattern` method](#idtoc_TheisPatternmethod)
-    3.  [The `match` method](#idtoc_Thematchmethod)
+    -  [The `init` method](#idtoc_Theinitmethod)
+    -  [The `isPattern` method](#idtoc_TheisPatternmethod)
+    -  [The `match` method](#idtoc_Thematchmethod)
 
 [idwiki_ANTPatternMatcher]: /machii/wiki/ANTPatternMatcher
 [idwiki_RemovingEventHandlersForSecurity]: /machii/wiki/RemovingEventHandlersForSecurity
@@ -64,7 +64,7 @@ This method checks if the passed path has a pattern in it by checking to see if 
 
 Example code:
 
-```cxfm
+```cfm
     <cfoutput>
         Is 'test.*' a pattern:(/machii/wiki/RemovingEventHandlersForSecurity) #matcher.isPattern("test.*")#</br>
         Is 'test...' a pattern: #matcher.isPattern("test...")#
