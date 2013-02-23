@@ -2,7 +2,7 @@
 
 By Matt Woodward (matt at mach-ii.com)
 
-#### Table of Contents
+### Table of Contents
 1.  [Introduction](#idtoc_Introduction)
 2.  [CFCs: Definition and Brief History](#idtoc_CFCsDefinitionShortHistory)
 2.  [`<cfinclude>`](#idtoc_cfinclude)
