@@ -2,17 +2,17 @@
 
 ### Table of Contents
 
-1.  [Mach-II 1.8.0 and higher](idtoc_MachII180andhigher)
-    -  [Why did Mach-II change to a different license?](idtoc_WhydidMachIIchangetoadifferentlicense)
-    -  [Does this license change affect Mach-II users?](idtoc_DoesthislicensechangeaffectMachIIusers)
-    -  [Does the GPLv3 License mean I have to open source my application code that …](idtoc_DoestheGPLv3LicensemeanIhavetoopensourcemyapplicationcodethatusesMachII)
-    -  [I have a Mach-II application that I distribute. Can I still distribute my …](idtoc_IhaveaMachIIapplicationthatIdistribute_CanIstilldistributemyapplicationbundledwithMachII)
-    -  [If I make changes to the Mach-II core for my own or my company's use and …](idtoc_IfImakechangestotheMachIIcoreformyownormycompanysuseanddontdistributethechangesdoIhavetomakethesechangesavailableasopensource)
-    -  [If I make changes to the Mach-II core and distribute these changes either …](idtoc_IfImakechangestotheMachIIcoreanddistributethesechangeseitherasamodifiedversionofMachIIoraspartofanapplicationdoIhavetomakethesechangesavailableasopensource)
-    -  [How does this affect the licensing of previous versions of Mach-II?](idtoc_HowdoesthisaffectthelicensingofpreviousversionsofMachII)
-    -  [Where can I get more information?](idtoc_WherecanIgetmoreinformation)
-2.  [Mach-II 1.5.0, 1.6.0 and 1.6.1](idtoc_MachII1_5_0_1_6_0_and_1_6_1)
-3.  [Mach-II 1.1.1 and lower](idtoc_Mach-II1_1_1_andlower)
+1.  [Mach-II 1.8.0 and higher](#idtoc_MachII180andhigher)
+    -  [Why did Mach-II change to a different license?](#idtoc_WhydidMachIIchangetoadifferentlicense)
+    -  [Does this license change affect Mach-II users?](#idtoc_DoesthislicensechangeaffectMachIIusers)
+    -  [Does the GPLv3 License mean I have to open source my application code that …](#idtoc_DoestheGPLv3LicensemeanIhavetoopensourcemyapplicationcodethatusesMachII)
+    -  [I have a Mach-II application that I distribute. Can I still distribute my …](#idtoc_IhaveaMachIIapplicationthatIdistribute_CanIstilldistributemyapplicationbundledwithMachII)
+    -  [If I make changes to the Mach-II core for my own or my company's use and …](#idtoc_IfImakechangestotheMachIIcoreformyownormycompanysuseanddontdistributethechangesdoIhavetomakethesechangesavailableasopensource)
+    -  [If I make changes to the Mach-II core and distribute these changes either …](#idtoc_IfImakechangestotheMachIIcoreanddistributethesechangeseitherasamodifiedversionofMachIIoraspartofanapplicationdoIhavetomakethesechangesavailableasopensource)
+    -  [How does this affect the licensing of previous versions of Mach-II?](#idtoc_HowdoesthisaffectthelicensingofpreviousversionsofMachII)
+    -  [Where can I get more information?](#idtoc_WherecanIgetmoreinformation)
+2.  [Mach-II 1.5.0, 1.6.0 and 1.6.1](#idtoc_MachII1_5_0_1_6_0_and_1_6_1)
+3.  [Mach-II 1.1.1 and lower](#idtoc_Mach-II1_1_1_andlower)
 
 ## <a id="idtoc_MachII180andhigher"></a>Mach-II 1.8.0 and higher
 
