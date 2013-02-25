@@ -1,4 +1,4 @@
-### <a id="idtoc_"></a>Table of Contents
+### Table of Contents
 
 1.  [A Beginner's Guide to Mach-II](#idtoc_ABeginnersGuideToMachII)
 2.  [Basics of MVC](#idtoc_BasicsofMVC)
