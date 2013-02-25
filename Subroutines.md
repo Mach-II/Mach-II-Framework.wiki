@@ -7,11 +7,11 @@ Specs by Peter J. Farrell (peter@…)
 1.  [The Problem](#idtoc_TheProblem)
 2.  [Exploring the Solutions](#idtoc_ExploringtheSolutions)
 3.  [Definition of a Subroutine](#idtoc_DefinitionofaSubroutine)
-4.  [The Solution in Mach-II: Subroutines](#idtoc_TheSolutioninMach-II:Subroutines)
-    1.  [Additional Information and Considerations](#idtoc_AdditionalInformationandConsiderations)
+4.  [The Solution in Mach-II: Subroutines](#idtoc_TheSolutioninMachII_Subroutines)
+    -  [Additional Information and Considerations](#idtoc_AdditionalInformationandConsiderations)
 5.  [In Closing](#idtoc_InClosing)
 
-[idwiki_FAQExecuteSubroutineInFilter]: /machii/wiki/FAQExecuteSubroutineInFilter
+[idwiki_FAQExecuteSubroutineInFilter]: How-do-I-execute-a-subroutine-from-an-event-filter%3F
 
 ## <a id="idtoc_TheProblem"></a>The Problem
 
@@ -47,7 +47,7 @@ The components of a subroutine may include:
 
 In Mach-II, subroutines would be used to "reuse" snippets of XML in an effort to reduce redundancy in the configuration file (matches from above: many advantages to breaking things up). When a subroutine is executed, it would execute XML commands in the subroutine immediately (matches from above: body of code) and would have access to the current event object that is available in the event that executed the subroutine (matches from above: parameters that are passed to the subroutine). Also, the subroutine can manipulate the event object by adding to it arguments such as rendered views or data from listener notifications (matches from above: a value(s) returned).
 
-## <a id="idtoc_TheSolutioninMach"></a>The Solution in Mach-II: Subroutines
+## <a id="idtoc_TheSolutioninMachII_Subroutines"></a>The Solution in Mach-II: Subroutines
 
 Let's pretend that you have bunch of widgets that need data before you can use them. However, you need these widgets in many different events. Instead of defining them in each event and thus having to maintain code that produces the same outcome, you would create a subroutine to encapsulate the behavior.
 
