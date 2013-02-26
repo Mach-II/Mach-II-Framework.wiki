@@ -2,8 +2,8 @@
 
 ### Table of Contents
 
-1.  [Init](#Init)
-2.  [Overview](#Configure)
+1.  [init()](#Init)
+2.  [configure()](#Configure)
 
 [idwiki_IntroToFilters]: Introduction-to-Event-Filters
 [idwiki_IntroToPlugins]: Introduction-to-Plugins
@@ -18,8 +18,8 @@ Within a Mach-II application, each of your model components should employ this t
 
 However, the controller layer of a Mach-II application is indeed aware of the Mach-II framework, as each controller layer component (Filters, Plugins, Properties, and Listeners) gains its unique and powerful functionality by extending a superclass which is built into Mach-II itself.
 
-|Component|   |Parent|  |Parent|
-| ------- | - | ---- |- | -----|
+|Component|     |Parent|    | Parent |
+| ------- | --- | ---- |--- | ----- |
 |[Filters][idwiki_IntroToFilters]|extend|`MachII.framework.EventFilter`|extend|`MachII.framework.BaseComponent`|
 |[Plugins][idwiki_IntroToPlugins]|extend|`MachII.framework.Plugin`|extend|`MachII.framework.BaseComponent`|
 |[Properties][idwiki_IntroNewProp]|extend|`MachII.framework.Property`|extend|`MachII.framework.BaseComponent`|
@@ -27,12 +27,14 @@ However, the controller layer of a Mach-II application is indeed aware of the Ma
 
 The superclasses (above) for each of these controller layer components already define and use the `init()` method for framework related processes. As a result, developer defined controller layer objects should **NOT** implement an `init()` method, as doing so would override the `init()` method defined in the parent class.
 
-## <a id="configure"></a>configure()
+## <a id="Configure"></a>configure()
 
 Even though controller layer objects should not implement and override their parent's `init()` method, there still may be the need for configuration setup or logic in the component. As its name would suggest, the `configure()` method serves this role and is automatically called on application start-up to load an instance of the component into application memory. This way, the object will be available wherever it is needed throughout the Mach-II application. To be clear, the `configure()` method is required in each of the controller layer components outlined above, and can be used to perform any necessary setup for the component. It is worth nothing, however, that even though the `configure()` method is required, it will sometimes not need to perform any logic whatsoever (as illustrated below).
 
 ```cfm
-    <cffunction name="configure" access="public" returntype="void" output="true" displayname="Listener Constructor">                
+    <cffunction name="configure" access="public" returntype="void" output="true" 
+        displayname="Listener Constructor">
+        
         <!--- I initialize this Listener object as part of the framework startup. --->
     </cffunction>
 ```
