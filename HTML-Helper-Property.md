@@ -88,26 +88,48 @@
 
 ## <a id="QuickReference"></a>Quick Reference
 
-|[addJavascript(src:string/array/list [, outputType:string:"head", forIEVersion:string:""])](#addJavascriptandthescriptcustomtag)|
-|Takes a web-accessible path to a .js file and adds this file using valid HTML syntax to the head element (by default) at the end of the request.|
-|[addJavascriptBody(body:string [, outputType:string:"head", forIEVersion:string:""])](#addJavascriptBodyandthescriptcustomtag)|
-|*New in Mach-II 1.9* Allows the addition of inline content and wraps the code with an HTML script tag and CDATA to XHTML standards.|
-|[addStylesheet(href [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])](#addStylesheetandthestylecustomtag)|
-|Takes a web-accessible path to a .css file and adds this file using valid HTML syntax to the head element (by default) at the end of the request.|
-|[addStylesheetBody(body:string [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])](#addStylesheetBodyandthestylecustomtag)|
-|*New in Mach-II 1.9* Allows the addition of inline styles and wraps the code with an HTML style tag and CDATA to XHTML standards.|
-|[addMeta(type:string, content:string [, outputType:string:"head"])](#addMetaandthemetacustomtag)|
-|Adds an HTML meta tag into the HTML head section.|
-|[addLink(type:string, href:string [, attributes:struct/string:StructNew(), outputType:string:"head"])](#addLinkandthelinkcustomtag)|
-|Used to output HTML links into the HTML head section such as rss feeds or icons links.|
-|[addImage(src:string [, width:string:"-1", height:string:"-1", alt:string:"", attributes:string/struct:StructNew()])](#addImageandtheimagetag)|
-|Used to generate an HTML img tag with an asset timestamp.|
-|addDocType([type:string:"xhtml-1.0-strict"])|
-|Outputs the specified doctype to the head.|
-|[addCharset([charset:string:"utf-8", outputType:string:"head"])](#addCharsetandcharsetcustomtag)|
-|Adds an HTML meta tag with a http-equiv that will indicate the character set of the document.|
-|[addAssetPackage(package:string [, outputType:string:"head"])](#addAssetPackageandtheassetcustomtag)|
-|Adds a group of assets (javascript and/or CSS files) to the document.|
+<table>
+    <tr><td>[addJavascript(src:string/array/list [, outputType:string:"head", forIEVersion:string:""])](#addJavascriptandthescriptcustomtag)</td></tr>
+    <tr><td>Takes a web-accessible path to a .js file and adds this file using valid HTML syntax to the head element (by default) at the end of the request.</td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+    <tr><td></td></tr>
+</table>
+
+
+[addJavascriptBody(body:string [, outputType:string:"head", forIEVersion:string:""])](#addJavascriptBodyandthescriptcustomtag)
+*New in Mach-II 1.9* Allows the addition of inline content and wraps the code with an HTML script tag and CDATA to XHTML standards.
+[addStylesheet(href [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])](#addStylesheetandthestylecustomtag)
+Takes a web-accessible path to a .css file and adds this file using valid HTML syntax to the head element (by default) at the end of the request.
+[addStylesheetBody(body:string [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])](#addStylesheetBodyandthestylecustomtag)
+*New in Mach-II 1.9* Allows the addition of inline styles and wraps the code with an HTML style tag and CDATA to XHTML standards.
+[addMeta(type:string, content:string [, outputType:string:"head"])](#addMetaandthemetacustomtag)
+Adds an HTML meta tag into the HTML head section.
+[addLink(type:string, href:string [, attributes:struct/string:StructNew(), outputType:string:"head"])](#addLinkandthelinkcustomtag)
+Used to output HTML links into the HTML head section such as rss feeds or icons links.
+[addImage(src:string [, width:string:"-1", height:string:"-1", alt:string:"", attributes:string/struct:StructNew()])](#addImageandtheimagetag)
+Used to generate an HTML img tag with an asset timestamp.
+addDocType([type:string:"xhtml-1.0-strict"])
+Outputs the specified doctype to the head.
+[addCharset([charset:string:"utf-8", outputType:string:"head"])](#addCharsetandcharsetcustomtag)
+Adds an HTML meta tag with a http-equiv that will indicate the character set of the document.
+[addAssetPackage(package:string [, outputType:string:"head"])](#addAssetPackageandtheassetcustomtag)
+Adds a group of assets (javascript and/or CSS files) to the document.
 
 ## <a id="Overview"></a>Overview
 
@@ -215,7 +237,7 @@ The resolution order environments names and groups when using environments:
 -   by default value (if provided - not applicable for `HtmlHelperProperty`)
 -   thrown exception
 
-### <a id="webRootBasePath"></a>`webrootBasePath`
+### <a id="webrootBasePath"></a>`webrootBasePath`
 
 Defines the web root of your **application**. By default, the value of this parameter is the result of `ExpandPath('.')` which should be the location of your `Application.cfc`. If you define a custom path, the helper will automatically apply `ExpandPath` to the path. \` If your Mach-II application lives in a directory off the root of your web domain, the `webrootBasePath` should point to the **root*of your web domain not the root of your application. For example if your application lives at `http://www.example.com/coolApp`, your `webrootBasePath` should resolve to the directory where `example.com` exists. Your `jsBasePath`, `cssBasePath` and `imgBasePath` will be something like `/coolApp/js`, `/coolApp/css` and `/coolApp/img` respectively.***
 
@@ -1367,8 +1389,8 @@ Common error messages:
 
 ## <a id="PlannedFutureEnhancementsforMachIIIntegrity1_9"></a>Planned Future Enhancements for Mach-II Integrity (1.9)
 
--   Adding JS/CSS to bottom of html body - ticket [\#230](http://trac.mach-ii.com/machii/ticket/230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
--   Configurable asset hosts - ticket [\#340](http://trac.mach-ii.com/machii/ticket/340 "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
--   Improve asset packages to allow events / endpoints - ticket [\#431](http://trac.mach-ii.com/machii/ticket/431 "enhancement: Improve asset packages to allow event/module and url parameters (closed: fixed)")
--   JS/CSS file compression and concatenation - ticket [\#274](http://trac.mach-ii.com/machii/ticket/274 "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
--   Add support for nested "inline" JS in asset packages - ticket [\#469](http://trac.mach-ii.com/machii/ticket/469 "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
+-   Adding JS/CSS to bottom of html body - ticket [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
+-   Configurable asset hosts - ticket [\#340](http://trac.mach-ii.com/machii/ticket/340) "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
+-   Improve asset packages to allow events / endpoints - ticket [\#431](http://trac.mach-ii.com/machii/ticket/431) "enhancement: Improve asset packages to allow event/module and url parameters (closed: fixed)")
+-   JS/CSS file compression and concatenation - ticket [\#274](http://trac.mach-ii.com/machii/ticket/274) "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
+-   Add support for nested "inline" JS in asset packages - ticket [\#469](http://trac.mach-ii.com/machii/ticket/469) "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
