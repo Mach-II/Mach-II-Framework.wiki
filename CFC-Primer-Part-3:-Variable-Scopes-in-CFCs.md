@@ -146,7 +146,8 @@ The following is an example of a `<cffunction>` that contains a
         <!--- cfargument tags come first --->
         <cfargument name="foo" type="string" required="false" default="" />
 
-        <!--- var scoped variables for the entire function must be declared immediately following the cfargument tags!!! --->
+        <!--- var scoped variables for the entire function must be declared 
+                immediately following the cfargument tags!!! --->
         <cfset var i = 0 />
         <cfset var myQuery = 0 />
         <cfset var returnString = "" />
