@@ -1,5 +1,19 @@
-The Problem
------------
+# Mach-II 1.5-Feature: New Property Datatypes
+
+### Table of Contents
+
+1.  [The Problem](#TheProblem)
+2.  [Exploring the Solutions](#ExploringTheSolution)
+3.  [The Solution in Mach-II: Structs and Arrays as Properties + `New MachII.framework.Property` CFC](#TheSolutionStructsAndArrays)
+    -  [Structs and Arrays as Properties](#StructsAndArraysAsProperties)
+    -  [`MachII.framework.Property` CFCs](#MachIIFrameworkProperties)
+    -  [Property Type Shortcuts](#PropertyTypeShortcuts)
+    -  [Anonymous Property Names](#AnonymousPropertyNames)
+4.  [Load Order Dependency](#LoadOrderDependency)
+5.  [In Closing](#InClosing)
+
+
+## <a id="TheProblem"></a>The Problem
 
 Properties in Mach-II applications are a convenient way to make
 variables available throughout an entire Mach-II application. Properties
@@ -42,8 +56,7 @@ data types as properties:
     multiple places to keep track of properties, and the difference in
     treatment based on data type is unnecessarily inconsistent.
 
-Exploring the Solutions
------------------------
+## <a id="ExploringTheSolution"></a>Exploring the Solutions
 
 Several solutions to this issue have been discussed and briefly
 explored.
@@ -120,10 +133,9 @@ new object type to Mach-II will require an update to the Mach-II plugin
 for ColdSpring so that ColdSpring can manage dependencies in the new
 object type in addition to the Mach-II object types it already handles.)
 
-The Solution in Mach-II: Structs and Arrays as Properties + `New MachII.framework.Property` CFC
------------------------------------------------------------------------------------------------
+## <a id="TheSolutionStructsAndArrays"></a>The Solution in Mach-II: Structs and Arrays as Properties + `New MachII.framework.Property` CFC
 
-### Structs and Arrays as Properties
+### <a id="StructsAndArraysAsProperties"></a>Structs and Arrays as Properties
 
 As described above the addition of structs and arrays to the allowable
 data types for properties is of limited benefit, but it is also
@@ -134,76 +146,76 @@ allow developers maximum flexibility with application properties.
 Structs would be declared in `mach-ii.xml` as follows, and keys could be
 declared using any of the methods outlined below:
 
-~~~~ {.wiki}
-<properties>
-    <property name="myStruct">
-        <struct>
-            <key name="key1" value="valueA"/>
-            <key name="key2">
-                <value>valueB</value>
-            </key>
-        </struct>
-    </property>
-</properties>
-~~~~
+```
+    <properties>
+        <property name="myStruct">
+            <struct>
+                <key name="key1" value="valueA"/>
+                <key name="key2">
+                    <value>valueB</value>
+                </key>
+            </struct>
+        </property>
+    </properties>
+```
 
 Arrays would be declared in `mach-ii.xml` as follows, and array elements
 could be declared using any of the methods outlined below:
 
-~~~~ {.wiki}
-<properties>
-    <property name="myArray">
-        <array>
-            <element value="valueA"/>
-            <element>
-                <value>valueB</value>
-            </element>
-        </array>
-    </property>
-</properties>
-~~~~
+```
+    <properties>
+        <property name="myArray">
+            <array>
+                <element value="valueA"/>
+                <element>
+                    <value>valueB</value>
+                </element>
+            </array>
+        </property>
+    </properties>
+```
 
 Structs and arrays could also be mixed and nested.
 
 Array as struct element:
 
-~~~~ {.wiki}
-<properties>
-    <property name="myStruct">
-        <struct>
-            <key name="key1">
-                <array>
-                    <element value="valueA"/>
-                    <element value="valueB"/>
-                </array>
-            </key>
-        </struct>
-    </property>
-</properties>
-~~~~
+```
+    <properties>
+        <property name="myStruct">
+            <struct>
+                <key name="key1">
+                    <array>
+                        <element value="valueA"/>
+                        <element value="valueB"/>
+                    </array>
+                </key>
+            </struct>
+        </property>
+    </properties>
+```
 
 Struct as array element:
 
-~~~~ {.wiki}
-<properties>
-    <property name="myArray">
-        <array>
-            <element>
-                <struct>
-                    <key name="key1" value="valueA" />
-                </struct>
-            </element>
-            <element value="ABC123"/>
-        </array>
-    </property>
-</properties>
-~~~~
+```
+    <properties>
+        <property name="myArray">
+            <array>
+                <element>
+                    <struct>
+                        <key name="key1" value="valueA" />
+                    </struct>
+                </element>
+                <element value="ABC123"/>
+            </array>
+        </property>
+    </properties>
+```
 
 CFCs cannot be used as elements in arrays and structs. Due to the
 complexity, we'll be limiting them to simple data types (or nested
 structs/arrays) if you choose to implement a property this way.
 
-### `MachII.framework.Property` CFC
+### <a id="MachIIFrameworkProperties"></a>`MachII.framework.Property` CFC
 
 As described above, the new `Property.cfc` framework object is a
 first-class framework object along with Listeners, Plugins, and Filters,
@@ -219,91 +231,87 @@ manager and give it the name declared in mach-ii.xml.
 A sample `Property.cfc` called `MyAppProperty.cfc` would be implemented
 as follows:
 
-~~~~ {.wiki}
-<cfcomponent
-    displayname="MyAppProperty"
-    output="false"
-    extends="MachII.framework.Property"
-    hint="My app property CFC for my app">
+```cfm
+    <cfcomponent
+        displayname="MyAppProperty"
+        output="false"
+        extends="MachII.framework.Property"
+        hint="My app property CFC for my app">
 
-    <cffunction name="configure" access="public" output="false" returntype="void"
-        hint="Called automatically by Mach-II on application initialization">
-        <!--- do necessary startup stuff here such as getting parameters --->
-    </cffunction>
+        <cffunction name="configure" access="public" output="false" returntype="void"
+            hint="Called automatically by Mach-II on application initialization">
+            <!--- do necessary startup stuff here such as getting parameters --->
+        </cffunction>
 
-    <cffunction name="myCustomMethod" access="public" output="false" returntype="string"
-        hint="Some custom method">
-        <cfreturn "Hello world." />
-    </cffunction>
+        <cffunction name="myCustomMethod" access="public" output="false" returntype="string"
+            hint="Some custom method">
+            <cfreturn "Hello world." />
+        </cffunction>
 
-</cfcomponent>
-~~~~
+    </cfcomponent>
+```
 
 This object would be declared in `mach-ii.xml` as follows. Notice that
 there is a `type` attribute which is only used when defining CFCs as
 properties:
 
-~~~~ {.wiki}
-<properties>
-    <property name="myAppProperty" type="path.to.MyAppProperty" />
-</properties>
-~~~~
+```
+    <properties>
+        <property name="myAppProperty" type="path.to.MyAppProperty" />
+    </properties>
+```
 
 `Property.cfc` supports parameters in similar fashion to plugins,
 filters and listeners which of course would be available to the
 `MyAppProperty.cfc` as parameters:
 
-~~~~ {.wiki}
-<properties>
-    <property name="myAppProperty" type="path.to.MyAppProperty">
-        <parameters>
-            <parameter name="parameter1" value="value1" />
-            <parameter name="parameter2" value="value2" />
-        </parameters>
-    </property>
-</properties>
-~~~~
+```
+    <properties>
+        <property name="myAppProperty" type="path.to.MyAppProperty">
+            <parameters>
+                <parameter name="parameter1" value="value1" />
+                <parameter name="parameter2" value="value2" />
+            </parameters>
+        </property>
+    </properties>
+```
 
-**N.B. All configuration logic should take place in a `configure()`
-method. Do not override the `init()` method that is inherited from the
-`MachII.framework.Property` (which inherits from the
-`MachII.framework.BaseComponent`).**
+> All configuration logic should take place in a `configure()` method. Do not override the `init()` method that is inherited from the `MachII.framework.Property` (which inherits from the `MachII.framework.BaseComponent`).**
 
-### Property Type Shortcuts
+### <a id="PropertyTypeShortcuts"></a>Property Type Shortcuts
 
 As of Mach-II 1.9, you can use a shortcut for the property type when
 referencing Mach-II property CFCs that are shipped with the core
 framework.
 
-  ------------------------------- ----------------------------------------------------
-  **Shortcut Name**               **Value Substituted at Runtime**
-  `ColdspringProperty`            `MachII.properties.ColdspringProperty`
-  `EnvironmentProperty`           `MachII.properties.EnvironmentProperty`
-  `HtmlHelperLoaderProperty`      `MachII.properties.HtmlHelperLoaderProperty`
-  `HtmlHelperProperty`            `MachII.properties.HtmlHelperProperty`
-  `UrlRoutesProperty`             `MachII.properties.UrlRoutesProperty`
-  `CachingProperty`               `MachII.caching.CachingProperty`
-  `LoggingProperty`               `MachII.logging.LoggingProperty`
-  `GlobalizationLoaderProperty`   `MachII.globalization.GlobalizationLoaderProperty`
-  ------------------------------- ----------------------------------------------------
 
-### Anonymous Property Names
+|  **Shortcut Name**              | **Value Substituted at Runtime**  |
+|  ------------------------------ | --------------------------------- |
+|  `ColdspringProperty`           | `MachII.properties.ColdspringProperty` |
+|  `EnvironmentProperty`          | `MachII.properties.EnvironmentProperty` |
+|  `HtmlHelperLoaderProperty`     | `MachII.properties.HtmlHelperLoaderProperty` |
+|  `HtmlHelperProperty`           | `MachII.properties.HtmlHelperProperty` |
+|  `UrlRoutesProperty`            | `MachII.properties.UrlRoutesProperty` |
+|  `CachingProperty`              | `MachII.caching.CachingProperty` |
+|  `LoggingProperty`              | `MachII.logging.LoggingProperty` |
+|  `GlobalizationLoaderProperty`  | `MachII.globalization.GlobalizationLoaderProperty` |
+
+### <a id="AnonymousPropertyNames"></a>Anonymous Property Names
 
 As of Mach-II 1.9, you can omit the property name for property CFCs.
 This allow for anonymous property CFCs so you do not have to arbitrarily
-name property CFCs that are used for configuration (such as
-[UrlRoutes?](/machii/wiki/UrlRoutes)).
+name property CFCs that are used for configuration.
 
-~~~~ {.wiki}
-<properties>
-    <property type="path.to.MyAppProperty">
-        <parameters>
-            <parameter name="parameter1" value="value1" />
-            <parameter name="parameter2" value="value2" />
-        </parameters>
-    </property>
-</properties>
-~~~~
+```
+    <properties>
+        <property type="path.to.MyAppProperty">
+            <parameters>
+                <parameter name="parameter1" value="value1" />
+                <parameter name="parameter2" value="value2" />
+            </parameters>
+        </property>
+    </properties>
+```
 
 Mach-II will automatically name the property using the last list element
 from the `type` attribute plus a number. In the example above, the
@@ -317,8 +325,7 @@ This feature is mainly useful for multiple properties like `UrlRoutes`
 which provide configuration information to Mach-II but are not directly
 referenced in your application.**
 
-Load Order Dependency
----------------------
+## <a id=""></a>Load Order Dependency
 
 Some properties may be dependent on others, because of this be aware of
 the order in which they are specified in the configuration file. As of
@@ -329,8 +336,7 @@ Mach-ii 1.9, the framework enforces a load order for the
 configuration file (but only of course if they are defined in your
 configuration.)
 
-In Closing
-----------
+## <a id="InClosing"></a>In Closing
 
 The addition of these new property data types does not change the
 backwards compatibility of the framework nor does it force developers to

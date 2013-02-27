@@ -1,5 +1,4 @@
 # What is the release history of Mach-II?
-=======================================
 
 ### Table of Contents
 

@@ -39,7 +39,7 @@ advice and add in a `<DOCTYPE>` declaration to your XML configuration
 files and use the DTD with your XML editor (simple text editors like
 notepad do not support DTD validation so this is another excuse to use
 real XML editor). If you don't know how to add in the doctype, see our
-handy FAQ on [Using the DTD](/machii/wiki/FAQUsingDTD).
+handy FAQ on [Using the DTD](How-do-I-use-the-Mach-II-DTD-in-my-configuration-file%3F).
 
 ## Tag Overview
 
@@ -89,7 +89,6 @@ handy FAQ on [Using the DTD](/machii/wiki/FAQUsingDTD).
 | [view-loader](#view-loader)                  | type                                                                              | specifies a view-load that loads view by convention over configuration (1.8+)
 | [view-page](#view-page)                      | name, [contentArg, append, prepend]                                               | specifies a page-view to display
  
-* * * * *
 
 # Tag Detail
 
@@ -764,7 +763,6 @@ to display and optionally place in an event-arg.
 | append          | boolean      | optional       | specifies if the rendered output should be appended to the contentArg
 | prepend         | boolean      | optional       | specifies if the rendered output should be prepended to the contentArg (Mach-II 1.9+ only)
 
-* * * * *
 
 Properties
 ----------
@@ -930,8 +928,6 @@ The `<value>` node specifies the value of an
     </struct>
 ```
 
-* * * * *
-
 Plugins & Filters
 -----------------
 
@@ -1005,7 +1001,6 @@ With configure parameters:
 [\`\<element-filter\>\`](#event-filters)
 nodes.
 
-* * * * *
 
 Listeners
 ---------
@@ -1055,7 +1050,6 @@ The `<listeners>` node is the parent to all
 [\`\<listener\>\`](#listener) nodes
 within the configuration file.
 
-* * * * *
 
 Event-Handlers
 --------------
@@ -1091,7 +1085,6 @@ nodes.
 | --------------- | ------------- | -------------- | ------------- | -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | secureDefault   | true, false   | optional       | null          | Defines whether the event-handlers contained within this node should be secure or non-secures (http/https). This is a global setting unless set individually by the event-handler node.
 
-* * * * *
 
 Includes & Modules
 ------------------
@@ -1172,7 +1165,6 @@ used within the current application.
 The `<modules>` element is the parent node to all the `<module>` nodes
 within the application.
 
-* * * * *
 
 Message-Subscribers
 -------------------
@@ -1242,7 +1234,6 @@ callback architecture provided by the framework.
 **N.B. Nested `<arg>` nodes are only supported in Mach-II Simplicity
 (1.8) and higher.**
 
-* * * * *
 
 Views
 -----
@@ -1305,8 +1296,6 @@ Complex registration example using the `PatternViewLoader`:
     </view-loader>
 ```
 
-* * * * *
-
 Subroutines
 -----------
 
@@ -1335,7 +1324,6 @@ Mach-II configuration commands to be executed inline
 The `<subroutines>` node is the parent node to all `<subroutine>` nodes
 within the configuration file.
 
-* * * * *
 
 General
 -------
