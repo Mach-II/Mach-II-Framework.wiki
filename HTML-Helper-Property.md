@@ -89,55 +89,36 @@
 ## <a id="QuickReference"></a>Quick Reference
 
 <table>
-    <tr><td>[addJavascript(src:string/array/list [, outputType:string:"head", forIEVersion:string:""])](#addJavascriptandthescriptcustomtag)</td></tr>
+    <tr><td><a href="#addJavascriptandthescriptcustomtag">addJavascript(src:string/array/list [, outputType:string:"head", forIEVersion:string:""])</a></td></tr>
     <tr><td>Takes a web-accessible path to a .js file and adds this file using valid HTML syntax to the head element (by default) at the end of the request.</td></tr>
+
+    <tr><td><a href="#addJavascriptBodyandthescriptcustomtag">addJavascriptBody(body:string [, outputType:string:"head", forIEVersion:string:""])</a></td></tr>
+    <tr><td><em>New in Mach-II 1.9</em> Allows the addition of inline content and wraps the code with an HTML script tag and CDATA to XHTML standards.</td></tr>
     
-    <tr><td>[addJavascriptBody(body:string [, outputType:string:"head", forIEVersion:string:""])](#addJavascriptBodyandthescriptcustomtag)</td></tr>
-    <tr><td>*New in Mach-II 1.9* Allows the addition of inline content and wraps the code with an HTML script tag and CDATA to XHTML standards.</td></tr>
-    
-    <tr><td>[addStylesheet(href [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])](#addStylesheetandthestylecustomtag)</td></tr>
+    <tr><td><a href="#addStylesheetandthestylecustomtag">addStylesheet(href [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])</a></td></tr>
     <tr><td>Takes a web-accessible path to a .css file and adds this file using valid HTML syntax to the head element (by default) at the end of the request.</td></tr>
     
-    <tr><td>[addStylesheetBody(body:string [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])](#addStylesheetBodyandthestylecustomtag)</td></tr>
-    <tr><td>*New in Mach-II 1.9* Allows the addition of inline styles and wraps the code with an HTML style tag and CDATA to XHTML standards.</td></tr>
+    <tr><td><a href="#addStylesheetBodyandthestylecustomtag">addStylesheetBody(body:string [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])</a></td></tr>
+    <tr><td><em>New in Mach-II 1.9</em> Allows the addition of inline styles and wraps the code with an HTML style tag and CDATA to XHTML standards.</td></tr>
     
-    <tr><td>[addMeta(type:string, content:string [, outputType:string:"head"])](#addMetaandthemetacustomtag)</td></tr>
+    <tr><td><a href="#addMetaandthemetacustomtag">addMeta(type:string, content:string [, outputType:string:"head"])</a></td></tr>
     <tr><td>Adds an HTML meta tag into the HTML head section.</td></tr>
     
-    <tr><td>[addLink(type:string, href:string [, attributes:struct/string:StructNew(), outputType:string:"head"])](#addLinkandthelinkcustomtag)</td></tr>
+    <tr><td><a href="#addLinkandthelinkcustomtag">addLink(type:string, href:string [, attributes:struct/string:StructNew(), outputType:string:"head"])</a></td></tr>
     <tr><td>Used to output HTML links into the HTML head section such as rss feeds or icons links.</td></tr>
     
-    <tr><td>[addImage(src:string [, width:string:"-1", height:string:"-1", alt:string:"", attributes:string/struct:StructNew()])](#addImageandtheimagetag)</td></tr>
+    <tr><td><a href="#addImageandtheimagetag">addImage(src:string [, width:string:"-1", height:string:"-1", alt:string:"", attributes:string/struct:StructNew()])</a></td></tr>
     <tr><td>Used to generate an HTML img tag with an asset timestamp.</td></tr>
     
-    <tr><td>[addDocType([type:string:"xhtml-1.0-strict"])</td></tr>
+    <tr><td><a href="#addDocTypeanddoctypecustomtag">addDocType([type:string:"xhtml-1.0-strict"])</td></tr>
     <tr><td>Outputs the specified doctype to the head.</td></tr>
     
-    <tr><td>[addCharset([charset:string:"utf-8", outputType:string:"head"])](#addCharsetandcharsetcustomtag)</td></tr>
+    <tr><td><a href="#addCharsetandcharsetcustomtag">addCharset([charset:string:"utf-8", outputType:string:"head"])</a></td></tr>
     <tr><td>Adds an HTML meta tag with a http-equiv that will indicate the character set of the document.</td></tr>
     
-    <tr><td>[addAssetPackage(package:string [, outputType:string:"head"])](#addAssetPackageandtheassetcustomtag)</td></tr>
+    <tr><td><a href="#addAssetPackageandtheassetcustomtag">addAssetPackage(package:string [, outputType:string:"head"])</a></td></tr>
     <tr><td>Adds a group of assets (javascript and/or CSS files) to the document.</td></tr>
 </table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 ## <a id="Overview"></a>Overview
