@@ -4,19 +4,13 @@ By Matt Woodward (matt at mach-ii.com)
 
 ### Table of Contents
 
-1.  [Variable Scopes in CFCs][variablescopes]
-2.  [The `this` Scope][thisscope]
-3.  [The `variables` Scope][variablescope]
-4.  [The `var` Scope][varscope]
-5.  [Next parts of this primer][cfcprimernav]
+1.  [Variable Scopes in CFCs](#VariableScopesInCFCs)
+2.  [The `this` Scope](#TheThisScope)
+3.  [The `variables` Scope](#TheVariablesScope)
+4.  [The `var` Scope](#TheVarScope)
+5.  [Next parts of this primer](#NextPartsOfThisPrimer)
 
-[variablescopes]: #variablescopes
-[thisscope]: #thisscope
-[variablescope]: #variablescope
-[varscope]: #varscope
-[cfcprimernav]: #cfcprimernav
-
-## <a id="variablescopes"></a>Variable Scopes in CFCs
+## <a id="VariableScopesInCFCs"></a>Variable Scopes in CFCs
 
 Since CFCs are modular software components that are accessed by other
 components within an application, it is very important to consider the
@@ -24,7 +18,7 @@ scope within which data are placed when developing CFCs. The main scopes
 used (or not used in the case of a particular scope!) within a CFC are
 the `this` scope, the `variables scope`, and `var`-scoped variables.
 
-## <a id="thisscope"></a>The `this` Scope
+## <a id="TheThisScope"></a>The `this` Scope
 
 The `this` scope is a global scope within the CFC. Any `this`-scoped
 variables are accessible directly both inside and outside the CFC. For
@@ -82,7 +76,7 @@ that the `this` scope never be used. Many large-scale object-oriented
 CFML applications have been built since the addition of CFCs to CFML
 without ever using the `this` scope.
 
-## <a id="variablescope"></a>The `variables` Scope
+## <a id="TheVariablesScope"></a>The `variables` Scope
 
 Unlike the `this` scope, the `variables` scope is private to the CFC.
 For example, `<cfset bob.firstName = "Bill" />` cannot be called to set
@@ -107,7 +101,7 @@ data in the `variables` scope must be accessed using methods that are
 exposed publicly and that allow getting or setting data in the
 `variables` scope.
 
-## <a id="varscope"></a>The `var` Scope
+## <a id="TheVarScope"></a>The `var` Scope
 
 `Var`-scoped variables are declared within `<cffunction>` tags, and they
 must be declared immediately following the `<cfargument>` tags. Unlike
@@ -183,15 +177,17 @@ the `<cfargument>` tags (trying to do so will throw a compiler error),
 developers need to do some planning before adding new variables to
 functions.
 
-## <a id="cfcprimernav"></a>Next parts of this primer
+## <a id="NextPartsOfThisPrimer"></a>Next parts of this primer
+- [Overview Primer][0]
 - [Part 1: Definition and History][1]
 - [Part 2: Structure of CFCs][2]
 - [Part 3: Variable Scopes in CFCs][3]
 - [Part 4: Encapsulation and Information Hiding][4]
 - [Part 5: Using the Person CFC][5]
 
-[1]: ./CFC-Primer-Part-1:-Definition-and-History
-[2]: ./CFC-Primer-Part-2:-Structure-of-CFCs
-[3]: ./CFC-Primer-Part-3:-Variable-Scopes-in-CFCs
-[4]: ./CFC-Primer-Part-4:-Encapsulation-and-Information-Hiding
-[5]: ./CFC-Primer-Part-5:-Using-the-Person-CFC
+[0]: CFML-Components%3A-A-Primer
+[1]: CFC-Primer-Part-1%253A-Definition-and-History
+[2]: CFC-Primer-Part-2%3A-Structure-of-CFCs
+[3]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCss
+[4]: CFC-Primer-Part-4%3A-Encapsulation-and-Information-Hiding
+[5]: CFC-Primer-Part-5%3A-Using-the-Person-CFC
