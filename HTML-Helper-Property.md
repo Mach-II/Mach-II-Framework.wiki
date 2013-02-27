@@ -861,7 +861,7 @@ Using the custom tag:
 |`content`|required|string|The content of the meta tag.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 
-### <a id=addLinkandthelinkcustomtag"></a>addLink() and the `link` custom tag
+### <a id="addLinkandthelinkcustomtag"></a>addLink() and the `link` custom tag
 
 This method and tag is used to output HTML links into the HTML head section such as rss feeds or icons links. This feature auto-selects the type, rel and title attributes depending on the value passed in the type argument of this method. We support type shortcuts for `icon`, `rss`, `atom`, `html` and `canonical`, otherwise a complete MIME type is required. By default, the `outputType` appends to the HTML head area.
 
