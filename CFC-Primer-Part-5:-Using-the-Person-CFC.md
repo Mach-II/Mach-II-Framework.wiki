@@ -127,7 +127,7 @@ applications.
 [0]: CFML-Components%3A-A-Primer
 [1]: CFC-Primer-Part-1%253A-Definition-and-History
 [2]: CFC-Primer-Part-2%3A-Structure-of-CFCs
-[3]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCss
+[3]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCs
 [4]: CFC-Primer-Part-4%3A-Encapsulation-and-Information-Hiding
 [5]: CFC-Primer-Part-5%3A-Using-the-Person-CFC
 
