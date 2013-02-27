@@ -2,7 +2,7 @@
 
 **Available in Mach-II 1.8+**
 
-#### Table of Contents
+### Table of Contents
 
 1.  [Overview](#idtoc_Overview)
     -  [Example Patterns](#idtoc_ExamplePatterns)
