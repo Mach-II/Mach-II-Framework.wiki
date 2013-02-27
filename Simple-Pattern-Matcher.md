@@ -11,8 +11,8 @@
     -  [The `isPattern` method](#idtoc_TheisPatternmethod)
     -  [The `match` method](#idtoc_Thematchmethod)
 
-[idwiki_ANTPatternMatcher]: /machii/wiki/ANTPatternMatcher
-[idwiki_RemovingEventHandlersForSecurity]: /machii/wiki/RemovingEventHandlersForSecurity
+[idwiki_ANTPatternMatcher]: ANT-Style-Pattern-Matcher
+[idwiki_RemovingEventHandlersForSecurity]: Removing-Event-Handlers-for-Security-Reasons
 
 ## <a id="idtoc_Overview"></a>Overview
 
