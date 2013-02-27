@@ -40,8 +40,7 @@ listeners, plugins, properties objects and views. In all areas except
 for views, the Event object is passed in as an argument
 (`arguments.event`) and in views you should access the Event object by
 referencing `event.nameOfMethod()` (which is an unqualified reference
-since no scope is indicated). See the FAQ named *[How should I access
-the Event object in my views?](/machii/wiki/FAQReferenceEventObjectInView)* for more
+since no scope is indicated). See the FAQ named [How should I access the Event object in my views?](How-should-I-access-the-Event-object-in-my-views%3F) for more
 information on the reasons why you should not indicate a scope name.
 
 ### Common Event Object Methods
