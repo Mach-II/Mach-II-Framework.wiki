@@ -4,12 +4,12 @@ By Matt Woodward (matt at mach-ii.com)
 
 ### Table of Contents
 
-1.  [Using the Person CFC][#UsingThePersonCFC]
-    - [Pass Data to Methods with `init()`][#PassDataToMethodsWithInit]
-    - [Other Ways to Pass Data to Methods][#OtherWaysToPassDataToMethods]
-2.  [Why Use CFCs?][#WhyUseCFC]
-3.  [Summary][#Summary]
-4.  [Next parts of this primer][#NextPartsOfThisPrimer]
+1.  [Using the Person CFC](#UsingThePersonCFC)
+    - [Pass Data to Methods with `init()`](#PassDataToMethodsWithInit)
+    - [Other Ways to Pass Data to Methods](#OtherWaysToPassDataToMethods)
+2.  [Why Use CFCs?](#WhyUseCFC)
+3.  [Summary](#Summary)
+4.  [Next parts of this primer](#NextPartsOfThisPrimer)
 
 ## <a id="UsingThePersonCFC"></a>Using the Person CFC
 
