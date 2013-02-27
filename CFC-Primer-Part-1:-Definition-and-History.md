@@ -125,7 +125,7 @@ flexible and easier to maintain.
 - [Part 5: Using the Person CFC][5]
 
 [0]: CFML-Components%3A-A-Primer
-[1]: CFC-Primer-Part-1%253A-Definition-and-History
+[1]: CFC-Primer-Part-1%3A-Definition-and-History
 [2]: CFC-Primer-Part-2%3A-Structure-of-CFCs
 [3]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCs
 [4]: CFC-Primer-Part-4%3A-Encapsulation-and-Information-Hiding
