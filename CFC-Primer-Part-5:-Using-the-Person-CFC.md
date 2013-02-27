@@ -4,21 +4,14 @@ By Matt Woodward (matt at mach-ii.com)
 
 ### Table of Contents
 
-1.  [Using the Person CFC][usingpersoncfc]
-    - [Pass Data to Methods with `init()`][passdatainit]
-    - [Other Ways to Pass Data to Methods][passdataothers]
-2.  [Why Use CFCs?][whyusecfc]
-3.  [Summary][summary]
-4.  [Next parts of this primer][cfcprimernav]
+1.  [Using the Person CFC][#UsingThePersonCFC]
+    - [Pass Data to Methods with `init()`][#PassDataToMethodsWithInit]
+    - [Other Ways to Pass Data to Methods][#OtherWaysToPassDataToMethods]
+2.  [Why Use CFCs?][#WhyUseCFC]
+3.  [Summary][#Summary]
+4.  [Next parts of this primer][#NextPartsOfThisPrimer]
 
-[usingpersoncfc]: #usingpersoncfc
-[passdatainit]: #passdatainit
-[passdataothers]: #passdataothers
-[whyusecfc]: #whyusecfc
-[summary]: #summary
-[cfcprimernav]: #cfcprimernav
-
-## <a id="usingpersoncfc"></a>Using the Person CFC
+## <a id="UsingThePersonCFC"></a>Using the Person CFC
 
 Let's assume we have a CFML template and we want to create an instance of the Person CFC, set the `firstName`, `lastName`, and `birthdate` attributes, and then display these value of these attributes on the screen.
 
@@ -26,7 +19,7 @@ First, we instantiate the CFC by using the `createObject()` function in CFML. Th
 
 The `createObject()` function takes two arguments: first, the object type, which in this case will be "component" since a CFC is being created; and second, the type of CFC to be instantiated, which in this case is "Person". Note that the ".cfc" extension is not added to the end of the CFC type argument to the `createObject()` function.
 
-### <a id="passdatainit"></a>Pass Data to Methods with `init()`
+### <a id="PassDataToMethodsWithInit"></a>Pass Data to Methods with `init()`
 
 Remember that an `init()` method within the CFC was created to act as a constructor. After we call `createObject()`, the `init()` method on the object will be immediately called. Since the `init()` method returns the object itself, a fully instantiated Person CFC will be created.
 
@@ -54,7 +47,7 @@ With the values for the `bob` object's attributes set, they may now be output on
     <cfoutput>#bob.getFirstName()# #bob.getLastName()# was born on #bob.getBirthdate()#</cfoutput>
 ```
 
-### <a id="passdataothers"></a>Other Ways to Pass Data to Methods
+### <a id="OtherWaysToPassDataToMethods"></a>Other Ways to Pass Data to Methods
 
 In the two examples above, individual setter methods were called to set the values of the attributes in the `bob` instance of the `Person` CFC.
 
@@ -82,7 +75,7 @@ Another method for passing data to a function is to use a structure with named k
 These four methods of passing arguments to functions give developers a great deal of flexibility regardless of the order in which the arguments are declared, and regardless of whether or not the arguments are required.
 
 
-## <a id="whyusecfc"></a>Why Use CFCs?
+## <a id="WhyUseCFC"></a>Why Use CFCs?
 
 For many CFML developers, using CFCs may appear to be extra work. In addition, CFML developers with a procedural background will need to learn new approaches and techniques. The long-term payoff, however, is well worth the effort for the following reasons:
 
@@ -111,7 +104,7 @@ For many CFML developers, using CFCs may appear to be extra work. In addition, C
     -   AJAX Integration
     -   Event Gateways
 
-## <a id="summary"></a>Summary
+## <a id="Summary"></a>Summary
 
 With the addition of CFCs to the CFML language, CFML developers can now
 build fully object-oriented applications that are modularized, flexible,
@@ -123,15 +116,19 @@ objects as software components, CFCs also give developers the
 opportunity to be more expressive and to create larger and more complex
 applications.
 
-## <a id="cfcprimernav"></a>Next parts of this primer
+## <a id="NextPartsOfThisPrimer"></a>Next parts of this primer
+- [Overview Primer][0]
 - [Part 1: Definition and History][1]
 - [Part 2: Structure of CFCs][2]
 - [Part 3: Variable Scopes in CFCs][3]
 - [Part 4: Encapsulation and Information Hiding][4]
 - [Part 5: Using the Person CFC][5]
 
-[1]: ./CFC-Primer-Part-1:-Definition-and-History
-[2]: ./CFC-Primer-Part-2:-Structure-of-CFCs
-[3]: ./CFC-Primer-Part-3:-Variable-Scopes-in-CFCs
-[4]: ./CFC-Primer-Part-4:-Encapsulation-and-Information-Hiding
-[5]: ./CFC-Primer-Part-5:-Using-the-Person-CFC
+[0]: CFML-Components%3A-A-Primer
+[1]: CFC-Primer-Part-1%253A-Definition-and-History
+[2]: CFC-Primer-Part-2%3A-Structure-of-CFCs
+[3]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCss
+[4]: CFC-Primer-Part-4%3A-Encapsulation-and-Information-Hiding
+[5]: CFC-Primer-Part-5%3A-Using-the-Person-CFC
+
+
