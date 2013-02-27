@@ -78,8 +78,13 @@
     -  [There are no width / height for images](#Therearenowidthheightforimages)
 11. [Planned Future Enhancements for Mach-II Integrity (1.9)](#PlannedFutureEnhancementsforMachIIIntegrity1_9)
 
+[idwiki_HTMLHelperProperty_SupportforIEConditionals]: /machii/wiki/HTMLHelperProperty#SupportforIEConditionals
+[idwiki_EnvironmentSpecificProperities_SolutionforMachII1_8]: /machii/wiki/EnvironmentSpecificProperities#SolutionforMachII1_8
+[idwiki_HTMLHelperProperty_addAssetPackage]: /machii/wiki/HTMLHelperProperty#addAssetPackage()
 
 [idext_yahoo_performance_rules]: http://developer.yahoo.com/performance/rules.html
+[idext_google_ajax_librairies_api]: http://code.google.com/apis/ajaxlibs/
+[idext_quirksmode_org_css_condom]: http://www.quirksmode.org/css/condcom.html
 
 ## <a id="QuickReference"></a>Quick Reference
 
@@ -185,7 +190,7 @@ The `metaTitleSuffix` parameter is optional and if defined automatically appends
 
 The `cacheAssetPaths` parameter is optional and takes a boolean. It defaults to `false` if not defined. This parameter enables or disables caching of the asset paths (paths passed into `addJs` and `addCss` methods) and their respective timestamps. If the cache is enabled (`true`), the asset tag makes fewer file system calls to compute the timestamp for the specified asset. File system interaction can be expensive and therefore can have a negative impact on application performance.
 
-We recommend that the cache is enabled when the application is deployed to production. However, enabling the cache prevents you from modifying any asset files after the application has loaded (meaning browsers will not get an updated asset path unless you reload your Mach-II application). In order to easily develop a Mach-II application, we recommend using the [\`EnvironmentProperty\` which sets the deployment environment](/machii/wiki/EnvironmentSpecificProperities#SolutionforMach-II1.8) and indicating the environments that the asset path cache should be enabled on:
+We recommend that the cache is enabled when the application is deployed to production. However, enabling the cache prevents you from modifying any asset files after the application has loaded (meaning browsers will not get an updated asset path unless you reload your Mach-II application). In order to easily develop a Mach-II application, we recommend using the [\`EnvironmentProperty\` which sets the deployment environment][idwiki_EnvironmentSpecificProperities_SolutionforMachII1_8)] and indicating the environments that the asset path cache should be enabled on:
 
 ```xml
     <property name="html" type="MachII.properties.HtmlHelperProperty">
@@ -234,7 +239,7 @@ This parameter is used for resolving paths that are passed to the `addImage()` m
 
 ### <a id="assetPackages"></a>`assetPackages`
 
-See [addAssetPackage()](/machii/wiki/HTMLHelperProperty#addAssetPackage()) method for additional information on what an asset package is, how to configure them and how to leverage asset packages in your application.
+See [addAssetPackage()][idwiki_HTMLHelperProperty_addAssetPackage] method for additional information on what an asset package is, how to configure them and how to leverage asset packages in your application.
 
 ### <a id="ThoughtsonPathConfiguration"></a>Thoughts on Path Configuration
 
@@ -242,7 +247,7 @@ The `HtmlHelperProperty` cannot be configured to use assets (JS/CSS) that are ma
 
 Some people have asked for an enhancement to support virtual paths however the addition of this "feature" is more of a philosophical discussion in the terms of ideal application deployment situation versus actual engineering of the "feature". Most people use virtual directory so they can access shared assets (think JS/CSS files) across many application or domains. While in theory this seems to simplify your deployment, you are actually introducing possible side effects or problems for yourself in the future. This is because in one application you might decide to update assets that are shared across multiple application via a virtual directory because you need feature "XYZ". However, because you upgraded those assets you have unknowingly broken another application because it relied on a deprecated feature or undocumented feature available in that set of assets. This is the the law of unintended consequences for using this shortcut.
 
-This is why we recommend that an application should be able to be deployed as a whole instead deploying major part of it (without shared assets) and relying on virtual directories being available for it to function. You may ask the question of "well, I was using virtual directories to simply the duplication of code through shared assets and how do I solve that?" The simple answer is to use your version control system (such as `svn:external` in Subversion) to virtually include an entire or part of an external repository into your application's repository (you should be using version control anyways). This way you can version in separate directories different releases of a group of assets (think something like `/Prototype/1.5` and `/Prototype/1.6`) and that way your application will be able to get the version it needs. If you want to upgrade it, it should happen with the oversight of a developer doing it explicitly instead of an "auto-upgrade" occurs if you just dump new versions of Prototype in a virtual directory. Another option if you sharing assets such as major javascript frameworks (Prototype, Dojo, JQuery, etc) is to use [Google AJAX Libraries API](http://code.google.com/apis/ajaxlibs/).
+This is why we recommend that an application should be able to be deployed as a whole instead deploying major part of it (without shared assets) and relying on virtual directories being available for it to function. You may ask the question of "well, I was using virtual directories to simply the duplication of code through shared assets and how do I solve that?" The simple answer is to use your version control system (such as `svn:external` in Subversion) to virtually include an entire or part of an external repository into your application's repository (you should be using version control anyways). This way you can version in separate directories different releases of a group of assets (think something like `/Prototype/1.5` and `/Prototype/1.6`) and that way your application will be able to get the version it needs. If you want to upgrade it, it should happen with the oversight of a developer doing it explicitly instead of an "auto-upgrade" occurs if you just dump new versions of Prototype in a virtual directory. Another option if you sharing assets such as major javascript frameworks (Prototype, Dojo, JQuery, etc) is to use [Google AJAX Libraries API][idext_google_ajax_librairies_api].
 
 ## <a id="AssetTimestamps"></a>Asset Timestamps
 
@@ -376,13 +381,13 @@ Adding javascript assets that are nested in your `jsBasePath` directory is simpl
 
 Both the method arguments and tag attribute are shared and the same. The method call offers flexibility in non-view code while the tag based version is more convenient for views and non-technical people to use.
 
-```
+```cfm
     addJavascript(src, outputType, forIEVersion)
     <view:script src="pathHere"  outputType="head|body|inline" forIEVersion="" />
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`src`|required|string, comma-delimited list or array|Web accessible paths to `.js` files. Paths that do not begin with `/` will be looked in the `jsBasePath` directory. Paths that do no end with `.js` will automatically get that file extension appended to them. When using external JS assets, use the `external:` keyword (ex. `external:http://www.example.com/js/somefile.js`). This keyword is available in 1.8.1+.|
 |`outputType`|optional|`head`, `body` (1.9+ and OpenBD only) or `inline` (defaults to `head`)|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 |`forIEVersion`|optional|string|Optionally wraps the code output in an IE conditional. See above for configuration options.|
@@ -452,13 +457,13 @@ Both the method arguments and tag attribute are shared and the same. The method 
     <view:script outputType="head|body|inline" forIEVersion="">body</view:script>
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`body`|required|string|Javascript content to be positioned within a `script` tag|
 |`outputType`|optional|`head`, `body` (1.9+ and OpenBD only) or `inline` (defaults to `head`)|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the returned content to a variable).|
 |`forIEVersion`|optional|string|Optionally wraps the code output in an IE conditional. See above for configuration options.|
 
-See [support for IE conditionals](/machii/wiki/HTMLHelperProperty#SupportforIEConditionals) in the `script` tag for usage.
+See [support for IE conditionals][idwiki_HTMLHelperProperty_SupportforIEConditionals] in the `script` tag for usage.
 
 ### <a id="addStylesheetandthestylecustomtag"></a>addStylesheet() and the `style` custom tag
 
@@ -570,8 +575,8 @@ If you want to direct all versions of IE to load the stylesheet, use the `all` k
     <view:style href="" media="screen" forIEVersion="lt 7" />
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`href`|required|string, comma-delimited list or array|Web accessible paths to `.css` files. Paths that do not begin with `/` will be looked in the `cssBasePath` directory. Paths that do no end with `.css` will automatically get that file extension appended to them. When using external CSS assets, use the `external:` keyword (ex. `external:http://www.example.com/css/somefile.css`). This keyword is available in 1.8.1+.|
 |`attributes`|optional|struct or string name value pairs (`param1=value1|param2=value2`)|Additional attributes to be added into the `link` tag. This attribute is not supported in the tag version however all standard HTML attributes such as `media` can directly be added to the tag version.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
@@ -718,7 +723,7 @@ If you want to direct all versions of IE to load the ad-hoc, use the `all` keywo
     <![endif]-->
 ```
 
-For more in-depth information, read Quirks Mode's [IE Condition Comments](http://www.quirksmode.org/css/condcom.html) article.
+For more in-depth information, read Quirks Mode's [IE Condition Comments][idext_quirksmode_org_css_condom] article.
 
 #### <a id="MethodArgumentsTagAttributes"></a>Method Arguments & Tag Attributes
 
@@ -727,8 +732,8 @@ For more in-depth information, read Quirks Mode's [IE Condition Comments](http:/
     <view:style media="screen" forIEVersion="lt 7">body</view:style>
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`body`|required|string|HTML style to be wrapped in HTML style tags.|
 |`attributes`|optional|struct or string name value pairs (`param1=value1|param2=value2`)|Additional attributes to be added into the `style` tag. This attribute is not supported in the tag version however all standard HTML attributes such as `media` can directly be added to the tag version.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
@@ -838,8 +843,8 @@ Using the custom tag:
     <view:meta type="" content="" outputType="" />
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`type`|required|string|The type of the meta tag (this method auto-selects if value is a meta type of `http-equiv` or `name`). You can force the usages of `http-equiv` or `name by using `type="http-equiv:value"` or `type="name:value"\` (forcing type in Mach-II 1.9+).|
 |`content`|required|string|The content of the meta tag.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
@@ -905,8 +910,8 @@ As specified by the HTML specification by the W3C governing body, all HTML `<lin
     addLink(type, href, attributes, outputType)
     <view:link type="" href="" outputType="" />
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`type`|required|string (shortcut type or MIME type)|The type of link. Supports type shortcuts `icon`, `rss`, `atom` and `html`, otherwise a complete MIME type is required. Shortcut types will automatically set the `rel` attribute.|
 |`href`|required|string|A the path to a web accessible location of the link file.|
 |`attributes`|optional|struct or string name value pairs (`param1=value1|param2=value2`)|Additional attributes to be added into the `link` tag.|
@@ -914,8 +919,8 @@ As specified by the HTML specification by the W3C governing body, all HTML `<lin
 
 For the `link` custom tag, the following attributes are available to build urls for the `href` attribute:
 
-||
-|**Name**|**Required**|**Default**|**Description**|
+| **Name** | **Required** | **Default** | **Description** |
+| -------- | ------------ | ----------- | --------------- |
 |`event`|required (or `route` / `useCurrentUrl`)|n/a|The event name to build the URL with (cannot be used with `route` or `useCurrentUrl`)|
 |`module`|optional|current module name|The module name to build the URL with (not valid with `route` or `useCurrentUrl`)|
 |`route`|required (or `event` / `useCurrentUrl`)|n/a|The route name to build the URL with (cannot be used with `event` or `useCurrentUrl`)|
@@ -1005,8 +1010,8 @@ We cannot shows all the ways headless support can be enabled because it depends 
     <view:img src="" width="" height="" alt="" />
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`src`|true|string|A path to a web accessible image file. Shortcut paths are allowed, however file name extensions cannot be omitted (as in the `addStylesheet` method ) and **must be specified**. When using external image assets, use the `external:` keyword (ex. `external:http://www.example.com/img/coolpeeps.jpg`). This keyword is available in 1.8.1+.|
 |`width`|false|string|The width of the image in pixels or percentage if a percent sign `%` is defined. A value of '-1' will cause this attribute to be omitted from the generated code. Providing a zero-length string (i.e. "") will have the image dimensions read from the image file (only works with GIF, PNG and JPG image types).|
 |`height`|false|string|The height of the image in pixels or percentage if a percent sign `%` is defined. A value of '-1' will cause this attribute to be omitted from the generated code. Providing a zero-length string (i.e. "") will have the image dimensions read from the image file (only works with GIF, PNG and JPG image types).|
@@ -1015,8 +1020,8 @@ We cannot shows all the ways headless support can be enabled because it depends 
 
 For the `img` custom tag, the following attributes are available to build urls to dynamic images for the `src` attribute:
 
-||
-|**Name**|**Required**|**Default**|**Description**|
+| **Name** | **Required** | **Default** | **Description** |
+| -------- | ------------ | ------------| --------------- |
 |`event`|required (or `route` / `useCurrentUrl`)|n/a|The event name to build the URL with (cannot be used with `route` or `useCurrentUrl`)|
 |`module`|optional|current module name|The module name to build the URL with (not valid with `route` or `useCurrentUrl`)|
 |`route`|required (or `event` / `useCurrentUrl`)|n/a|The route name to build the URL with (cannot be used with `event` or `useCurrentUrl`)|
@@ -1066,8 +1071,8 @@ If you need to output a doctype other than XHTML-Strict, you can pass in the doc
 
 Doctypes reside above the HTML head section and cannot reside at any other location within the HTML document as specified by HTML specifications by the governing W3C body. Due to the HTML specification, the only option is to output the returned content directly by wrapping the method call in \#'s or to assign the returned content to a variable so you can use it later by outputting that variable.
 
-||
-|**Key**|**Output**|**Mach-II Version**|
+| **Key** | **Output** | **Mach-II Version** |
+| ------- | ---------- | ------------------- |
 |`xhtml-1.0-strict`|`<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">`|1.8|
 |`xhtml-1.0-trans`|`<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">`|1.8|
 |`xhtml-1.0-frame`|`<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd">`|1.8|
@@ -1091,8 +1096,8 @@ It is unknown on which user-agents (browsers) directly support the use of HTML 5
     <view:doctype type="" />
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`type`|optional|string (default `xhtml-1.0-strict`)|The doc type to render (see table above for accepted values).|
 
 ### <a id="addCharsetandcharsetcustomtag"></a>addCharset() and `charset` custom tag
@@ -1139,8 +1144,8 @@ This method and tag adds a HTML meta tag with a `http-equiv` that will indicate 
     <view:charset type=""/>
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`type`|optional|string (default `utf-8`)|Sets the document charset.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 
@@ -1232,8 +1237,8 @@ You can use shorthand syntax for defining asset paths, except you cannot leave o
     <view:asset package="" outputType="" />
 ```
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`package`|required|string/array/list|A list or array of asset package names to add.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be outputted.|
 
@@ -1241,8 +1246,8 @@ You can use shorthand syntax for defining asset paths, except you cannot leave o
 
 There are a few public utility methods available:
 
-||
-|**Methods**|**Arguments**|
+| **Methods** | **Arguments** |
+| -------- | ---------------- |
 |`flushAssetPathCache`|*none*|
 |`clearAssetPathCacheByPath`|assetType:string, assetPath:string|
 
@@ -1268,8 +1273,8 @@ Clears an asset path cache element by type and path. Returns true if removed and
 
 #### <a id="Arguments1"></a>Arguments
 
-||
-|**Name**|**Required**|**Datatype / Values**|**Description**|
+| **Name** | **Required** | **Datatype / Values** | **Description** |
+| -------- | ------------ | --------------------- | --------------- |
 |`assetType`|true|string|The type of asset (`img`, `js` and `css`).|
 |`assetPath`|true|string|The asset path which will be resolved to a full path as necessary.|
 
@@ -1347,23 +1352,23 @@ The `HtmlHelperLoaderProperty` is a special property used in conjunction with th
 This most commonly occurs because your server is not setup to run in headless mode. This causes Mach-II to be un-able to instantiate `java.awt.Toolkit` class. Try adding the following to your `JAVA_OPTS` in your application server configuration:
 
 ```
--Djava.awt.headless=true
+    -Djava.awt.headless=true
 ```
 
 Common error messages:
 
 ```
-Can't connect to X11 window server using ':0.0' as the value of the DISPLAY variable.
+    Can't connect to X11 window server using ':0.0' as the value of the DISPLAY variable.
 ```
 
 ```
-Could not initialize class sun.awt.X11.XToolkit
+    Could not initialize class sun.awt.X11.XToolkit
 ```
 
 ## <a id="PlannedFutureEnhancementsforMachIIIntegrity1_9"></a>Planned Future Enhancements for Mach-II Integrity (1.9)
 
--   Adding JS/CSS to bottom of html body - ticket [\#230](/machii/ticket/230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
--   Configurable asset hosts - ticket [\#340](/machii/ticket/340 "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
--   Improve asset packages to allow events / endpoints - ticket [\#431](/machii/ticket/431 "enhancement: Improve asset packages to allow event/module and url parameters (closed: fixed)")
--   JS/CSS file compression and concatenation - ticket [\#274](/machii/ticket/274 "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
--   Add support for nested "inline" JS in asset packages - ticket [\#469](/machii/ticket/469 "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
+-   Adding JS/CSS to bottom of html body - ticket [\#230](http://trac.mach-ii.com/machii/ticket/230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
+-   Configurable asset hosts - ticket [\#340](http://trac.mach-ii.com/machii/ticket/340 "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
+-   Improve asset packages to allow events / endpoints - ticket [\#431](http://trac.mach-ii.com/machii/ticket/431 "enhancement: Improve asset packages to allow event/module and url parameters (closed: fixed)")
+-   JS/CSS file compression and concatenation - ticket [\#274](http://trac.mach-ii.com/machii/ticket/274 "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
+-   Add support for nested "inline" JS in asset packages - ticket [\#469](http://trac.mach-ii.com/machii/ticket/469 "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
