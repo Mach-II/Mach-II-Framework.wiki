@@ -327,7 +327,7 @@ As with any custom tag library, you must import it at the top of **each page** t
     <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 ```
 
-### <a id="addJavascriptBodyandthescriptcustomtag"></a>addJavascript() and the `script` custom tag
+### <a id="addJavascriptandthescriptcustomtag"></a>addJavascript() and the `script` custom tag
 
 This method/tag takes a web-accessible path to a .js file and adds this file using valid HTML syntax to the head element at the end of the request. It would also check to see if that element was already added to head so duplicates are not added in case the .js file was added the head earlier in the request. The path argument would take a string (single path), list (multiple js files) or an array. The `outputType` argument would either output the values directly or if false it would use the Mach-II method `addHTMLHeadElement()` (which basically wraps `<cfhtmlhead>`) to output the values at the end of the request. By default, the output is appended to the HTML head area.
 
@@ -861,7 +861,7 @@ Using the custom tag:
 |`content`|required|string|The content of the meta tag.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 
-### <a id=#addLinkandthelinkcustomtag"></a>addLink() and the `link` custom tag
+### <a id=addLinkandthelinkcustomtag"></a>addLink() and the `link` custom tag
 
 This method and tag is used to output HTML links into the HTML head section such as rss feeds or icons links. This feature auto-selects the type, rel and title attributes depending on the value passed in the type argument of this method. We support type shortcuts for `icon`, `rss`, `atom`, `html` and `canonical`, otherwise a complete MIME type is required. By default, the `outputType` appends to the HTML head area.
 
