@@ -1,5 +1,6 @@
-Overview
---------
+# What are Listeners and what do they do in Mach-II?
+
+## Overview
 
 If you are new to Mach-II, you may be confused about what purpose
 listeners serve. Listeners are the "connecting tissue" between Mach-II
@@ -7,8 +8,7 @@ and your model by acting as a "proxy" or "gateway". They capture events
 that are defined in your configuration file, interact with your model
 and pass data back to the framework.
 
-Three Primary Functions of Listeners
-------------------------------------
+## Three Primary Functions of Listeners
 
 They:
 
@@ -42,10 +42,9 @@ The registration of interest comes from the use of the `<notify>` and
 `<publish>` commands.
 
 For more information on listeners, read the [introduction to
-listeners](/machii/wiki/IntroToListeners) tutorial.
+listeners](Introduction-to-Listeners) tutorial.
 
-Additional Information and Considerations
------------------------------------------
+## Additional Information and Considerations
 
 -   All listeners must extend the `MachII.framework.Listener` base
     component which is included with the core framework files.

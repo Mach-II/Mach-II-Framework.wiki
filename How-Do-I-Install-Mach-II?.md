@@ -1,4 +1,16 @@
-## Watch a Screencast
+### Table of Contents
+
+1.  [Watch a Screencast](#WatchAScreencast)
+2.  [Railo](#Railo)
+3.  [Installing the Core Framework](#InstallingTheCoreFramework)
+    -  [Instructions](#Instructions)
+    -  [New Users Notice](#NewUsersNotice)
+    -  [Upgrading Note](#UpgradingNotice)
+    -  [If you encounter problems](#IfYouEncounterProblems)
+4.  [Installing the Skeleton App](#InstallingTheSkeletonApp)
+    -  [If you encounter problems](#IfYouEncounterProblemsSkeletonApp)
+
+## <a id="WatchAScreencast"></a>Watch a Screencast
 
 Watching somebody do it is worth a thousand words. Just see how
 dead simple it is to install Mach-II and the application skeleton
@@ -8,7 +20,7 @@ with Brian FitzGerald:
 [Brian FitzGerald](http://vimeo.com/user2241809) on
 [Vimeo](http://vimeo.com).
 
-## Railo
+## <a id="Railo"></a>Railo
 
 For developers that use Railo, you can use the Railo Extension
 Provider that is maintained by Lamoree Software. They offer the
@@ -18,9 +30,9 @@ visit Lamoree Software:
 
 [http://railo.lamoree.com/](http://railo.lamoree.com/)
 
-## Installing the Core Framework
+## <a id="InstallingTheCoreFramework"></a>Installing the Core Framework
 
-### Instructions
+### <a id="Instructions"></a>Instructions
 
 1.  [Download the core framework code](http://www.mach-ii.com/index.cfm/go/code/).
 2.  Unzip the framework core to your web root.
@@ -60,14 +72,14 @@ like this:
       |- MyCoolApplication
       |- MyBlogApplication
 
-### New Users Notice
+### <a id="NewUsersNotice"></a>New Users Notice
 
 The framework core is not a stand-alone application. Do not expect
 to run the mach-ii.cfm and expect a "welcome" message. Download the
 [Mach-II Skeleton available at mach-ii.com](http://www.mach-ii.com/index.cfm/go/code/)
 to start a new application or download a sample application.
 
-### Upgrading Note
+### <a id="UpgradingNotice"></a>Upgrading Note
 
 If you are updating your Mach-II installation from an older
 version, you must clear your template cache and restart your CFML
@@ -80,7 +92,7 @@ you will receive an error similar such as:
     MachII.framework.AppFactory.
 -   Element AppLoader undefined in application[MACHII\_APP\_KEY].
 
-### If you encounter problems:
+### <a id="IfYouEncounterProblems"></a>If you encounter problems
 
 1.  Please first ensure that your directory structure matches the
     one shown aboveor that your "MachII" mapping is pointing to the
@@ -97,7 +109,7 @@ you will receive an error similar such as:
     Google Group:
     [http://groups.google.com/group/mach-ii-for-coldfusion](http://groups.google.com/group/mach-ii-for-coldfusion)
 
-## Installing the Skeleton App
+## <a id="InstallingTheSkeletonApp"></a>Installing the Skeleton App
 
 1.  Download the core framework code from
     [http://www.mach-ii.com](http://www.mach-ii.com) and follow the
@@ -131,7 +143,7 @@ you will receive an error similar such as:
     not Mach-II and [ColdSpring?](/machii/wiki/ColdSpring) are
     configured correctly.
 
-If you encounter problems:
+### <a id="IfYouEncounterProblemsSkeletonApp"></a>If you encounter problems
 
 1.  Please first ensure that your applicationRoot property value
     was changed to the correct path for where you unzipped the
