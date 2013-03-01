@@ -1,6 +1,6 @@
 # Introduction
 
-#### Table of Contents
+### Table of Contents
 
 1.  [Typical Uses for a Plugin][typicalUsesforaPlugin]
 2.  [Registering a Plugin][registeringaPlugin]

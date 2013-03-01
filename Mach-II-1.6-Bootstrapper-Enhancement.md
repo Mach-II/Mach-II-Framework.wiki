@@ -1,16 +1,26 @@
-Mach-II 1.6 Spec - Application.cfc Bootstrapper Enhancements and `onSessionStart` / `onSessionEnd` Integration
-==============================================================================================================
+# Mach-II 1.6 Spec - Application.cfc Bootstrapper Enhancements and `onSessionStart` / `onSessionEnd` Integration
+
+### Table of Contents
+
+1.  [The Problem](#TheProblem)
+2.  [Exploring the Solutions](#ExploringTheSolutions)
+3.  [The Solution](#TheSolution)
+    -  [Proposed XML Syntax for `onSessionStart` and `onSessionEnd` Integration](#ProposedXMLSyntax)
+4.  [Additional Information and Considerations](#AdditionalInformation)
+5.  [In Closing](#InClosing)
+
 
 By Peter J. Farrell (peter@…)
 
-The Problem
------------
+## <a id="TheProblem"></a>The Problem
 
 Integrating third-party (such as MachBlog) that use sessions require you
 to copy and paste `onSessionStart` / `onSessionEnd` specific code into
 your Application.cfc/cfm. While this may be simple to do, it becomes a
 tedious and error prone process when you want to upgrade your module to
-a new version. This would also apply if another team of developers
+a new version.
+
+This would also apply if another team of developers
 maintain the code to the module you integrate with your application.
 Module integrating should be as easy as drag-n-drop by adding the module
 configuration file to your base Mach-II XML configuration file.
@@ -22,8 +32,7 @@ These could easily be streamlined for standard Mach-II applications,
 allowing developers to override default options by overriding the method
 in their Application.cfc.
 
-Exploring the Solutions
------------------------
+## <a id="ExploringTheSolutions"></a>Exploring the Solutions
 
 In the mind of this developer, there are three solutions to this problem
 that all vary in their degree easiness integration. Since we are aiming
@@ -54,8 +63,7 @@ for easy integration, I hope you agree in my conclusions.
     the module config file in the base configuration file and potential
     override a few elements in the override XML.
 
-The Solution
-------------
+## <a id="TheSolution"></a>The Solution
 
 Implement the `onSessionStart` and `onSessionEnd` methods in the
 mach-ii.cfc bootstrapper for Application.cfc. If sessions are turned off
@@ -68,9 +76,9 @@ This requires the addition of two new plugin points - `onSessionStart`
 and `onSessionEnd`. This solution is backwards compatible and does not
 require a developer use this integration unless they wish.
 
-### Proposed XML Syntax for `onSessionStart` and `onSessionEnd` Integration:
+### <a id="ProposedXMLSyntax"></a>Proposed XML Syntax for `onSessionStart` and `onSessionEnd` Integration
 
-~~~~ {.wiki}
+```cfm
     <cfcomponent
         displayname="SimplePlugin"
         extends="MachII.framework.Plugin"
@@ -80,35 +88,36 @@ require a developer use this integration unless they wish.
         <!---
         PROPERTIES
         --->
-       
+        
         <!---
         INITIALIZATION / CONFIGURATION
         --->
         <cffunction name="configure" access="public" returntype="void" output="false"
             hint="Configures the plugin.">
         </cffunction>
-       
+        
         <!---
         PUBLIC FUNCTIONS
         --->
 
-        ... preProcess, preEvent, postEvent, preView, postView, postProcess and handleException plugin points ...
+        ... preProcess, preEvent, postEvent, preView, postView, 
+            postProcess and handleException plugin points ...
 
         <cffunction name="onSessionStart" access="public" returntype="void" output="false">
             ... code to run when a session starts ...
         </cffunction>
-       
+        
         <cffunction name="onSessionEnd" access="public" returntype="void" output="false">
             <cfargument name="sessionScope" type="struct" required="true"
                 hint="Session scope is passed in as required by the onSessionEnd event in Application.cfc." />
-           ... code to run when a session ends (must use the arguments.sessionScope instead of accessing the session scope directly) ...
+                ... code to run when a session ends (must use the arguments.sessionScope 
+                    instead of accessing the session scope directly) ...
         </cffunction>
 
     </cfcomponent>
-~~~~
+```
 
-Addition Information and Considerations:
-----------------------------------------
+## <a id="AdditionalInformation"></a>Additional Information and Considerations
 
 1.  The `onSessionStart` and `onSessionEnd` plugin points will not have
     access to the event object as they are run before a Mach-II request
@@ -128,7 +137,7 @@ Addition Information and Considerations:
 With sensible defaults, this would allow an basic Application.cfc to go
 from this:
 
-~~~~ {.wiki}
+```cfm
     <cfcomponent
         displayname="Application"
         extends="MachII.mach-ii"
@@ -152,7 +161,7 @@ from this:
         <cfset MACHII_APP_KEY = this.name />
         <cfset MACHII_CONFIG_MODE = -1 />
 
-       
+        
         <!---
         PUBLIC FUNCTIONS
         --->
@@ -161,7 +170,7 @@ from this:
             <cfset LoadFramework() />           
             <cfreturn TRUE />
         </cffunction>
-       
+        
         <cffunction name="onRequestStart" access="public" returntype="void" output="true">
             <cfargument name="targetPage" type="string" required="true" />
             <cfif arguments.targetPage EQ "/index.cfm">
@@ -171,9 +180,11 @@ from this:
         </cffunction>
 
     </cfcomponent>
+```
 
 To this:
 
+```cfm
     <cfcomponent
         displayname="Application"
         extends="MachII.mach-ii"
@@ -198,12 +209,11 @@ To this:
         <cfset MACHII_APP_KEY = this.name />
         <cfset MACHII_CONFIG_MODE = -1 />
         <cfset MACHII_ONLOAD_REQUEST_TIMEOUT = 100 />
-      
+        
     </cfcomponent>
-~~~~
+```
 
-In Closing
-----------
+## <a id="InClosing"></a>In Closing
 
 The addition of `onSessionStart` / `onSessionEnd` integration would not
 change the backwards compatibility of the framework nor would it force
@@ -213,9 +223,3 @@ base application with ease and/or to encapsulate session application
 events into Mach-II rather than maintaining application event code in
 their Application.cfc file.
 
-If you would like to comment on the introduction of this new feature,
-please do so on Trac Ticket
-[\#5](/machii/ticket/5 "task: Application.cfc Bootstrapper Enhancements and OnSessionStart / ... (closed: fixed)")
-[ http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/ticket/5](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/ticket/5)
-or if you wish to keep your comments private you may email Team Mach-II
-at info [at] mach-ii.com.
