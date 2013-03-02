@@ -209,7 +209,8 @@ when configuring the `ColdspringProperty`.
             <parameter name="dotPathToCfcGenerationLocation" value="DotPathToCFCGenerationLocation" />
             -->             
 
-            <!-- Struct of bean names and corresponding Mach-II property names for injecting back into Mach-II
+            <!-- Struct of bean names and corresponding Mach-II property
+                    names for injecting back into Mach-II
                     Default: does nothing if struct is not defined -->
             <parameter name="beansToMachIIProperties">
                     <struct>
@@ -388,6 +389,7 @@ model objects into the Mach-II property manager.
             </parameter>
         </parameters>
     </property>
+```
 
 ## <a id="ParentChildBeanFactoriesConfigurationforUsewithModules"></a>Parent/Child Bean Factories Configuration for Use with Modules
 
@@ -632,7 +634,8 @@ temporary file. If your CFML server does not have write permissions, it
 will throw an error similar to this:
 
 ```
-    An error occurred when performing a file operation write on file /path/to/MachII/properties/79CA8568FB6F49E4384F1F41E3A289F7.cfc.
+    An error occurred when performing a file operation write 
+    on file /path/to/MachII/properties/79CA8568FB6F49E4384F1F41E3A289F7.cfc.
 ```
 
 Giving your CFML server write permissions to that directory will fix
@@ -644,7 +647,9 @@ Some deployments of CFML engines seem to mess up the temporary CFC
 generation location. You might get an exception like this:
 
 ```
-    Please check that the dot path location '9B11663F57F7D926B0B63CEB348C0847' and cfcGenerationLocation 'E:\JRun4\servers\Q5CF9\cfusion.ear\cfusion.war' point to the same directory.
+    Please check that the dot path location '9B11663F57F7D926B0B63CEB348C0847' 
+    and cfcGenerationLocation 'E:\JRun4\servers\Q5CF9\cfusion.ear\cfusion.war' 
+    point to the same directory.
 ```
 
 Luckily the temporary CFC generation location is configurable.
@@ -656,11 +661,9 @@ Luckily the temporary CFC generation location is configurable.
 The `cfcGenerationLocation` parameter indicates where to write the
 temporary CFCs of the dynamic autowire method generation feature.
 Specify a path that can be expanded via expandPath(). Defaults to
-current location of
-[ColdspringProperty?](/machii/wiki/ColdspringProperty).cfc.
+current location of `ColdspringProperty.cfc`.
 
-**DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE
-DEFAULT**
+*DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT*
 
 #### <a id="dotPathToCfcGenerationLocation1"></a>`dotPathToCfcGenerationLocation`
 
@@ -671,8 +674,7 @@ The `dotPathToCfcGenerationLocation` parameter indicates the dot path to
 where temporary CFCs are written for the dynamic autowire method
 generation feature.
 
-**DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE
-DEFAULT**
+*DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT*
 
 If you have a mapping to your application, you could create a `/temp`
 folder to generation a CFC in.
@@ -693,7 +695,7 @@ reloading their application. Some possible solutions are:
 
 Another common error is `ColdspringProperty` [throws an error saying the
 it cannot find a method named
-findImports()](/machii/wiki/FAQColdSpringFindImports).
+findImports()](The-bundled-ColdSpring-property-cannot-find-a-method-named-findImports%28%29).
 
 ## <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
