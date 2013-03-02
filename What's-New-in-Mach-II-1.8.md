@@ -31,7 +31,9 @@
 
 ## <a id="TheEthosofMachII_1_8"></a>The Ethos of Mach-II 1.8
 
+
 > Things should be made as simple as possible, but not simpler. (Albert Einstein, 1879–1955)
+
 
 ## <a id="MachII_1_8_Goals"></a>Mach-II 1.8 Goals
 
