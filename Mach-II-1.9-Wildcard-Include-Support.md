@@ -12,11 +12,11 @@ By Peter J. Farrell - Lead Developer (peter@…)
 2.  [Wildcard Support for `<includes>`](#WildcardSupportforincludes)
 3.  [Example Patterns](#ExamplePatterns)
 
-## Introduction
+## <a id="Introduction"></a>Introduction
 
 Our mission in Mach-II 1.9 - "Integrity" is to continue creating new features that aid you in your daily development. During the development of Mach-II 1.9 - "Integrity", we've adapted a motto by Richard Buckminster "Bucky" Fuller (1895-1983) -- "Integrity is the essence of everything successful." Team Mach-II feels that this statement embodies our mindset when developing this version of the framework.
 
-## Wildcard Support for `<includes>`
+## <a id="WildcardSupportforincludes"></a>Wildcard Support for `<includes>`
 
 In Mach-II 1.5, we introduced the new \<include\> tag that allows you to specify other Mach-II XML configuration files to include with your base config file. This allows you to break up your configuration file into logical parts which makes maintenance of your application easier. However for each XML include you create, you must define it in your base XML file. This can lead to developer errors such forgetting to define a new include. We want to introduce ANT-style directory and file wildcards in Mach-II "Integrity" (1.9) which would allow you to use a pattern that automatically selects and loads all XML includes that match your pattern.
 
@@ -30,7 +30,7 @@ We based the pattern matching engine off the ANT-style wildcards. These wildcard
 
 Wildcards would allow you to include all include files in a directory (or directories) that match the pattern. This is compatible with the relative path support (e.g. `./` and `../`) available as of Mach-II 1.5. An interesting byproduct of this improvement you can use includes to auto-register widgets or sections of an application by just dropping in the configuration file. This could be used to drop in user add-ons (like widgets or add-ons ) to your applications.
 
-## Example Patterns
+## <a id="ExamplePatterns"></a><a id=""></a>Example Patterns
 ----------------
 
 **Pattern `<include file="./mach-ii_*.xml" />`** Matches:
