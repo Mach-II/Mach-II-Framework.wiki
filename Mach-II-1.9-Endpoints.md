@@ -35,7 +35,7 @@ Since endpoints are registered with the framework itself, the deployment of Mach
 
 ## <a id="ImplementationSpecificationsandHowMachIIRoutesEndpoints"></a>Implementation Specifications and How Mach-II Routes Endpoints
 
-### <a id=""></a>Defining Endpoints
+### <a id="DefiningEndpoints"></a>Defining Endpoints
 
 Endpoints are defined in the `<endpoints>` XML in your `mach-ii.xml` configuration or via the API by other components that need to register an endpoint. An endpoint can be configured by providing `<parameter>`s in the XML while other endpoints are designed to be extended where custom logic is implemented in your code. All registered endpoints are global in nature and would transverse any modules (similar to how loggers are).
 
@@ -58,7 +58,7 @@ All endpoints would extend `MachII.framework.endpoints.AbstractEndpoint` which o
 -   `onAuthenticate()` - a special point that is kicked between the `preProcess` and `handleRequest` endpoint request lifecycle. This method can be pragmatically run if `isAuthenticationRequired()` method is implemented and returns true
 -   `onException()` - a special point that is called when an exception occurs during the execution of the endpoint request
 
-All endpoints request lifecycle methods get passed a Mach-II Event object for the `preProcess()`, `onAuthenticate(), `handleRequest()`, `postProcess()` and `onException()\` methods.
+All endpoints request lifecycle methods get passed a Mach-II Event object for the `preProcess()`, `onAuthenticate()`, `handleRequest()`, `postProcess()` and `onException()\` methods.
 
 The endpoint request lifecycle is (after the endpoint is loaded):
 
@@ -76,7 +76,7 @@ The endpoint request lifecycle is (after the endpoint is loaded):
 
 ## <a id="BundledEndpoints"></a>Bundled Endpoints
 
-### <a id=""></a>File Serving (1.9+)
+### <a id="FileServing1_9"></a>File Serving (1.9+)
 
 ***Main article: [Introduction to File Endpoints](Introduction-to-File-Endpoints)***
 
@@ -129,6 +129,6 @@ Have an ideas for an endpoint? No problem. Create your custom endpoint by extend
 
 -   The `HtmlHelperProperty` could implement an endpoint that serves on-the-fly Javascript file compression and concatenation.
 
-## <a id=""></a>Dashboard
+## <a id="Dashboard"></a>Dashboard
 
 We're building a REST endpoint into the Mach-II Dashboard which will provide hooks for ANT scripts. We will also use this functionality to build cluster capabilities into the Dashboard which will allow The Mach-II Dashboard could implement an endpoint that offers REST like hooks for ANT scripts. This could also be used to build cluster capabilities into the Dashboard. This would allow one Dashboard to communicate to other Dashboards running the same application in a clustered environment.
