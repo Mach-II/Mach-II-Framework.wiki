@@ -10,7 +10,7 @@ code into modern, object-oriented applications.
 Preparation
 -----------
 
-If you haven't downloaded the project code yet, [ click
+If you haven't downloaded the project code yet, [click
 here](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip?format=raw).
 
 Make sure that your Mach-II application is setup to always reload the
@@ -38,7 +38,7 @@ Located in the "/classic/" folder, this application is a standard
 Contact Management System, built in a style common to the late 90's.
 Let's go in the front door and see what's in there.
 
-[ http://localhost/mach-ii-primer/classic/](http://localhost/mach-ii-primer/classic/)
+[http://localhost/mach-ii-primer/classic/](http://localhost/mach-ii-primer/classic/)
 
 From the Homepage, you can access three main areas:
 
@@ -205,7 +205,7 @@ Let's see how it looks
 
 Open the application under Mach-II
 
-> [ http://localhost/mach-ii-primer/m2/](http://localhost/mach-ii-primer/m2/)
+> [http://localhost/mach-ii-primer/m2/](http://localhost/mach-ii-primer/m2/)
 
 and click on Contacts in the left hand navigation.
 
@@ -371,10 +371,10 @@ Components (CFCs).
     DAOs](/machii/wiki/MachIIPrimerPart6)
 -   [Part 7 - Processing data with Beans and DAOs using
     Event-Filters](/machii/wiki/MachIIPrimerPart7)
--   [ Source code zip for this
+-   [Source code zip for this
     series](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip?format=raw)
 
 * * * * *
 
-Special thanks to [ Adrian J. Moreno](http://iknowkungfoo.com/) of
+Special thanks to [Adrian J. Moreno](http://iknowkungfoo.com/) of
 IKnowKungFoo for contributing this series of primers.

@@ -452,7 +452,7 @@ You can see these changes in action by using the version 4 files.
 2.  Rename mach-ii.04.xml to mach-ii.xml
 3.  Reload the application and click the Companies link in the left-hand
     navigation.
-    [ http://localhost/mach-ii-primer/m2/index.cfm?event=showCompanies](http://localhost/mach-ii-primer/m2/index.cfm?event=showCompanies)
+    [http://localhost/mach-ii-primer/m2/index.cfm?event=showCompanies](http://localhost/mach-ii-primer/m2/index.cfm?event=showCompanies)
 
 Next up
 -------
@@ -472,10 +472,10 @@ and DAOs.
     DAOs](/machii/wiki/MachIIPrimerPart6)
 -   [Part 7 - Processing data with Beans and DAOs using
     Event-Filters](/machii/wiki/MachIIPrimerPart7)
--   [ Source code zip for this
+-   [Source code zip for this
     series](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip?format=raw)
 
 * * * * *
 
-Special thanks to [ Adrian J. Moreno](http://iknowkungfoo.com/) of
+Special thanks to [Adrian J. Moreno](http://iknowkungfoo.com/) of
 IKnowKungFoo for contributing this series of primers.
