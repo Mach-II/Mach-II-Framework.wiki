@@ -38,8 +38,8 @@ For example, if you were in your base application:
     <!--- Passing a pipe (|) delimited list for the urlParameter argument --->
     #BuildUrl("displayMusician", "firstName=#event.getArg("firstName")#|lastName=#event.getArg("lastName")#")#
 
-<!--- Passing a struct for the urlParameter argument --->
-#BuildUrl("displayMusician", variables.someStructOfNameValuePairs)#
+    <!--- Passing a struct for the urlParameter argument --->
+    #BuildUrl("displayMusician", variables.someStructOfNameValuePairs)#
 ```
 
 ### <a id="Output"></a>Output
@@ -64,7 +64,7 @@ For example, if you were in your base application:
 
 -   That `BuildUrl()` will not encode complex data types that you pass as urlParameters since complex datatypes cannot be serialized and passed in a url query string.
 -   When using `BuildUrl()` in a view inside a module, Mach-II assumes the name of the module in which the current request is being processed. If the view is inherited from a base application in a module, all built URLs will assume this same module (i.e. not the base application module of ""). Thus it recommended to use `BuildUrlToModule()` for all built URL that are used for global views (i.e. navigation, headers, foots) that could be inherited and used by modules.
--   Users of Mach-II 1.8+ can use the `a` custom CFML tag in the view tag library that is bundled with the framework to build URLs and HTML `a` tags. For more information on using this easier to use tag, check out the [View Tag Library](/machii/wiki/MachII1.8SpecificationViewTagLib).
+-   Users of Mach-II 1.8+ can use the `a` custom CFML tag in the view tag library that is bundled with the framework to build URLs and HTML `a` tags. For more information on using this easier to use tag, check out the `View Tag Library`.
 -   Starting with Mach-II 1.8+, `BuildUrl()` orders all `args` alphanumerically so all generated URL remain consistent.
 
 ## <a id="BuildUrlToModule"></a>BuildUrlToModule()
@@ -107,7 +107,7 @@ This method is similar to `BuildUrl()` however it allows you to set the module n
 
 ## <a id="PropertiesThatAffectHowURLsAreConstructed"></a>Properties That Affect How URLs Are Constructed
 
-With the introduction of modules, the syntax of an url has become more complex. We added BuildUrl() and BuildUrlToModule() to aid in the construction of urls. We added four new optional properties that control how [BuildUrl?](/machii/wiki/BuildUrl) constructs URLs.
+With the introduction of modules, the syntax of an url has become more complex. We added BuildUrl() and BuildUrlToModule() to aid in the construction of urls. We added four new optional properties that control how 'BuildUrl()` constructs URLs.
 
 ### <a id="PropertyInformation"></a>Property Information
 
