@@ -212,7 +212,7 @@ Next, `utilityConnector` is defined as a factory called `logFactory`:
 
 Finally, the logger is set as a property of a model bean that is managed by ColdSpring:
 
-    ```xml
+```xml
     <bean id="someBean"
         type="dot.path.to.SomeBean">
         <property name="log"><ref bean="logFactory"/></property>
