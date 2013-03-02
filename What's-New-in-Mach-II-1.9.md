@@ -56,14 +56,17 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 -   Boostrapper "loading page" option - [\#195](http://trac.mach-ii.com/machii/ticket/195) "enhancement: Loading Page option in Bootstrapper (closed: completed)")
 -   Add 'prepend' attribute to the view-page command - [\#420](http://trac.mach-ii.com/machii/ticket/420) "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
 
+    
 -   Improvements to the logging package
     -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - [\#439](http://trac.mach-ii.com/machii/ticket/439) "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
     -   Allow for `MachIILogger` use IP list to show debugging output - [\#329](http://trac.mach-ii.com/machii/ticket/329) "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
 
+    
 -   Improvements to the `HtmlHelperProperty`
     -   Add support for nested "inline" JS in asset packages - [\#469](http://trac.mach-ii.com/machii/ticket/469) "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
     -   Add option to add JS before HTML body in `HtmlHelperProperty` - [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
 
+    
 -   Miscellaneous improvements
     -   Add ability to use a module event as default event - [\#382](http://trac.mach-ii.com/machii/ticket/382) "enhancement: Add ability to use a module event as default event (closed: fixed)")
     -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - [\#467](http://trac.mach-ii.com/machii/ticket/467) "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
