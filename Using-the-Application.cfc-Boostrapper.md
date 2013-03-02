@@ -39,10 +39,10 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
 <table>
     <thead>
         <tr>
-            <td>Bootstrapper Type</td>
-            <td>Recommended Method</td>
-            <td>Compatibile ColdFusion Engines</td>
-            <td>Description</td>
+            <td>**Bootstrapper Type**</td>
+            <td>**Recommended Method** </td>
+            <td>**Compatibile ColdFusion Engines**</td>
+            <td>**Description**</td>
         </tr>
     </thead>
     <tbody>
@@ -72,7 +72,6 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
         </tr>
     </tbody>
 </table>
-
 
 
 ## The mach-ii.cfc bootstrapper
