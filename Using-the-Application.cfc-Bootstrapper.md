@@ -63,7 +63,7 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
         </tr>
         <tr>
             <td>Application.cfm and index.cfm ("Classic" version")</td>
-            <td><No; only use on ColdFusion engines that do not support Application.cfc, or in a mixed framework environment</td>
+            <td>No; only use on ColdFusion engines that do not support Application.cfc, or in a mixed framework environment</td>
             <td>
                 <ul>
                     <li>ColdFusion MX 6.1</li>
