@@ -42,8 +42,8 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
     <thead>
         <tr>
             <th width="20%">Bootstrapper Type</th>
-            <th width="20%">Recommended Method</th>
-            <th width="20%">Compatibile ColdFusion Engines**</th>
+            <th width="15%">Recommended Method</th>
+            <th width="25%">Compatibile ColdFusion Engines**</th>
             <th>Description</th>
         </tr>
     </thead>
@@ -216,10 +216,10 @@ There are three recommended Mach-II properties and three optional ones that the 
 <table class="wiki">
     <thead>
         <tr>
-            <th>Name</th>
-            <th>Required</th>
-            <th>Data Type Value</th>
-            <th>Default</th>
+            <th width="15%">Name</th>
+            <th width="10%">Required</th>
+            <th width="10%">Data Type Value</th>
+            <th width="15%">Default</th>
             <th>Purpose</th>
         </tr>
     </thead>
