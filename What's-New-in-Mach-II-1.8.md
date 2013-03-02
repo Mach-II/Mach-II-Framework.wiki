@@ -31,7 +31,7 @@
 
 ## <a id="TheEthosofMachII_1_8"></a>The Ethos of Mach-II 1.8
 
-> *Things should be made as simple as possible, but not simpler. (Albert Einstein, 1879–1955)
+> Things should be made as simple as possible, but not simpler. (Albert Einstein, 1879–1955)
 
 ## <a id="MachII_1_8_Goals"></a>Mach-II 1.8 Goals
 
@@ -64,11 +64,11 @@ Although in terms of version numbering Mach-II 1.8 is only a "2 point release" o
 
 The Mach-II form tag library is a comprehensive set of data binding aware custom CFML tags that produce HTML form elements. Each tag supports all corresponding HTML form element attributes in a familiar and intuitive to use manner. The generated output of each tag is HTML 4.01/XHTML 1.0 compliant.
 
-The big difference between other form tag libraries and the Mach-II form tag library is that our library is integrated with Mach-II. This gives our library access to Mach-II related functionality. As you will see in the following examples, the form tag library makes developing views with forms easier to develop, maintain and ultimately read when editing code. In the future, this library will integrate with our planned validation framework (which will be Mach-II MVC independent) and will provide seamless integration between client and server side validation. [View the full spec](/machii/wiki/MachII1.8SpecificationFormTagLib).
+The big difference between other form tag libraries and the Mach-II form tag library is that our library is integrated with Mach-II. This gives our library access to Mach-II related functionality. As you will see in the following examples, the form tag library makes developing views with forms easier to develop, maintain and ultimately read when editing code. In the future, this library will integrate with our planned validation framework (which will be Mach-II MVC independent) and will provide seamless integration between client and server side validation. [View the full spec](The-Form-Tag-Library).
 
 ### <a id="Enhancedevent_beanCommand"></a>Enhanced `event-bean` Command
 
-We have enhanced the `event-bean` command with nested `inner-bean` and `field` tags. This allows you to populate nested beans (beans of composition) and directly integrates with the form tag library. Check out [Event-Beans: Event more fruitier](/machii/wiki/IntroductionToBeans#Mach-IIBeanSupport) for more information. The `event-bean` enhancement was developed from a concept submitted by a community member through our call for features program. This just proves that at Mach-II - we're community driven.
+We have enhanced the `event-bean` command with nested `inner-bean` and `field` tags. This allows you to populate nested beans (beans of composition) and directly integrates with the form tag library. Check out [Event-Beans: Event more fruitier](Introduction-to-Beans#wiki-MachIIBeanSupport) for more information. The `event-bean` enhancement was developed from a concept submitted by a community member through our call for features program. This just proves that at Mach-II - we're community driven.
 
 ### <a id="ViewTagLibrary"></a>View Tag Library
 
@@ -86,17 +86,17 @@ We have integrated the usage of the !HTMLHelperProperty methods into convenient 
 
 Other compelling tags are the `flip` tag.
 
-[View the full spec](/machii/wiki/MachII1.8SpecificationViewTagLib).
+[View the full spec](The-View-Tag-Library).
 
 ### <a id="EnvironmentProperty"></a>Environment Property
 
-The Environment Property is a pre-built Mach-II property which helps you easily define and manage environment specific properties within your .xml configuration file. While `property` offers the ability to configure as many environments as you wish, many developers only utilize development and production environments. If you do not need to use a particular environment, simply do not define it in your configuration file. The environment property allows for an unlimited number of environments to be setup. Each environment can be named anything except for a short list of reserved names as they conflict with other parameter names used by environment property. [View the full spec](/machii/wiki/EnvironmentSpecificProperities).
+The Environment Property is a pre-built Mach-II property which helps you easily define and manage environment specific properties within your .xml configuration file. While `property` offers the ability to configure as many environments as you wish, many developers only utilize development and production environments. If you do not need to use a particular environment, simply do not define it in your configuration file. The environment property allows for an unlimited number of environments to be setup. Each environment can be named anything except for a short list of reserved names as they conflict with other parameter names used by environment property. [View the full spec](Environment-Platform-Specific-Properties).
 
 ### <a id="HTMLHelperProperty"></a>HTML Helper Property
 
 The HTML Helper Property is a pre-built Mach-II property which helps you cut down on redundant HTML tasks like including JavaScript and CSS files within your views. As Web developers, we are readily aware that each request in our application has a number of responsibilities. In a Mach-II application, for example, each request may need to process a login filter, notify a listener to retrieve a required data set, and execute a subroutine to build a composite view. In addition to these necessary tasks, most requests have more redundant responsibilities such as including necessary JavaScript files, CSS files, adding meta information, links such as RSS or icons and specifying the doctype for a request.
 
-These redundant tasks collectively fall outside the scope of custom CFML application development, and instead are necessary parts of constructing a relatively basic HTML request. The Mach-II HtmlHelperProperty provides an easy way to alleviate the headache often associated with these types of tasks by managing them in an organized way. [View the full spec](/machii/wiki/HTMLHelperProperty).
+These redundant tasks collectively fall outside the scope of custom CFML application development, and instead are necessary parts of constructing a relatively basic HTML request. The Mach-II HtmlHelperProperty provides an easy way to alleviate the headache often associated with these types of tasks by managing them in an organized way. [View the full spec](HTML-Helper-Property).
 
 ### <a id="View_Loaders"></a>View-Loaders
 
@@ -104,23 +104,23 @@ One of the Mach-II XML configuration file sections that can become rather unruly
 
 Using the pattern view loader, each directory and file name would be translated into a page-view name using a configurable delimiter. For example if a view with the path of /aboutUs/index.cfm was found, it would be translated into a page-view name of aboutUs.index. The translation starts with directories and the file name that start after the ANT-style pattern end. Therefore, a deeply nested directory may require a prefix.
 
-The addition of view loaders would allow developers to auto-register page-views by convention thus reducing a normally tedious task of registering views. Also, developers could define multiple view-loaders in the page-views section or create their own loader by extending a particular Mach-II CFC. [View the full spec](/machii/wiki/MachII1.8SpecificationViewLoaders).
+The addition of view loaders would allow developers to auto-register page-views by convention thus reducing a normally tedious task of registering views. Also, developers could define multiple view-loaders in the page-views section or create their own loader by extending a particular Mach-II CFC. [View the full spec](View-Loaders).
 
 ### <a id="Call_MethodCommand"></a>Call-Method Command
 
-Often when writing Mach II applications the developer is required to create a method in a listener that simply calls a method in the application's service layer with out any additional logic. This requires the developer to write extra listener methods that don't really serve any purpose. Mach II should make this easier by providing a command that can be used in the Mach II configuration file to allow the framework to call a method in the service layer and optionally put the result in an event argument. Simple argument passing should be allowed via the use of the new expression syntax for access elements in the event or properties objects. [View the full spec](/machii/wiki/MachII1.8CallMethodCommand).
+Often when writing Mach II applications the developer is required to create a method in a listener that simply calls a method in the application's service layer with out any additional logic. This requires the developer to write extra listener methods that don't really serve any purpose. Mach II should make this easier by providing a command that can be used in the Mach II configuration file to allow the framework to call a method in the service layer and optionally put the result in an event argument. Simple argument passing should be allowed via the use of the new expression syntax for access elements in the event or properties objects. [View the full spec](M2SFP-1.8---Call-Method-Command).
 
 ### <a id="EnhancedRedirectFunctionality"></a>Enhanced Redirect Functionality
 
-Enhanced redirect functionality will allow redirects to be issued from within Mach-II filters, plugins, and listeners with the new redirectEvent() and redirectEventInModule() methods. These redirects will still support complex argument persistence and will allow flow information to be abstracted from listeners through the built-in support of event-mappings. [View the full spec](/machii/wiki/MachII1.8Redirect).
+Enhanced redirect functionality will allow redirects to be issued from within Mach-II filters, plugins, and listeners with the new redirectEvent() and redirectEventInModule() methods. These redirects will still support complex argument persistence and will allow flow information to be abstracted from listeners through the built-in support of event-mappings. [View the full spec](Redirect-Enhancements).
 
 ### <a id="IndividualObjectReload"></a>Individual Object Reload
 
-The new Mach-II dashboard allows developers to cut down on development time by reloading individual objects when necessary rather than reloading an entire application. This is all controlled from a convenient user interface [View screenshot](http://greatbiztoolsllc.trac.cvsdude.com/mach-ii/attachment/wiki/Dashboard/dashboard_config.png).
+The new Mach-II dashboard allows developers to cut down on development time by reloading individual objects when necessary rather than reloading an entire application. This is all controlled from a convenient user interface. 
 
 ### <a id="ToolkitEnhancements"></a>Toolkit Enhancements
 
-[View full spec](/machii/wiki/MachII1.8SpecificationToolkitEnhancements).
+[View full spec](Toolkit-Enhancements).
 
 **Making Simple Developer Assertions with `Assert.cfc`**
 
@@ -134,13 +134,13 @@ The `MachII.util.SimplePatternMatcher` is a new utility introduced in Mach-II 1.
 
 **Advanced Path Matching via Patterns with `AntPathMatcher.cfc`**
 
-The `MachII.util.AntPathMatcher` is a new utility that was introduced back in Mach-II 1.6 that makes matches against a path with a pattern using ANT-style wildcards. These wildcards look like [RegEx?](/machii/wiki/RegEx) however they really denote directives. This utility is the major algorithm that drives the view-loader functionality (load views by conventions) that was introduced in Mach-II 1.8.
+The `MachII.util.AntPathMatcher` is a new utility that was introduced back in Mach-II 1.6 that makes matches against a path with a pattern using ANT-style wildcards. These wildcards look like regular expressions - however they really denote directives. This utility is the major algorithm that drives the view-loader functionality (load views by conventions) that was introduced in Mach-II 1.8.
 
-One of the more common uses for the utility is to see if a file path matches a certain pattern. This is useful for loading files on convention. For example, we use the utility for the new pattern [view-loader](/machii/wiki/MachII1.8SpecificationViewLoaders) in Mach-II 1.8 which loads all views that match a certain pattern. By default, the pattern used for the view-loader is `/views/**/*.cfm` which will match all `.cfm` files (the `*.cfm` part of the pattern) in the `/views` directory (the `/views/` part of the pattern) and any directory below that (the `**/` part of the pattern and without this part the matched paths would be to `.cfm` files that are in the `/views/` directory only).
+One of the more common uses for the utility is to see if a file path matches a certain pattern. This is useful for loading files on convention. For example, we use the utility for the new pattern [view-loader](View-Loaders) in Mach-II 1.8 which loads all views that match a certain pattern. By default, the pattern used for the view-loader is `/views/**/*.cfm` which will match all `.cfm` files (the `*.cfm` part of the pattern) in the `/views` directory (the `/views/` part of the pattern) and any directory below that (the `**/` part of the pattern and without this part the matched paths would be to `.cfm` files that are in the `/views/` directory only).
 
 ### <a id="ImprovementstoBuildUrlandtheadditionOfSESURLRoutes"></a>Improvements to ` BuildUrl` and the addition of SES URL Routes
 
-Several members of the Mach II community have requested enhancements to the `buildURL` functionality that was introduced in Mach II 1.5 as part of our support for search engine friendly URLs. In addition to these enhancements the Team Mach II added a new feature to make it easier to setup special search engine friendly URL schemes known as "routes". [View full spec](/machii/wiki/MachII1.8SESImprovements).
+Several members of the Mach II community have requested enhancements to the `buildURL` functionality that was introduced in Mach II 1.5 as part of our support for search engine friendly URLs. In addition to these enhancements the Team Mach II added a new feature to make it easier to setup special search engine friendly URL schemes known as "routes". [View full spec](Search-Engine-Safe-and-URL-Improvements).
 
 ### <a id="ImprovedWhitespaceSuppression"></a>Improved Whitespace Suppression
 
@@ -149,7 +149,7 @@ We've vastly reduced the amount of whitespace that the core framework files prod
 ### <a id="MiscellaneousAdditionOrChanges"></a>Miscellaneous Addition or Changes
 
 -   Vastly improved whitespace suppression reduces whitespace produced in output by framework files
--   [CopyToScope() helper method in views](/machii/wiki/UsingCopyToScope)
+-   [CopyToScope() helper method in views](Using-copyToScope-Helper-Method-in-Views)
 -   Full email configuration support for `EmailLogger` with additional parameters for username, password, charset, spoolenable and timeout.
 -   `EmailLogger` only sends emails when a specific log level is tripped
 -   `EmailLogger`'s default email template now includes a dump of the `Event` object and additional information such as user agent, timestamp, current service name, remote ip address, etc.
@@ -159,7 +159,7 @@ We've vastly reduced the amount of whitespace that the core framework files prod
 -   Improved exception handling logic when loading Mach-II extended components
 -   Improved log message when logging data from cftry/cfcatch blocks
 -   Many small performance improvements such as removed repeated method calls to resources and conditionals that evaluated the same in loop iterations and changed some Java objects to be more "static" in nature instead of being instantiated in each method body repeatedly.
--   Remove generation of cfcs for method injection for [ColdSpring?](/machii/wiki/ColdSpring) "depends" integration. Test case showed 9,500% performance improvement. See ticket [\#456](/machii/ticket/456 "enhancement: Remove generation of cfcs for method injection for ColdSpring `depends` ... (closed: fixed)") for more information.
+-   Remove generation of cfcs for method injection for ColdSpring "depends" integration. Test case showed 9,500% performance improvement. See ticket [\#456](http://trac.mach-ii.com/machii/ticket/456) "enhancement: Remove generation of cfcs for method injection for ColdSpring `depends` ... (closed: fixed)") for more information.
 
 ### <a id="FixedDefectsFromPreviousVersions"></a>Fixed Defects from Previous Versions
 
@@ -167,57 +167,57 @@ We've vastly reduced the amount of whitespace that the core framework files prod
 
 Publish command does not bubble exceptions properly in multithreaded mode which causes problems when a publish command encounters an exception inside a cache block. The exception event is handled correctly on the first request, but caused the cache handler to erroneously cache data. Subsequent requests were served bad data from the cache in which depending on the usage of the cache and nested commands caused a white screen of death.
 
-This defect is an edge case defect that was undiscovered for approximately 9 months that affected releases of Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. Special thanks to Shaun at Net Grow for discovering this defect. For more information see ticket [\#422](/machii/ticket/422 "defect: Publish command does not bubble exceptions properly in multithreaded mode (closed: fixed)").
+This defect is an edge case defect that was undiscovered for approximately 9 months that affected releases of Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. Special thanks to Shaun at Net Grow for discovering this defect. For more information see ticket [\#422](http://trac.mach-ii.com/machii/ticket/422) "defect: Publish command does not bubble exceptions properly in multithreaded mode (closed: fixed)").
 
 **Includes loaded in module override XML were loaded incorrectly**
 
-If the same include file is included in the override XML section in two or more modules, Mach-II would throw an exception saying the include was alreadyincluded. The incorrect [RegEx?](/machii/wiki/RegEx) was being used to search for the includes in the override XML causing the includes to be picked up by the parent non-override include parsing code.
+If the same include file is included in the override XML section in two or more modules, Mach-II would throw an exception saying the include was alreadyincluded. The incorrect RegEx was being used to search for the includes in the override XML causing the includes to be picked up by the parent non-override include parsing code.
 
-This defect is an edge case defect that was undiscovered for approximately 18 months and affected Mach-II 1.5.0 and 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. Special thanks to Jason York at The Lampo Group, Inc. for discovering this defect. For more information see ticket [\#413](/machii/ticket/413 "defect: Providing same include within two different module nodes (closed: fixed)").
+This defect is an edge case defect that was undiscovered for approximately 18 months and affected Mach-II 1.5.0 and 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. Special thanks to Jason York at The Lampo Group, Inc. for discovering this defect. For more information see ticket [\#413](http://trac.mach-ii.com/machii/ticket/413) "defect: Providing same include within two different module nodes (closed: fixed)").
 
 **SES Urls fail to be parsed**
 
 SES Urls fail to be parsed when the `urlDelimiters` property is set to non-query string parameters. This is because the `urlParseSES` is also required to be set to true, but by default is set to false. This was fixed by setting the value of `urlParseSES` to true if the property is not defined and when the `urlDelimiters` is set to something other than `?|&|=` (i.e. non-query string urls).
 
-This defect is an extreme edge case defect and affected Mach-II 1.5.0, 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. This was discovered by Team Mach-II. For more information see ticket [\#417](/machii/ticket/417 "defect: SES Urls fail to be parsed when the urlDelimiters are set to non-query ... (closed: fixed)").
+This defect is an extreme edge case defect and affected Mach-II 1.5.0, 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. This was discovered by Team Mach-II. For more information see ticket [\#417](http://trac.mach-ii.com/machii/ticket/417) "defect: SES Urls fail to be parsed when the urlDelimiters are set to non-query ... (closed: fixed)").
 
 **Disabled cfthread in security sandbox can cause exceptions**
 
 Some CFML engines are configured to disable threading via cfhread even though the engine has threading implemented. This ticket adds in a check to see if threading is not only implemented, but available for use on the target system in which the application is deployed.
 
-This defect affected Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. Special thanks to Derrick Jackson at the United States Senate - Sergeant at Arms for discovering this edge case defect. For more information see ticket [\#411](/machii/ticket/411 "defect: SubRoutines/Caching/CFThread (closed: fixed)").
+This defect affected Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. Special thanks to Derrick Jackson at the United States Senate - Sergeant at Arms for discovering this edge case defect. For more information see ticket [\#411](http://trac.mach-ii.com/machii/ticket/411) "defect: SubRoutines/Caching/CFThread (closed: fixed)").
 
 **Local `cachingEnabled` is not respected when set to false**
 
 The local `cachingEnabled` parameter for caching strategies was not being respected and was overrided by the global setting.
 
-This defect affected Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. A special thanks to Doug Smith at The Lampo Group, Inc. for discovering this defect. For more information see ticket [\#388](/machii/ticket/388 "defect: cachingEnabled is not respected when set to false (closed: fixed)").
+This defect affected Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. A special thanks to Doug Smith at The Lampo Group, Inc. for discovering this defect. For more information see ticket [\#388](http://trac.mach-ii.com/machii/ticket/388) "defect: cachingEnabled is not respected when set to false (closed: fixed)").
 
 **Calls to non-Mach-II URLs throw exceptions when sessions timeout**
 
 Direct calls to `.cfm` files in directories below the directory that contains your `Application.cfc` throw an exception when a session timeouts.
 
-This edge case defect affected Mach-II 1.5, 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. A special thanks to Brandon Culpepper at Direct Solutions International, Inc. for discovering this defect and working with Team Mach-II to provide us with a sample test application that illustrated the issue. Without his efforts, this defect would have been much more time intensive to track down. For more information see ticket [\#373](/machii/ticket/373 "defect: Calls to URLs That Are Not Events Throw Error When Session Times Out (closed: fixed)").
+This edge case defect affected Mach-II 1.5, 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. A special thanks to Brandon Culpepper at Direct Solutions International, Inc. for discovering this defect and working with Team Mach-II to provide us with a sample test application that illustrated the issue. Without his efforts, this defect would have been much more time intensive to track down. For more information see ticket [\#373](http://trac.mach-ii.com/machii/ticket/373) "defect: Calls to URLs That Are Not Events Throw Error When Session Times Out (closed: fixed)").
 
 **Module does not reload when `MACHII_CONFIG_MODE = 0`**
 
-Special thanks to Phil Thomas at The Lampo Group, Inc. for tracking down this defect and providing us a patch. For more information see ticket [\#317](/machii/ticket/317 "defect: Module does not reload on module mach-ii.xml file change when ... (closed: fixed)")
+Special thanks to Phil Thomas at The Lampo Group, Inc. for tracking down this defect and providing us a patch. For more information see ticket [\#317](http://trac.mach-ii.com/machii/ticket/317) "defect: Module does not reload on module mach-ii.xml file change when ... (closed: fixed)")
 
 **HTMLHeadElement and HTTPHeader callbacks failed to be removed from EventContext**
 
-This defect can cause strange problems when using nested cache blocks such as an event-handler with a cache block that calls a subroutine with a cache block. This defect affected Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. For more information see ticket [\#305](/machii/ticket/305 "defect: HTMLHeadElement and HTTPHeader Callbacks fail to be removed from ... (closed: fixed)").
+This defect can cause strange problems when using nested cache blocks such as an event-handler with a cache block that calls a subroutine with a cache block. This defect affected Mach-II 1.6.0 and 1.6.1. It has been fixed in the 1.8 release. For more information see ticket [\#305](http://trac.mach-ii.com/machii/ticket/305) "defect: HTMLHeadElement and HTTPHeader Callbacks fail to be removed from ... (closed: fixed)").
 
 **Method checking fails when extending a logger due to failure to walk inheritance tree**
 
-For more information see ticket [\#303](/machii/ticket/303 "defect: Method checking fails when extending a logger due to failure to walk ... (closed: fixed)").
+For more information see ticket [\#303](http://trac.mach-ii.com/machii/ticket/303) "defect: Method checking fails when extending a logger due to failure to walk ... (closed: fixed)").
 
 **View context throws an ambiguous exception appending view content on to a complex event-arg**
 
-We now assert the target contentArg/Key is a simple value and throw a friendly exception if it is not. For more information see ticket [\#263](/machii/ticket/263 "defect: View context throws an ambiguous exception appending view content on to a ... (closed: fixed)").
+We now assert the target contentArg/Key is a simple value and throw a friendly exception if it is not. For more information see ticket [\#263](http://trac.mach-ii.com/machii/ticket/263) "defect: View context throws an ambiguous exception appending view content on to a ... (closed: fixed)").
 
 **BuildUrl() and related methods orders args randomly**
 
-Fixed so all args are ordered alpha-numeric which provides consistent URLs for search engines. This is especially important for SES URLs. For more information see ticket [\#264](/machii/ticket/264 "defect: BuildUrl() and related methods orders args randomly (closed: fixed)").
+Fixed so all args are ordered alpha-numeric which provides consistent URLs for search engines. This is especially important for SES URLs. For more information see ticket [\#264](http://trac.mach-ii.com/machii/ticket/264) "defect: BuildUrl() and related methods orders args randomly (closed: fixed)").
 
 ## <a id="MachII_SimplicityOnGoogleAppEngine"></a>Mach-II Simplicity on Google App Engine
 
