@@ -5,26 +5,28 @@
 1.  [What is a bootstrapper?](#Whatisabootstrapper)
 2.  [Which bootstrapper (e.g. Application.cfm/cfc) should I use?](#WhichbootstrapperShouldIuse)
 3.  [The mach-ii.cfc bootstrapper](#Themach_ii_cfcbootstrapper)
-    1.  [Mach-II 1.6 or higher](#MachII1_6orhigher)
-    2.  [Mach-II 1.5 or lower](#MachII1_5orlower)
+    -   [Mach-II 1.6 or higher](#MachII1_6orhigher)
+    -   [Mach-II 1.5 or lower](#MachII1_5orlower)
 4.  [The Bootstrapper Deconstructed](#TheBootstrapperDeconstructed)
-    1.  [Overview](#Overview)
-    2.  [Mach-II Properties](#MachIIProperties)
-    3.  [Inherited Application Event Methods](#InheritedApplicationEventMethods)
-        1.  [`onApplicationStart()` (1.6+)](#onApplicationStart1_6)
-        2.  [`onApplicationEnd()` (1.8+)](#onApplicationEnd1_8)
-        3.  [`onRequestStart()` (1.6+)](#onRequestStart1_6)
-        4.  [`onSessionStart()` (1.6+)](#onSessionStart1_6)
-        5.  [`onSessionEnd()` (1.6+)](#onSessionEnd1_6)
+     -  [Overview](#Overview)
+    -   [Mach-II Properties](#MachIIProperties)
+    -   [Inherited Application Event Methods](#InheritedApplicationEventMethods)
+        -   [`onApplicationStart()` (1.6+)](#onApplicationStart1_6)
+        -   [`onApplicationEnd()` (1.8+)](#onApplicationEnd1_8)
+        -   [`onRequestStart()` (1.6+)](#onRequestStart1_6)
+        -   [`onSessionStart()` (1.6+)](#onSessionStart1_6)
+        -   [`onSessionEnd()` (1.6+)](#onSessionEnd1_6)
 5.  [Available Bootstrapper Methods](#AvailableBootstrapperMethods)
 6.  [Common Errors](#CommonErrors)
-    1.  [Incorrect Version of Mach-II](#IncorrectVersionofMachII)
-    2.  [Blank Page or Empty Page Outputted on Each Request](#BlankPageorEmptyPageOutputtedonEachRequest)
-    3.  [Using Mach-II with other Frameworks](#UsingMachIIwithotherFrameworks)
+    -   [Incorrect Version of Mach-II](#IncorrectVersionofMachII)
+    -   [Blank Page or Empty Page Outputted on Each Request](#BlankPageorEmptyPageOutputtedonEachRequest)
+    -   [Using Mach-II with other Frameworks](#UsingMachIIwithotherFrameworks)
 7.  [Additional Information](#AdditionalInformation)
 
-[idwiki_M2SFP]: /machii/wiki/M2SFP
-[idwiki_MachII1_6BootstrapperEnhancements]: /machii/wiki/MachII1.6BootstrapperEnhancement
+[idwiki_M2SFP]: Mach-II-Specification-and-Feedback-Process-%28M2SFP%29
+[idwiki_MachII1_6BootstrapperEnhancements]: Mach-II-1.6-Bootstrapper-Enhancement
+[idwiki_FAQApplicationSpecificMappingWorkaround]: Application-Specific-Mapping-Workaround
+[idwiki_FAQConfigMode]: What-does-the-MACH_CONFIG_MODE-variable-in-the-index.cfm-file-or-my-Application.cfc-do%3F
 
 ## What is a bootstrapper?
 
@@ -41,8 +43,8 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
         <tr>
             <th>Bootstrapper Type</th>
             <th>Recommended Method</th>
-            <th>**Compatibile ColdFusion Engines**</th>
-            <th>**Description**</th>
+            <th>Compatibile ColdFusion Engines**</th>
+            <th>Description</th>
         </tr>
     </thead>
     <tbody>
@@ -78,84 +80,90 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
 
 As mentioned previously, the Mach-II bootstrapper is utilized at the Application.cfc level of your application. Using the bootstrapper is simple -- just add `extends="MachII.mach-ii"` to the `cfcomponent` tag of your Application.cfc.
 
-As you can see, your Application.cfc file must extend a the MachII.mach-ii CFC in the core of the framework. This will not work if you cannot put Mach-II in your web root or cannot use server-wide mappings. Application specific mappings will not work as because your Application.cfc extends MachII.mach-ii before your application specific mappings have been processed and set. This is a ColdFusion engine problem and not a Mach-II framework defect. See *[I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?](/machii/wiki/FAQApplicationSpecificMappingWorkaround)* for a workaround.
+As you can see, your Application.cfc file must extend a the MachII.mach-ii CFC in the core of the framework. This will not work if you cannot put Mach-II in your web root or cannot use server-wide mappings. Application specific mappings will not work as because your Application.cfc extends MachII.mach-ii before your application specific mappings have been processed and set. This is a ColdFusion engine problem and not a Mach-II framework defect. See *[I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?][idwiki_FAQApplicationSpecificMappingWorkaround]* for a workaround.
 
 ### Mach-II 1.6 or higher
 
-```
-<cfcomponent name="Application.cfc" extends="MachII.mach-ii" output="false">
+```cfm
+    <cfcomponent name="Application.cfc" extends="MachII.mach-ii" output="false">
 
-   <!---
-   PROPERTIES - APPLICATION SPECIFIC
-   --->
-   <cfset this.name = "YourApplication" />
-   <cfset this.applicationTimeout = CreateTimeSpan(30,0,0,0) />
-   ...More application specific attributes...
+        <!---
+        PROPERTIES - APPLICATION SPECIFIC
+        --->
+        <cfset this.name = "YourApplication" />
+        <cfset this.applicationTimeout = CreateTimeSpan(30,0,0,0) />
+        ...More application specific attributes...
 
-   <!---
-   PROPERTIES - MACH-II SPECIFIC
-   --->
-   <!---Set the path to the application's mach-ii.xml file --->
-   <cfset MACHII_CONFIG_PATH = ExpandPath("/path/to/config/mach-ii.xml") />
-   <!--- Set the app key for sub-applications within a single cf-application. --->
-   <cfset MACHII_APP_KEY = "YourApplication" />
-   <!--- Set the configuration mode (when to reload): -1=never, 0=dynamic, 1=always --->
-   <cfset MACHII_CONFIG_MODE = -1 />
-    <!--- Note the addition of this optional property. As applications grow, then tend to exceed request 
-      timeouts. Adding this property would allow the developer to set the timeout for application startup 
-      and if applications need to be reloaded if the config mode is 0 (dynamic). This is implemented  behind the 
-      scenes using <cfsetting requestTimeout="#MACHII_ONLOAD_REQUEST_TIMEOUT#"> and is automatically applied when
-      the framework (re)loads --->
-    <cfset MACHII_ONLOAD_REQUEST_TIMEOUT = 240 />
- 
-   <!---
-   onApplicationStart() and onRequestStart() methods are inherited and do not need 
-   to be defined unless customized functionality is required
-   --->
+        <!---
+        PROPERTIES - MACH-II SPECIFIC
+        --->
+        <!---Set the path to the application's mach-ii.xml file --->
+        <cfset MACHII_CONFIG_PATH = ExpandPath("/path/to/config/mach-ii.xml") />
+        
+        <!--- Set the app key for sub-applications within a single cf-application. --->
+        <cfset MACHII_APP_KEY = "YourApplication" />
+        
+        <!--- Set the configuration mode (when to reload): -1=never, 0=dynamic, 1=always --->
+        <cfset MACHII_CONFIG_MODE = -1 />
+        
+        <!--- Note the addition of this optional property. As applications grow, then tend to exceed request 
+        timeouts. Adding this property would allow the developer to set the timeout for application startup 
+        and if applications need to be reloaded if the config mode is 0 (dynamic). This is implemented  behind the 
+        scenes using <cfsetting requestTimeout="#MACHII_ONLOAD_REQUEST_TIMEOUT#"> and is automatically applied when
+        the framework (re)loads --->
+        <cfset MACHII_ONLOAD_REQUEST_TIMEOUT = 240 />
 
-</cfcomponent>
+        <!---
+        onApplicationStart() and onRequestStart() methods are inherited and do not need 
+        to be defined unless customized functionality is required
+        --->
+
+    </cfcomponent>
 ```
 
 By default, the `mach-ii` bootstrapper for Application.cfc provides a few methods such as `onApplicationStart`, `onRequestStart`, `onSessionStart` and `onSessionEnd`. Unless more complex and customized functionality are required, you Application.cfc only needs to define a few application specific properties such as the application name and session/client management in additional to a few configuration properties for the bootstrapper to load your Mach-II application. We'll jump into the details later on, but the simplest of applications usually have a simple Application.cfc.
 
 ### Mach-II 1.5 or lower
 
-```
-<cfcomponent name="Application.cfc" extends="MachII.mach-ii" output="false">
+```cfm
+    <cfcomponent name="Application.cfc" extends="MachII.mach-ii" output="false">
 
-   <!---
-   PROPERTIES - APPLICATION SPECIFIC
-   --->
-   <cfset this.name = "YourApplication" />
-   <cfset this.applicationTimeout = CreateTimeSpan(30,0,0,0) />
-   ...More application specific attributes...
+        <!---
+        PROPERTIES - APPLICATION SPECIFIC
+        --->
+        <cfset this.name = "YourApplication" />
+        <cfset this.applicationTimeout = CreateTimeSpan(30,0,0,0) />
+        ...More application specific attributes...
 
-   <!---
-   PROPERTIES - MACH-II SPECIFIC
-   --->
-   <!---Set the path to the application's mach-ii.xml file --->
-   <cfset MACHII_CONFIG_PATH = ExpandPath("/path/to/config/mach-ii.xml") />
-   <!--- Set the app key for sub-applications within a single cf-application. --->
-   <cfset MACHII_APP_KEY = "YourApplication" />
-   <!--- Set the configuration mode (when to reload): -1=never, 0=dynamic, 1=always --->
-   <cfset MACHII_CONFIG_MODE = -1 />
-   
-   <cffunction name="onApplicationStart" access="public" returntype="void" output="false">
-      <--- Add a higher request timeout if you application takes a long time to load
-      <cfsetting requesttimeout="60" />
-      --->
-      <cfset LoadFramework() />
-   </cffunction>
+        <!---
+        PROPERTIES - MACH-II SPECIFIC
+        --->
+        <!---Set the path to the application's mach-ii.xml file --->
+        <cfset MACHII_CONFIG_PATH = ExpandPath("/path/to/config/mach-ii.xml") />
+        
+        <!--- Set the app key for sub-applications within a single cf-application. --->
+        <cfset MACHII_APP_KEY = "YourApplication" />
+        
+        <!--- Set the configuration mode (when to reload): -1=never, 0=dynamic, 1=always --->
+        <cfset MACHII_CONFIG_MODE = -1 />
+        
+        <cffunction name="onApplicationStart" access="public" returntype="void" output="false">
+            <--- Add a higher request timeout if you application takes a long time to load
+            <cfsetting requesttimeout="60" />
+            --->
+            <cfset LoadFramework() />
+        </cffunction>
 
-   <cffunction name="onRequestStart" access="public" returntype="void" output="true">
-      <cfargument name="targetPage" type="string" required="true" />
-      <--- Only handle requests from the base index.cfm file --->
-      <cfif arguments.targetPage EQ "/index.cfm">
-         <cfset handleRequest() />
-      </cfif>
-   </cffunction>
+        <cffunction name="onRequestStart" access="public" returntype="void" output="true">
+            <cfargument name="targetPage" type="string" required="true" />
+            
+            <--- Only handle requests from the base index.cfm file --->
+            <cfif arguments.targetPage EQ "/index.cfm">
+                <cfset handleRequest() />
+            </cfif>
+        </cffunction>
 
-</cfcomponent>
+    </cfcomponent>
 ```
 
 ## The Bootstrapper Deconstructed
@@ -164,37 +172,37 @@ By default, the `mach-ii` bootstrapper for Application.cfc provides a few method
 
 The first thing you need to do to get Mach-II loaded is that your Application.cfc needs to extend the mach-ii.cfc file. Remember that file names and CFC dot paths are case sensitive on \*nix based servers so be careful when naming your Application.cfc (the 'A' must be uppercase) which extends 'MachII.mach-ii'. Example Application.cfc:
 
-```
-<cfcomponent extends="MachII.mach-ii" output="false">
+```cfm
+    <cfcomponent extends="MachII.mach-ii" output="false">
 ```
 
 Set your application specific properties next:
 
 ```
-<!---
-PROPERTIES - APPLICTION.CFC SPECIFIC
---->
-<cfset this.name = "myApplication" />
-<cfset this.applicationTimeout = CreateTimeSpan(30,0,0,0) />
-<cfset this.clientManagement = FALSE />
-<cfset this.sessionManagement = TRUE />
-<cfset this.sessionTimeout = CreateTimeSpan(0,0,30,0) />
+    <!---
+    PROPERTIES - APPLICTION.CFC SPECIFIC
+    --->
+    <cfset this.name = "myApplication" />
+    <cfset this.applicationTimeout = CreateTimeSpan(30,0,0,0) />
+    <cfset this.clientManagement = FALSE />
+    <cfset this.sessionManagement = TRUE />
+    <cfset this.sessionTimeout = CreateTimeSpan(0,0,30,0) />
 ```
 
 You will need to set the "recommended" Mach-II specific properties next - we'll discuss these in more detail later on:
 
-```
-<!---
-PROPERTIES - MACH-II SPECIFIC
---->
-<!---Set the path to the application's mach-ii.xml file --->
-<cfset MACHII_CONFIG_PATH = ExpandPath("/myApplication/config/mach-ii.xml") /> <!--- Set to the location of your config file --->
-
-<!--- Set the app key for sub-applications within a single cf-application. --->
-<cfset MACHII_APP_KEY =  this.name />
-
-<!--- Set the configuration mode (when to reinit): -1=never, 0=dynamic, 1=always --->
-<cfset MACHII_CONFIG_MODE = 0 />
+```cfm
+    <!---
+    PROPERTIES - MACH-II SPECIFIC
+    --->
+    <!---Set the path to the application's mach-ii.xml file --->
+    <cfset MACHII_CONFIG_PATH = ExpandPath("/myApplication/config/mach-ii.xml") /> <!--- Set to the location of your config file --->
+    
+    <!--- Set the app key for sub-applications within a single cf-application. --->
+    <cfset MACHII_APP_KEY =  this.name />
+    
+    <!--- Set the configuration mode (when to reinit): -1=never, 0=dynamic, 1=always --->
+    <cfset MACHII_CONFIG_MODE = 0 />
 ```
 
 We assume you already know about application properties that are specific to using Application.cfc. However, lets dive in deeper to the required and optional Mach-II properties.
@@ -205,17 +213,17 @@ There are three recommended Mach-II properties and three optional ones that the 
 
 **Properties**
 
-||
-|**Name**|**Required**|**Data Type Value**|**Default**|**Purpose**|
-|`MACHII_CONFIG_PATH`|recommended|absolute path|`ExpandPath('./config/mach-ii.xml')`|Specifies the location of your Mach-II configuration file. This requires an absolute path to your config file, so be sure to use `ExpandPath` when setting the location. It is best practice to use `ExpandPath` instead of hard coding an absolute path.|
-|`MACHII_APP_KEY`|recommended|string|`GetFileFromPath(ExpandPath('.'))`|This specifies the `AppKey` of your Mach-II application. This was added to allow multiple Mach-II applications to run under the same application scope (if you have used the same application name). You really don't have to worry about this unless you are building some complex peer applications. We recommend to use `this.name` as the value for this property which would give the `AppKey` the same value as the name of your application.|
-|`MACHII_CONFIG_MODE`|recommended|-1, 0 or 1|0|This variables tells Mach-II when the configuration file (mach-ii.xml) should be reloaded to reconfigure your application components and model. For more information on what the values mean, see [what does the config mode mean?](/machii/wiki/FAQConfigMode).|
-|`MACHII_VALIDATE_XML`|optional|boolean|false|Indicates whether or not Mach-II should validate the configuration file XML for proper syntax against a DTD.|
-|`MACHII_DTD_PATH`|optional|absolute path|`ExpandPath('/MachII/mach-ii_1_6_0.dtd')`|Sets the location of the DTD used to validate your configuration file syntax against if you have `MACHII_VALIDATE_XML` turned on. By default, it uses the DTD bundled with your version of Mach-II.|
-|`MACHII_ONLOAD_REQUEST_TIMEOUT`|optional|numeric|240|Some applications take longer than the default request timeout set in your CFML engine's configuration. This configuration property set the request timeout to a higher number when the framework is loaded or reloading itself so it does not timeout. Increase this value to a higher number if your application exceeds the default of 240 seconds. (1.6+)|
-|`MACHII_HANDLE_ONLOAD`|optional|boolean|true|Set if the framework should serve a "loading" template (1.9+)|
-|`MACHII_ONLOAD_TEMPLATE`|optional|string|`/MachII/bootstrapper/defaultLoadingTemplate.cfm`|Set the template to show for loading of the framework. Defaults to Mach-II default template. (1.9+)|
-|`MACHII_ONREQUESTSTART_CONTENT_RESET`|optional|boolean|true|Set if the framework should reset the response body should be reset before framework outputs. This is useful for integration Mach-II within other applications or frameworks (i.e. Mura, etc.) (1.9+)|
+| **Name** | **Required** | **Data Type Value** | **Default** | **Purpose** |
+| -------- | ------------ | ------------------- | ----------- | ----------- |
+|MACHII_CONFIG_PATH|recommended|absolute path|`ExpandPath('./config/mach-ii.xml')`|Specifies the location of your Mach-II configuration file. This requires an absolute path to your config file, so be sure to use `ExpandPath` when setting the location. It is best practice to use `ExpandPath` instead of hard coding an absolute path.|
+|MACHII_APP_KEY|recommended|string|`GetFileFromPath(ExpandPath('.'))`|This specifies the `AppKey` of your Mach-II application. This was added to allow multiple Mach-II applications to run under the same application scope (if you have used the same application name). You really don't have to worry about this unless you are building some complex peer applications. We recommend to use `this.name` as the value for this property which would give the `AppKey` the same value as the name of your application.|
+|MACHII_CONFIG_MODE|recommended|-1, 0 or 1|0|This variables tells Mach-II when the configuration file (mach-ii.xml) should be reloaded to reconfigure your application components and model. For more information on what the values mean, see [what does the config mode mean?][idwiki_FAQConfigMode].|
+|MACHII_VALIDATE_XML|optional|boolean|false|Indicates whether or not Mach-II should validate the configuration file XML for proper syntax against a DTD.|
+|MACHII_DTD_PATH|optional|absolute path|`ExpandPath('/MachII/mach-ii_1_6_0.dtd')`|Sets the location of the DTD used to validate your configuration file syntax against if you have `MACHII_VALIDATE_XML` turned on. By default, it uses the DTD bundled with your version of Mach-II.|
+|MACHII_ONLOAD_REQUEST_TIMEOUT|optional|numeric|240|Some applications take longer than the default request timeout set in your CFML engine's configuration. This configuration property set the request timeout to a higher number when the framework is loaded or reloading itself so it does not timeout. Increase this value to a higher number if your application exceeds the default of 240 seconds. (1.6+)|
+|MACHII_HANDLE_ONLOAD|optional|boolean|true|Set if the framework should serve a "loading" template (1.9+)|
+|MACHII_ONLOAD_TEMPLATE|optional|string|`/MachII/bootstrapper/defaultLoadingTemplate.cfm`|Set the template to show for loading of the framework. Defaults to Mach-II default template. (1.9+)|
+|MACHII_ONREQUESTSTART_CONTENT_RESET|optional|boolean|true|Set if the framework should reset the response body should be reset before framework outputs. This is useful for integration Mach-II within other applications or frameworks (i.e. Mura, etc.) (1.9+)|
 
 ### Inherited Application Event Methods
 
@@ -245,13 +253,13 @@ Starting with Mach-II 1.6, `onSessionEnd` is inherited by your Application.cfc f
 
 ## Available Bootstrapper Methods
 
-||
-|**Method Name**|Syntax|**Purpose**|
-|`loadFramework`|`loadFramework()`|Loads the framework and must be called if `onApplicationStart()` is overrided (or call `super.onApplicationStart()` in your method. Do not call this methods outside of `onApplicationStart()`. If you need to reload your application, use the Mach-II Dashboard or use the `reloadConfig()` method (1.8.1+).|
-|`reloadConfig`|`reloadConfig()`|Dynamically reloads your application configuration. Use this method to reload your application. Supported in Mach-II 1.8.1+.|
-|`handleRequest`|`handleRequest()`|Handlers a Mach-II request. Logic to determine if it is a Mach-II request should wrap this function. This is typically a check to see if the `targetPage` matched `index.cfm` since Mach-II is front-controller framework. This function must be called if you override `onRequestStart` or you can use call `super.onRequestStart()` when overriding the inherited method.|
-|`getProperty`|`getProperty("nameOfProperty", "optionalDefaultIfPropertyIsNotDefined")`|Gets a property from Mach-II. Can only be called after the `onApplicationStart()` application event has **completed**.|
-|`isPropertyDefined`|`isPropertyDefined("nameOfProperty")`|Returns a boolean on whether or not the property exists. Can only be called after the `onApplicationStart()` application event has **completed**.|
+| **Method Name** | **Syntax** | **Purpose** |
+| --------------- | ---------- | ----------- |
+|loadFramework|`loadFramework()`|Loads the framework and must be called if `onApplicationStart()` is overrided (or call `super.onApplicationStart()` in your method. Do not call this methods outside of `onApplicationStart()`. If you need to reload your application, use the Mach-II Dashboard or use the `reloadConfig()` method (1.8.1+).|
+|reloadConfig|`reloadConfig()`|Dynamically reloads your application configuration. Use this method to reload your application. Supported in Mach-II 1.8.1+.|
+|handleRequest|`handleRequest()`|Handlers a Mach-II request. Logic to determine if it is a Mach-II request should wrap this function. This is typically a check to see if the `targetPage` matched `index.cfm` since Mach-II is front-controller framework. This function must be called if you override `onRequestStart` or you can use call `super.onRequestStart()` when overriding the inherited method.|
+|getProperty|`getProperty("nameOfProperty", "optionalDefaultIfPropertyIsNotDefined")`|Gets a property from Mach-II. Can only be called after the `onApplicationStart()` application event has **completed**.|
+|isPropertyDefined|`isPropertyDefined("nameOfProperty")`|Returns a boolean on whether or not the property exists. Can only be called after the `onApplicationStart()` application event has **completed**.|
 
 ## Common Errors
 
@@ -271,5 +279,4 @@ If you use multiple frameworks in your project with Mach-II and all use same app
 
 ## Additional Information
 
--   [I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?](/machii/wiki/FAQApplicationSpecificMappingWorkaround)
--   [How can I integrate Mach-II into an existing application?](/machii/wiki/FAQBootstrapperExistingApplication)
+-   [I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?][idwiki_FAQApplicationSpecificMappingWorkaround]
