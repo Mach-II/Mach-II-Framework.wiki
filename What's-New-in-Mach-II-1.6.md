@@ -24,7 +24,7 @@
 
 For those using Mach-II 1.6 since the beta, a special document is being maintained that lists the changes to the framework since the release of the beta.
 
-[Mach-II 1.6 Changes During Beta](/machii/wiki/MachII1.6ChangesDuringBeta)
+[Mach-II 1.6 Changes During Beta](Mach-II-1.6-Changes-During-Beta-Release)
 
 ## <a id="MachII_1_6_Goals"></a>Mach-II 1.6 Goals
 
@@ -43,7 +43,7 @@ Although in terms of version numbering Mach-II 1.6 is only a "point release" ove
 
 -   Caching Package, allowing for flexible, granular caching of data and rendered HTML content in Mach-II applications
 -   Logging Package, allowing for multiple logging types, channels, and levels
--   [Publish/Subscribe?](/machii/wiki/Publish/Subscribe) Listener Method Invocation, which allows for multiple listener methods to be invoked via the broadcast of a single message
+-   Publish/Subscribe Listener Method Invocation, which allows for multiple listener methods to be invoked via the broadcast of a single message
 -   Improved `Application.cfc` bootstrapper, enabling the use of `onSessionStart()` and `onSessionEnd()` events, eliminating the boilerplate code previously contained in `Application.cfc`, and other improvements
 -   ColdSpring Property, which is a replacement for the deprecated ColdSpring Plugin. Please note that unlike the ColdSpring Plugin, which is maintained by the [ColdSpring Project](http://www.coldspringframework.org) and distributed with ColdSpring as opposed to with Mach-II, the new ColdSpring Property is maintained by the Mach-II developers and is distributed as part of the Mach-II framework.
 -   New `onSessionStart` and `onSessionEnd` plugin points
@@ -57,7 +57,7 @@ Mach-II 1.6 officially supports:
 -   [Open BlueDragon](http://www.openbluedragon.org) versions 7 and higher
 -   [New Atlanta BlueDragon](http://www.newatlanta.com/products/bluedragon/index.cfm) JX and J2EE, versions 7 and higher (note: Mach-II will not run on BlueDragon .NET)
 
-We have been informed by [Railo](http://www.railo-technologies.com/en/index.cfm) that Mach-II runs perfectly well on the latest versions of Railo, but we have not officially tested Mach-II 1.6 on Railo so at this point it is not officially supported. If you are running Mach-II 1.6 on Railo and run into issues, please let us know. We will try to add Railo to the list of officially supported CFML engines as soon as we can.
+We have been informed by [Railo](http://www.getrailo.com/) that Mach-II runs perfectly well on the latest versions of Railo, but we have not officially tested Mach-II 1.6 on Railo so at this point it is not officially supported. If you are running Mach-II 1.6 on Railo and run into issues, please let us know. We will try to add Railo to the list of officially supported CFML engines as soon as we can.
 
 Note that some features of Mach-II will behave slightly differently or will not be available depending on the CFML engine on which Mach-II is run. For example, the threading capabilities in Mach-II 1.6 will currently only run on Adobe ColdFusion due to the differing implementation of `<cfthread>` on BlueDragon and Open BlueDragon. Threading compatibility with Adobe ColdFusion 8 has recently been added to Open BlueDragon so full threading functionality on Open BlueDragon (and potentially BlueDragon) will be implemented in a future maintenance release of Mach-II.
 
@@ -81,7 +81,7 @@ Various metrics related to cache performance are also included in the caching pa
 
 Because of its flexible, modular nature, Mach-II's caching package may also be used independently of Mach-II, provided some sort of custom loader is written. Once the caching package is loaded into this custom context, all the functionality is available just as if the caching package were operating within the Mach-II framework.
 
-Additional information about the Mach-II 1.6 Caching Package may be found in the [original caching specification](http://docs.google.com/Doc?id=dg34pd8q_5dr2xhbc9) as well as the [Intro to Caching](/machii/wiki/IntroToCaching) wiki page.
+Additional information about the Mach-II 1.6 Caching Package may be found in the [original caching specification](http://docs.google.com/Doc?id=dg34pd8q_5dr2xhbc9) as well as the [Intro to Caching](Introduction-to-Caching) wiki page.
 
 ### <a id="LoggingPackage"></a>Logging Package
 
@@ -104,7 +104,7 @@ The loggers may be used in combination with one another, and the log level that 
 
 In addition to standard logger behavior, developers may add their own logging messages programmatically that will be broadcast to all registered loggers.
 
-Additional information about the Mach-II 1.6 Logging Package may be found in the [Intro to Logging](/machii/wiki/IntroToLogging) wiki page.
+Additional information about the Mach-II 1.6 Logging Package may be found in the [Intro to Logging](Introduction-to-Logging) wiki page.
 
 ### <a id="PublishSubscriberListenerNotification"></a>Publish/Subscriber Listener Notification
 
@@ -145,7 +145,7 @@ In addition to the convenience and decoupled aspect of this style of listener no
 
 By multithreading listener notifications, each notification within the message block will be executed simultaneously in an independent thread, which typically results in improved performance. The `waitForThreads` attribute indicates that all threads within the message block must complete before the execution of the event handler resumes. If one of the listener notifications is a background process, such as starting a lengthy report generation process, performing logging, etc. then waiting for all the threads to complete may not be necessary.
 
-Additional information about the new publish/subscribe listener invocation in Mach-II 1.6 may be found in the [Intro to Message / Subscriber Listener Notification](/machii/wiki/IntroToMessageSubscriberListenerNotification).
+Additional information about the new publish/subscribe listener invocation in Mach-II 1.6 may be found in the [Intro to Message / Subscriber Listener Notification](Introduction-to-Message---Subscriber-Listener-Notification).
 
 ### <a id="ImprovedApplication_cfcBootstrapper"></a>Improved Application.cfc Bootstrapper
 
@@ -160,7 +160,7 @@ In addition, the boilerplate code that was previously necessary to include in `A
 
 A new `MACHII_ONLOAD_REQUEST_TIMEOUT` variable has also been added to the framework, and this controls the request timeout setting for framework reloads independently of the general request timeout setting. The default value is 240 seconds, but this can be overridden for usual cases when you have a particularly large applications that may take longer than 240 seconds to load.
 
-Additional information about the Application.cfc bootstrapper improvements in Mach-II 1.6 may be found on the [using the bootstrapper wiki page](/machii/wiki/UsingTheBootstrapper).
+Additional information about the Application.cfc bootstrapper improvements in Mach-II 1.6 may be found on the [using the bootstrapper wiki page](Using-the-Application.cfc-Bootstrapper).
 
 ### <a id="ColdSpringProperty"></a>ColdSpring Property
 
@@ -188,7 +188,7 @@ Note that the original CFC file is not changed to include the getters and setter
 
 Another new feature of the ColdSpring Property is the ability to automatically inject beans into the Mach-II property manager, thus making custom beans available as properties within Mach-II applications. This is controlled by the `beansToMachIIProperties` parameter that is part of the configuration of the ColdSpring Property. This parameter is configured using a struct which is defined in the Mach-II XML configuration file, and each element of the struct is defined as a name/value pair, where the name is the ColdSpring bean ID, and the value is the Mach-II property name.
 
-Additional information about the ColdSpring Property may be found on the [Using the New ColdSpring Property wiki page?](/machii/wiki/FAQUsingNewColdspringProperty), as well as in the comments in the source code of the ColdspringProperty.cfc.
+Additional information about the ColdSpring Property may be found on the [Using the New ColdSpring Property wiki page](Using-ColdSpring-With-Mach-II), as well as in the comments in the source code of the ColdspringProperty.cfc.
 
 ### <a id="UtilityConnector"></a>Utility Connector
 
@@ -221,7 +221,7 @@ Finally, the logger is set as a property of a model bean that is managed by Cold
 
 With this configuration in place, `someBean` now has the ability to perform logging via Mach-II's logging package. Caching is integrated into an application's ColdSpring managed beans in very similar fashion.
 
-Additional information about the Utility Connector may be found in the [Using the Utility Connector wiki page](/machii/wiki/FAQUsingUtilityConnector).
+Additional information about the Utility Connector may be found in the [Using the Utility Connector wiki page](How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F).
 
 ### <a id="NewPluginPoints"></a>New Plugin Points
 
@@ -230,7 +230,7 @@ The following new plugin points have been added in Mach-II 1.6:
 -   `onSessionStart`
 -   `onSessionEnd`
 
-This allows developers to interact with `onSessionStart` and `onSessionEnd` events in plugins. In order to have Mach-II call these plugin points, you must be using Application.cfc that extends the `MachII.mach-ii` bootstrapper. For more information on using the Application.cfc bootstrapper check out [Using the Bootstrapper](/machii/wiki/UsingTheBootstrapper) and for information pertaining to writing plugins check out [Introduction to Plugins](/machii/wiki/IntroToPlugins).
+This allows developers to interact with `onSessionStart` and `onSessionEnd` events in plugins. In order to have Mach-II call these plugin points, you must be using Application.cfc that extends the `MachII.mach-ii` bootstrapper. For more information on using the Application.cfc bootstrapper check out [Using the Bootstrapper](Using-the-Application.cfc-Bootstrapper) and for information pertaining to writing plugins check out [Introduction to Plugins](Introduction-to-Plugins).
 
 ### <a id="MiscellaneousAdditionorChanges"></a>Miscellaneous Addition or Changes
 
@@ -243,10 +243,9 @@ First and foremost, thank you for using Mach-II! We continue to strive to make M
 
 If you'd like to help further, there are many ways to do so:
 
--   Write an FAQ or other documentation on the wiki ([don't fear the wiki!](http://www.mach-ii.com/index.cfm/go/blog:showEntry/entryId/93CB3590-A34E-B07D-ADC0DC4C81862D8C/))
--   [Report a bug](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/newticket)
--   [Request a new feature](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/newticket)
--   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!)
+-   Write an FAQ or other documentation on the wiki 
+-   Report a bug
+-   Request a new feature
 -   Contact us to set up an interview or case study that we can publish on [mach-ii.com](http://www.mach-ii.com)
 -   Tell your friends and colleagues about Mach-II
 
