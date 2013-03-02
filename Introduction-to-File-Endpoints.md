@@ -1,44 +1,44 @@
 # Introduction to File Endpoints
 
-#### Table of Contents
+### Table of Contents
 
-1.  [Introduction to Endpoints](#idtoc_IntroductiontoEndpoints)
-2.  [The File Endpoint](#idtoc_TheFileEndpoint)
-    - [Features](#idtoc_Features)
-    - [Why use the file endpoint?](#idtoc_Whyusethefileendpoint)
-3.  [File Endpoint Configuration](#idtoc_FileEndpointConfiguration)
-    - [Example Configuration](#idtoc_ExampleConfiguration)
-    - [Parameters](#idtoc_Parameters)
-4.  [Restricting Access](#idtoc_RestrictingAccess)
-    - [By Path](#idtoc_ByPath)
-    - [By `.cfm` File](#idtoc_BycfmFile)
-5.  [Customizing the Behavior of the Endpoint](#idtoc_CustomizingtheBehavioroftheEndpoint)
-    - [Providing Security](#idtoc_ProvidingSecurity)
-    - [Generating Custom CSS / JS / Etc Files](#idtoc_GeneratingCustomCSSJSEtcFiles)
-        - [Register Our Custom Endpoint](#idtoc_RegisterOurCustomEndpoint)
-        - [Our Custom Endpoint CFC](#idtoc_OurCustomEndpointCFC)
-        - [Our ".css" File](#idtoc_OurcssFile)
-        - [Using Dynamic ".css" File](#idtoc_UsingDynamiccssFile)
-6.  [Getting endpoint specific URLs](#idtoc_GettingendpointspecificURLs)
-7.  [Differences Between cfcontent and Apache mod\_xsendfile](#idtoc_DifferencesBetweencfcontentandApachemod_xsendfile)
+1.  [Introduction to Endpoints](#IntroductiontoEndpoints)
+2.  [The File Endpoint](#TheFileEndpoint)
+    - [Features](#Features)
+    - [Why use the file endpoint?](#Whyusethefileendpoint)
+3.  [File Endpoint Configuration](#FileEndpointConfiguration)
+    - [Example Configuration](#ExampleConfiguration)
+    - [Parameters](#Parameters)
+4.  [Restricting Access](#RestrictingAccess)
+    - [By Path](#ByPath)
+    - [By `.cfm` File](#BycfmFile)
+5.  [Customizing the Behavior of the Endpoint](#CustomizingtheBehavioroftheEndpoint)
+    - [Providing Security](#ProvidingSecurity)
+    - [Generating Custom CSS / JS / Etc Files](#GeneratingCustomCSSJSEtcFiles)
+        - [Register Our Custom Endpoint](#RegisterOurCustomEndpoint)
+        - [Our Custom Endpoint CFC](#OurCustomEndpointCFC)
+        - [Our ".css" File](#OurcssFile)
+        - [Using Dynamic ".css" File](#UsingDynamiccssFile)
+6.  [Getting endpoint specific URLs](#GettingendpointspecificURLs)
+7.  [Differences Between cfcontent and Apache mod\_xsendfile](#DifferencesBetweencfcontentandApachemod_xsendfile)
 
 
 [idext_tn123_ath_cx_mod_xsendfile]: (http://tn123.ath.cx/mod_xsendfile/)
 [idwiki_SimplePatternmatcher]: /machii/wiki/SimplePatternMatcher
 
-## <a id="idtoc_IntroductiontoEndpoints"></a>Introduction to Endpoints
+## <a id="IntroductiontoEndpoints"></a>Introduction to Endpoints
 
 In all simplicity, endpoints are simple and lightweight "servlet" like handlers that accept requests and respond to them as required. Since endpoints will be used for non-human interactions (non-GUI), they are purposely designed to be extremely lightweight, and singular in purpose by performing without the need of plugins, filters, subroutines or other Mach-II constructs that the full Mach-II event request lifecycle provides. However, an endpoint does have the ability to invoke the full Mach-II request lifecycle if required. Since endpoints are registered with the framework itself, the deployment of Mach-II applications that leverage other technologies would be simplified.
 
 In the end, endpoints make it simple to expose services such as REST, file serving, etc. that leverage Mach-II's mature application structure. All endpoints have full access to Mach-II's ColdSpring integration (via the `depends` attribute), which provides hooks into other features like Mach-II's Caching and Logging. We've worked hard to make it as easy as possible for developers to quickly create intuitive, high-performance API "servlets."
 
-## <a id="idtoc_TheFileEndpoint"></a>The File Endpoint
+## <a id="TheFileEndpoint"></a>The File Endpoint
 
 An endpoint should respond in a manner that is valid for the type of endpoint it is. In this case, the file endpoint use cfcontent to serve the user the requested file. Alternatively, the endpoint can be configured send a HTML header so the document could be served by Apache x-sendfile so the CFML engine does not have to tie up threads serving files.
 
 For example, the Mach-II Dashboard leverages a file endpoint so deployment of the Dashboard does not have to be complicated by any copying of image / javascript / css asset files into a webroot.
 
-### <a id="idtoc_Features"></a>Features
+### <a id="Features"></a>Features
 
 -   Configurable serving engine (`cfcontent` or Apache mod x-sendfile)
 -   Setting expires headers based on file type
@@ -47,7 +47,7 @@ For example, the Mach-II Dashboard leverages a file endpoint so deployment of th
 -   Set a timestamp to the URL for browser caching
 -   Basic security measures such as restricting by file type, directory location, etc.
 
-### <a id="idtoc_Whyusethefileendpoint"></a>Why use the file endpoint?
+### <a id="Whyusethefileendpoint"></a>Why use the file endpoint?
 
 -   You would like to serve protected files
 -   You would like to serve files located outside of your webroot
@@ -56,11 +56,11 @@ For example, the Mach-II Dashboard leverages a file endpoint so deployment of th
 -   You would like to serve files using `cfcontent`
 -   You would like to serve a .cfm file as another file type (`mycss.cfm` -\> `mycss.css`) because you need to dynamically generate output
 
-## <a id="idtoc_FileEndpointConfiguration"></a>File Endpoint Configuration
+## <a id="FileEndpointConfiguration"></a>File Endpoint Configuration
 
 The file endpoint is setup by adding it to your Mach-II configuration file just like a listener or plugin. Beware that endpoint names must be unique across your application and therefore the name of an endpoint in a module cannot be the same name in another module.
 
-### E<a id="idtoc_ExampleConfiguration"></a>xample Configuration
+### E<a id="ExampleConfiguration"></a>xample Configuration
 
 ```xml
     <endpoints>
@@ -108,7 +108,7 @@ The file endpoint is setup by adding it to your Mach-II configuration file just 
     </endpoints>
 ```
 
-### P<a id="idtoc_Parameters"></a>arameters
+### P<a id="Parameters"></a>arameters
 
 | **Parameter Name** | **Required** | **Default** | **Description** |
 |--------------------|--------------|-------------|-----------------|
@@ -121,13 +121,13 @@ The file endpoint is setup by adding it to your Mach-II configuration file just 
 |fileTypeSettings|no|n/a|A struct and keys of settings for specific file types. See example above for configuration of expires, attachment and timestamp settings.|
 |cfmFiles|no|n/a|An array or list of specific relative paths to `.cfm` file you want to allow the endpoint to server. You can use the directive of `*` as a wildcard to indicate patterns by creating an array or list of the specific file patterns. You can read more about the patterns we support in [Simple Pattern Matcher][idwiki_SimplePatternmatcher] documentation.|
 
-## <a id="idtoc_RestrictingAccess"></a>Restricting Access
+## <a id="RestrictingAccess"></a>Restricting Access
 
-### <a id="idtoc_ByPath"></a>By Path
+### <a id="ByPath"></a>By Path
 
 One of our "security" measures by design is to the use of the `basePath` parameter. The `basePath` parameter allows you to restrict base directory in which you can serve files from. It would be bad security practice to pass the full absolute file path on the disk in the URL as this inadvertently gives hackers knowledge about the structure of your file system. Using the base path allows you pass a relative path to the base path and therefore not exposing a complete file path to the client. It is also recommended that you separate out any assets to be served by a file endpoint into their own directory to mitigate any security risk.
 
-### <a id="idtoc_BycfmFile"></a>By `.cfm` File
+### <a id="BycfmFile"></a>By `.cfm` File
 
 One of the features of the File endpoint is a feature that allows you to reference `.cfm` files but serve the content of the file as another MIME type. This feature is very powerful in certain circumstances. For example, we use this feature in the Mach-II Dashboard to serve our CSS files (which are `.cfm`) with custom paths to images. If you were to look at the `/assets/css/basic.cfm` file in the Dashboard, you would see entries like this that allow us to create the correct path to the background image for the Dashboard:
 
@@ -147,11 +147,11 @@ When the browser needs the CSS file, it actually is calling a File endpoint for 
 
 Because serving allowing the ability to serve `.cfm` files as other MIME types is a potential security hazard, you must explicitly name the relative path to all `.cfm` files you want to process and pipe through a File endpoint. You can indicate which `.cfm` you desire in the `cfmFile` parameter when configuring the endpoint.
 
-## <a id="idtoc_CustomizingtheBehavioroftheEndpoint"></a>Customizing the Behavior of the Endpoint
+## <a id="CustomizingtheBehavioroftheEndpoint"></a>Customizing the Behavior of the Endpoint
 
 By default, the file endpoint does **not** offer any advanced security measures such as checking if an user is logged in or has permission to access the requested file. This means if a client such as a web browser makes a request for a resource that exists then your configured file endpoint would serve the file. For example, this is not an issue for the Mach-II Dashboard which uses a file endpoint to serve JS / CSS / Image assets. The assets are publicly available and therefore not a security risk.
 
-### <a id="idtoc_ProvidingSecurity"></a>Providing Security
+### <a id="ProvidingSecurity"></a>Providing Security
 
 In a majority of circumstances, most developers will want to check to see if an user is logged or possibly if they have the privilege to access the requested file. This can easily be done by extending the file endpoint and providing your own customizations while leveraging the infrastructure already provided.
 
@@ -186,11 +186,11 @@ In our example, we're going to check to make sure that user is logged in. This e
 
 We are using the `onAuthenticate` cut-point into the endpoint lifecycle. This point runs after `preProcess` and before `handleRequest`. If the user is not logged in, we simple set an HTTP header and set a CFML throw so the `onException` cut-point in the endpoint lifecycle is invoke. By default, all Mach-II endpoints have "basic" `onException` handling which can be customized by overriding the `onException` method with our custom code.
 
-### <a id="idtoc_GeneratingCustomCSSJSEtcFiles"></a>Generating Custom CSS / JS / Etc Files
+### <a id="GeneratingCustomCSSJSEtcFiles"></a>Generating Custom CSS / JS / Etc Files
 
 It is extremely easy to use the file endpoint to generate and server custom files. In this example, let's pretend that we our website has multiple brands and each brand has a unique number assigned to it (i.e. 2697) that corresponds to a record of information in our fictitious database. We're going to accomplish this by extending the file endpoint with our own custom CFC.
 
-#### <a id="idtoc_RegisterOurCustomEndpoint"></a>Register Our Custom Endpoint
+#### <a id="RegisterOurCustomEndpoint"></a>Register Our Custom Endpoint
 
 ```xml
     <endpoints>
@@ -222,7 +222,7 @@ It is extremely easy to use the file endpoint to generate and server custom file
     </endpoints>
 ```
 
-#### <a id="idtoc_OurCustomEndpointCFC"></a>Our Custom Endpoint CFC
+#### <a id="OurCustomEndpointCFC"></a>Our Custom Endpoint CFC
 
 Remember where going to create a custom endpoint by extending the Mach-II file endpoint. Notice that in the `cfcomponent` tag's `extends` attribute that we are using `MachII.endpoints.file.BaseEndpoint`.
 
@@ -258,7 +258,7 @@ Just like any other Mach-II process, all endpoints have access to the event obje
     </cfcomponent>
 ```
 
-#### <a id="idtoc_OurcssFile"></a>Our ".css" File
+#### <a id="OurcssFile"></a>Our ".css" File
 
 Since we want to have a dynamic .css file, we're going to create a .cfm file so we can use variables.
 
@@ -274,7 +274,7 @@ Since we want to have a dynamic .css file, we're going to create a .cfm file so 
         } 
 ```
 
-#### <a id="idtoc_UsingDynamiccssFile"></a>Using Dynamic ".css" File
+#### <a id="UsingDynamiccssFile"></a>Using Dynamic ".css" File
 
 It is as simple as using the view tag library and the `style` custom tag. Notice that we are doing something special with the file path `/css/Stylesheet.cfm:css`. We are saying to serve us a `.cfm` page but using the `:css` tells the file endpoint to pipe the results of our `Stylesheet.cfm` file as a `.css` file (with the right MIME type etc) for browsers.
 
@@ -286,7 +286,7 @@ It is as simple as using the view tag library and the `style` custom tag. Notice
         media="screen,projection" outputType="inline" />
 ```
 
-## <a id="idtoc_GettingendpointspecificURLs"></a>Getting endpoint specific URLs
+## <a id="GettingendpointspecificURLs"></a>Getting endpoint specific URLs
 
 Getting URLs that are built specifically to a file endpoint is as simple as calling the `buildEndpointUrl()` method in any framework aware component (view, listener, etc.).
 
@@ -312,7 +312,7 @@ Also, all the `view` tag library custom tags support endpoints such as `img`, `s
     <view:script endpoint="dashboard.serveAsset" p:file="/js/prototype.js" outputType="inline" />
 ```
 
-## <a id="idtoc_DifferencesBetweencfcontentandApachemod_xsendfile"></a>Differences Between cfcontent and Apache mod\_xsendfile
+## <a id="DifferencesBetweencfcontentandApachemod_xsendfile"></a>Differences Between cfcontent and Apache mod\_xsendfile
 
 The file endpoint ships with the ability to use cfcontent which is built into your CFML engine or [Apache mod\_xsendfile][idext_tn123_ath_cx_mod_xsendfile]. One of the major differences is that the use of cfcontent to serve files ties us the total number of threads your CFML engine will process at any given point. This is usually not an issue for small files, but can become a big problem as the size of the file increases and the total time it takes a client to download the file. Large files can take minutes to hours for clients that have limited bandwidth internet connections. This means you can take down your server by tying up all available threads with long downloading files with cfcontent.
 

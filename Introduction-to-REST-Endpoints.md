@@ -1,39 +1,39 @@
 # Using REST Endpoints
 
-#### Table of Contents
+### Table of Contents
 
-1.  [Background](#idtoc_Background)
-2.  [Resources](#idtoc_Resources)
-3.  [Enter Mach-II REST Endpoints](#idtoc_EnterMachIIRESTEndpoints)
-4.  [REST Endpoint Defined](#idtoc_RESTEndpointDefined)
-5.  [REST Endpoint CFC Declaration](#idtoc_RESTEndpointCFCDeclaration)
-6.  [Example REST Endpoint Method Declaration](#idtoc_ExampleRESTEndpointMethodDeclaration)
-    - [HTTP Methods](#idtoc_HTTPMethods)
-7.  [The Format attribute: auto file extension/content-type detection](#idtoc_TheFormatattributeautofileextensioncontenttypedetection)
-8.  [Example URLs](#idtoc_ExampleURLs)
-9.  [Exception Handling](#idtoc_ExceptionHandling)
-10. [Mach-II Config](#idtoc_MachIIConfig)
-    - [Optional Parameters](#idtoc_OptionalParameters)
-11. [What goes into a REST Endpoint Method?](#idtoc_WhatgoesintoaRESTEndpointMethod)
-    - [The REST Annotations](#idtoc_TheRESTAnnotations)
-    - [Accessing Custom Metadata Via Annotations](#idtoc_AccessingCustomMetadataViaAnnotations)
-12. [Using Endpoint Features](#idtoc_UsingEndpointFeatures)
-    - [Performing Content-Length Checks](#idtoc_PerformingContentLengthChecks)
-    - [Building REST Endpoint Specific URLs](#idtoc_BuildingRESTEndpointSpecificURLs)
-    - [Using JSONP Support](#idtoc_UsingJSONPSupport)
-    - [Request Body Parsing Support for Non-Standard HTTP Method Types](#idtoc_RequestBodyParsingSupportforNonStandardHTTPMethodTypes)
-    - [Accessing Data and Variables Set by the REST Endpoint](#idtoc_AccessingDataandVariablesSetbytheRESTEndpoint)
-13. [Providing Authentication (Security) for REST](#idtoc_ProvidingAuthenticationSecurityforREST)
-    - [History](#idtoc_History)
-    - [No authentication](#idtoc_Noauthentication)
-    - [Basic HTTP Authentication](#idtoc_BasicHTTPAuthentication)
-    - [One Time Use Tokens](#idtoc_OneTimeUseTokens)
-14. [Frequently Asked Questions](#idtoc_FrequentlyAskedQuestions)
+1.  [Background](#Background)
+2.  [Resources](#Resources)
+3.  [Enter Mach-II REST Endpoints](#EnterMachIIRESTEndpoints)
+4.  [REST Endpoint Defined](#RESTEndpointDefined)
+5.  [REST Endpoint CFC Declaration](#RESTEndpointCFCDeclaration)
+6.  [Example REST Endpoint Method Declaration](#ExampleRESTEndpointMethodDeclaration)
+    - [HTTP Methods](#HTTPMethods)
+7.  [The Format attribute: auto file extension/content-type detection](#TheFormatattributeautofileextensioncontenttypedetection)
+8.  [Example URLs](#ExampleURLs)
+9.  [Exception Handling](#ExceptionHandling)
+10. [Mach-II Config](#MachIIConfig)
+    - [Optional Parameters](#OptionalParameters)
+11. [What goes into a REST Endpoint Method?](#WhatgoesintoaRESTEndpointMethod)
+    - [The REST Annotations](#TheRESTAnnotations)
+    - [Accessing Custom Metadata Via Annotations](#AccessingCustomMetadataViaAnnotations)
+12. [Using Endpoint Features](#UsingEndpointFeatures)
+    - [Performing Content-Length Checks](#PerformingContentLengthChecks)
+    - [Building REST Endpoint Specific URLs](#BuildingRESTEndpointSpecificURLs)
+    - [Using JSONP Support](#UsingJSONPSupport)
+    - [Request Body Parsing Support for Non-Standard HTTP Method Types](#RequestBodyParsingSupportforNonStandardHTTPMethodTypes)
+    - [Accessing Data and Variables Set by the REST Endpoint](#AccessingDataandVariablesSetbytheRESTEndpoint)
+13. [Providing Authentication (Security) for REST](#ProvidingAuthenticationSecurityforREST)
+    - [History](#History)
+    - [No authentication](#Noauthentication)
+    - [Basic HTTP Authentication](#BasicHTTPAuthentication)
+    - [One Time Use Tokens](#OneTimeUseTokens)
+14. [Frequently Asked Questions](#FrequentlyAskedQuestions)
 
 
 [idwiki_restresources]: /machii/wiki/RESTResources
 [idwiki_usingcoldspring]: /machii/wiki/UsingColdSpringWithMach-II
-[idwiki_accessingAnnotations]: /machii/wiki/IntroToRESTEndpoints#idtoc_AccessingCustomMetadataViaAnnotations
+[idwiki_accessingAnnotations]: /machii/wiki/IntroToRESTEndpoints#AccessingCustomMetadataViaAnnotations
 [idwiki_wadlDocGenerator]: /machii/wiki/WadlDocumentationGenerator
 
 [idext_infoq_com_rest_introduction]: http://www.infoq.com/articles/rest-introduction
@@ -52,7 +52,7 @@
 [idext_elkstein_org]: http://rest.elkstein.org/
 
 
-## <a id="idtoc_Background"></a>Background
+## <a id="Background"></a>Background
 
 Implementing web services with REST has been called Web-Oriented Architecture (WOA), Resource-Oriented Architecture (ROA), and has become recognized as a leading method to provide shared services to be consumed by a diverse web clients. REST services are much simpler than alternative SOA technologies, but when well designed, they scale to handle the load of any well-designed web application.
 
@@ -62,22 +62,22 @@ ColdFusion developers can ramp-up quickly to develop scalable REST services by a
 
 Frameworks in non-CFML technologies have embraced ROA through frameworks like Ruby on Rails and Spring MVC. Other CFML frameworks have also implemented REST to some degree, and CFML engines provides some built-in functionality, but the plumbing provided by modern frameworks is still lacking there.
 
-## <a id="idtoc_Resources"></a>Resources
+## <a id="Resources"></a>Resources
 
 -   A more complete list of RESTful Development/Service resources is here: [REST Online Resources][idwiki_restresources].
 -   [Building a RESTFul Service Using Mach-II Endpoints][idext_experts_acrobat] - Doug Smith (approximately 1 hour)
 
-## <a id="idtoc_EnterMachIIRESTEndpoints"></a>Enter Mach-II REST Endpoints
+## <a id="EnterMachIIRESTEndpoints"></a>Enter Mach-II REST Endpoints
 
 Mach-II 1.9's new REST Endpoints make it simple to expose RESTful services that leverage Mach-II's mature application structure. REST Endpoints have full access to Mach-II's ColdSpring integration, which provides hooks into other features like Caching and Logging. We've worked hard to make it as easy as possible for developers to quickly create intuitive, high-performance REST APIs.
 
-## <a id="idtoc_RESTEndpointDefined"></a>REST Endpoint Defined
+## <a id="RESTEndpointDefined"></a>REST Endpoint Defined
 
 A REST endpoint provides way to map a URI and HTTP method simply and directly into the Mach-II framework. The endpoint does not participate in the typical Mach-II event lifecycle, so it even lighter and faster than normal.
 
 A REST endpoint is a CFC that extends `MachII.endpoints.rest.BaseEndpoint`. Anyone that has created a Mach-II Listener, Filter, or Plugin will be familiar with this concept, but others -- just hang in there. Simply create a CFC with a declaration like this:
 
-## <a id="idtoc_RESTEndpointCFCDeclaration"></a>REST Endpoint CFC Declaration
+## <a id="RESTEndpointCFCDeclaration"></a>REST Endpoint CFC Declaration
 
 ```cfm
     <cfcomponent
@@ -89,7 +89,7 @@ A REST endpoint is a CFC that extends `MachII.endpoints.rest.BaseEndpoint`. Anyo
 
 Next, create a `<cffunction>` for every URI/HTTP Method (`GET`, `POST`, `PUT`, `DELETE`) combination you wish to expose from your application. Here's an example method declaration:
 
-## <a id="idtoc_ExampleRESTEndpointMethodDeclaration"></a>Example REST Endpoint Method Declaration
+## <a id="ExampleRESTEndpointMethodDeclaration"></a>Example REST Endpoint Method Declaration
 
 ```cfm
     <cffunction name="getContentItem" access="public" returntype="String" output="false"
@@ -117,7 +117,7 @@ In each case, the `{key}` token would automatically generate an event-arg named 
 
 *NOTE: Keys may include nearly any valid character that would otherwise be a part of the URI, with the exception of ampersand, plus, or semicolon (&, +, ;).*
 
-### <a id="idtoc_HTTPMethods"></a>HTTP Methods
+### <a id="HTTPMethods"></a>HTTP Methods
 
 As mentioned above, the other required annotation, rest:method, must be a valid HTTP method: `GET`, `POST`, `PUT`, or `DELETE` or less used `OPTIONS`, `HEAD`, `TRACE`, or `PATCH`.
 
@@ -130,7 +130,7 @@ Lots of time REST works on resources in a CRUD fashion, however do not get lulle
 |`http://example.com/api/resource/`| **Lists** a details and perhaps URIs of the resources in this collection.| **Replaces** the entire collection.| **Creates** a new item in the collection.| **Deletes** a collection.|
 |`http://example.com/api/resource/123/`| **Retrieves** a specific item in the collection.| **Updates** the item in the collection and possibly creates an item if it does not exist.| **Creates** a new item in the collection.| **Deletes** an item from the collection.|
 
-## <a id="idtoc_TheFormatattributeautofileextensioncontenttypedetection"></a>The Format attribute: auto file extension/content-type detection
+## <a id="TheFormatattributeautofileextensioncontenttypedetection"></a>The Format attribute: auto file extension/content-type detection
 
 The REST endpoint will also automatically capture a dot-delimited file extension and return a response with the corresponding Content-Type header. For example, if you use a URI of:
 
@@ -140,7 +140,7 @@ The REST endpoint will also automatically capture a dot-delimited file extension
 
 The response header Content-Type will be set to `application/json`. In addition, Mach-II sets the eventArg `format` with the value of the input file extension. Alternatively, you can provide the format as a query string parameter. Any query string parameters are also converted to Mach-II eventArgs, as usual.
 
-## <a id="idtoc_ExampleURLs"></a>Example URLs
+## <a id="ExampleURLs"></a>Example URLs
 
 A full example URL would look like:
 
@@ -160,7 +160,7 @@ It is also possible to pass the endpoint name (defined in the Mach-II config fil
     http://example.com/index.cfm?endpoint=content&uri=/content/item/my-data&format=html
 ```
 
-## <a id="idtoc_ExceptionHandling"></a>Exception Handling
+## <a id="ExceptionHandling"></a>Exception Handling
 
 **TODO: Add information about the onException method here.**
 
@@ -168,7 +168,7 @@ It is also possible to pass the endpoint name (defined in the Mach-II config fil
 -   returning correct HTTP status code & errors
 -   use optional param "throw=" to display stack trace in browser instead of REST-friendly error code in headers
 
-## <a id="idtoc_MachIIConfig"></a>Mach-II Config
+## <a id="MachIIConfig"></a>Mach-II Config
 
 Once you have created your endpoint CFC, you need to add just a few lines to your `mach-ii.xml` file within the `<endpoints></endpoints>` block like this:
 
@@ -188,7 +188,7 @@ Once you have created your endpoint CFC, you need to add just a few lines to you
 
 With that declaration, the `ContentServiceEndpoint` will be loaded when the Mach-II application is loaded, and all of its RESTful methods will be exposed and available.
 
-### <a id="idtoc_OptionalParameters"></a>Optional Parameters
+### <a id="OptionalParameters"></a>Optional Parameters
 
 | **Parameter Name** | **Required** | **Default Value** | **Description** |
 |--------------------|--------------|-------------------|-----------------|
@@ -198,7 +198,7 @@ With that declaration, the `ContentServiceEndpoint` will be loaded when the Mach
 |possibleFormatList|false|`htm,html,json,xml,txt`|The list of valid file extensions to allow in this REST endpoint. If you want to allow file types likes `.pdf`, you need to set your own list in this parameter.|
 |jsonpArgName|false|`jsonp`|Optionally sets the event arg name to use as the value to wrap JsonP requests.|
 
-## <a id="idtoc_WhatgoesintoaRESTEndpointMethod"></a>What goes into a REST Endpoint Method?
+## <a id="WhatgoesintoaRESTEndpointMethod"></a>What goes into a REST Endpoint Method?
 
 A REST Endpoint method should be relatively small, delegating to a service or model class that you connect with ColdSpring using [Mach-II's ColdspringProperty and the depends attribute][idwiki_usingcoldspring].
 
@@ -322,7 +322,7 @@ Here's a full REST endpoint example with a few of methods.
     </cfcomponent>
 ```
     
-### <a id="idtoc_TheRESTAnnotations"></a>The `REST` Annotations
+### <a id="TheRESTAnnotations"></a>The `REST` Annotations
 
 There are several annotation based options to configure your REST endpoint methods. Annotations provide syntactical metadata and are embedded in your REST endpoint source code that influence the runtime the behavior of your endpoint.
 
@@ -333,7 +333,7 @@ There are several annotation based options to configure your REST endpoint metho
 |rest:authenticate|`boolean`|A boolean to indicate whether or not a custom `onAuthenticate` request lifecycle method should be called. You must implement the `onAuthenticate` method in order to use this feature.|
 |rest:___|`any`|We support custom annotations that you can use in your endpoint in any way you want. See [Accessing Custom Metadata Via Annotations][idwiki_accessingAnnotations] below for more information.|
 
-### <a id="idtoc_AccessingCustomMetadataViaAnnotations"></a>Accessing Custom Metadata Via Annotations
+### <a id="AccessingCustomMetadataViaAnnotations"></a>Accessing Custom Metadata Via Annotations
 
 It is easy to access custom metadata for an endpoint method. You can get all the information you need by getting the `restUri` object out of the event object inside your endpoint method:
 
@@ -350,9 +350,9 @@ It is easy to access custom metadata for an endpoint method. You can get all the
 This will allow you to set custom metadata in the `rest` namespace in the method.
 
 
-## <a id="idtoc_UsingEndpointFeatures"></a>Using Endpoint Features
+## <a id="UsingEndpointFeatures"></a>Using Endpoint Features
 
-### <a id="idtoc_PerformingContentLengthChecks"></a>Performing Content-Length Checks
+### <a id="PerformingContentLengthChecks"></a>Performing Content-Length Checks
 
 By default, the REST endpoint performs `content-length` header checks automatically on all `PUT` and `POST` requests:
 
@@ -367,7 +367,7 @@ You can turn off this feature by setting the follow code in the pseudo-construct
     <cfset variables.enforceContentLengthDefault = false />
 ```
 
-### <a id="idtoc_BuildingRESTEndpointSpecificURLs"></a>Building REST Endpoint Specific URLs
+### <a id="BuildingRESTEndpointSpecificURLs"></a>Building REST Endpoint Specific URLs
 
 The REST endpoint provides the ability to build URLs specific to endpoints. There are two access the `buildEndpointUrl()` method -- internally your REST endpoint CFC and externally from other places in the framework. This method accepts either named arguments or positional arguments.
 
@@ -393,7 +393,7 @@ Calling `buildEndpointUrl()` outside of an endpoint, the endpoint name is requir
     <cfset endpointURL = buildEndpointUrl("endpointName", "method=methodName", id="1", arg2="foobar") />
 ```
     
-### <a id="idtoc_UsingJSONPSupport"></a>Using JSONP Support
+### <a id="UsingJSONPSupport"></a>Using JSONP Support
 
 For any endpoint that returns JSON formatted data, you can optionally supply a callback function name via the 'jsonp' argument. This will cause the endpoint to wrap the response body and change the content type to 'application/javascript'. For example:
 
@@ -401,7 +401,7 @@ For any endpoint that returns JSON formatted data, you can optionally supply a c
     /content/item/my_content_item.json?jsonp=myfunction
 ```
 
-### <a id="idtoc_RequestBodyParsingSupportforNonStandardHTTPMethodTypes"></a>Request Body Parsing Support for Non-Standard HTTP Method Types
+### <a id="RequestBodyParsingSupportforNonStandardHTTPMethodTypes"></a>Request Body Parsing Support for Non-Standard HTTP Method Types
 
 Tomcat and JRun by default do not parse the request body to form variables (i.e. `application/x-www-form-urlencoded`), which are put in the Event object, for HTTP methods other than `POST`. The most common complaint is that some REST clients send data that is form encoded for `PUT` and `DELETE` HTTP method however Tomcat and JRun servlet containers do not parse the request body. N.B. Jetty does parse the request body for `PUT`. The HTTP specification does not indicate that form encoded request bodies are invalid however the Java Servlet specification implies that it is only required for `POST` HTTP method requests.
 
@@ -413,7 +413,7 @@ Simply add following to the properties section of your REST endpoint to turn on 
     <cfset variables.parseRequestBodyParametersMethods = "PUT,DELETE" />
 ```
 
-### <a id="idtoc_AccessingDataandVariablesSetbytheRESTEndpoint"></a>Accessing Data and Variables Set by the REST Endpoint
+### <a id="AccessingDataandVariablesSetbytheRESTEndpoint"></a>Accessing Data and Variables Set by the REST Endpoint
 
 The base REST endpoint `preProcess()` method sets many event args that may be useful to you. All of these can be accessed by using `event.getArg("_X")` in your methods. Most args that are set by Mach-II are prefixed by `_` to aid in reducing the possibility of collisions in the event args with values set by developers.
 
@@ -438,13 +438,13 @@ These args are set when the REST endpoint handles your response:
 |_responseContentType|The resolved MIME type uses in the response headers. This is based off the `_responseFormat` value.|
 |_responseBody|The response body that you return from your REST method (if defined). This arg is useful for debugging purposed in the `onException` request handling process.|
 
-## <a id="idtoc_ProvidingAuthenticationSecurityforREST"></a>Providing Authentication (Security) for REST
+## <a id="ProvidingAuthenticationSecurityforREST"></a>Providing Authentication (Security) for REST
 
-### <a id="idtoc_History"></a>History
+### <a id="History"></a>History
 
 This is an area where the phrase "it depends" applies heavily. There is no RFC specification for authentication for REST service layers so the industry offered a multitude of themes and variations on the themes. The early standard was to "roll your own" authentication schema. This lead to a total fragmentation of authenticating to RESTful services that just about all REST APIs authenticate in a totally unique way. Over time it appears that a few themes are "winning" over the cacophony of subtle variations.
 
-### <a id="idtoc_Noauthentication"></a>No authentication
+### <a id="Noauthentication"></a>No authentication
 
 **Internal API and behind a firewall**
 
@@ -454,7 +454,7 @@ This is common for REST APIs that are used internally in a company where access 
 
 This is probably atypical as most public APIs should provide at least basic authentication so "heavy hitters" of the API can be tracked and shut down if they are abusing your API.
 
-### <a id="idtoc_BasicHTTPAuthentication"></a>Basic HTTP Authentication
+### <a id="BasicHTTPAuthentication"></a>Basic HTTP Authentication
 
 Here is an example of adding basic HTTP access authorization to a REST endpoint. In the "configure" method, you can see we are instantiating a basic auth module and passing in the "realm" (part of the basic authentication standard) and the path to the Apache-style credential file (the documentation explain more about this). Later on in the code, we use the "onAuthenticate" point in the endpoint request lifecycle. This method is called between the "preProcess" and the "handleRequest" point cuts. One thing to note is in the REST endpoint we can mark REST methods with `rest:authenticate` and use that annotation in our "onAuthenticate" method to determine if authentication is needed. Some REST APIs have public methods without authentication and some methods with authentication. We can also defined `rest:authenticate="true" on the `cfcomponent` to indicate a global default which is available by calling `getAutenticationDefault()\`.
 
@@ -521,14 +521,14 @@ In the end, the basic HTTP access authentication module takes care of checking t
 ```
 
 
-### <a id="idtoc_OneTimeUseTokens"></a>One Time Use Tokens
+### <a id="OneTimeUseTokens"></a>One Time Use Tokens
 
 The debate on one-time use authorization tokens is rather lengthy discussion. There are many pros / cons and in most circumstances one-time use tokens are not worth the added complexity. Some factors to consider are:
 
 -   Each method call requires two requests therefore doubling the required server resources and network latency to process requests
 -   Added complexity to authenticate over basic HTTP authentication. All decent HTTP clients implement basic HTTP authentication however an one-time use token schemas has not been standardized and therefore all clients would have to implement a non-standard authentication schema.
 
-## <a id="idtoc_FrequentlyAskedQuestions"></a>Frequently Asked Questions
+## <a id="FrequentlyAskedQuestions"></a>Frequently Asked Questions
 
 Below are questions that were asked during the Q&A session in a Building RESTful Service Layers presentation by Team Mach-II member Doug Smith (October 2010). There were some great questions so we decided to convert the questions in to FAQs for the wiki.
 

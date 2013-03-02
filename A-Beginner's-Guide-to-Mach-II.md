@@ -1,29 +1,29 @@
 ### Table of Contents
 
-1.  [A Beginner's Guide to Mach-II](#idtoc_ABeginnersGuideToMachII)
-2.  [Basics of MVC](#idtoc_BasicsofMVC)
-    -  [The Model](#idtoc_TheModel)
-    -  [The View](#idtoc_TheView)
-    -  [The Controller](#idtoc_TheController)
-3.  [The Mach-II Configuration File](#idtoc_TheMachIIConfigurationFile)
-    -  [Properties](#idtoc_Properties)
-    -  [Listeners](#idtoc_Listeners)
-    -  [Filters](#idtoc_Filters)
-    -  [Event Handlers](#idtoc_EventHandlers)
-    -  [Views](#idtoc_Views)
-    -  [Plugins](#idtoc_Plugins)
-4.  [Building a Simple Mach-II Application](#idtoc_BuildingaSimpleMachIIApplication)
-    -  [Defining Properties](#idtoc_DefiningProperties)
-    -  [Creating Listeners](#idtoc_CreatingListeners)
-    -  [Building an Event](#idtoc_BuildinganEvent)
-    -  [Adding a Filter](#idtoc_AddingaFilter)
-    -  [Extending with Plugins](#idtoc_ExtendingwithPlugins)
-6.  [Moving Forward](#idtoc_MovingForward)
-7.  [References](#idtoc_References)
-    -  [Objects and Composition in ColdFusion Series](#idtoc_ObjectsandCompositioninColdFusionSeries)
-    -  [General Thoughts](#idtoc_GeneralThoughts)
-    -  [Attachments](#idtoc_Attachments)
-8.  [Anatomy of Mach-II Series](#idtoc_AnatomyofMachIISeries)
+1.  [A Beginner's Guide to Mach-II](#ABeginnersGuideToMachII)
+2.  [Basics of MVC](#BasicsofMVC)
+    -  [The Model](#TheModel)
+    -  [The View](#TheView)
+    -  [The Controller](#TheController)
+3.  [The Mach-II Configuration File](#TheMachIIConfigurationFile)
+    -  [Properties](#Properties)
+    -  [Listeners](#Listeners)
+    -  [Filters](#Filters)
+    -  [Event Handlers](#EventHandlers)
+    -  [Views](#Views)
+    -  [Plugins](#Plugins)
+4.  [Building a Simple Mach-II Application](#BuildingaSimpleMachIIApplication)
+    -  [Defining Properties](#DefiningProperties)
+    -  [Creating Listeners](#CreatingListeners)
+    -  [Building an Event](#BuildinganEvent)
+    -  [Adding a Filter](#AddingaFilter)
+    -  [Extending with Plugins](#ExtendingwithPlugins)
+6.  [Moving Forward](#MovingForward)
+7.  [References](#References)
+    -  [Objects and Composition in ColdFusion Series](#ObjectsandCompositioninColdFusionSeries)
+    -  [General Thoughts](#GeneralThoughts)
+    -  [Attachments](#Attachments)
+8.  [Anatomy of Mach-II Series](#AnatomyofMachIISeries)
 
 
 [idwiki_attachments]: /machii/wiki/BeginnersGuide#tkt-changes-hdr
@@ -43,36 +43,36 @@
 
 > Contributed by [Brian Rinaldi](http://www.remotesynthesis.com)
 
-## <a id="idtoc_ABeginnersGuideToMachII"></a>A Beginner's Guide to Mach-II
+## <a id="ABeginnersGuideToMachII"></a>A Beginner's Guide to Mach-II
 
 With the advent of ColdFusion components (CFCs) back in ColdFusion MX (i.e. version 6), object-oriented coding practices in ColdFusion became possible. Originally built by Ben Edwards and Hal Helms as Fusebox MX, Mach-II was the first object-oriented ColdFusion framework built around the Model-view-controller architecture (MVC). Currently the framework is maintained by Peter Farrell, Kurt Wiersma and Matt Woodward with commercial support from [GreatBizTools, LLC][idext_greatbiztools_com] and is available at [http://www.mach-ii.com][idext_machii_com].
 
 
-**Example code is available with this guide. Please see the [attachments section](#idtoc_Attachments) on the bottom of this page.**
+**Example code is available with this guide. Please see the [attachments section](#Attachments) on the bottom of this page.**
 
 
-## <a id="idtoc_BasicsofMVC"></a>Basics of MVC
+## <a id="BasicsofMVC"></a>Basics of MVC
 
 The primary purpose of an MVC framework is to help improve code organization, ease maintenance and promote code reuse through a rather rigid separation of concerns, those concerns being the domain layer (i.e. the model) and the view layer. This separation allows changes to the view layer to occur without impacting the model and, likewise, changes to the model layer can occur without changes to the views layer. The controller layer, in simplistic terms, handles passing data between the layers.
 
-### <a id="idtoc_TheModel"></a>The Model
+### <a id="TheModel"></a>The Model
 
 In ColdFusion, your model will generally consist of a lot of CFCs. While the MVC architecture and Mach-II do not specify how you architect your domain model, Mach-II generally assumes some form of object-oriented methodology with some components representing services and objects/beans and others handling data access and persistence. However, your model should be built so as to have no knowledge that your application uses Mach-II.
 
-### <a id="idtoc_TheView"></a>The View
+### <a id="TheView"></a>The View
 
 This layer will be made up of standard .cfm files. These files will have a slight awareness of Mach-II due to the fact that they will receive their data via the Mach-II event object. Nonetheless, the view files should, as a general rule, not contain any business logic.
 
-### <a id="idtoc_TheController"></a>The Controller
+### <a id="TheController"></a>The Controller
 
 In this scenario, Mach-II represents the controller layer whereby data is transferred between the Model and View layers via specialized components called listeners, filters and plugins. The order and process by which these components are called in response to pre-defined events is defined within the Mach-II configuration file. Mach-II uses implicit invocation for event handling, meaning that events are simply announced and do not directly call any procedure. Instead, a procedure registers an interest in that event and runs whenever that event is announced. This allows the event to remain unaware of the specifics of the code that it needs execute.
 
 
-## <a id="idtoc_TheMachIIConfigurationFile"></a>The Mach-II Configuration File
+## <a id="TheMachIIConfigurationFile"></a>The Mach-II Configuration File
 
 The Mach-II XML configuration file defines how the Mach-II framework will manage your application. For example, this is where you define listeners and events, and where you lay out the various actions that are executed when an event is announced. In this section we will cover the various items that you define in your configuration file in the order that they typically appear.
 
-### <a id="idtoc_Properties"></a>Properties
+### <a id="Properties"></a>Properties
 
 Properties are name/value pairs that you can define and use throughout your application. A handful of properties are required by Mach-II to run, but you can define properties for any number of custom values and, as of version 1.5, representing any ColdFusion data type.
 
@@ -93,32 +93,32 @@ Properties are name/value pairs that you can define and use throughout your appl
 |parameterPrecedence|string<br /> Allowed Values:<br />form, url|Optional|form|This property determines whether the form or the URL scope will take precedence when being added to the event object, therefore the only allowable values are "form" or "url". By default the form scope takes precedence.|
 |maxEvents|numeric|Optional|10|This property defines how many events can get added to the event queue. Primarily this serves to prevent events from announcing other events in an infinite loop|
 
-### <a id="idtoc_Listeners"></a>Listeners
+### <a id="Listeners"></a>Listeners
 
 A listener is simply a specialized CFC that extend base Mach-II listener object and is required to have a `configure()` method. However, listeners are the primary means by which Mach-II can communicate to your model layer. While your Mach-II XML configuration defines what methods are called when an event is announced, the listener component actually implements that method. Listener component methods are framework aware and can contain any ColdFusion code. However in most cases your listener methods will simply pass data from the event object to be processed by a method on a service component.
 
-### <a id="idtoc_Filters"></a>Filters
+### <a id="Filters"></a>Filters
 
 A filter is another specialized CFC in Mach-II that extends the base filter component and, as is the standard in Mach-II, is required to have a `configure()` method. Filters can be selectively added to events within the Mach-II configuration file and are called before the event is processed. The filter returns a boolean value that tells Mach-II whether the event should continue processing and, if not, announces another event. Filters can be useful for any number of processes that need to run across a selective group of events, such as form validation or security.
 
-### <a id="idtoc_EventHandlers"></a>Event Handlers
+### <a id="EventHandlers"></a>Event Handlers
 
 The "behavior" of every event is defined within an event handler inside the Mach-II configuration. Event handlers can be public or private, whereby private events can only be announced by another Mach-II event. A basic event handler will contain one or more notify tags to call a method on one of the defined listeners as well as the view or views that need to be called for that method. However, events can contain any number of other elements including filters, event mappings and redirects and can even announce other events.
 
-### <a id="idtoc_Views"></a>Views
+### <a id="Views"></a>Views
 
 Views are basically just the CFM template(s) that determines the user-interface (UI) for any given event. They are framework aware in that they generally contain calls to get variables out of the event object in the form of event.getArg("variableName"). However, they should not have any knowledge of the underlying Mach-II framework beyond this. All data that your UI needs to render should come from the model via Mach-II (for instance, your views should not contain any queries). Other than that, views are coded exactly the same as any other standard ColdFusion template.
 
-### <a id="idtoc_Plugins"></a>Plugins
+### <a id="Plugins"></a>Plugins
 
 When a plugin is defined, it runs at the specified plugin point on every event. There are seven plugin points available which are preProcess, postProcess, preEvent, postEvent, preView, postView and handleException. Any single plugin could include one, several or all of these plugin points. Once again, a plugin is actually a specialized CFC in Mach-II that extends the base plugin component and his required to have a `configure()` method. Plugins are good for code that cuts across the entire application, for instance you may commonly utilize plugins for integrating third-party tools within your Mach-II application. You will also find that a number of Mach-II developers share their plugins with the community.
 
 
-## <a id="idtoc_BuildingaSimpleMachIIApplication"></a>Building a Simple Mach-II Application
+## <a id="BuildingaSimpleMachIIApplication"></a>Building a Simple Mach-II Application
 
 Our sample application will build and expand upon the example I wrote about in my Objects and Composition series (refer below for references). In that example I created a set of example objects that represented an Xbox console, the games, the controllers and accessories. In this example we will utilize the same model from the "no framework" sample and build the interface for adding and editing the objects. First, let's configure Mach-II.
 
-### <a id="idtoc_DefiningProperties"></a>Defining Properties
+### <a id="DefiningProperties"></a>Defining Properties
 
 For the purposes of this example, our application will exist in a subfolder off the root of the site called "/m2". In addition, it will use a datasource named "xbox". Therefore, we will modify the default property for applicationRoot but leave the others alone. In addition, we will add a property for our DSN. In the end, our properties section of our Mach-II configuration file will look like this:
 
@@ -134,7 +134,7 @@ For the purposes of this example, our application will exist in a subfolder off 
     </properties>
 ```
 
-### <a id="idtoc_CreatingListeners"></a>Creating Listeners
+### <a id="CreatingListeners"></a>Creating Listeners
 
 Since this is a small application we will create only one listener, which we will call "consoleListener" and will be placed in the "/com" subfolder of our sample application. In order to configure this within the Mach-II XML configuration we only need to add one line to our listeners section as follows:
 
@@ -194,7 +194,7 @@ If this code seems long and burdensome for handling a single service with depend
 
 As you can see this is a lot cleaner and easier to maintain. Unfortunately, a full tutorial on ColdSpring is beyond the scope of this document. Feel free to refer to part 2 in my Objects and Composition in ColdFusion Series in the references below for a through tutorial on using ColdSpring. Next let's look at some example implementations of actual methods.
 
-### <a id="idtoc_BuildinganEvent"></a>Building an Event
+### <a id="BuildinganEvent"></a>Building an Event
 
 Our home page essentially needs just a fully composed copy of our "console" object that represents our Xbox console. To supply this information, we are going to call the `getConsole()` method on our listener which will check for the existence of a consoleID in the event scope (i.e. supplied via the URL in this case) and call the `getConsole()` method of our service. The returned console will be passed the the appropriate view, which in this case is a form, and then this view will be placed within our layout. To start with let's look at the XML required to accomplish this within the Mach-II configuration file:
 
@@ -225,7 +225,7 @@ Looking at the getConsole method within our listener, you will notice it is pret
     </cffunction>
 ```
 
-### <a id="idtoc_AddingaFilter"></a>Adding a Filter
+### <a id="AddingaFilter"></a>Adding a Filter
 
 As stated previously, filters can be selectively applied to events and contain code that determines whether the event should continue processing or another event should be announced. In our example, we are going to use this ability to add form validation to our input forms. For purposes of this article, we will look at the filter that validates the "game" input form (for a deeper discussion of where your form validation should go and alternative approaches to the one presented, refer to the article in the references).
 
@@ -272,7 +272,7 @@ The filter's filterEvent method is fairly simple. It simply sets a boolean value
     </cffunction>
 ```
 
-### <a id="idtoc_ExtendingwithPlugins"></a>Extending with Plugins
+### <a id="ExtendingwithPlugins"></a>Extending with Plugins
 
 Before getting into the details of my plugin, I'd like to give a brief background on what it is trying to do. As anyone with software development experience knows, there are any number of ways to approach a given problem when architecting your application. In the case of my sample application, I wanted you to be able to do things like add "games" to a "console" that isn't yet persisted to the database. Finally, when your "console" is fully composed, it would be saved along with the relevant relationships (i.e. games, accessories, controllers). In order to do this, I decided to create a plugin to handle setting and clearing my current "console" object within the session scope. This approach also allows me to show you an example of a plugin that implements multiple plugin points. The point here is that the point here is not to debate the approach but rather to examine the specifics of creating a Mach-II plugin.
 
@@ -314,7 +314,7 @@ In the following example, my preEvent method simply looks for a "console" object
     </cffunction>
 ```
 
-## <a id="idtoc_MovingForward"></a>Moving Forward
+## <a id="MovingForward"></a>Moving Forward
 
 This tutorial covered everything you need to get started building a complex web application with Mach-II for ColdFusion. However, with the recent introduction of Mach-II version 1.5 a number of new features are now available which were not covered. These include:
 
@@ -324,25 +324,25 @@ This tutorial covered everything you need to get started building a complex web 
 
 You can refer to the references section below for more information on these new features and I hope to include these in a follow-up tutorial in the near future.
 
-## <a id="idtoc_References"></a>References
+## <a id="References"></a>References
 
-### <a id="idtoc_ObjectsandCompositioninColdFusionSeries"></a>Objects and Composition in ColdFusion Series
+### <a id="ObjectsandCompositioninColdFusionSeries"></a>Objects and Composition in ColdFusion Series
 
 -   Part 1 - No Framework: [http://www.remotesynthesis.com/blog/index.cfm/2007/6/1/Objects-and-Composition-in-CFCs][idext_remotesynthesis_com_Objects_and_Composition_in_CFCs]
 -   Part 2 - ColdSpring: [http://www.remotesynthesis.com/blog/index.cfm/2007/6/5/Objects-and-Composition-in-CFCs--Part-2-ColdSpring][idext_remotesynthesis_com_Objects_and_Composition_in_CFCs__Part_2_ColdSpring]
 -   Part 3 - Transfer: [http://www.remotesynthesis.com/blog/index.cfm/2007/6/20/Objects-and-Composition-Part-3--Using-Transfer][idext_remotesynthesis_com_Objects_and_Composition_Part_3__Using_Transfer]
 -   Part 4 - Connecting to Flex: [http://www.remotesynthesis.com/blog/index.cfm/2007/7/20/Objects-and-Composition-Connecting-to-Flex][idext_remotesynthesis_com_Objects_and_Composition_Connecting_to_Flex]
 
-### <a id="idtoc_GeneralThoughts"></a>General Thoughts
+### <a id="GeneralThoughts"></a>General Thoughts
 
 -   Where Should Server-Side Form Validation Go?: [http://www.remotesynthesis.com/blog/index.cfm/2007/10/10/Where-Should-ServerSide-Form-Validation-Go][idext_remotesynthesis_com_Where_Should_ServerSide_Form_Validation_Go]
 
-### <a id="idtoc_Attachments"></a>Attachments
+### <a id="Attachments"></a>Attachments
 
 -   [xbox1.zip][idwiki_xbox1_zip] (3.1 MB) - added by *peterfarrell*  “Code for this guide.”
 
 
-## <a id="idtoc_AnatomyofMachIISeries"></a>Anatomy of Mach-II Series
+## <a id="AnatomyofMachIISeries"></a>Anatomy of Mach-II Series
 
 -   [Part 1 - The Mach II Application Startup Process][idwiki_AnatomyOfMachIIPart1]
 -   [Part 2 - The Mach II Request Process][idwiki_AnatomyOfMachIIPart2]

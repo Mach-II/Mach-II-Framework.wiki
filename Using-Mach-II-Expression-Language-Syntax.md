@@ -1,7 +1,7 @@
 Using Mach-II Expression Language Syntax
 ========================================
 
-#### Table of Contents
+### Table of Contents
 
 1.  [Overview](#Overview)
 2.  [EL Expression Syntax](#ELExpressionSyntax)

@@ -2,17 +2,17 @@
 
 **Available in Mach-II 1.9+**
 
-#### Table of Contents
+### Table of Contents
 
-1.  [Overview](#idtoc_Overview)
-    -  [Wildcards](#idtoc_Wildcards)
-    -  [Example Patterns](#idtoc_ExamplePatterns)
-2.  [Public Methods](#idtoc_PublicMethods)
-    -  [The `init()` Method](#idtoc_TheinitMethod)
-    -  [The `isPattern()` Method](#idtoc_TheisPatternMethod)
-    -  [The `match()` Method](#idtoc_ThematchMethod)
-    -  [The `extractPathWithoutPattern()` Method](#idtoc_TheextractPathWithoutPatternMethod)
-    -  [The `pathClean()` Method](#idtoc_ThepathCleanMethod)
+1.  [Overview](#Overview)
+    -  [Wildcards](#Wildcards)
+    -  [Example Patterns](#ExamplePatterns)
+2.  [Public Methods](#PublicMethods)
+    -  [The `init()` Method](#TheinitMethod)
+    -  [The `isPattern()` Method](#TheisPatternMethod)
+    -  [The `match()` Method](#ThematchMethod)
+    -  [The `extractPathWithoutPattern()` Method](#TheextractPathWithoutPatternMethod)
+    -  [The `pathClean()` Method](#ThepathCleanMethod)
 
 [![](/machii/raw-attachment/wiki/FilePatternMatcher/Results1.png)](/machii/attachment/wiki/FilePatternMatcher/Results1.png)
 [![](/machii/raw-attachment/wiki/FilePatternMatcher/Results2.png)](/machii/attachment/wiki/FilePatternMatcher/Results2.png)
@@ -21,14 +21,14 @@
 [idwiki_MachII18SpecificationViewLoaders]: /machii/wiki/MachII1.8SpecificationViewLoaders
 
 
-## <a id="idtoc_Overview"></a>Overview
+## <a id="Overview"></a>Overview
 
 The `MachII.util.matching.FileMatcher` is a specialty utility that performs a pattern match against a group of files and filters the results. The results are a CFML query data type and has the same columns as results returned by `cfdirectory` (including two additional columns we're discuss more later).
 
 In all reality, the File Pattern Matcher is a specialized version of the [ANT Style Pattern Matcher][idwiki_ANTPatternMatcher] that works with results from `cfdirectory`. This matcher is one of the main utilities that drive [View Loaders][idwiki_MachII18SpecificationViewLoaders] that was introduced in Mach-II 1.8.
 
 
-### <a id="idtoc_Wildcards"></a>Wildcards
+### <a id="Wildcards"></a>Wildcards
 
 The utility uses three different wildcards.
 
@@ -39,7 +39,7 @@ The utility uses three different wildcards.
 |`?`|Matches exactly one character.|
 |`**`|Matches zero or more directories.|
 
-### <a id="idtoc_ExamplePatterns"></a>Example Patterns
+### <a id="ExamplePatterns"></a>Example Patterns
 
 <table class="wiki">
     <tbody>
@@ -121,9 +121,9 @@ The utility uses three different wildcards.
 
 > (Remember that `?` matches a single character, so the above example matches only files that start with "index", followed by two wildcard characters and then ".cfm".)|
 
-## <a id="idtoc_PublicMethods"></a>Public Methods
+## <a id="PublicMethods"></a>Public Methods
 
-### <a id="idtoc_TheinitMethod"></a>The `init()` Method
+### <a id="TheinitMethod"></a>The `init()` Method
 
 This method initializes the file pattern matcher and optionally allows you to provide a different path separator (which defaults to `/` if not passed) and if you want to the use the `listInfo` attribute for internal `cfdirectory` calls (typically this is more performant if you do not need information like file size or date last modified).
 
@@ -137,7 +137,7 @@ This method initializes the file pattern matcher and optionally allows you to pr
 |pathSeparator|`false`|`/`|Allows you to use a different path separator, but default the matcher converts all `\` (Windows based file path separators) to `/`.|
 |useListInfo|conditional|Defaults to true if your CFML engine supports this behavior|Allows you to indicate if you want to use the `listInfo` attribute of `cfdirectory` for faster performance. `listInfo` does not return file size or date last modified. If you need this information, then set this value to `false`.|
 
-### <a id="idtoc_TheisPatternMethod"></a>The `isPattern()` Method
+### <a id="TheisPatternMethod"></a>The `isPattern()` Method
 
 This method checks if the passed path has a pattern in it by checking to see if the pattern has any \*'s or ?'s in it and returns a boolean result.
 
@@ -157,7 +157,7 @@ Example output:
     Is '/views/*.cfm' a pattern: true
 ```
 
-### <a id="idtoc_ThematchMethod"></a>The `match()` Method
+### <a id="ThematchMethod"></a>The `match()` Method
 
 This is the work horse method of this utility and where all the magic happens. This method takes a pattern and a base path to start the search for matching file paths.
 
@@ -209,7 +209,7 @@ As you can see in the dump, we found all the files that started with "snip\_\*.c
     <cfinclude template="/MachII/#somePath#"/>
 ```
 
-### <a id="idtoc_TheextractPathWithoutPatternMethod"></a>The `extractPathWithoutPattern()` Method
+### <a id="TheextractPathWithoutPatternMethod"></a>The `extractPathWithoutPattern()` Method
 
 Extract the path base (the part before the pattern starts) from a string and automatically cleans the path via pathClean(). This method is useful to break a path into a base path part and a pattern part.
 
@@ -229,7 +229,7 @@ Example output:
     /a/mixed/path/of/
 ```
 
-### <a id="idtoc_ThepathCleanMethod"></a>The `pathClean()` Method
+### <a id="ThepathCleanMethod"></a>The `pathClean()` Method
 
 This method cleans paths so all paths use a uniform delimiter of `/`. This delimiter is safe to use on **both** Windows and \*nix systems.
 

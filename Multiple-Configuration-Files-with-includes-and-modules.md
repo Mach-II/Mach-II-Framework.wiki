@@ -6,28 +6,28 @@
 
 ### Table of Contents
 
-1.  [The Problem](#idtoc_TheProblem)
-2.  [Exploring the Solutions](#idtoc_ExploringtheSolutions)
-3.  [The Solution - `<includes>`](#idtoc_TheSolutionIncludes)
-    -  [File Paths](#idtoc_FilePaths)
-    -  [Include File Must Be a DTD Compliant File](#idtoc_IncludeFileMustBeaDTDCompliantFile)
-    -  [Additional Information and Considerations](#idtoc_AdditionalInformationandConsiderations)
-4.  [The Solution - `<modules>`](#idtoc_TheSolutionModules)
-    -  [Overriding default module behavior with useParent and addFromParent](#idtoc_OverridingdefaultmodulebehaviorwithuseParentandaddFromParent)
-    -  [Implementing The Solution - `<modules>`](#idtoc_ImplementingTheSolutionModules)
-5.  [Module Inheritance](#idtoc_ModuleInheritance)
-    -  [Reserved Properties Names](#idtoc_ReservedPropertiesNames)
-6.  [Module Loading](#idtoc_ModuleLoading)
-7.  [Upgraded Commands](#idtoc_UpgradedCommands)
-    -  [`AnnounceEvent()`, `AnnounceEventInModule()` and Announce Command](#idtoc_AnnounceEventAnnounceEventInModuleandAnnounceCommand)
-        -  [`AnnounceEvent()`](#idtoc_AnnounceEvent)
-        -  [`AnnounceEventInModule()`](#idtoc_AnnounceEventInModule)
-        -  [Announce command - `<announce ...>`](#idtoc_AnnouncecommandAnnounce)
-        -  [Event-Mapping command - `<event-mapping ...>`](#idtoc_EventMappingcommandEventMapping)
-    -  [Great Module References](#idtoc_GreatModuleReferences)
-    -  [Additional Information and Considerations](#idtoc_AdditionalInformationandConsiderations1)
-8.  [In Closing](#idtoc_InClosing)
-9.  [References](#idtoc_References)
+1.  [The Problem](#TheProblem)
+2.  [Exploring the Solutions](#ExploringtheSolutions)
+3.  [The Solution - `<includes>`](#TheSolutionIncludes)
+    -  [File Paths](#FilePaths)
+    -  [Include File Must Be a DTD Compliant File](#IncludeFileMustBeaDTDCompliantFile)
+    -  [Additional Information and Considerations](#AdditionalInformationandConsiderations)
+4.  [The Solution - `<modules>`](#TheSolutionModules)
+    -  [Overriding default module behavior with useParent and addFromParent](#OverridingdefaultmodulebehaviorwithuseParentandaddFromParent)
+    -  [Implementing The Solution - `<modules>`](#ImplementingTheSolutionModules)
+5.  [Module Inheritance](#ModuleInheritance)
+    -  [Reserved Properties Names](#ReservedPropertiesNames)
+6.  [Module Loading](#ModuleLoading)
+7.  [Upgraded Commands](#UpgradedCommands)
+    -  [`AnnounceEvent()`, `AnnounceEventInModule()` and Announce Command](#AnnounceEventAnnounceEventInModuleandAnnounceCommand)
+        -  [`AnnounceEvent()`](#AnnounceEvent)
+        -  [`AnnounceEventInModule()`](#AnnounceEventInModule)
+        -  [Announce command - `<announce ...>`](#AnnouncecommandAnnounce)
+        -  [Event-Mapping command - `<event-mapping ...>`](#EventMappingcommandEventMapping)
+    -  [Great Module References](#GreatModuleReferences)
+    -  [Additional Information and Considerations](#AdditionalInformationandConsiderations1)
+8.  [In Closing](#InClosing)
+9.  [References](#References)
 
 
 [idwiki_EnvironmentSpecificProperities_ConfiguringtheEnvironmentProperty]: /machii/wiki/EnvironmentSpecificProperities#ConfiguringtheEnvironmentProperty
@@ -35,19 +35,19 @@
 [idext_struts_apache_org_package_configuration]: http://struts.apache.org/2.x/docs/package-configuration.html
 
 
-## <a id="idtoc_TheProblem"></a>The Problem
+## <a id="TheProblem"></a>The Problem
 
 When building large Mach-II applications, developers often must deal with a large XML configuration file. Configuration files of over 1,000 lines are not uncommon. This makes it difficult to navigate the document to add or edit views and plug-ins as well as navigate directly to a specific event. Editors like Eclipse have XML plug-ins that can assist somewhat in the navigation but ultimately a large file slows down developers. Furthermore, development teams often are editing the same Mach-II configuration file at the same time as other team members creating the possibility of conflicts. Finally, when building applications with several discrete areas or modules it might be more efficient to be able to develop and reload the configuration of those modules separately.
 
 When building a large application is it useful to be able to develop the application in a modular fashion. One example might be in an online store administration interface which could contain a product and orders administration interface. A set of shared properties and listeners could be developed and then one developer could implement the order management module while another developer could implement the product management module.
 
-## <a id="idtoc_ExploringtheSolutions"></a>Exploring the Solutions
+## <a id="ExploringtheSolutions"></a>Exploring the Solutions
 
 Several people have suggested using XML entities to include another file in the main configuration file. This solution works but unfortunately, due to how ColdFusion's XML parser is setup, you must provide the full path to the file you want to want include. Production servers often have different paths then the development teams machines making this solution difficult to use. As a result of this, multiple people have proposed adding an include tag to the configuration file in order to support loading a file relative to the Mach-II application root. Also, any changes to config files that included in this manner are picked up when the `machii_config_mode = 0` (dynamic) which can cause a developer to waste time debugging when all that is needed is to reload the entire application.
 
 Having include file support helps developers break up the configuration into logical chunks but doesn’t completely address building applications in a more modular fashion. What is needed is a way to group together all the items needed for a particular module of an application. These pieces include: views, listeners, event-handlers, plug-ins, properties, and filters.
 
-## <a id="idtoc_TheSolutionIncludes"></a>The Solution - \<includes\>
+## <a id="TheSolutionIncludes"></a>The Solution - \<includes\>
 
 The first feature that Mach-II needs is the ability to include an external XML config file. The include tag allows files to be included relative to the root of the Mach-II application or ColdFusion mapping.
 
@@ -62,7 +62,7 @@ The first feature that Mach-II needs is the ability to include an external XML c
 
 As you can see above, the new include tag must be defined in the `<includes>` section of the Mach-II configuration file. This section is now the first section in the root node of `<mach-ii>`. Include files must be a valid Mach-II configuration file and contain a root node of `<mach-ii>`. Any other elements defined in an include file are optional. We can foresee developers using includes to define default properties across applications, or to encapsulate event-handlers and view-page declares for an admin section of a website. Includes cannot have duplicate event-handlers, listeners, filters or plugins as the framework will thrown an "already defined" error. For the ability to override, extend and modularize sections of code into free-standing sub-applications, please read about modules.
 
-### <a id="idtoc_FilePaths"></a>File Paths
+### <a id="FilePaths"></a>File Paths
 
 The path for the `file` attribute of `<include>` takes a path with a CFML mapping or a relative path (which is relative from the path of the file that declares the include). We added relative paths to make integration with third-party modules (such as MachBlog) easier.
 
@@ -82,7 +82,7 @@ Keeping in the same style, if you have your `mach-ii.xml` file in the `/appRoot/
 
 The example above uses the `../` syntax to move up a directory (from the `/appRoot/config/`), into the `/appRoot` directory and then in the directory path specified.
 
-### <a id="idtoc_IncludeFileMustBeaDTDCompliantFile"></a>Include File Must Be a DTD Compliant File
+### <a id="IncludeFileMustBeaDTDCompliantFile"></a>Include File Must Be a DTD Compliant File
 
 All include files must have a root node of `<mach-ii>` just like all other Mach-II XML configuration files. Other child nodes are optional (meaning you can have includes with just properties or a mix of nodes like listeners / plugins - it is not required that all nodes are present).
 
@@ -106,7 +106,7 @@ All include files must have a root node of `<mach-ii>` just like all other Mach-
     </mach-ii>
 ```
 
-### <a id="idtoc_AdditionalInformationandConsiderations"></a>Additional Information and Considerations
+### <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
 -   `<includes>` are available in Mach-II 1.5 or above.
 -   All includes are checked for changes when the 'machii_config_mode` is set to 0 (dynamic). There is some overhead related to checking for changes to include files. Team Mach-II always recommends that you run your application with `machii_config_mode` in -1 (never) when deploying your application to production environments.
@@ -114,7 +114,7 @@ All include files must have a root node of `<mach-ii>` just like all other Mach-
 -   The file attribute of the `<include>` tag supports relative paths. We use the `../` (move up a directory) and `./` (same directory) syntax from HTML and \*nix. All relative paths must start with `./` or `../` All relative paths are relative from the configuration file that defines the path to the other configuration file - not relative to your webroot or application root.
 
 
-## <a id="idtoc_TheSolutionModules"></a>The Solution - \<modules\>
+## <a id="TheSolutionModules"></a>The Solution - \<modules\>
 
 The second new feature that will be implemented is support for modules. To maintain backwards compatibility, modules can have their own new section of the configuration file right after the includes section and before the properties section. All of the items defined in the base of the configuration file could be put into the "default" module, which could be overridden by any other modules. Modules can also extend one other module. By extending a module you can override specific event-handlers, views, or listener definitions. Note that the configuration file is processed sequentially down the document, so the module referenced by an "extends" should be defined above the module which extends it.
 
@@ -154,7 +154,7 @@ Inside a module configuration file, specified by the "file" attribute, you would
 
 Also, you can override properties, listeners, filers, views, and plug-ins by defining them between the `<module>` tag. For instance, you could define the open-source MachBlog application as a module and override the DSN property in the MachBlog configuration file within the blog's `<module>` tag. This will allow you consistently use the BER of MachBlog without ever having to edit that configuration file. This overriding feature is designed to allow easy and continuous integration of third-party sub-applications without modifying that module's configuration file.
 
-### <a id="idtoc_OverridingdefaultmodulebehaviorwithuseParentandaddFromParent"></a>Overriding default module behavior with useParent and addFromParent
+### <a id="OverridingdefaultmodulebehaviorwithuseParentandaddFromParent"></a>Overriding default module behavior with useParent and addFromParent
 
 When declaring the module, you can also include events from the base as if they were declared in the module itself. For example:
 
@@ -240,7 +240,7 @@ It is also worth noting that includes files may also be used as a convenience wh
     </module>
 ```
 
-### <a id="idtoc_ImplementingTheSolutionModules"></a>Implementing The Solution - `<modules>`
+### <a id="ImplementingTheSolutionModules"></a>Implementing The Solution - `<modules>`
 
 The implementation of modules requires a change to how events will look in the url. Since the base/main configuration file could have an event named `showLoginForm` and a module that does not override the parent configuration file could have an event named `showLoginForm`, we would not know which event-handler to call. Thus any module events need to be prefixed with a module name mapping.
 
@@ -258,7 +258,7 @@ Calling the event in the module:
 
 The absence of a module in the event name denotes that the event-handler to be executed exists in the base/main configuration file. With the addition of the `BuildUrl()` and `BuildUrlToModule()` utility methods, building hyperlinks in the correct `moduleName:eventName` syntax will be easy. We will add a new property called `moduleDelimiter` as optional property and allows you to choose the module delimiter of your choice (could be "|" or a "," etc.). However, your event names cannot have module delimiter in them. For example, you could not use `:` as a module delimiter if you typical construct your event names with `:` in them since it conflicts with the module delimiter (which needs to be unique).
 
-## <a id="idtoc_ModuleInheritance"></a>Module Inheritance
+## <a id="ModuleInheritance"></a>Module Inheritance
 
 Since all modules inherit from the base application, certain properties for the framework set in the base application are inherited and cannot be overridden by modules. This includes properties that drive URL writing behavior (think `buildUrl()`) and things like the `eventParameter`. This is because the framework is a front controller framework and is looking for specific "clues" in the incoming URLs in order to announce the requested event-handler. If the incoming URLs use two different formats (such as differing `eventParameters` values in a module and base application), the framework would not be able to decide what to do with the request.
 
@@ -266,7 +266,7 @@ It's worth noting that modules do inherit views from the base. If an event-handl
 
 This could become an issue if you use the same view-page name in both your base and module, and then try to override a module's event-handler. It will use the base event-handler and then look for the view page; and since it will check the module first, it will use the module's view page. Of course, this can be easily avoided by using some sort of naming convention to avoid name collisions.
 
-### <a id="idtoc_ReservedPropertiesNames"></a>Reserved Properties Names
+### <a id="ReservedPropertiesNames"></a>Reserved Properties Names
 
 The following properties cannot be overridden in a module and will inherit from the base application:
 
@@ -282,7 +282,7 @@ The following properties cannot be overridden in a module and will inherit from 
 -   `urlParseSES`
 -   `urlExcludeEventParameter`
 
-## <a id="idtoc_ModuleLoading"></a>Module Loading
+## <a id="ModuleLoading"></a>Module Loading
 
 As of version 1.9, Mach-ii provides control over how modules are loaded and what to do when a module fails to load.
 
@@ -294,19 +294,19 @@ The following properties below can be defined. It is recommended that these be d
 |modules:lazyLoad|[ \* | **!\*** | \<module list\>]|Values for this property can be "\*" - all, "!\*" - none (default) or a list of module names. When specified for a module, the framework will delay loading the modules entities (ie. listeners, plugins, filters) until the module's app manager is first requested.|
 |modules:disableOnFailure|[true|**false**]|When enabled, if a module fails to load for any reason during initialization, the Mach-ii will disable the module and store the exception so it can be viewed in the dashboard. When the failure occurs, Mach-ii will also log a fatal exception. If the failed module is requested by the application, an exception of type "`MachII.framework.ModuleFailedToLoad`" will be thrown.|
 
-## <a id="idtoc_UpgradedCommands"></a>Upgraded Commands
+## <a id="UpgradedCommands"></a>Upgraded Commands
 
 We have upgraded all commands that deal with announcing events by adding a new optional attribute named moduleName - `<announce>`, `<redirect>` and `<event-mapping>`. Also, a new method called `announceEventInModule()` was added to the `MachII.framework.BaseComponent` and is available to all listeners, filters and plugins so you can announce events in a module.
 
-### <a id="idtoc_AnnounceEventAnnounceEventInModuleandAnnounceCommand"></a>`AnnounceEvent()`, `AnnounceEventInModule()` and Announce Command
+### <a id="AnnounceEventAnnounceEventInModuleandAnnounceCommand"></a>`AnnounceEvent()`, `AnnounceEventInModule()` and Announce Command
 
 With the addition of modules, the announce command has gotten upgrades to handle modules.
 
-#### <a id="idtoc_AnnounceEvent"></a>`AnnounceEvent()`
+#### <a id="AnnounceEvent"></a>`AnnounceEvent()`
 
 This method call has not changed in Mach-II 1.5
 
-#### <a id="idtoc_AnnounceEventInModule"></a>`AnnounceEventInModule()`
+#### <a id="AnnounceEventInModule"></a>`AnnounceEventInModule()`
 
 This method call as been added to announce an event in another module and can be used in any place that `announceEvent()` can be used. Example:
 
@@ -314,7 +314,7 @@ This method call as been added to announce an event in another module and can be
     <cfset announceEventInModule("nameOfModule", "nameOfEvent", structOfEventArgs) />
 ```
 
-#### <a id="idtoc_AnnouncecommandAnnounce"></a>Announce command - `<announce ...>`
+#### <a id="AnnouncecommandAnnounce"></a>Announce command - `<announce ...>`
 
 The announce command has added the optional "module" attribute. To announce an event in another module:
 
@@ -322,7 +322,7 @@ The announce command has added the optional "module" attribute. To announce an e
     <announce module="someOtherModuleName" event="eventInSomeOtherModule" copyEventArgs="true|false"/>
 ```
 
-#### <a id="idtoc_EventMappingcommandEventMapping"></a>Event-Mapping command - `<event-mapping ...>`
+#### <a id="EventMappingcommandEventMapping"></a>Event-Mapping command - `<event-mapping ...>`
 
 The event-mapping command has added the optional `mappingModule` attribute. To map to an event in another module:
 
@@ -330,21 +330,21 @@ The event-mapping command has added the optional `mappingModule` attribute. To m
     <event-mapping event="pass" mapping="someCoolEvent" mappingModule="anotherModule"/>
 ```
 
-### <a id="idtoc_GreatModuleReferences"></a>Great Module References
+### <a id="GreatModuleReferences"></a>Great Module References
 
 -   [In Depth Guide to Modules][idwiki_InDepthGuideToModules]
 
-### <a id="idtoc_AdditionalInformationandConsiderations1"></a>Additional Information and Considerations
+### <a id="AdditionalInformationandConsiderations1"></a>Additional Information and Considerations
 
 -   All modules and any of their includes are checked for changes when the `machii_config_mode`  is set to 0 (dynamic). There is some overhead related to checking for changes to module files. Team Mach-II always recommends that you run your application with `machii_config_mode` in -1 (never) when deploying your application to production environments.
 -   Modules can be programmatically reloaded. From any Mach-II component (like a Listener), call `<cfset getAppManager().getModuleManager().getModule("nameOfYourModule").reloadModuleConfig() />`.
 -   Due to the complexity of the parent/child relationships.<br />Modules applications cannot have their own modules (i.e. nest a module within a module).
 -   The file attribute of the `<module>` tag supports relative paths. We use the `../` (move up a directory) and `./` (same directory) syntax from HTML and \*nix. All relative paths must start with `./` or `../`. All relative paths are relative from the configuration file that defines the path to the other configuration file - not relative to your webroot or application root.
 
-## <a id="idtoc_InClosing"></a>In Closing
+## <a id="InClosing"></a>In Closing
 
 The new include tag coupled with the new module support make it easier for Mach II developers to develop larger applications and/or integrate third party sub-applications. Backwards compatibility remains an important goal of the Mach-II team so we have attempted to develop these new features without disrupting current applications.
 
-## <a id="idtoc_References"></a>References
+## <a id="References"></a>References
 
 -   [Struts 2.0 Package Configuration][idext_struts_apache_org_package_configuration]

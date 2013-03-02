@@ -1,6 +1,6 @@
 # Introduction to Caching
 
-#### Table of Contents
+### Table of Contents
 
 1.  [Overview](#Overview)
 2.  [Getting Started](#GettingStarted)

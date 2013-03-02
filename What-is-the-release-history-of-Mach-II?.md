@@ -2,30 +2,30 @@
 
 ### Table of Contents
 
-1.  [A Brief History](#idtoc_ABriefHistory)
-    -  [The Early Years: 2003-04](#idtoc_TheEarlyYears_2003_04)
-    -  [New Leadership: 2005-06](#idtoc_NewLeadership_2005_06)
-    -  [Commercial Support: 2007-08](#idtoc_CommercialSupport_2007_08)
-    -  ["Meritocracy": 2009 and Beyond](#idtoc_Meritocracy_2009andBeyond)
-2.  [Our Release History](#idtoc_OurReleaseHistory)
-3.  [Our Future Release Roadmap](#idtoc_OurFutureReleaseRoadmap)
-4.  [Release Notes](#idtoc_ReleaseNotes)
-    -  [1.0.0](#idtoc_a1_0_0)
-    -  [1.0.4](#idtoc_a1_0_4)
-    -  [1.0.6](#idtoc_a1_0_6)
-    -  [1.0.7](#idtoc_a1_0_7)
-    -  [1.0.8](#idtoc_a1_0_8)
-    -  [1.0.9](#idtoc_a1_0_9)
-    -  [1.0.10](#idtoc_a1_0_10)
-    -  [1.1.0](#idtoc_a1_1_0)
-    -  [1.1.1](#idtoc_a1_1_1)
-    -  [1.5.0](#idtoc_a1_5_0)
-    -  [1.6.0](#idtoc_a1_6_0)
-    -  [1.6.1](#idtoc_a1_6_1)
-    -  [1.8.0 - "Simplicity"](#idtoc_a1_8_0-Simplicity)
-    -  [1.8.1](#idtoc_a1_8_1)
-    -  [1.9.0 - "Integrity"](#idtoc_a1_9_0-Integrity)
-    -  [2.0.0 = "Velocity"](#idtoc_a2_0_0Velocity)
+1.  [A Brief History](#ABriefHistory)
+    -  [The Early Years: 2003-04](#TheEarlyYears_2003_04)
+    -  [New Leadership: 2005-06](#NewLeadership_2005_06)
+    -  [Commercial Support: 2007-08](#CommercialSupport_2007_08)
+    -  ["Meritocracy": 2009 and Beyond](#Meritocracy_2009andBeyond)
+2.  [Our Release History](#OurReleaseHistory)
+3.  [Our Future Release Roadmap](#OurFutureReleaseRoadmap)
+4.  [Release Notes](#ReleaseNotes)
+    -  [1.0.0](#a1_0_0)
+    -  [1.0.4](#a1_0_4)
+    -  [1.0.6](#a1_0_6)
+    -  [1.0.7](#a1_0_7)
+    -  [1.0.8](#a1_0_8)
+    -  [1.0.9](#a1_0_9)
+    -  [1.0.10](#a1_0_10)
+    -  [1.1.0](#a1_1_0)
+    -  [1.1.1](#a1_1_1)
+    -  [1.5.0](#a1_5_0)
+    -  [1.6.0](#a1_6_0)
+    -  [1.6.1](#a1_6_1)
+    -  [1.8.0 - "Simplicity"](#a1_8_0-Simplicity)
+    -  [1.8.1](#a1_8_1)
+    -  [1.9.0 - "Integrity"](#a1_9_0-Integrity)
+    -  [2.0.0 = "Velocity"](#a2_0_0Velocity)
 
 [idwiki_IntroductionToImplicitInvocationArchitectures]: Introduction-to-Implicit-Invocation-Architectures
 [idwiki_WhatisMVC]: What-is-the-Model-View-Controller-%28MVC%29-pattern%3F
@@ -33,29 +33,29 @@
 [idwiki_dashboard]: Dashboard
 [idext_greatbiztools_com]: http://www.greatbiztools.com
 
-## <a id="idtoc_ABriefHistory"></a>A Brief History
+## <a id="ABriefHistory"></a>A Brief History
 
 The Mach-II framework was originally developed by Hal Helms and Ben Edwards to address maintenance issues using an OO style. The original name of Mach-II was Fusebox MX however it was renamed because Mach-II's OO style bares no resemblance with the procedural style framework like Fusebox. Mach-II has been publicly available for several years now with consistent releases throughout its history. Mach-II is based on an [implicit invocation architecture][idwiki_IntroductionToImplicitInvocationArchitectures] and uses [model-view-controller design pattern (MVC)][idwiki_WhatisMVC].
 
-### <a id="idtoc_TheEarlyYears_2003_04"></a>The Early Years: 2003-04
+### <a id="TheEarlyYears_2003_04"></a>The Early Years: 2003-04
 
 Several versions were quickly released after the first release in 2003. All releases were developed by Ben Edwards with the input of Hal Helms and later on with Sean Corfield. As typical with a new software products, the releases were frequent as people started learning the framework. As software matures, releases tend to become less frequent because core functionality rarely changes in order to maintain backwards compatibility. Just over a year after the initial release, Sean Corfield assumed the lead developer position to put out Mach-II 1.0.10. Mach-II was heavily used by Macromedia at the time (and still used by Adobe) and additional improvement were needed. By the end of 2004 and just over a year after the first release, Mach-II had put out seven releases of the framework.
 
-### <a id="idtoc_NewLeadership_2005_06"></a>New Leadership: 2005-06
+### <a id="NewLeadership_2005_06"></a>New Leadership: 2005-06
 
 The success of Mach-II spurred the development of Model-Glue by Joe Reinhart who liked the concepts behind Mach-II but wanted to implement MVC in his own way. Model-Glue made its a preview release in March, 2005. In July of 2005, Matt Woodward was appointed release coordinator by Ben Edwards to spearhead the development of Mach-II 1.1.0. At the same time, a call to the community for development help was made. Peter Farrell assigned on as one of the developers and brought the use of a non-anonymous subversion repository to Mach-II (a public repository followed). Two versions (1.1.0 and 1.1.1) were developed by Peter and Matt during this period of time.
 
-### <a id="idtoc_CommercialSupport_2007_08"></a>Commercial Support: 2007-08
+### <a id="CommercialSupport_2007_08"></a>Commercial Support: 2007-08
 
 [GreatBizTools][idext_greatbiztools_com], LLC acquired the copyright to Mach-II in July 2007 from Ben Edwards and became the commercial sponsor of the framework. During this time, Kurt Wiersma assigned on to help with the development of Mach-II 1.5 which was released in October 2007. Mach-II 1.5 was the biggest release of the framework since the initial release and brought new features like subroutines, includes and modules. The beta of Mach-II 1.5 coincided with the unveiling Mach-II's new logo and website.
 
 In the Fall of 2007, GBT also opened a public anonymous Subversion repository in additional to defect management tool and a wiki (Trac). Matt, Kurt and Peter started development of Mach-II 1.6 and discussed the idea of training. With the help of GreatBizTools, Team Mach-II offered a two-day workshop on the framework in April 2008 in Minneapolis, MN in which 40 developers attended. We were proud to be the first object-oriented CFML framework to offer official training workshops.
 
-### <a id="idtoc_Meritocracy_2009andBeyond"></a>"Meritocracy": 2009 and Beyond
+### <a id="Meritocracy_2009andBeyond"></a>"Meritocracy": 2009 and Beyond
 
 Mach-II has really shown to the community that is has become a trusted and stable development framework. As the adoption continues to grow, so does our community. With the introduction of the [Mach-II Dashboard][idwiki_dashboard], new development tools are being discussed and developed such as an auto-updater package to update the framework and dashboard on demand. In order to continue these developments, people have stepped up from the community to become contributors to the project. These steps are making Mach-II into a "meritocracy" (where appointments and responsibilities are "earned" through merit). Now has never been a better time for Mach-II and as we've reached critical velocity as project -- it can only get better!
 
-## <a id="idtoc_OurReleaseHistory"></a>Our Release History
+## <a id="OurReleaseHistory"></a>Our Release History
 
 | **Version** | **Stable Release Date** | **Lead Developers** |
 | ----------- | ----------------------- | --------------------|
@@ -78,33 +78,33 @@ Mach-II has really shown to the community that is has become a trusted and stabl
 
 Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 
-## <a id="idtoc_OurFutureReleaseRoadmap"></a>Our Future Release Roadmap
+## <a id="OurFutureReleaseRoadmap"></a>Our Future Release Roadmap
 
 | **Version** | **Stable Release Date** | **Lead Developers** |
 | ----------- | ----------------------- | --------------------|
 |1.9.0 - "Integrity"|Slated for Q4 2010 / Q1 2011|Peter Farrell & Kurt Wiersma with features developed by Matt Woodward, Mike Rogers & Adrian Scott|
 |2.0.0 - "Velocity"|An alpha is planned for Q2 2011|Peter Farrell & Kurt Wiersma with features developed by Matt Woodward, Mike Rogers & Adrian Scott|
 
-## <a id="idtoc_ReleaseNotes"></a>Release Notes
+## <a id="ReleaseNotes"></a>Release Notes
 
-### <a id="idtoc_a1_0_0"></a>1.0.0
+### <a id="a1_0_0"></a>1.0.0
 
 -   Initial release
 
-### <a id="idtoc_a1_0_4"></a>1.0.4
+### <a id="a1_0_4"></a>1.0.4
 
 -   Fixed initialization sequence error and we now use a `configure()` method instead of an `init()` method
 -   Fixed PluginManager argument validation in `getPlugin()`
 -   Fixed where EventContext is passed as an argument to all plugin pre/postProcess plugin points
 
-### <a id="idtoc_a1_0_6"></a>1.0.6
+### <a id="a1_0_6"></a>1.0.6
 
 -   Added listener access to properties
 -   Fixed EventContext produced errors under load and is now thread-safe
 -   Fixed `AppLoader.getAppFactory()` correctly returns `variables.appFactory`
 -   Added multiple Mach-II applications - allowed multiple Mach-II applications to share the same application scope with the introduction of the MACHII\_APP\_KEY in the bootstrapper
 
-### <a id="idtoc_a1_0_7"></a>1.0.7
+### <a id="a1_0_7"></a>1.0.7
 
 -   Changed about bootstrapper can simply be included instead of copied to the root of the application (now allows parameters to be overrided)
 -   Fixed Listener/Plugin `configure()` methods were called twice
@@ -112,12 +112,12 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   Fixed where RequestHandler performed unnecessary loops by looping over form and url scope (we now use `StructAppend`)
 -   Additional code improvements
 
-### <a id="idtoc_a1_0_8"></a>1.0.8
+### <a id="a1_0_8"></a>1.0.8
 
 -   Fixed some thread safety issues
 -   Additional code improvements
 
-### <a id="idtoc_a1_0_9"></a>1.0.9
+### <a id="a1_0_9"></a>1.0.9
 
 -   Fixed thread safety issues with `mach-ii.cfm` bootstrapper (locking has been added to make this thread safe)
 -   Fixed `event.removeArg()` return type was not void
@@ -126,7 +126,7 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   Added error handling
 -   Improved core API functionality
 
-### <a id="idtoc_a1_0_10"></a>1.0.10
+### <a id="a1_0_10"></a>1.0.10
 
 -   Added `MachII.framework.BaseComponent` base component for the Listeners, Plugins and Filters
 -   New getProperty() and setProperty() methods
@@ -134,7 +134,7 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   Plugin execution occurs in the order in which plugins are they are defined in the configuration file
 -   New describeBean() function added to `MachII.util.BeanUtil`
 
-### <a id="idtoc_a1_1_0"></a>1.1.0
+### <a id="a1_1_0"></a>1.1.0
 
 -   PluginManager updated to only execute implemented plugin points in each plugin
 -   New TracePlugin to show trace information
@@ -148,7 +148,7 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   New `<redirect>` command
 -   Ability to validate Mach-II XML when using an CFML engine that supports `XMLValidate()`
 
-### <a id="idtoc_a1_1_1"></a>1.1.1
+### <a id="a1_1_1"></a>1.1.1
 
 -   Fixed `contentArg` append bug
 -   Fixed redirect encoding bug
@@ -168,7 +168,7 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   Added an enhancement to get the event name that started the request lifecycle
 -   Added Application.cfc support (new bootstrapper)
 
-### <a id="idtoc_a1_5_0"></a>1.5.0
+### <a id="a1_5_0"></a>1.5.0
 
 -   XML includes
 -   Modules (sub / peer applications)
@@ -178,7 +178,7 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   URL management features
 -   Bindable placeholder support
 
-### <a id="idtoc_a1_6_0"></a>1.6.0
+### <a id="a1_6_0"></a>1.6.0
 
 -   Caching package including TimeSpanStrategy and LRUStrategy
 -   Logging package including MachIILogger, EmailLogger and CFLogLogger
@@ -188,11 +188,11 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   `UtilityConnector`
 -   Unit testing coverage of new components (utilizing MXUnit)
 
-### <a id="idtoc_a1_6_1"></a>1.6.1
+### <a id="a1_6_1"></a>1.6.1
 
 -   Buglet fixes for 1.6.0 release (maintenance release)
 
-### <a id="idtoc_a1_8_0"></a>1.8.0 - "Simplicity"
+### <a id="a1_8_0"></a>1.8.0 - "Simplicity"
 
 > *Things should be made as simple as possible, but not simpler. (Albert Einstein, 1879–1955)
 
@@ -207,11 +207,11 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   [Search Engine Safe and buildURL() Improvements M2SFP](/machii/wiki/MachII1.8SESImprovements)
 -   Various tickets and small feature enhancements - [All 1.8 tickets](/machii/query?version=1.8.0&groupdesc=1&group=resolution&order=priority&row=description)
 
-### <a id="idtoc_a1_8_1"></a>1.8.1
+### <a id="a1_8_1"></a>1.8.1
 
 -   Buglet fixes for 1.8.0 release (maintenance release)
 
-### <a id="idtoc_a1_9_0"></a>1.9.0 - "Integrity"
+### <a id="a1_9_0"></a>1.9.0 - "Integrity"
 
 > *Integrity is the essence of everything successful. (Richard Buckminster "Bucky" Fuller, 1895-1983)
 
@@ -261,7 +261,7 @@ Milestone 4 for Mach-II 1.9.0 Integrity:
     -   Refactor `ExpressionEvaluator` - [\#212](http://trac.mach-ii.com/machii/ticket/212) "task: Refactor ExpressionEvaluator (closed: Moved to GitHub)")
     -   Implement a pattern loader that allows listener, filters, and plugins to be loaded by convention - [\#220](http://trac.mach-ii.com/machii/ticket/220) "enhancement: Implement a pattern loader that allows listener, filters, and plugins to ... (closed: Moved to GitHub)")
 
-### <a id="idtoc_a2_0_0Velocity"></a>2.0.0 = "Velocity"
+### <a id="a2_0_0Velocity"></a>2.0.0 = "Velocity"
 
 -   Official features and enhancements have yet to be announced
 
