@@ -16,8 +16,7 @@
 
 ## <a id="TheEthosofMachII_1_8_x"></a>The Ethos of Mach-II 1.8.x
 
-> *Things should be made as simple as possible, but not simpler.
-> * - Albert Einstein (1879–1955)
+> Things should be made as simple as possible, but not simpler. (Albert Einstein ,1879–1955)
 
 ## <a id="MachII_1_8_Goals"></a>Mach-II 1.8 Goals
 
@@ -103,10 +102,9 @@ First and foremost, thank you for using Mach-II! We continue to strive to make M
 
 If you'd like to help further, there are many ways to do so:
 
--   Write an FAQ or other documentation on the wiki ([don't fear the wiki!](http://www.mach-ii.com/index.cfm/go/blog:showEntry/entryId/93CB3590-A34E-B07D-ADC0DC4C81862D8C/))
--   [Report a bug](http://trac.mach-ii.com/machii/newticket)
--   [Request a new feature](http://trac.mach-ii.com/machii/newticket)
--   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!)
+-   Write an FAQ or other documentation on the wiki 
+-   Report a bug
+-   Request a new feature
 -   Contact us to set up an interview or case study that we can publish on [mach-ii.com](http://www.mach-ii.com)
 -   Tell your friends and colleagues about Mach-II
 
