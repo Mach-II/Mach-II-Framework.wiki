@@ -91,7 +91,8 @@ As I said before, some people prefer to work with generic getter and setter meth
 
         <cffunction name="getVar" access="public" returntype="any" output="false" 
             hint="I retrieve a value from the session">
-            <cfargument name="key" type="string" required="true" hint="I am the key whose value will be retrieved"/>
+            <cfargument name="key" type="string" required="true" 
+                hint="I am the key whose value will be retrieved"/>
 
             <cfreturn session[arguments.key] />
         </cffunction>
@@ -113,7 +114,8 @@ That sounds exactly like what we want. But, since we can only use simple name/va
 Here is our `SessionProperty.cfc`:
 
 ```cfm
-    <cfcomponent displayname="SessionProperty" extends="machII.framework.Property" hint="I set the Session Property" output="false">
+    <cfcomponent displayname="SessionProperty" extends="machII.framework.Property"
+        hint="I set the Session Property" output="false">
 
         <cffunction name="configure" access="public" output="false">
             <!--- create the sessionFacade and store it in the property mgr --->
