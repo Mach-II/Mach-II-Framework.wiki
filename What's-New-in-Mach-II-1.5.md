@@ -543,5 +543,4 @@ Never resting on our laurels, we're already looking ahead to new incremental rel
     -   Complex Property Datatypes: [http://docs.google.com/Doc?id=dhjcwfn4\_9g592s9](http://docs.google.com/Doc?id=dhjcwfn4_9g592s9)
     -   Subroutines: [http://docs.google.com/Doc?id=dhjcwfn4\_10hhrb8s](http://docs.google.com/Doc?id=dhjcwfn4_10hhrb8s)
     -   URL Management Enhancements: [http://docs.google.com/Doc?id=dhjcwfn4\_20fszzw3](http://docs.google.com/Doc?id=dhjcwfn4_20fszzw3)
--   [Access to bleeding edge releases (BER) of Mach-II available via Subversion](/machii/wiki/RepositoryAccess)
 -   Contact Team Mach-II (info [at] mach-ii.com)
