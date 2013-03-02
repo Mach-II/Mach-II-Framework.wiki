@@ -6,7 +6,7 @@
 2.  [Accessing the Cache from a Mach-II Listener / Filter / Plugin / Endpoint](#AccessingtheCachefromaMachIIListenerFilterPluginEndpoint)
 3.  [Using the caching alias concept with the caching APIs](#UsingthecachingaliasconceptwiththecachingAPIs)
 
-[idwiki_IntroToCaching]: 
+[idwiki_IntroToCaching]: Introduction-to-Caching
 
 ## <a id="Overview"></a>Overview
 
