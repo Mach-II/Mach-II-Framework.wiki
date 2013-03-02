@@ -280,7 +280,7 @@ There are three recommended Mach-II properties and three optional ones that the 
             <td> Set the template to show for loading of the framework. Defaults to Mach-II default template. (1.9+) </td>
         </tr>
         <tr>
-            <td> MACHII_ONREQUESTSTART_CONTENT_RESET </td>
+            <td> MACHII_ONREQUESTSTART _CONTENT_RESET </td>
             <td> optional </td>
             <td> boolean </td>
             <td> true </td>
