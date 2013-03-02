@@ -6,9 +6,11 @@
 2.  [Accessing the Cache from a Mach-II Listener / Filter / Plugin / Endpoint](#AccessingtheCachefromaMachIIListenerFilterPluginEndpoint)
 3.  [Using the caching alias concept with the caching APIs](#UsingthecachingaliasconceptwiththecachingAPIs)
 
+[idwiki_IntroToCaching]: 
+
 ## <a id="Overview"></a>Overview
 
-Mach-II comes bundled with an advanced and flexible enterprise ready caching sub-system. If you have not mastered the basics of the Mach-II caching package, be sure to read the [Introduction to Caching](/machii/wiki/IntroToCaching) before reading the advanced concepts and techniques below.
+Mach-II comes bundled with an advanced and flexible enterprise ready caching sub-system. If you have not mastered the basics of the Mach-II caching package, be sure to read the [Introduction to Caching][idwiki_IntroToCaching] before reading the advanced concepts and techniques below.
 
 ## <a id="AccessingtheCachefromaMachIIListenerFilterPluginEndpoint"></a>Accessing the Cache from a Mach-II Listener / Filter / Plugin / Endpoint
 
@@ -85,9 +87,9 @@ If you use IDs instead of aliases for your cache blocks you can just modify the 
 
 ## <a id="UsingthecachingaliasconceptwiththecachingAPIs"></a>Using the caching alias concept with the caching APIs
 
-One option for you to use if you are accessing the cache API directly is to use Java HashSet object to assign an alias to certain cache keys. Basically on each entry added to a specific cache, you would take that key and put an entry in the [HashSet?](/machii/wiki/HashSet) so you know all the associated keys. Each [HashSet?](/machii/wiki/HashSet) would contain a unique group of keys. For example:
+One option for you to use if you are accessing the cache API directly is to use Java HashSet object to assign an alias to certain cache keys. Basically on each entry added to a specific cache, you would take that key and put an entry in the HashSet so you know all the associated keys. Each HashSet would contain a unique group of keys. For example:
 
-If you are trying to cache different users notes you may have a cache key that contains the user-id, or the note-id. However because all notes can be altered by the admin at once there is a need to clear any note cache entry without disturbing other entries in the cache. You would create a [HashSet?](/machii/wiki/HashSet) "notepad-cache-group" and that [HashSet?](/machii/wiki/HashSet) would contain all keys that had been added dealing with notes.
+If you are trying to cache different users notes you may have a cache key that contains the user-id, or the note-id. However because all notes can be altered by the admin at once there is a need to clear any note cache entry without disturbing other entries in the cache. You would create a HashSet "notepad-cache-group" and that HashSet would contain all keys that had been added dealing with notes.
 
 Code Example Adding to cache with alias:
 
