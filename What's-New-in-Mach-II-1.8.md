@@ -70,7 +70,7 @@ The big difference between other form tag libraries and the Mach-II form tag lib
 
 ### <a id="Enhancedevent_beanCommand"></a>Enhanced `event-bean` Command
 
-We have enhanced the `event-bean` command with nested `inner-bean` and `field` tags. This allows you to populate nested beans (beans of composition) and directly integrates with the form tag library. Check out [Event-Beans: Event more fruitier](Introduction-to-Beans#wiki-MachIIBeanSupport) for more information. The `event-bean` enhancement was developed from a concept submitted by a community member through our call for features program. This just proves that at Mach-II - we're community driven.
+We have enhanced the `event-bean` command with nested `inner-bean` and `field` tags. This allows you to populate nested beans (beans of composition) and directly integrates with the form tag library. Check out [Event-Beans](Introduction-to-Beans#wiki-MachIIBeanSupport) for more information. The `event-bean` enhancement was developed from a concept submitted by a community member through our call for features program. This just proves that at Mach-II - we're community driven.
 
 ### <a id="ViewTagLibrary"></a>View Tag Library
 
@@ -80,15 +80,13 @@ The Mach-II view tag library is a comprehensive set of CFML tags that reduce wri
 
 The a tag is a quick way to create a HTML `<a>` tag with built-in functionality to build a URL or route. Ever since buildUrl() was introduced back in Mach-II 1.5, many users have been asking for an easier way of passing in parameters instead of name / value pairs. Tags are more flexible than method calls are when it comes to passing in unknown attributes or arguments.
 
-**!HTMLHelperProperty Integration**
+**HTMLHelperProperty Integration**
 
 We have integrated the usage of the !HTMLHelperProperty methods into convenient tags. We support `img`, `meta`, `script`, `style` and `link` tags.
-
+    
 **Other Tags**
 
-Other compelling tags are the `flip` tag.
-
-[View the full spec](The-View-Tag-Library).
+Other compelling tags are the `flip` tag. [View the full spec](The-View-Tag-Library).
 
 
 ### <a id="EnvironmentProperty"></a>Environment Property
