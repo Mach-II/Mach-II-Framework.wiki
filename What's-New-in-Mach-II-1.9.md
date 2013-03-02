@@ -24,7 +24,7 @@
 
 ## <a id="TheEthosOfMachII_1_9"></a>The Ethos of Mach-II 1.9
 
-> *Integrity is the essence of everything successful (Richard Buckminster "Bucky" Fuller, 1895-1983)
+> Integrity is the essence of everything successful (Richard Buckminster "Bucky" Fuller, 1895-1983)
 
 ## <a id="MachII_1_9_Goals"></a>Mach-II 1.9 Goals
 
@@ -47,8 +47,8 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 
 ### <a id="Endpoints"></a>Endpoints
 
--   [REST endpoints](/machii/wiki/IntroToRESTEndpoints)
--   [File serving endpoints?](/machii/wiki/IntroToFileServingEndpoints)
+-   [REST endpoints](Introduction-to-REST-Endpoints)
+-   [File serving endpoints?](Introduction-to-File-Endpoints)
 
 ### <a id="Globalization_i18n"></a>Globalization / i18n
 
@@ -56,19 +56,19 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 
 ### <a id="Milestone1"></a>Milestone 1
 
--   Boostrapper "loading page" option - [\#195](/machii/ticket/195 "enhancement: Loading Page option in Bootstrapper (closed: completed)")
--   Add 'prepend' attribute to the view-page command - [\#420](/machii/ticket/420 "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
+-   Boostrapper "loading page" option - [\#195](http://trac.mach-ii.com/machii/ticket/195) "enhancement: Loading Page option in Bootstrapper (closed: completed)")
+-   Add 'prepend' attribute to the view-page command - [\#420](http://trac.mach-ii.com/machii/ticket/420) "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
 -   Improvements to the logging package
-    -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - [\#439](/machii/ticket/439 "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
-    -   Allow for `MachIILogger` use IP list to show debugging output - [\#329](/machii/ticket/329 "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
+    -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - [\#439](http://trac.mach-ii.com/machii/ticket/439) "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
+    -   Allow for `MachIILogger` use IP list to show debugging output - [\#329](http://trac.mach-ii.com/machii/ticket/329) "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
 
 -   Improvements to the `HtmlHelperProperty`
-    -   Add support for nested "inline" JS in asset packages - [\#469](/machii/ticket/469 "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
-    -   Add option to add JS before HTML body in `HtmlHelperProperty` - [\#230](/machii/ticket/230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
+    -   Add support for nested "inline" JS in asset packages - [\#469](http://trac.mach-ii.com/machii/ticket/469) "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
+    -   Add option to add JS before HTML body in `HtmlHelperProperty` - [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
 
 -   Miscellaneous improvements
-    -   Add ability to use a module event as default event - [\#382](/machii/ticket/382 "enhancement: Add ability to use a module event as default event (closed: fixed)")
-    -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - [\#467](/machii/ticket/467 "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
+    -   Add ability to use a module event as default event - [\#382](http://trac.mach-ii.com/machii/ticket/382) "enhancement: Add ability to use a module event as default event (closed: fixed)")
+    -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - [\#467](http://trac.mach-ii.com/machii/ticket/467) "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
 
 ### <a id="Milestone2"></a>Milestone 2
 
@@ -82,10 +82,11 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 
 We have refactored a few components into sub-packages. If you are using any of our utils components, you will need to update the CFC dot path.
 
-||
-|**Old Path**|**New Path**|**Component Added in Version**|
-|`MachII.util.AntPathMatcher`|`MachII.util.matching.AntPathMatcher`|1.8.0|
-|`MachII.util.SimplePatternMatcher`|`MachII.util.matching.SimplePatternMatcher`|1.8.0|
+
+| **Old Path** | **New Path** | **Component Added in Version** |
+| ------------ | ------------ | ------------------------------ |
+|MachII.util.AntPathMatcher|MachII.util.matching.AntPathMatcher|1.8.0|
+|MachII.util.SimplePatternMatcher|MachII.util.matching.SimplePatternMatcher|1.8.0|
 
 ## <a id="SpecialThanks"></a>Special Thanks
 
@@ -106,10 +107,9 @@ First and foremost, thank you for using Mach-II! We continue to strive to make M
 
 If you'd like to help further, there are many ways to do so:
 
--   Write an FAQ or other documentation on the wiki ([don't fear the wiki!](http://www.mach-ii.com/index.cfm/go/blog:showEntry/entryId/93CB3590-A34E-B07D-ADC0DC4C81862D8C/))
--   [Report a bug](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/newticket)
--   [Request a new feature](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/newticket)
--   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!)
+-   Write an FAQ or other documentation on the wiki
+-   Report a bug
+-   Request a new feature
 -   Contact us to set up an interview or case study that we can publish on [mach-ii.com](http://www.mach-ii.com)
 -   Tell your friends and colleagues about Mach-II
 
