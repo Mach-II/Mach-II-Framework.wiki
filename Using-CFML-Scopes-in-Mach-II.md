@@ -11,7 +11,7 @@
 4.  [Session Variables](#SessionVariables)
 
 [idwiki_NewPropertyDatatypes]: Mach-II-1.5-Feature%3A-New-Property-Datatypes
-[idwiki_EnvironmentPlatformSpecificProperties](Environment-Platform-Specific-Properties).
+[idwiki_EnvironmentPlatformSpecificProperties]: Environment-Platform-Specific-Properties
 [idwiki_UsingSessionFacade]: Using-a-Session-Facade
 
 Common CFML scopes such as application, session, request, form, and url, play an important role in CFML applications. When developing with Mach-II, best practices exist to guide you in terms of how these scopes should (or should not) be referenced throughout your applications.
@@ -54,7 +54,7 @@ Mach-II properties are application wide and therefore properties are like the ap
 
 Request scope variables in traditional CFML applications are likely to be event arguments in Mach-II applications. In addition to automatically bundling form and url variables together, Mach-II also makes it easy to add additional arguments into the event object on an "as-need" basis.
 
-Within a .cfm template or CFC
+Within a .cfm template or CFC:
 
 ```cfm
     <cfset event.setArg("argName", "arg value") />
