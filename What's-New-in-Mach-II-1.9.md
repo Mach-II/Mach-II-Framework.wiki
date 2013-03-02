@@ -105,6 +105,7 @@ If you'd like to help further, there are many ways to do so:
 -   Write an FAQ or other documentation on the wiki
 -   Report a bug
 -   Request a new feature
+-   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!) 
 -   Contact us to set up an interview or case study that we can publish on [mach-ii.com](http://www.mach-ii.com)
 -   Tell your friends and colleagues about Mach-II
 
