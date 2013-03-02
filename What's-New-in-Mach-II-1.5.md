@@ -528,7 +528,7 @@ We hope that you're happy with all the new features in Mach-II 1.5. How you can 
 
 Never resting on our laurels, we're already looking ahead to new incremental releases, more and better documentation, and new full releases of Mach-II.
 
--   Developer exchange on mach-ii.com coming soon -- this will allow developers to exchange modules, filters, plugins, etc.
+-   Developer exchange on mach-ii.com coming soon - this will allow developers to exchange modules, filters, plugins, etc.
 -   Team Mach-II blog to help everyone keep up on the latest Mach-II development information
 -   1.6.0 release, scheduled for Q3 2008
 -   2.0 alpha release, scheduled for Q1 2009
@@ -543,4 +543,5 @@ Never resting on our laurels, we're already looking ahead to new incremental rel
     -   Complex Property Datatypes: [http://docs.google.com/Doc?id=dhjcwfn4\_9g592s9](http://docs.google.com/Doc?id=dhjcwfn4_9g592s9)
     -   Subroutines: [http://docs.google.com/Doc?id=dhjcwfn4\_10hhrb8s](http://docs.google.com/Doc?id=dhjcwfn4_10hhrb8s)
     -   URL Management Enhancements: [http://docs.google.com/Doc?id=dhjcwfn4\_20fszzw3](http://docs.google.com/Doc?id=dhjcwfn4_20fszzw3)
--   Contact Team Mach-II (info [at] mach-ii.com)
+    
+> Contact Team Mach-II (info [at] mach-ii.com)
