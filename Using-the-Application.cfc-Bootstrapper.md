@@ -37,12 +37,15 @@ Some the features in the Mach-II bootstrapper were added as enhancements in Mach
 Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for use with Application.cfc (recommended) and a `/MachII/mach-ii.cfm` for use with Application.cfm (deprecated).
 
 <table>
+    <thead>
         <tr>
-            <td>**Bootstrapper Type**</td>
-            <td>**Recommended Method** </td>
-            <td>**Compatibile ColdFusion Engines**</td>
-            <td>**Description**</td>
+            <th>Bootstrapper Type</th>
+            <th>Recommended Method</th>
+            <th>**Compatibile ColdFusion Engines**</th>
+            <th>**Description**</th>
         </tr>
+    </thead>
+    <tbody>
         <tr>
             <td>Application.cfc</td>
             <td>yes</td>
@@ -67,6 +70,7 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
             </td>
             <td>The classic bootstrapper is required on installations on ColdFusion MX 6.1 and BlueDragon 6.2.  It is also recommended for installations where you do not want to use Application.cfc, such as an installation where you don't want to use Mach-II throughout the website.  Bootstrapping Mach-II in the classic method involves editing two files: mach-ii.xml and index.cfm. Use the MachAppSkeleton download from www.mach-ii.com to make creating and configuring Mach-II applications easiest.</td>
         </tr>
+    </tbody>
 </table>
 
 
