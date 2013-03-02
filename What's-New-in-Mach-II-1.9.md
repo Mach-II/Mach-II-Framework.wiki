@@ -13,9 +13,6 @@
     -  [Globalization / i18n](#Globalization_i18n)
 5.  [Miscellaneous Addition or Changes](#MiscellaneousAdditionorChanges)
     -  [Milestone 1](#Milestone1)
-    -  [Milestone 2](#Milestone2)
-    -  [Milestone 3](#Milestone3)
-    -  [Milestone 4](#Milestone4)
 6.  [Differences in Behavior](#DifferencesinBehavior)
 7.  [Special Thanks](#SpecialThanks)
 8.  [What You Can Do To Help](#WhatYouCanDoToHelp)
@@ -39,7 +36,7 @@ In addition to the introduction of new features that Mach-II developers have req
 
 Although in terms of version numbering Mach-II 1.9 is only a "1 point release" over Mach-II 1.8, numerous new features are introduced in Mach-II 1.9. In addition to bug fixes and general performance improvements, the new features in Mach-II 1.9 are as follows:
 
--   List features here
+>   TODO: List features here
 
 ## <a id="MachII_1_9_FeaturesinDepth"></a>Mach-II 1.9 Features in Depth
 
@@ -48,7 +45,7 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 ### <a id="Endpoints"></a>Endpoints
 
 -   [REST endpoints](Introduction-to-REST-Endpoints)
--   [File serving endpoints?](Introduction-to-File-Endpoints)
+-   [File endpoints](Introduction-to-File-Endpoints)
 
 ### <a id="Globalization_i18n"></a>Globalization / i18n
 
@@ -58,6 +55,7 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 
 -   Boostrapper "loading page" option - [\#195](http://trac.mach-ii.com/machii/ticket/195) "enhancement: Loading Page option in Bootstrapper (closed: completed)")
 -   Add 'prepend' attribute to the view-page command - [\#420](http://trac.mach-ii.com/machii/ticket/420) "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
+
 -   Improvements to the logging package
     -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - [\#439](http://trac.mach-ii.com/machii/ticket/439) "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
     -   Allow for `MachIILogger` use IP list to show debugging output - [\#329](http://trac.mach-ii.com/machii/ticket/329) "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
@@ -69,12 +67,6 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 -   Miscellaneous improvements
     -   Add ability to use a module event as default event - [\#382](http://trac.mach-ii.com/machii/ticket/382) "enhancement: Add ability to use a module event as default event (closed: fixed)")
     -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - [\#467](http://trac.mach-ii.com/machii/ticket/467) "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
-
-### <a id="Milestone2"></a>Milestone 2
-
-### <a id="Milestone3"></a>Milestone 3
-
-### <a id="Milestone4"></a>Milestone 4
 
 ## <a id="DifferencesinBehavior"></a>Differences in Behavior
 
