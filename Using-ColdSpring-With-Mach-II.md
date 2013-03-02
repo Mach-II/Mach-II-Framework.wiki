@@ -20,7 +20,7 @@
     -   [`cfcGenerationLocation`](#cfcGenerationLocation)
     -   [`dotPathToCfcGenerationLocation`](#dotPathToCfcGenerationLocation)
     -   [`beansToMachIIProperties`](#beansToMachIIProperties)
-6.  [Parent/Child? Bean Factories Configuration for Use with Modules](#ParentChildBeanFactoriesConfigurationforUsewithModules)
+6.  [Parent/Child Bean Factories Configuration for Use with Modules](#ParentChildBeanFactoriesConfigurationforUsewithModules)
 7.  [Using Mach-II Properties within ColdSpring](#UsingMachIIPropertieswithinColdSpring)
 8.  [Using Autowire by Depends Attribute](#UsingAutowirebyDependsAttribute)
         [Setting up autowire by dynamic method generation](#Settingupautowirebydynamicmethodgeneration)
@@ -348,8 +348,7 @@ temporary CFCs of the dynamic autowire method generation feature.
 Specify a path that can be expanded via expandPath(). Defaults to
 current location of the `ColdspringProperty.cfc`.
 
-**DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE
-DEFAULT**
+*DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT.*
 
 ### <a id="dotPathToCfcGenerationLocation"></a>`dotPathToCfcGenerationLocation`
 
@@ -360,8 +359,7 @@ The `dotPathToCfcGenerationLocation` parameter indicates the dot path to
 where temporary CFCs are written for the dynamic autowire method
 generation feature.
 
-**DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE
-DEFAULT**
+*DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT.*
 
 ### <a id="beansToMachIIProperties"></a>`beansToMachIIProperties`
 
