@@ -9,7 +9,7 @@ by Mike Rogers (r.m.rogers@…)
 3.  [Solution for Mach-II without ColdSpring](#SolutionforMachIIwithoutColdSpring)
 4.  [Solution for Mach-II 1.6 or less using ColdSpring](#SolutionforMachII1_6orlessusingColdSpring)
 5.  [Solution for Mach-II 1.8+ using ColdSpring](#SolutionforMachII1_8usingColdSpring)
-    1.  [Gotcha with Mach-II 1.8 Beta1](#GotchawithMachII1_8Beta1)
+    -   [Gotcha with Mach-II 1.8 Beta1](#GotchawithMachII1_8Beta1)
 
 ## <a id="Introduction"></a>Introduction
 
