@@ -31,7 +31,6 @@ We based the pattern matching engine off the ANT-style wildcards. These wildcard
 Wildcards would allow you to include all include files in a directory (or directories) that match the pattern. This is compatible with the relative path support (e.g. `./` and `../`) available as of Mach-II 1.5. An interesting byproduct of this improvement you can use includes to auto-register widgets or sections of an application by just dropping in the configuration file. This could be used to drop in user add-ons (like widgets or add-ons ) to your applications.
 
 ## <a id="ExamplePatterns"></a><a id=""></a>Example Patterns
-----------------
 
 **Pattern `<include file="./mach-ii_*.xml" />`** Matches:
 
