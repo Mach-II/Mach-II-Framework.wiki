@@ -87,7 +87,7 @@ The method signature for the new redirectEvent method:
 |args|any|false (default: "")|You can pass in either a struct of arguments or a list of event args names from the current event to place in the url.|
 |persist|boolean|false (default: false)|whether or not to persist event data across the redirect|
 |persistArgs|any|false (default: "")|You can pass in either a struct of items or a list of event args to persist. If you pass in empty string all event args will be persisted.|
-|statusType|string (permanent,temporary,prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
+|statusType|string (permanent, temporary, prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
 
 The method signature for the new redirectEventInModule method:
 
@@ -99,7 +99,7 @@ The method signature for the new redirectEventInModule method:
 |args|any|false (default: "")|You can pass in either a struct of arguments or a list of event args names from the current event to place in the url.|
 |persist|boolean|false (default: false)|whether or not to persist event data across the redirect|
 |persistArgs|any|false (default: "")|You can pass in either a struct of items or a list of event args to persist. If you pass in empty string all event args will be persisted.|
-|statusType|string (permanent,temporary,prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
+|statusType|string (permanent, temporary, prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
 
 ### <a id="Warning_ImmediateEndingofRequests"></a>Warning - Immediate Ending of Requests
 
@@ -145,7 +145,7 @@ The method signature for the new redirectRoute method:
 |args|any|false (default: "")|You can pass in either a struct of arguments or a list of event args names from the current event to place in the url.|
 |persist|boolean|false (default: false)|whether or not to persist event data across the redirect|
 |persistArgs|any|false (default: "")|You can pass in either a struct of items or a list of event args to persist. If you pass in empty string all event args will be persisted.|
-|statusType|string (permanent,temporary,prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
+|statusType|string (permanent, temporary, prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
 
 If you prefer to defined the flow of your application in the configuration file, you can do so by setting generic mapping using event-args. For example:
 
@@ -155,7 +155,9 @@ If you prefer to defined the flow of your application in the configuration file,
         <event-arg name="errorRoute" value="userEdit" />
         <event-arg name="successRoute" value="userProfile" />
     </event-handler>
+```
 
+```cfm
     // in the listener
     if(not result.hasErrors())
     {
