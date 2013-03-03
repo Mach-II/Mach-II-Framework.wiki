@@ -2,6 +2,18 @@
 
 By Kurt Wiersma (kurt@…)
 
+```xml
+    <property name="routes" type="MachII.properties.UrlRoutesProperty">
+        <parameters>
+            <parameter name="urlParameterFormatters">
+                <struct>
+                    <key name="super" value="path.to.your.formatter" />
+                </struct>
+            </parameter>
+        </parameters>
+    </property>
+```
+
 ### Table of Contents
 
 1.  [Overview](#Overview)
@@ -32,7 +44,7 @@ By Kurt Wiersma (kurt@…)
     -   [Comment by anonymous on Fri 27 Feb 2009 01:39:06 PM EST](#CommentbyanonymousonFri27Feb200901_39_06PMEST)
     -   [Comment by peterfarrell on Tue 10 Mar 2009 10:06:38 PM UTC](#CommentbypeterfarrellonTue10Mar200910_06_38PMUTC)
 
-    
+
 ```xml
     <property name="routes" type="MachII.properties.UrlRoutesProperty">
         <parameters>
