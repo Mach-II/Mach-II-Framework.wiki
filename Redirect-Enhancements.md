@@ -144,7 +144,7 @@ The method signature for the new redirectRoute method:
 |routeName|string|true|the name of the target route for the redirect|
 |args|any|false<br />(default: "")|You can pass in either a struct of arguments or a list of event args names from the current event to place in the url.|
 |persist|boolean|false<br />(default: false)|whether or not to persist event data across the redirect|
-|persistArgs|any|false(default: "")|You can pass in either a struct of items or a list of event args to persist. If you pass in empty string all event args will be persisted.|
+|persistArgs|any|false<br />(default: "")|You can pass in either a struct of items or a list of event args to persist. If you pass in empty string all event args will be persisted.|
 |statusType|string (permanent, temporary, prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
 
 If you prefer to defined the flow of your application in the configuration file, you can do so by setting generic mapping using event-args. For example:
