@@ -50,9 +50,9 @@
 
 Various minor to somewhat large toolkit enhancements have been planned for Mach-II 1.8. The purpose of this document is to provide details on the proposed implementation of these various enhancements:
 
--   [Assert Documentation](/machii/wiki/AssertUtilit)- [\#216](http://trac.mach-ii.com/machii/ticket/216) "enhancement: Implement a simple assertion utility (closed: completed)")
--   [Simple Pattern Matcher Documentation](/machii/wiki/SimplePatternMatcher)- [\#215](http://trac.mach-ii.com/machii/ticket/215) "enhancement: Implement Simple Pattern Matcher (closed: completed)")
--   [ANT Path Matcher Documentation](/machii/wiki/ANTPatternMatcher) - [\#217](http://trac.mach-ii.com/machii/ticket/217) "enhancement: Implement ANT path matcher utility (closed: completed)")
+-   [Assert Documentation](Assertions-via-Assert.cfc-Utility)- [\#216](http://trac.mach-ii.com/machii/ticket/216) "enhancement: Implement a simple assertion utility (closed: completed)")
+-   [Simple Pattern Matcher Documentation](Simple-Pattern-Matcher)- [\#215](http://trac.mach-ii.com/machii/ticket/215) "enhancement: Implement Simple Pattern Matcher (closed: completed)")
+-   [ANT Path Matcher Documentation](ANT-Style-Pattern-Matcher) - [\#217](http://trac.mach-ii.com/machii/ticket/217) "enhancement: Implement ANT path matcher utility (closed: completed)")
 
 ## <a id="AssertionsviaAssert_cfc"></a>Assertions via `Assert.cfc`
 
