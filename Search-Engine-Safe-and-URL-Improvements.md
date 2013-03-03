@@ -32,11 +32,25 @@ By Kurt Wiersma (kurt@…)
     -   [Comment by anonymous on Fri 27 Feb 2009 01:39:06 PM EST](#CommentbyanonymousonFri27Feb200901_39_06PMEST)
     -   [Comment by peterfarrell on Tue 10 Mar 2009 10:06:38 PM UTC](#CommentbypeterfarrellonTue10Mar200910_06_38PMUTC)
 
+    
+```xml
+    <property name="routes" type="MachII.properties.UrlRoutesProperty">
+        <parameters>
+            <parameter name="urlParameterFormatters">
+                <struct>
+                    <key name="super" value="path.to.your.formatter" />
+                </struct>
+            </parameter>
+        </parameters>
+    </property>
+```
+
 > This is a working document and is subject to change.
 
 > This document has not been completed.
 
-> This M2SFP feature has been filed under ticket [\#32](http://trac.mach-ii.com/machii/ticket/32) "enhancement: Implement configurable URL schemes as an enhancement to URL management ... (closed: completed)") (smaller task items under [\#237](http://trac.mach-ii.com/machii/ticket/237) "task: Additional items for Routes (closed: fixed)"), [\#238](http://trac.mach-ii.com/machii/ticket/238) "task: Implement writing route URL rewrite rules to a file for UrlRoutesProperty (closed: completed)") and [\#241](http://trac.mach-ii.com/machii/ticket/241) "enhancement: Update URL creation routines to allow for an empty eventParameter. (closed: fixed)")).
+> This M2SFP feature has been filed under ticket [\#32](http://trac.mach-ii.com/machii/ticket/32), [\#237](http://trac.mach-ii.com/machii/ticket/237) [\#238](http://trac.mach-ii.com/machii/ticket/238) and [\#241](http://trac.mach-ii.com/machii/ticket/241).
+
 
 ```xml
     <property name="routes" type="MachII.properties.UrlRoutesProperty">
