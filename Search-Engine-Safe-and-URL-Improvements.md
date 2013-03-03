@@ -38,6 +38,18 @@ By Kurt Wiersma (kurt@…)
 
 > This M2SFP feature has been filed under ticket [\#32](http://trac.mach-ii.com/machii/ticket/32) "enhancement: Implement configurable URL schemes as an enhancement to URL management ... (closed: completed)") (smaller task items under [\#237](http://trac.mach-ii.com/machii/ticket/237) "task: Additional items for Routes (closed: fixed)"), [\#238](http://trac.mach-ii.com/machii/ticket/238) "task: Implement writing route URL rewrite rules to a file for UrlRoutesProperty (closed: completed)") and [\#241](http://trac.mach-ii.com/machii/ticket/241) "enhancement: Update URL creation routines to allow for an empty eventParameter. (closed: fixed)")).
 
+```xml
+    <property name="routes" type="MachII.properties.UrlRoutesProperty">
+        <parameters>
+            <parameter name="urlParameterFormatters">
+                <struct>
+                    <key name="super" value="path.to.your.formatter" />
+                </struct>
+            </parameter>
+        </parameters>
+    </property>
+```
+
 ## <a id="Overview"></a>Overview
 
 Several members of the Mach II community have requested enhancements to the buildURL functionality that was introduced in Mach II 1.5 as part of our support for search engine friendly URLs. In addition to these enhancements the Team Mach II also proposes adding a new feature to make special search engine friendly URL schemes known as "routes".
@@ -282,7 +294,7 @@ Since URL aliases are usually stuffed with keywords, we recommend a few suggesti
 
 ## <a id="AdditionalCommentsandConsiderations"></a>Additional Comments and Considerations
 
--   Remember that URL routes maps to concrete event handlers so it still possible to access links via a route and normal URLs. We debated on whether or not to restrict access to plain URLs when a corresponding URL route exists, but that proved to be problematic in a multitude of ways. If you are retrofitting an older application with URL routes, any inbound links would 404 and be lost. We recommend using canonical links (i.e. `<link rel="canonical" href="/index.cfm/my-special-route/"/>`) for all pages that are accessed via a URL route. For more information on canonical links and what they can do for your site, there is a great video produced by [[ http://www.google.com/support/webmasters/bin/answer.py?hl=en&answer=139394](http://www.google.com/support/webmasters/bin/answer.py?hl=en&answer=139394) Google explaining canonical links].
+-   Remember that URL routes maps to concrete event handlers so it still possible to access links via a route and normal URLs. We debated on whether or not to restrict access to plain URLs when a corresponding URL route exists, but that proved to be problematic in a multitude of ways. If you are retrofitting an older application with URL routes, any inbound links would 404 and be lost. We recommend using canonical links (i.e. `<link rel="canonical" href="/index.cfm/my-special-route/"/>`) for all pages that are accessed via a URL route. For more information on canonical links and what they can do for your site, there is a great video produced by [http://www.google.com/support/webmasters/bin/answer.py?hl=en&answer=139394](http://www.google.com/support/webmasters/bin/answer.py?hl=en&answer=139394) Google explaining canonical links].
 
 ## <a id="Comments"></a>Comments
 
