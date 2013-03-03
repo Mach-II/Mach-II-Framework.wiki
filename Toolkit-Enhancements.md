@@ -144,7 +144,6 @@ The above code **would** generate an exception at runtime because the `howSmartA
 
 ##### <a id="Arguments1"></a>Arguments
 
-
 | **Argument Name** | **Required** | **Default** | **Description** |
 | ----------------- | ------------ | ----------- | --------------- |
 |text|true|*n/a*|The text to check the length.|
