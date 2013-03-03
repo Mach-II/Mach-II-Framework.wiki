@@ -2,60 +2,9 @@
 
 By Kurt Wiersma (kurt@…)
 
-```xml
-    <property name="routes" type="MachII.properties.UrlRoutesProperty">
-        <parameters>
-            <parameter name="urlParameterFormatters">
-                <struct>
-                    <key name="super" value="path.to.your.formatter" />
-                </struct>
-            </parameter>
-        </parameters>
-    </property>
-```
-
 ### Table of Contents
 
-1.  [Overview](#Overview)
-2.  [`BuildURL` Enhancements](#BuildURLEnhancements)
-3.  [SES Routes Overview](#SESRoutesOverview)
-    -   [Building Routes with `buildRouteUrl()`](#BuildingRouteswithbuildRouteUrl)
-    -   [`buildRouteUrl()` Parameters](#buildRouteUrlParameters)
-    -   [How Arguments are Used](#HowArgumentsareUsed)
-    -   [How Query String Parameters are Used](#HowQueryStringParametersareUsed)
-    -   [Do I have to use `index.cfm` in my routes?](#DoIhavetouseindex_cfminmyroutes)
-4.  [Configuring Routes](#ConfiguringRoutes)
-    -   [Keys for Routes Parameters](#KeysforRoutesParameters)
-    -   [URL Parameter Formatters (1.9+)](#URLParameterFormatters_1_9)
-    -   [Custom URL Parameter Formatters](#CustomURLParameterFormatters)
-5.  [Apache Rewrite Rules](#ApacheRewriteRules)
-6.  [Tips on Building Good URL Aliases](#TipsonBuildingGoodURLAliases)
-7.  [Additional Comments and Considerations](#AdditionalCommentsandConsiderations)
-8.  [Comments](#Comments)
-    -   [Comment by anonymous on Thu 19 Feb 2009 05:17:18 AM EST](#CommentbyanonymousonThu19Feb200905_17_18AMEST)
-    -   [Comment by peterfarrell on Thu 19 Feb 2009 12:11:19 PM EST](#CommentbypeterfarrellonThu19Feb200912_11_19PMEST)
-    -   [Comment by anonymous on Wed 25 Feb 2009 05:12:09 AM EST](#CommentbyanonymousonWed25Feb200905_12_09AMEST)
-    -   [Comment by kurtwiersma on Thu 26 Feb 2009 01:09:05 PM EST](#CommentbykurtwiersmaonThu26Feb200901_09_05PMEST)
-    -   [Comment by anonymous on Thu 26 Feb 2009 02:06:37 PM EST](#CommentbyanonymousonThu26Feb200902_06_37PMEST)
-    -   [Comment by anonymous on Fri 27 Feb 2009 12:28:17 PM EST](#CommentbyanonymousonFri27Feb200912_28_17PMEST)
-    -   [Comment by anonymous on Fri 27 Feb 2009 12:40:41 PM EST](#CommentbyanonymousonFri27Feb200912_40_41PMEST)
-    -   [Comment by peterfarrell on Fri 27 Feb 2009 12:49:24 PM EST](#CommentbypeterfarrellonFri27Feb200912_49_24PMEST)
-    -   [Comment by peterfarrell on Fri 27 Feb 2009 01:00:14 PM EST](#CommentbypeterfarrellonFri27Feb200901_00_14PMEST)
-    -   [Comment by anonymous on Fri 27 Feb 2009 01:39:06 PM EST](#CommentbyanonymousonFri27Feb200901_39_06PMEST)
-    -   [Comment by peterfarrell on Tue 10 Mar 2009 10:06:38 PM UTC](#CommentbypeterfarrellonTue10Mar200910_06_38PMUTC)
 
-
-```xml
-    <property name="routes" type="MachII.properties.UrlRoutesProperty">
-        <parameters>
-            <parameter name="urlParameterFormatters">
-                <struct>
-                    <key name="super" value="path.to.your.formatter" />
-                </struct>
-            </parameter>
-        </parameters>
-    </property>
-```
 
 > This is a working document and is subject to change.
 
@@ -63,18 +12,6 @@ By Kurt Wiersma (kurt@…)
 
 > This M2SFP feature has been filed under ticket [\#32](http://trac.mach-ii.com/machii/ticket/32), [\#237](http://trac.mach-ii.com/machii/ticket/237) [\#238](http://trac.mach-ii.com/machii/ticket/238) and [\#241](http://trac.mach-ii.com/machii/ticket/241).
 
-
-```xml
-    <property name="routes" type="MachII.properties.UrlRoutesProperty">
-        <parameters>
-            <parameter name="urlParameterFormatters">
-                <struct>
-                    <key name="super" value="path.to.your.formatter" />
-                </struct>
-            </parameter>
-        </parameters>
-    </property>
-```
 
 ## <a id="Overview"></a>Overview
 
