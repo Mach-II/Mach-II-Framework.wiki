@@ -59,13 +59,26 @@ The `a` tag in the view tag library can build a URL with link text between an op
 ```html
     <cfimport prefix="view" taglib="/MachII/customtags/view" />
 
-    <p>Create a link to <view:a event="showProduct" p="productId=1268">some product</view:a></p>
+    <p>
+        Create a link to 
+        <view:a event="showProduct" p="productId=1268">some product</view:a></p>
 
-    <p>Create a link using a different syntax to <view:a event="showProduct" p="productId=1268" label="Look ma! No nested link text." /></p>
+    <p>
+        Create a link using a different syntax to 
+        <view:a event="showProduct" 
+            p="productId=1268" label="Look ma! No nested link text." />
+    </p>
 
-    <p>Create a link using a module to <view:a event="showProduct" module="adminConsole" p="productId=1268" label="some product" /></p>
+    <p>
+        Create a link using a module to 
+        <view:a event="showProduct" module="adminConsole" 
+            p="productId=1268" label="some product" /></p>
 
-    <p>Create a link using expressions to <view:a event="showProduct" p="productId=${event.product.productId}">grab event data for the product id</view:a></p>
+    <p>
+        Create a link using expressions to 
+        <view:a event="showProduct" 
+            p="productId=${event.product.productId}">grab event data for the product id</view:a>
+    </p>
 ```
 
 **If you use the `label` attribute, you must close the tag (this is called a self-closing tag) with `/>` not just a `>`. Failing to do so will cause an exception like `The 'a' in the 'view' tag library must have an end tag.`**
@@ -77,11 +90,24 @@ The `a` tag support using URL routes as well with link test between an opening a
 ```html
     <cfimport prefix="view" taglib="/MachII/customtags/view" />
 
-    <p>Create a link to <view:a route="showProduct" p="productId=1268">some product</view:a></p>
+    <p>
+        Create a link to <view:a route="showProduct" 
+        p="productId=1268">some product</view:a>
+    </p>
 
-    <p>Create a link using a different syntax to <view:a route="showProduct" p="productId=1268" label="Look ma! No nested link text." /></p>
+    <p>
+        Create a link using a different syntax to 
+            <view:a route="showProduct" 
+            p="productId=1268" 
+            label="Look ma! No nested link text." />
+            </p>
 
-    <p>Create a link that has additional query string attributes <view:a event="showProduct" p="productId=1268" q="sortBy=name" label="Look ma! No nested link text." /></p>
+    <p>
+        Create a link that has additional query string attributes 
+            <view:a event="showProduct" 
+                p="productId=1268" q="sortBy=name" 
+                label="Look ma! No nested link text." />
+    </p>
 ```
 
 #### <a id="BuildLinksUsingtheCurrentURL"></a>Build Links Using the Current URL
@@ -118,13 +144,27 @@ As we stated above, some Mach-II developers would prefer to specify URL paramete
 For example (using the same example from above), if we want to use name / value pairs to indicate the `productId` we would namespace the `productId` key like so:
 
 ```html
-    <p><view:a event="showProduct" p:productId="1268" p:displayType="fancy">some product</view:a></p>
+    <p>
+        <view:a event="showProduct" 
+            p:productId="1268" p:displayType="fancy">some product</view:a>
+    </p>
 
-    <p>I am the same as using <view:a event="showProduct" p="productId=1268|displayType=fancy">some product</view:a></p>
+    <p>
+        I am the same as using 
+            <view:a event="showProduct" 
+                p="productId=1268|displayType=fancy">some product</view:a>
+    </p>
 
-    <p>Which is the same as doing <a href="#BuildUrl('event', 'productId=1268|displayType=fancy')>some product</a></p>
+    <p>
+        Which is the same as doing 
+            <a href="#BuildUrl('event', 'productId=1268|displayType=fancy')>some product</a>
+    </p>
 
-    <p>You can also use expressions to make <view:a event="showProduct" p:productId="${event.product.productId}">getting at deeply nested data easier</view:a></p>
+    <p>
+        You can also use expressions to make 
+        <view:a event="showProduct" 
+            p:productId="${event.product.productId}">getting at deeply nested data easier</view:a>
+    </p>
 ```
 
 We strip off the namespace prefix (`p:`) from the attribute key name and use that as the URL parameter key name when building the URL. The same process applies to the other namespaces we support in the `a` tag. Any name / value pairs specified as namespaced attributes will overwrite any key conflicts from the `p`, `q` or `x` attributes.
@@ -201,14 +241,14 @@ The `flip` tag simplifies the process of "candy-striping" or "zebra-lining" rows
 
 #### <a id="flipTagAttributes"></a>`flip` Tag Attributes
 
-[script_tag](HTML-Helper-Property#wiki-addJavascriptandthescriptcustomtag)
-[style_tag](HTML-Helper-Property#wiki-addStylesheetandthestylecustomtag)
-[meta_tag](HTML-Helper-Property#wiki-addMetaandthemetacustomtag)
-[link_tag](HTML-Helper-Property#wiki-addLinkandthelinkcustomtag)
-[img_tag](HTML-Helper-Property#wiki-addImageandtheimagetag)
-[doctype_tag](HTML-Helper-Property#wiki-addDocTypeanddoctypecustomtag)
-[charset_tag](HTML-Helper-Property#wiki-addCharsetandcharsetcustomtag)
-[asset_tag](HTML-Helper-Property#wiki-addAssetPackageandtheassetcustomtag)
+[script_tag]: HTML-Helper-Property#wiki-addJavascriptandthescriptcustomtag
+[style_tag]: HTML-Helper-Property#wiki-addStylesheetandthestylecustomtag
+[meta_tag]: HTML-Helper-Property#wiki-addMetaandthemetacustomtag
+[link_tag]: HTML-Helper-Property#wiki-addLinkandthelinkcustomtag
+[img_tag]: HTML-Helper-Property#wiki-addImageandtheimagetag
+[doctype_tag]: HTML-Helper-Property#wiki-addDocTypeanddoctypecustomtag
+[charset_tag]: HTML-Helper-Property#wiki-addCharsetandcharsetcustomtag
+[asset_tag]: HTML-Helper-Property#wiki-addAssetPackageandtheassetcustomtag
 
 
 | **Name** | **Required** | **Default** | **Description** |
