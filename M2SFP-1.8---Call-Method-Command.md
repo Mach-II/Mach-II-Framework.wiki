@@ -140,7 +140,7 @@ the `arguments` attribute.
 
 Using `arguments` attribute:
 
-```
+```xml
     <call-method bean="fantasyteamService" method="getFantasyTeam"
         args="teamId=${event.fantasyTeam.teamId},teamName=${event.fantasyTeam.teamName}" 
         resultArg="fantasyTeam" />
@@ -264,7 +264,7 @@ cfcs...?
 @anonymous on Thu 19 Feb 2009, I don't think this is something we can
 support in this iteration. Call-method will call anything that get's
 auto-wired into it so if say in this example it is in a
-[ColdSpring?](/machii/wiki/ColdSpring) bean factory -- it can be loaded
+ColdSpring bean factory -- it can be loaded
 into the call-method command.
 
 #### <a id="CommentbyanonymousonFri20Feb200905_03_07AMEST"></a>Comment by anonymous on Fri 20 Feb 2009 05:03:07 AM EST
@@ -280,7 +280,7 @@ best practices will have to be preached here as it will become very easy
 to bypass the API and call whatever bean you want. Though that could be
 handy in some cases.
 
-#### <a id="#CommentbypeterfarrellonFri20Feb200905_22_30AMEST"></a>Comment by peterfarrell on Fri 20 Feb 2009 05:22:30 AM EST
+#### <a id="CommentbypeterfarrellonFri20Feb200905_22_30AMEST"></a>Comment by peterfarrell on Fri 20 Feb 2009 05:22:30 AM EST
 
 @anonymous on Fri 20 Feb 2009, Honestly it never occurred to me to use
 `notify` command (Kurt developed this feature). However after a few
@@ -305,14 +305,14 @@ box (we don't have much choice at the moment). The infrastructure behind
 the scenes is CS agnostic so any future frameworks can leverage our API
 to insert itself as callback to wire in objects.
 
-#### <a id="#CommentbyanonymousonThu12Mar200901_21_03AMUTC"></a>Comment by anonymous on Thu 12 Mar 2009 01:21:03 AM UTC
+#### <a id="CommentbyanonymousonThu12Mar200901_21_03AMUTC"></a>Comment by anonymous on Thu 12 Mar 2009 01:21:03 AM UTC
 
 This seems to be moving closer to Fusebox's handling of CFCs and would allow calls to \*any\* bean managed by ColdSpring (which you acknowledge and discourage). It seems to be moving further away from Mach-II's Implicit Invocation roots. I understand the motivation but it really seems to be blurring the lines too much for my taste - and it gets closer and closer
 to writing actual control logic directly in the XML event handlers.
 
 -- Sean Corfield
 
-#### <a id="#CommentbymattwoodwardonThu12Mar200903_56_48AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 03:56:48 AM UTC
+#### <a id="CommentbymattwoodwardonThu12Mar200903_56_48AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 03:56:48 AM UTC
 
 Thanks Sean--just to clarify this has an \*extremely\* limited use case
 and is just provided as a convenience method. The sole purpose of this
@@ -325,7 +325,7 @@ at some length, but in this narrow use case we decided to make this
 available as an option as a matter of practicality and offering the
 potential to eliminate a very specific type of listener method.
 
-#### <a id="#CommentbypeterfarrellonThu12Mar200904_43_58AMUTC"></a>Comment by peterfarrell on Thu 12 Mar 2009 04:43:58 AM UTC
+#### <a id="CommentbypeterfarrellonThu12Mar200904_43_58AMUTC"></a>Comment by peterfarrell on Thu 12 Mar 2009 04:43:58 AM UTC
 
 Just to extend on Matt's thoughts. The big difference here versus
 Fusebox is that we are not adding any conditional logic to call-method.
@@ -333,7 +333,7 @@ So you will not be able to announce new events based on the result of
 call to your service layer. If I remember right, Fusebox has "if"
 commands and we are definitely not headed in that direction.
 
-#### <a id="#CommentbymattwoodwardonThu12Mar200905_43_19AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 05:43:19 AM UTC
+#### <a id="CommentbymattwoodwardonThu12Mar200905_43_19AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 05:43:19 AM UTC
 
 I'll chime in again--I thought about this a bit more and you can look at
 it this way--what's the difference between this: \<notify
