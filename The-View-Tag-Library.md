@@ -62,18 +62,14 @@ The `a` tag in the view tag library can build a URL with link text between an op
     <p>
         Create a link to 
         <view:a event="showProduct" p="productId=1268">some product</view:a></p>
-
     <p>
         Create a link using a different syntax to 
-        <view:a event="showProduct" 
-            p="productId=1268" label="Look ma! No nested link text." />
+        <view:a event="showProduct" p="productId=1268" label="Look ma! No nested link text." />
     </p>
 
     <p>
         Create a link using a module to 
-        <view:a event="showProduct" module="adminConsole" 
-            p="productId=1268" label="some product" /></p>
-
+        <view:a event="showProduct" module="adminConsole" p="productId=1268" label="some product" /></p>
     <p>
         Create a link using expressions to 
         <view:a event="showProduct" 
@@ -91,22 +87,18 @@ The `a` tag support using URL routes as well with link test between an opening a
     <cfimport prefix="view" taglib="/MachII/customtags/view" />
 
     <p>
-        Create a link to <view:a route="showProduct" 
-        p="productId=1268">some product</view:a>
+        Create a link to <view:a route="showProduct" p="productId=1268">some product</view:a>
     </p>
 
     <p>
         Create a link using a different syntax to 
-            <view:a route="showProduct" 
-            p="productId=1268" 
-            label="Look ma! No nested link text." />
-            </p>
+        <view:a route="showProduct" p="productId=1268" label="Look ma! No nested link text." />
+    </p>
 
     <p>
-        Create a link that has additional query string attributes 
-            <view:a event="showProduct" 
-                p="productId=1268" q="sortBy=name" 
-                label="Look ma! No nested link text." />
+        Create a link that has additional query string attributes
+        <view:a event="showProduct" p="productId=1268" q="sortBy=name" 
+            label="Look ma! No nested link text." />
     </p>
 ```
 
@@ -145,25 +137,22 @@ For example (using the same example from above), if we want to use name / value 
 
 ```html
     <p>
-        <view:a event="showProduct" 
-            p:productId="1268" p:displayType="fancy">some product</view:a>
+        <view:a event="showProduct" p:productId="1268" p:displayType="fancy">some product</view:a>
     </p>
 
     <p>
         I am the same as using 
-            <view:a event="showProduct" 
-                p="productId=1268|displayType=fancy">some product</view:a>
+        <view:a event="showProduct" p="productId=1268|displayType=fancy">some product</view:a>
     </p>
 
     <p>
         Which is the same as doing 
-            <a href="#BuildUrl('event', 'productId=1268|displayType=fancy')>some product</a>
+        <a href="#BuildUrl('event', 'productId=1268|displayType=fancy')>some product</a>
     </p>
 
     <p>
         You can also use expressions to make 
-        <view:a event="showProduct" 
-            p:productId="${event.product.productId}">getting at deeply nested data easier</view:a>
+        <view:a event="showProduct" p:productId="${event.product.productId}">getting at deeply nested data easier</view:a>
     </p>
 ```
 
@@ -286,4 +275,4 @@ The `charset` tag is part of the view custom tag library, however its functional
 
 ### <a id="TheassetTag"></a>The `asset` Tag
 
-The `asset` tag is part of the view custom tag library, however its functionality is driven by the `HtmlHelperProperty` that is bundled with the framework. For more information on how to use this tag, read about the [asset tag][asset_tag]in the `HtmlHelperProperty` documentation.
+The `asset` tag is part of the view custom tag library, however its functionality is driven by the `HtmlHelperProperty` that is bundled with the framework. For more information on how to use this tag, read about the [asset tag][asset_tag] in the `HtmlHelperProperty` documentation.
