@@ -329,11 +329,26 @@ Which produces HTML output like this:
 
 ```html
     <form method="post" encType="multipart/form-data" action="index.cfm?event=processUser">
-        <p><input id="favoriteColor_red" value="red" type="checkbox" name="favoriteColors"/><input name="_-_favoriteColors" type="hidden" value="" /> Red</p>
-        <p><input id="favoriteColor_green" value="green" type="checkbox" name="favoriteColors"/><input name="_-_favoriteColors" type="hidden" value="" /> Green</p>
-        <p><input id="favoriteColor_blue" value="blue" type="checkbox" name="favoriteColors"/><input name="_-_favoriteColors" type="hidden" value="" /> Blue</p>
-        <p><input id="favoriteColor_yellow" value="yellow" type="checkbox" name="favoriteColors"/><input name="_-_favoriteColors" type="hidden" value="" /> Yellow</p>
-        <p><input id="favoriteColor_pink" value="pink" type="checkbox" name="favoriteColors"/><input name="_-_favoriteColors" type="hidden" value="" /> Pink</p>
+        <p>
+            <input id="favoriteColor_red" value="red" type="checkbox" name="favoriteColors"/>
+            <input name="_-_favoriteColors" type="hidden" value="" /> Red
+        </p>
+        <p>
+            <input id="favoriteColor_green" value="green" type="checkbox" name="favoriteColors"/>
+            <input name="_-_favoriteColors" type="hidden" value="" /> Green
+        </p>
+        <p>
+            <input id="favoriteColor_blue" value="blue" type="checkbox" name="favoriteColors"/>
+            <input name="_-_favoriteColors" type="hidden" value="" /> Blue
+        </p>
+        <p>
+            <input id="favoriteColor_yellow" value="yellow" type="checkbox" name="favoriteColors"/>
+            <input name="_-_favoriteColors" type="hidden" value="" /> Yellow
+        </p>
+        <p>
+            <input id="favoriteColor_pink" value="pink" type="checkbox" name="favoriteColors"/>
+            <input name="_-_favoriteColors" type="hidden" value="" /> Pink
+        </p>
         <p><input type="submit" value="Save Changes" /></p>
     </form>
 ```
@@ -945,7 +960,11 @@ This produces the following output:
 For example, to get Easter to be displayed last we would do this:
 
 ```cfm
-    <cfset variables.holidays = { easter="Easter", valentines="Valentine's Day", independenceDay="Fourth of July" } />
+    <cfset variables.holidays = { 
+        easter="Easter", 
+        valentines="Valentine's Day", 
+        independenceDay="Fourth of July" 
+        } />
 
     <form:select path="favoriteHoliday">
         <form:option value="-" label="Choose a holiday" />
@@ -1380,4 +1399,8 @@ this would output the following html code:
 
 ## <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
--   The M2SFP for this feature were filed under multiple tickets [\#211](http://trac.mach-ii.com/machii/ticket/211) "task: Implement Form Tag Library (closed: completed)"), [\#242](/machii/ticket/242 "task: Add "radioGroup" form tag lib (closed: completed)"), [\#323](/machii/ticket/323 "task: Add "checkboxGroup" form tag lib (closed: completed)") and [\#354](/machii/ticket/354 "task: Add "bind" tag to form tag library (closed: fixed)").
+The M2SFP for this feature were filed under multiple tickets:
+-   [\#211](http://trac.mach-ii.com/machii/ticket/211) "task: Implement Form Tag Library (closed: completed)")
+-   [\#242](http://trac.mach-ii.com/machii/ticket/242) "task: Add "radioGroup" form tag lib (closed: completed)")
+-   [\#323](http://trac.mach-ii.com/machii/ticket/323) "task: Add "checkboxGroup" form tag lib (closed: completed)") and 
+-   [\#354](http://trac.mach-ii.com/machii/ticket/354) "task: Add "bind" tag to form tag library (closed: fixed)").
