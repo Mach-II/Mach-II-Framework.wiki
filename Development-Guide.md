@@ -1,4 +1,4 @@
-# DEvelopment Guide
+<!-- --- title: New Title -->
 
 **NOTE: THIS DOCUMENT IS OUTDATED AND INCOMPLETE! We are in the process
 of updating it for Mach-II 1.8. It was originally done by Sean Corfield
