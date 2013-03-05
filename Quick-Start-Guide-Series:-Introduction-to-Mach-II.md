@@ -386,7 +386,7 @@ Creating the view is as simple as making a CFML page called hello.cfm
 and placing it in the views directory for your application. Create a new
 page in your editor and enter or copy and paste the following:
 
-```html
+```htm
     <html>
         <head>
             <title>Hello Mach-II!</title>
