@@ -24,9 +24,11 @@ Are you interested in on-site training for 5+ developers in your organization? O
 
 | **Number of Developers** | **Number of Days** | **Cost** | **Expenses** |
 | ------------------------ | ------------------ | -------- | ------------ |
-|5|2|\$4,000|travel expenses at going rate|
+|5|2|$4,000|travel expenses at going rate|
 
-Each additional developer is billed at an additional cost. ***If you have only 1-4 developers and you wish to "sponsor" Mach-II workshops, we will provide training at your place of business if you allow us to offer this training to developers from other organizations in the area.*** Please call GreatBizTools at 651-747-1250 (press "1" for Sales) for more information about training fees, customization, consulting support, and sponsoring Mach-II workshops in your area.
+Each additional developer is billed at an additional cost. ***If you have only 1-4 developers and you wish to "sponsor" Mach-II workshops, we will provide training at your place of business if you allow us to offer this training to developers from other organizations in the area.*** 
+
+Please call GreatBizTools at 651-747-1250 (press "1" for Sales) for more information about training fees, customization, consulting support, and sponsoring Mach-II workshops in your area.
 
 ## <a id="On-SiteFacilitatorsandConsultants"></a>On-Site Facilitators and Consultants
 
