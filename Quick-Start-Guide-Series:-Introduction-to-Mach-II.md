@@ -358,7 +358,7 @@ configuration file.
 In the mach-ii.xml file you downloaded with the base application
 skeleton you'll see this.
 
-```
+```xml
     <page-view name="NEW_VIEW_NAME" page="/views/NEW_VIEW_FILE.cfm" />
 ```
 
@@ -386,7 +386,7 @@ Creating the view is as simple as making a CFML page called hello.cfm
 and placing it in the views directory for your application. Create a new
 page in your editor and enter or copy and paste the following:
 
-```htm
+```html
     <html>
         <head>
             <title>Hello Mach-II!</title>
