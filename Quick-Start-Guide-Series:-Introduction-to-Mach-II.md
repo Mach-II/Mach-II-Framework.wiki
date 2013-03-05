@@ -107,8 +107,7 @@ do the following:
 
 Just three simple steps and you are done. The Mach-II framework is just
 another CFML application, so it will operate and behave just like any
-other CFML application. Please read the [upgrading
-notes](/machii/wiki/FAQHowDoIInstallMachII#UpgradingNote) if you are
+other CFML application. Please read the [upgrading notes](How-Do-I-Install-Mach-II%3F#wiki-UpgradingNotice) if you are
 upgrading your installation of Mach-II.
 
 ## <a id="TheMachIIApplicationSkeleton"></a>The Mach-II Application Skeleton
@@ -127,36 +126,47 @@ If you don't want to build an application as you follow along, just download [so
 Let's take a look at each of these files and directories briefly.
 
 -   **config/mach-ii.xml**
+
     This is the XML control file for your Mach-II applications. You'll
     define events, views, listeners, and several other things in this
     file. Think of this as the roadmap that tells your application where
     to go and what to do.
+    
 -   **filters**
+
     This is where you'll put filters, which are CFCs that you can use
     to filter specific events, meaning some sort of code is run prior to
     the event proceeding. For example, you might use a filter on
     particular events to make sure someone is logged in. We won't be
     covering filters in this quick start guide.
+    
 -   **model**
+
     This is where you'll put the CFCs that form the business logic
     layer and/or domain model of your application. You can actually put
     your CFCs anywhere, but as you're learning Mach-II and for smaller
     applications, this model directory works just fine. For larger
     applications you may find yourself organizing things a bit
     differently.
+    
 -   **plugins**
+
     Plugins can be thought of as cousins to the filters we described
     above. Whereas filters are used to filter specific events, plugins
     contain code that is executed prior to every event in your
     application. We won't be covering plugins in this quick start guide.
+    
 -   **views** 
+
     This is where you'll put all the view pages for your
     application, which are the CFML pages that are actually presented to
     the user and with which the user interacts. You'll see one view in
     your views directory already: exception.cfm. This view is called
     when an exception is thrown by your application, and we'll see how
     in a moment.
+    
 -   **Application.cfm**
+
     This file is more or less a traditional Application.cfm file, but
     it's largely stripped down since in Mach-II applications we do
     things that might otherwise be in Application.cfm in a slightly
@@ -165,7 +175,9 @@ Let's take a look at each of these files and directories briefly.
     applications all you'll see in Application.cfm is the
     `<cfapplication>` tag containing the application name and the other
     typical application settings such as session management, etc.
+    
 -   **index.cfm**
+
     As we'll see in a moment, index.cfm is the file through which all
     requests to your Mach-II application are routed. This is a
     relatively simple file that mainly serves as the entry point for
