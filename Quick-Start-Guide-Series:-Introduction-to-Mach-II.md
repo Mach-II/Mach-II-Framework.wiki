@@ -1,12 +1,31 @@
-Introduction
-------------
+# Quick Start Guide Series: Introduction to Mach-II
+
+### Table of Contents
+
+1.  [Introduction](#Introduction)
+2.  [What is Mach-II?](#WhatIsMachII)
+3.  [Installing](#Installing)
+4.  [The Mach-II Application Skeleton](#TheMachIIApplicationSkeleton)
+5.  [Hello Mach-II](#HelloMachII)
+    - [Come on, you knew this was coming.](#ComeOnYouKnewThisWasComing)
+    - [Step 1: Name Your Application](#NameYourApplication)
+    - [Step 2: Set the Application Root and Default Event Name](#SetTheApplicationRootAndDefaultEvent)
+    - [Step 3: Create the Default Events](#CreateTheDefaultEvent)
+    - [Step 4: Define and Create the Views](#DefineAndCreateTheViews)
+    - [Step 5: Say Hello, Mach-II!](#SayHelloMachII)
+6.  [What Did I Just Do?](#WhatDidIJustDo)
+
+
+## <a id="Introduction"></a>Introduction
 
 Welcome to Mach-II! The purpose of this Quick Start Guide is to help
 CFML developers who are new to Mach-II get started as quickly and easily
 as possible. This guide won't teach you everything you need to know
 about Mach-II, but it will walk you through installing Mach-II and
 verifying the installation as well as the basic Mach-II concepts you'll
-need to begin writing your own Mach-II applications. We'll even build a
+need to begin writing your own Mach-II applications.
+
+We'll even build a
 very simple sample application to help you get your feet wet with
 Mach-II. Before you know it you'll be talking listeners, views, filters,
 and plugins with great aplomb and impressing friends and strangers alike
@@ -15,13 +34,14 @@ with your Mach-II knowledge. Don't worry; we'll get you there gradually.
 To reiterate, this guide is not intended to serve as the be-all and
 end-all of Mach-II documentation. Think of it as an easy and (we hope)
 fun way to dive in, install Mach-II, and start getting some hands-on
-experience with this extremely powerful, flexible CFML framework. This
+experience with this extremely powerful, flexible CFML framework.
+
+This
 guide will also give you a good foundation for more advanced Mach-II
 documentation and concepts. Before you know it, you'll be a Mach-II rock
-star or as we call it -- a MachStar!
+star or as we call it - a MachStar!
 
-What is Mach-II?
-----------------
+## <a id="WhatIsMachII"></a>What is Mach-II?
 
 To discount a couple of points of confusion right away, in our case
 Mach-II does not refer to a razor or breaking the sound barrier (as an
@@ -29,22 +49,23 @@ aside, attempting to shave and break the sound barrier at the same time
 isn't advisable). In the context of the present discussion, Mach-II is a
 powerful object-oriented CFML framework that will help you build highly
 flexible, maintainable CFML applications. Sounds great, right? It is!
+
 Let's explain a couple of these ideas just a bit further.
 
--   **Mach-II is powerful**\
-     Mach-II is used on numerous large, high-traffic sites including
+-   **Mach-II is powerful**
+    Mach-II is used on numerous large, high-traffic sites including
     portions of adobe.com. Mach-II is based on many tried-and-true
     principles of application architecture that have been used
     successfully both in desktop and web application development for
     years.
 
--   **Mach-II is flexible**\
-     Mach-II allows you and helps you to write highly modular CFML
+-   **Mach-II is flexible**
+    Mach-II allows you and helps you to write highly modular CFML
     applications, meaning your code is highly reusable, stable, and easy
     to debug.
 
--   **Mach-II applications are highly maintainable**\
-     One of the great benefits of Mach-II is not only in the process of
+-   **Mach-II applications are highly maintainable**
+    One of the great benefits of Mach-II is not only in the process of
     development itself but the end result. If you're lucky, your
     application will spend a lot more time in maintenance mode than it
     does in development. By using Mach-II you can not only lengthen the
@@ -59,34 +80,28 @@ well as how easily you can change and add to these applications because
 of the best development practices supported by Mach-II. So without
 further ado, let's install Mach-II!
 
-Installing
-----------
+## <a id="Installing"></a>Installing
 
 The installation process for Mach-II is so utterly simple “installation”
 might even be considered a misnomer. In order to install Mach-II simply
 do the following:
 
-1.  [Download the core framework
-    code](http://www.mach-ii.com/index.cfm/go/code/).
+1.  [Download the core framework code](http://mach-ii.com/code/MachII_1-8-1.zip).
 2.  Unzip the framework core to your web root.
-    1.  For example, on Windows the default web root is
+    -   For example, on Windows the default web root is
         [DRIVE]:\\Inetpub\\wwwroot, or if you are using your CFML
         engine's built-in web server, your web root could be something
         like [DRIVE]:\\CFusionMX\\wwwroot. If you are on a Unix system,
         your web root will vary.
-    2.  The end result of this step is that you should have the
+    -   The end result of this step is that you should have the
         directory `MachII` (no hyphen) in your web root. Inside this
         directory you will find the core framework files.
-    3.  If you wish to place the core Mach-II framework files in a
+    -   If you wish to place the core Mach-II framework files in a
         location that is different from your webroot, just create a
-        mapping called "MachII" in your !CFML engine's administrator
+        mapping called "MachII" in your CFML engine's administrator
         that points this mapping to the location where you placed the
-        framework files. See [I cannot use server-wide mappings or place
-        Mach-II in my webroot, how can I extend MachII.mach-ii in my
-        Application.cfc?](/machii/wiki/FAQApplicationSpecificMappingWorkaround)
-        for additional options.
-
-3.  If you use sandbox security on your CFML engine, you may have to add
+        framework files. See [I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?](Application-Specific-Mapping-Workaround) for additional options.
+-  If you use sandbox security on your CFML engine, you may have to add
     the framework's directory to your sandbox otherwise your CFML engine
     may throw an java security exception.
 
@@ -96,57 +111,53 @@ other CFML application. Please read the [upgrading
 notes](/machii/wiki/FAQHowDoIInstallMachII#UpgradingNote) if you are
 upgrading your installation of Mach-II.
 
-The Mach-II Application Skeleton
---------------------------------
+## <a id="TheMachIIApplicationSkeleton"></a>The Mach-II Application Skeleton
 
 Typically you'll start each of your Mach-II applications from a set of
 files forming an application template typically referred to as the
 "skeleton files." If you haven't done so already please download the
-Mach-II application skeleton from
-[http://www.mach-ii.com](http://www.mach-ii.com). Unzip the skeleton
+Mach-II application skeleton from [http://www.mach-ii.com](http://www.mach-ii.com). Unzip the skeleton
 files to a directory called "HelloMachII" in your web root. When you
 look inside this directory it should look something like this:
 
 [![](/machii/raw-attachment/wiki/QuickstartGuide/HelloMachIIDirectoryStructure.gif)](/machii/attachment/wiki/QuickstartGuide/HelloMachIIDirectoryStructure.gif)
 
-If you don't want to build an application as you follow along, just
-download [source code for this
-guide](/machii/attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Attachment 'hello_mach-ii.zip' in QuickstartGuide")
-[![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Download").
+If you don't want to build an application as you follow along, just download [source code for this guide](/machii/attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Attachment 'hello_mach-ii.zip' in QuickstartGuide") [![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Download").
 
 Let's take a look at each of these files and directories briefly.
 
--   **config/mach-ii.xml**\
-     This is the XML control file for your Mach-II applications. You'll
+-   **config/mach-ii.xml**
+    This is the XML control file for your Mach-II applications. You'll
     define events, views, listeners, and several other things in this
     file. Think of this as the roadmap that tells your application where
     to go and what to do.
--   **filters**\
-     This is where you'll put filters, which are CFCs that you can use
+-   **filters**
+    This is where you'll put filters, which are CFCs that you can use
     to filter specific events, meaning some sort of code is run prior to
     the event proceeding. For example, you might use a filter on
     particular events to make sure someone is logged in. We won't be
     covering filters in this quick start guide.
--   **model**\
-     This is where you'll put the CFCs that form the business logic
+-   **model**
+    This is where you'll put the CFCs that form the business logic
     layer and/or domain model of your application. You can actually put
     your CFCs anywhere, but as you're learning Mach-II and for smaller
     applications, this model directory works just fine. For larger
     applications you may find yourself organizing things a bit
     differently.
--   **plugins**\
-     Plugins can be thought of as cousins to the filters we described
+-   **plugins**
+    Plugins can be thought of as cousins to the filters we described
     above. Whereas filters are used to filter specific events, plugins
     contain code that is executed prior to every event in your
     application. We won't be covering plugins in this quick start guide.
--   **views** This is where you'll put all the view pages for your
+-   **views** 
+    This is where you'll put all the view pages for your
     application, which are the CFML pages that are actually presented to
     the user and with which the user interacts. You'll see one view in
     your views directory already: exception.cfm. This view is called
     when an exception is thrown by your application, and we'll see how
     in a moment.
--   **Application.cfm**\
-     This file is more or less a traditional Application.cfm file, but
+-   **Application.cfm**
+    This file is more or less a traditional Application.cfm file, but
     it's largely stripped down since in Mach-II applications we do
     things that might otherwise be in Application.cfm in a slightly
     different way. That's not to say you can't use Application.cfm in
@@ -154,12 +165,14 @@ Let's take a look at each of these files and directories briefly.
     applications all you'll see in Application.cfm is the
     `<cfapplication>` tag containing the application name and the other
     typical application settings such as session management, etc.
--   **index.cfm**\
-     As we'll see in a moment, index.cfm is the file through which all
+-   **index.cfm**
+    As we'll see in a moment, index.cfm is the file through which all
     requests to your Mach-II application are routed. This is a
     relatively simple file that mainly serves as the entry point for
     your application and includes the necessary Mach-II code from the
-    framework itself. We won't worry about all the details in this quick
+    framework itself.
+    
+    We won't worry about all the details in this quick
     start guide, but one line in this file we’ll make you aware of right
     away is lines 3 and 4: `<cfset MACHII_CONFIG_MODE = 1 />` These
     lines control whether the Mach-II framework itself, and consequently
@@ -181,10 +194,9 @@ in and have you build your first Mach-II application. Yes, that's right,
 you’re going to do it right here, right now, and in mere moments you'll
 see just how simple this can be.
 
-Hello Mach-II
--------------
+## <a id="HelloMachII"></a>Hello Mach-II
 
-### Come on, you knew this was coming.
+### <a id="ComeOnYouKnewThisWasComing"></a>Come on, you knew this was coming.
 
 Now that Mach-II is successfully in your webroot or a mapped equivalent
 let's make sure everything's working as it should. In the grand
@@ -201,7 +213,7 @@ order to truly understand a technology. Don't worry, it's simple, it's
 painless, and it actually is a great way to walk you through what's
 involved with building a real Mach-II application.
 
-### Step 1: Name Your Application
+### <a id="NameYourApplication"></a>Step 1: Name Your Application
 
 First, open up your text editor of choice and navigate to your
 HelloMachII directory (as a reminder, this is the directory to which you
@@ -211,11 +223,11 @@ that's provided with the base Mach-II skeleton and change
 be obvious and type "HelloMachII" in there. The new Application.cfm file
 should contain only this line:
 
-~~~~ {.wiki}
-<cfapplication name="HelloMachII" sessionmanagement="yes" />
-~~~~
+```cfm
+    <cfapplication name="HelloMachII" sessionmanagement="yes" />
+```
 
-### Step 2: Set the Application Root and Default Event Name
+### <a id="SetTheApplicationRootAndDefaultEvent"></a>Step 2: Set the Application Root and Default Event Name
 
 We'll get into this in more detail later, but the basic gist of how
 Mach-II works is that events are announced and subsequently "stuff
@@ -234,10 +246,10 @@ we'll be looking at this file in greater detail later.
 For starters let's take a look at lines 6-7 of `mach-ii.xml`, which
 should look something like this in the base skeleton:
 
-~~~~ {.wiki}
-<property name="applicationRoot" value="/APPLICATION_ROOT" />
-<property name="defaultEvent" value="DEFAULT_EVENT" />
-~~~~
+```xml
+    <property name="applicationRoot" value="/APPLICATION_ROOT" />
+    <property name="defaultEvent" value="DEFAULT_EVENT" />
+```
 
 The applicationRoot property defines where this particular Mach-II
 application lives, which in this case since we placed a directory called
@@ -245,9 +257,9 @@ HelloMachII in the web root would be in the directory `/HelloMachII`, so
 go ahead and update that information. Your new line 6 should look like
 this:
 
-~~~~ {.wiki}
-<property name="applicationRoot" value="/HelloMachII" />
-~~~~
+```xml
+    <property name="applicationRoot" value="/HelloMachII" />
+```
 
 Next we need to define a default event. Mach-II applications don't know
 what to do if they don't have an event to execute, so to avoid forcing
@@ -259,15 +271,15 @@ event that is called when an exception occurs, and that's already been
 taken care of for us. To define your default event update line 7 to read
 as follows:
 
-~~~~ {.wiki}
-<property name="defaultEvent" value="sayHello" />
-~~~~
+```xml
+    <property name="defaultEvent" value="sayHello" />
+```
 
 By using a default event you ensure that if someone goes to the root of
 your application and doesn't pass a page name and event name in the URL,
 the application will still respond.
 
-### Step 3: Create the Default Event
+### <a id="CreateTheDefaultEvent"></a>Step 3: Create the Default Event
 
 Another topic we'll discuss in greater detail very shortly is how
 Mach-II separates the business logic of your applications from the
@@ -290,11 +302,11 @@ handled within Mach-II applications by a tag in the configuration file
 called (appropriately enough) the event-handler. On line 39 of the
 `mach-ii.xml` file you should see the following:
 
-~~~~ {.wiki}
-<event-handler event="DEFAULT_EVENT" access="public">
-<!-- any legal elements -->
-</event-handler>
-~~~~
+```xml
+    <event-handler event="DEFAULT_EVENT" access="public">
+        <!-- any legal elements -->
+    </event-handler>
+```
 
 First let's update the `DEFAULT_EVENT` text and change that to our
 default event name, which is `sayHello`. Next we need to tell Mach-II
@@ -302,11 +314,11 @@ what happens within this event. All we really want to have happen in
 this event is for our application to say hello to us (yes, we're that
 lonely, OK?), which is really just a matter of telling the application
 to display a view. Displaying a view in this event is as simple as
-replacing \<!-- any legal elements --\> with the following:
+replacing \<\!-- any legal elements --\> with the following:
 
-~~~~ {.wiki}
-<view-page name="hello" />
-~~~~
+```xml
+    <view-page name="hello" />
+```
 
 This tells Mach-II that when the `sayHello` event is called, we're going
 to display a view page called hello. Note that there is no .cfm at the
@@ -315,13 +327,13 @@ directly, we're calling a view by a name that we give it; you'll see how
 we do this in the next step. Your new event-handler should look like
 this:
 
-~~~~ {.wiki}
-<event-handler event="sayHello" access="public">
-   <view-page name="hello" />
-</event-handler>
-~~~~
+```xml
+    <event-handler event="sayHello" access="public">
+        <view-page name="hello" />
+    </event-handler>
+```
 
-### Step 4: Define and Create the View
+### <a id="DefineAndCreateTheViews"></a>Step 4: Define and Create the View
 
 How does Mach-II know which page is called hello? How does Mach-II
 display views? I'm glad you asked these questions! Views are defined in
@@ -332,11 +344,11 @@ page-view declaration contained in the page-views node of the XML
 configuration file.
 
 In the mach-ii.xml file you downloaded with the base application
-skeleton you'll see this on line 50:
+skeleton you'll see this.
 
-~~~~ {.wiki}
-<page-view name="NEW_VIEW_NAME" page="/views/NEW_VIEW_FILE.cfm" />
-~~~~
+```
+    <page-view name="NEW_VIEW_NAME" page="/views/NEW_VIEW_FILE.cfm" />
+```
 
 The name attribute of the page-view tag corresponds to the names that
 are used in the event-handler tag, which in our case is "hello." The
@@ -348,34 +360,34 @@ them in the views directory for now. Even though we haven't yet created
 the CFML page that will be used as our view, go ahead and update line 50
 as follows:
 
-~~~~ {.wiki}
-<page-view name="hello" page="/views/hello.cfm" />
-~~~~
+```xml
+    <page-view name="hello" page="/views/hello.cfm" />
+```
 
 Note that because of the application root we've defined for the
 application, the initial slash in the page attribute actually points to
 the application root, not the web root. Just be aware of this because
-[ColdFusion?](/machii/wiki/ColdFusion) Components (CFCs)--yes, we'll get
-there in another guide!--play by slightly different rules.
+ColdFusion Components (CFCs) - yes, we'll get
+there in another guide - play by slightly different rules.
 
 Creating the view is as simple as making a CFML page called hello.cfm
 and placing it in the views directory for your application. Create a new
 page in your editor and enter or copy and paste the following:
 
-~~~~ {.wiki}
-<html>
-   <head>
-      <title>Hello Mach-II!</title>
-   </head>
-   <body>
-      <h3>Hello Mach-II!</h3>
-   </body>
-</html>
-~~~~
+```html
+    <html>
+        <head>
+            <title>Hello Mach-II!</title>
+        </head>
+        <body>
+            <h3>Hello Mach-II!</h3>
+        </body>
+    </html>
+```
 
 You probably already know what's next ...
 
-### Step 5: Say Hello, Mach-II!
+### <a id="SayHelloMachII"></a>Step 5: Say Hello, Mach-II!
 
 Before we call the event and see our view in action (patience, young
 Mach-II learner), let's review what you did to get to this point:
@@ -403,16 +415,16 @@ Mach-II learner), let's review what you did to get to this point:
 Enter this URL into your browser (adjust as needed to match your
 particular configuration):
 
-~~~~ {.wiki}
-http://localhost/HelloMachII
-~~~~
+```
+    http://localhost/HelloMachII
+```
 
 Or if you want to explicitly declare the event in the URL, you may also
 enter the following (which is equivalent due to the default event):
 
-~~~~ {.wiki}
-http://localhost/HelloMachII/index.cfm?event=sayHello
-~~~~
+```
+    http://localhost/HelloMachII/index.cfm?event=sayHello
+```
 
 If everything is set up correctly you should see "Hello Mach-II!"
 displayed in your browser. Feels like 1974 all over again. (For you
@@ -423,8 +435,7 @@ created your first Mach-II application. Don't worry if you don't
 understand much about how this all works at this point. Believe it or
 not you probably understand more than you think you do.
 
-What Did I Just Do?
--------------------
+## <a id="WhatDidIJustDo"></a>What Did I Just Do?
 
 What you just accomplished is taking your first step into the wonderful
 world of CFML application development with the Mach-II framework. Even
