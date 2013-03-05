@@ -31,7 +31,7 @@ If you are new to Object-Oriented concepts, you'll have a little more of a learn
 
 ## <a id="Screencasts"></a>Screencasts
 
-### <a id=""></a>MachStart - A Quickstart Series
+### <a id="MachStartAQuickstartSeries"></a>MachStart - A Quickstart Series
 
 All of these videos are hosted on Vimeo and a great way to learn about Mach-II in fast paced "visual way". Check back often because we're constantly making new videos:
 
@@ -88,7 +88,9 @@ ColdFusion Components (CFCs) serve as the basis for object-oriented programming 
 
 ### <a id="MachIIConfigurationFiles"></a>Mach-II Configuration File
 
-* Configuration File XML Quick Reference
+- [Configuration File XML Quick Reference][XMLQREF]
+
+[XMLQREF]: XML-Configuration-File-Quick-Reference
 
 ## <a id="CFCAPIDocumentation"></a>CFC API Documentation
 
