@@ -59,7 +59,7 @@ code](/machii/attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Atta
 please open the `hello.cfm` file in your views directory. In its
 original form it looks like this:
 
-```html
+```htm
     <html>
         <head>
             <title>Hello Mach-II!</title>
@@ -78,7 +78,7 @@ When you call the sayHello event (`http://localhost/index.cfm?event=sayHello`), 
 
 Now you may notice that the final result didn't change yet, and you'd be entirely correct. Behind the scenes, however, your name is already getting stored in the Event object. Let's modify the `hello.cfm` view page and see if we can get Mach-II to actually talk to us instead of itself for a change:
 
-```html
+```htm
     <html>
         <head>
             <title>Hello <cfoutput>#event.getArg("myName")#</cfoutput>!</title>
@@ -116,7 +116,7 @@ Now to make this actually work, we'll also need a page view called, you guessed 
 
 And last but not least, we have to create the actual `inputForm.cfm` file, which should look like this:
 
-```html
+```htm
     <html>
         <head>
             <title>Tell Me Your Name</title>
@@ -281,7 +281,7 @@ again) can actually use the application. First, let's create a simple
 login form. Create a new file called `loginForm.cfm` and put it in your
 views directory.
 
-```htmk
+```htm
     <html>
         <head>
             <title>Login Form</title>
@@ -403,7 +403,7 @@ some sort, and in this case you'll see we're showing the user a view
 called `mainMenu` if they log in correctly. Create a file called
 `mainMenu.cfm` and save it in your view directory:
 
-```html
+```htm
     <html>
         <head>
             <title>Main Menu</title>
