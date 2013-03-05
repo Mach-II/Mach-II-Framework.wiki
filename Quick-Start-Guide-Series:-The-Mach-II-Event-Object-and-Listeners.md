@@ -116,7 +116,7 @@ Now to make this actually work, we'll also need a page view called, you guessed 
 
 And last but not least, we have to create the actual `inputForm.cfm` file, which should look like this:
 
-```htm
+```html
     <html>
         <head>
             <title>Tell Me Your Name</title>
