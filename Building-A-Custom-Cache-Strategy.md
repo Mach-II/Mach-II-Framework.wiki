@@ -1,6 +1,6 @@
 # Building a Custom Cache Strategy
 
-#### Table of Contents
+### Table of Contents
 1.  [Overview](#Overview)
 2.  [Objective](#Objective)
 
