@@ -1,5 +1,41 @@
-Introduction
-------------
+# Environment Platform Specific Properties
+
+### Table of Contents
+
+1.  [Introduction](#Introduction)
+2.  [Two Solutions](#TwoSolutions)
+3.  [Solution for Mach-II 1.6 or less](#SolutionForMachII_1_6_OrLess)
+    -   [Using a Property.cfc](#UsingAPropertyCFC)
+        -  [Defining Our `EnvironmentProperty.cfc`](#DefiningEnvironmentProperty_cfc)
+        -  [Building Our `EnvironmentProperty.cfc`](#BuildingEnvironmentProperty_cfc)
+4.  [Solution for Mach-II 1.8+](#SolutionForMachII_1_8Plus)
+5.  [Configuring the Environment Property](#ConfiguringTheEnvironmentProperty)
+    -  [Usage Warnings](#UsageWarnings)
+        -  [Properties Are Loaded in the Order They Are Defined](#PropertiesAreLoaded)
+    -  [Example Configuration](#ExampleConfiguration)
+    -  [`EnvironmentProperty` Parameters](#EnvironmentParameters)
+        -  [`defaultEnvironmentName`](#defaultEnvironmentName)
+        -  [`serverPropertyName`](#serverKeyName)
+        -  [`serverKeyName`](#)
+        -  [`useResolvedEnvironmentNameFromParent`](#useResolvedEnvironmentNameFromParent)
+    -  [Required Keys for Each Environment](#RequiredKeysForEachEnvironment)
+        -  [`environmentGroup`](#environmentGroup)
+        -  [`servers`](#servers)
+        -  [`properties`](#properties)
+    -  [Accessing Environment Information](#AccessingEnvironmentInformation)
+6.  [Additional Information and Considerations](#AdditionalInformation)
+7.  [Comments](#Comments)
+    -  [Comment by anonymous on Thu 19 Feb 2009 05:31:35 AM EST](#anonymous19Feb20090531)
+    -  [Comment by peterfarrell on Thu 19 Feb 2009 12:24:27 PM EST](#peterfarrell19Feb20091224)
+    -  [Comment by peterfarrell on Thu 19 Feb 2009 03:14:05 PM EST](#peterfarrell19Feb20090314)
+    -  [Comment by anonymous on Wed 11 Mar 2009 11:12:10 PM UTC](#anonymous11Mar20091112)
+    -  [Comment by anonymous on Wed 11 Mar 2009 11:12:53 PM UTC](#anonymous11Mar20091252)
+    -  [Comment by mattwoodward on Thu 12 Mar 2009 10:17:49 PM UTC](#mattwoodward12Mar20091017)
+    -  [Comment by mattwoodward on Fri 13 Mar 2009 12:14:30 AM UTC](#mattwoodward13Mar20091214)
+    -  [Comment by peterfarrell on Wed 25 Mar 2009 07:44:03 AM UTC](#peterfarrell25Mar20090744)
+
+
+## <a id="Introduction"></a>Introduction
 
 It is very common situation that your application requires specific
 properties or settings based on where your application is deployed (i.e.
@@ -11,18 +47,16 @@ simple to complex however they share a common thread. In this wiki
 entry, we will examine the most basic method of setting these
 properties.
 
-Two Solutions
--------------
+## <a id="TwoSolutions"></a>Two Solutions
 
 Mach-II 1.8 ships with a bundled environment property that allows you to
 set environment properties based on the server name where the
 application is deployed. Any Mach-II applications using Mach-II 1.6 or
 less must roll their own solutions.
 
-Solution for Mach-II 1.6 or less
---------------------------------
+## <a id="SolutionForMachII_1_6_OrLess"></a>Solution for Mach-II 1.6 or less
 
-### Using a Property.cfc
+### <a id="UsingAPropertyCFC"></a>Using a Property.cfc
 
 Mach-II 1.5 introduced a Property CFCs that allowed you to write
 properties that were CFCs and not just static name / value pairs as in
@@ -32,71 +66,74 @@ getting deployed to. If you are unfamiliar with Property CFCs, we
 encourage you read up on [Property
 CFCs](/machii/wiki/NewPropertyDatatypes#MachII.framework.PropertyCFC).
 
-#### Defining Our `EnvironmentProperty.cfc`
+#### <a id="DefiningEnvironmentProperty_cfc"></a>Defining Our `EnvironmentProperty.cfc`
 
 We define an `Environment` Property.cfc in the Mach-II XML configuration
 file like this:
 
-~~~~ {.wiki}
-<mach-ii>
-   <properties>
-      <property name="environment" type="dot.path.to.EnvironmentProperty" />
-   </properties>
-   ... other XML sections ...
-</mach-ii>
-~~~~
+```xml
+    <mach-ii>
+        <properties>
+            <property name="environment" type="dot.path.to.EnvironmentProperty" />
+        </properties>
+        ... other XML sections ...
+    </mach-ii>
+```
 
 As you can see, we are registering a CFC named `EnvironmentProperty` to
 a Mach-II property named `environment`.
 
-#### Building Our `EnvironmentProperty.cfc`
+#### <a id="BuildingEnvironmentProperty_cfc"></a>Building Our `EnvironmentProperty.cfc`
 
 We've already registered a property, but we have not looked at what our
 property does for us. Remember this is an example at the simplest and
 could be further expanded to support additional environments or
 configured via an XML file for easier configuration.
 
-~~~~ {.wiki}
-<cfcomponent
-    extends="MachII.framework.Property"
-    output="false"
-    hint="Provides configuration settings based on deployment environment.">
+```cfm
+    <cfcomponent
+        extends="MachII.framework.Property"
+        output="false"
+        hint="Provides configuration settings based on deployment environment.">
 
-    <!---
-    INITIALIZATION / CONFIGURATION
-    --->
-    <cffunction name="configure" access="public" returntype="void" output="false"
-        hint="Sets up the configuration settings.">
-        <cfset loadEnvironment() />
-    </cffunction>
+        <!---
+        INITIALIZATION / CONFIGURATION
+        --->
+        <cffunction name="configure" access="public" returntype="void" output="false"
+            hint="Sets up the configuration settings.">
+            <cfset loadEnvironment() />
+        </cffunction>
     
-    <!---
-    PROTECTED FUNCTIONS
-    --->
-    <cffunction name="loadEnvironment" returntype="void" output="false"
-        hint="Loads environment specific properties in the property manager.">
+        <!---
+        PROTECTED FUNCTIONS
+        --->
+        <cffunction name="loadEnvironment" returntype="void" output="false"
+            hint="Loads environment specific properties in the property manager.">
 
-        <!--- Asking for the server name of the CGI is bad however the workarounds are no better --->
-        <cfset var domain = cgi.SERVER_NAME />
-        
-        <!--- DEVELOPMENT / STAGING --->
-        <cfif ListFindNoCase("myApp,myAppDev.example.com", domain)>
-            <cfset setProperty("dsn", "myApp_dev") />
-            <cfset setProperty("svrDevMode", true) />
-            <cfset setProperty("svrCachingEnabled", false) />
-            <cfset setProperty("svrLoggingEnabled", true) />
-        
-        <!--- PRODUCTION (is the default for safety) --->
-        <cfelse>
-            <cfset setProperty("dsn", "myApp_prod") />
-            <cfset setProperty("svrDevMode", false) />
-            <cfset setProperty("svrCachingEnabled", true) />
-            <cfset setProperty("svrLoggingEnabled", false) />
-        </cfif>
-    </cffunction>
+            <!--- 
+            Asking for the server name of the CGI is bad however the 
+            workarounds are no better 
+            --->
+            <cfset var domain = cgi.SERVER_NAME />
+            
+            <!--- DEVELOPMENT / STAGING --->
+            <cfif ListFindNoCase("myApp,myAppDev.example.com", domain)>
+                <cfset setProperty("dsn", "myApp_dev") />
+                <cfset setProperty("svrDevMode", true) />
+                <cfset setProperty("svrCachingEnabled", false) />
+                <cfset setProperty("svrLoggingEnabled", true) />
+            
+            <!--- PRODUCTION (is the default for safety) --->
+            <cfelse>
+                <cfset setProperty("dsn", "myApp_prod") />
+                <cfset setProperty("svrDevMode", false) />
+                <cfset setProperty("svrCachingEnabled", true) />
+                <cfset setProperty("svrLoggingEnabled", false) />
+            </cfif>
+        </cffunction>
 
-</cfcomponent>
-~~~~
+    </cfcomponent>
+```
 
 The CFC simply calls the `loadEnvironment` method when Mach-II
 automatically calls the `configure` method. This sets properties based
@@ -106,8 +143,7 @@ deploying the application to is not in the list of development or
 staging environments and we do not want to expose any additional
 debugging information to the outside world if this situation occurs.
 
-Solution for Mach-II 1.8+
--------------------------
+## <a id="SolutionForMachII_1_8Plus"></a>Solution for Mach-II 1.8+
 
 Beginning with Mach-II 1.8, the framework ships with an environment
 property CFC that allows you to set the environment mode in the
@@ -121,8 +157,7 @@ environments `development`, `staging`, `qualityAssurance` and
 plays nice when used in a module by using the environment mode from the
 parent application when this property is defined in a module.
 
-Configuring the Environment Property
-------------------------------------
+## <a id="ConfiguringTheEnvironmentProperty"></a>Configuring the Environment Property
 
 The environment property is easy to configure by defining it in your
 configuration file. While the property offers the ability to configure
@@ -164,9 +199,9 @@ The search order driven by the environment groups (which by default
 "production" environments should be more "secure" than development
 environment groups).
 
-### Usage Warnings
+### <a id="UsageWarnings"></a>Usage Warnings
 
-#### Properties Are Loaded in the Order They Are Defined
+#### <a id="PropertiesAreLoaded"></a>Properties Are Loaded in the Order They Are Defined
 
 Remember that Mach-II loads property CFCs in the order they are defined
 in the XML configuration file. Base configuration file first followed by
@@ -183,74 +218,77 @@ and group from the base application if used in a module for environment
 resolution. This means your environment names in your module must match
 the environment names in your base application.
 
-### Example Configuration
+### <a id="ExampleConfiguration"></a>Example Configuration
 
-~~~~ {.wiki}
-<property name="environment" type="MachII.properties.EnvironmentProperty">
-    <parameters>
-        <!-- Optional: Name of default environment to use if no server matches -->
-        <parameter name="defaultEnvironmentName" value="production" />
+```xml
+    <property name="environment" type="MachII.properties.EnvironmentProperty">
+        <parameters>
         
-        <!-- Optional: Name of property to place in name of the resolved server -->
-        <parameter name="serverPropertyName" value="serverName" />
+            <!-- Optional: Name of default environment to use if no server matches -->
+            <parameter name="defaultEnvironmentName" value="production" />
+            
+            <!-- Optional: Name of property to place in name of the resolved server -->
+            <parameter name="serverPropertyName" value="serverName" />
 
-        <!-- Optional (in Mach-II 1.9.5+): Name of the key containing the server name -->
-        <parameter name="serverKeyName" value="cgi.SERVER_NAME" />
-                
-        <!-- Name of environment (can be any name as 'dev-main' is an example) -->
-        <parameter name="dev-main">
-            <struct>
-                <!-- Name of generic environment group to assign this environment to -->
-                <key name="environmentGroup" value="development" />
-                
-                <!-- List or array of developer servers -->
-                <key name="servers" value="dev01.example.com,dev02.example.com" />
-                - or -
-                <key name="servers">
-                    <array>
-                        <element value="dev01.example.com" />
-                        <element value="dev02.example.com" />
-                    </array>
-                </key>
-                
-                <!-- Struct of development properties to set -->
-                <key name="properties">
-                    <struct>
-                        <key name="" value="" />
-                    </struct>             
-                </key>
-            </struct>
-        </parameter>
-        <parameter name="production-main">
-            <struct>
-                <!-- Name of generic environment group to assign this environment to -->
-                <key name="environmentGroup" value="production" />
-                
-                <!-- List or array of developer servers -->
-                <key name="servers" value="prod01.example.com,prod02.example.com" />
-                - or -
-                <key name="servers">
-                    <array>
-                        <element value="prod01.example.com" />
-                        <element value="prod02.example.com" />
-                    </array>
-                </key>
-                
-                <!-- Struct of development properties to set -->
-                <key name="properties">
-                    <struct>
-                        <key name="" value="" />
-                    </struct>             
-                </key>
-            </struct>
-        </parameter>
-    </parameters>
-</property>
-~~~~
+            <!-- Optional (in Mach-II 1.9.5+): Name of the key containing the server name -->
+            <parameter name="serverKeyName" value="cgi.SERVER_NAME" />
+                    
+            <!-- Name of environment (can be any name as 'dev-main' is an example) -->
+            <parameter name="dev-main">
+                <struct>
+                    <!-- Name of generic environment group to assign this environment to -->
+                    <key name="environmentGroup" value="development" />
+                    
+                    <!-- List or array of developer servers -->
+                    <key name="servers" value="dev01.example.com,dev02.example.com" />
+                    - or -
+                    <key name="servers">
+                        <array>
+                            <element value="dev01.example.com" />
+                            <element value="dev02.example.com" />
+                        </array>
+                    </key>
+                    
+                    <!-- Struct of development properties to set -->
+                    <key name="properties">
+                        <struct>
+                            <key name="" value="" />
+                        </struct>             
+                    </key>
+                </struct>
+            </parameter>
+            
+            <parameter name="production-main">
+                <struct>
+                    <!-- Name of generic environment group to assign this environment to -->
+                    <key name="environmentGroup" value="production" />
+                    
+                    <!-- List or array of developer servers -->
+                    <key name="servers" value="prod01.example.com,prod02.example.com" />
+                    - or -
+                    <key name="servers">
+                        <array>
+                            <element value="prod01.example.com" />
+                            <element value="prod02.example.com" />
+                        </array>
+                    </key>
+                    
+                    <!-- Struct of development properties to set -->
+                    <key name="properties">
+                        <struct>
+                            <key name="" value="" />
+                        </struct>             
+                    </key>
+                </struct>
+            </parameter>
+            
+        </parameters>
+    </property>
+```
 
-### `EnvironmentProperty` Parameters
+### <a id="EnvironmentProperty"></a>`EnvironmentProperty` Parameters
 
-#### `defaultEnvironmentName`
+#### <a id=""></a>`defaultEnvironmentName`
 
 The `defaultEnvironmentName` parameter optionally indicates which
 environment to load if there is no server name to another environment
@@ -260,13 +298,13 @@ the `defaultEnvironmentName` parameter is defined, the default
 environment will be loaded if no server can be resolved against the
 defined server names in all environments.
 
-#### `serverPropertyName`
+#### <a id="serverPropertyName"></a>`serverPropertyName`
 
 The `serverPropertyName` parameter optionally sets the name of the
 property used to populate the name of the server found when resolving
 environments. Defaults to `serverName`.
 
-#### `serverKeyName`
+#### <a id="serverKeyName"></a>`serverKeyName`
 
 In Mach-II 1.9.5, we added an optional `serverKeyName` parameter that
 defines the key containing the server name. By default,
@@ -283,7 +321,7 @@ Mach-II property named `resolvedServerName`. The `EnvironmentProperty`
 will use this value by setting `serverKeyName` to
 `properties.resolvedServerName`.
 
-#### `useResolvedEnvironmentNameFromParent`
+#### <a id="useResolvedEnvironmentNameFromParent"></a>`useResolvedEnvironmentNameFromParent`
 
 The `useResolvedEnvironmentNameFromParent` parameter optionally changes
 the behavior of the environment property when it is defined in a module.
@@ -300,9 +338,9 @@ you want to have independent environment name resolution. When set to
 property must correspond to the same environment names defined in the
 parent application.
 
-### Required Keys for Each Environment
+### <a id="RequiredKeysForEachEnvironment"></a>Required Keys for Each Environment
 
-#### `environmentGroup`
+#### <a id="environmentGroup"></a>`environmentGroup`
 
 The `environmentGroup` key takes a value from the list
 [local|development|staging|qa|productionServers] that is used to
@@ -311,7 +349,7 @@ allows for modules, filters, plugins, etc. to change their behavior
 based on which 'generic' environment the resolved and loaded environment
 belongs to.
 
-#### `servers`
+#### <a id="servers"></a>`servers`
 
 The `servers` key takes a list or array of server names (see
 `serverKeyName`) that are designated for the named environment. This key
@@ -328,7 +366,7 @@ parameter is true (which it by default). This is because the environment
 name is gotten from the parent base application instead being resolved
 in the module.
 
-#### `properties`
+#### <a id="properties"></a>`properties`
 
 The `properties` key takes an struct of properties to be set. Each key
 in the properties struct can take complex datatypes like structs and
@@ -336,7 +374,7 @@ arrays. These properties are set in the Mach-II property manager
 (`<property>`) and are accessed like all other properties using API
 methods like `getProperty()`.
 
-### Accessing Environment Information
+### <a id="AccessingEnvironmentInformation"></a>Accessing Environment Information
 
 While the `EnvironmentProperty` takes care of resolving the environment
 and loading the properties, the core framework gives you access to
@@ -344,10 +382,10 @@ environment information such as the current environment name and
 environment group. From any Mach-II extended component (i.e. listeners,
 filters, plugins and properties), you can access this information:
 
-~~~~ {.wiki}
-getAppManager().getEnvironmentName()
-getAppManager().getEnvironmentGroup()
-~~~~
+```cfm
+    getAppManager().getEnvironmentName()
+    getAppManager().getEnvironmentGroup()
+```
 
 In Mach-II Integrity (1.9), we added helper methods available from the
 `appManager` and from inside views to check if the application is
@@ -355,20 +393,19 @@ currently in an environment group or name.
 
 **Calling the `appManager`**
 
-~~~~ {.wiki}
-getAppManager().inEnvironmentGroup(listOrArrayOfGroupNames)
-getAppManager().inEnvironmentName(listOfArrayOfNames)
-~~~~
+```cfm
+    getAppManager().inEnvironmentGroup(listOrArrayOfGroupNames)
+    getAppManager().inEnvironmentName(listOfArrayOfNames)
+```
 
 **Inside views:**
 
-~~~~ {.wiki}
-inEnvironmentGroup(listOrArrayOfGroupNames)
-inEnvironmentName(listOfArrayOfNames)
-~~~~
+```cfm
+    inEnvironmentGroup(listOrArrayOfGroupNames)
+    inEnvironmentName(listOfArrayOfNames)
+```
 
-Additional Information and Considerations
------------------------------------------
+## <a id="AdditionalInformation"></a>Additional Information and Considerations
 
 -   Remember that the `configure` method of Property CFCs are run in the
     order the Property CFCs are defined in the Mach-II XML configuration
@@ -384,14 +421,14 @@ Additional Information and Considerations
     off an user defined XML file for easier maintenance instead of using
     CFML syntax as demonstrated above.
 
-### Feel free to add comments regarding this M2SFP:
+## <a id="Comments"></a>Comments
 
-#### Comment by anonymous on Thu 19 Feb 2009 05:31:35 AM EST
+### <a id="anonymous19Feb20090531"></a>Comment by anonymous on Thu 19 Feb 2009 05:31:35 AM EST
 
 Can you have multiple development environments as each developer may
 have different paths or dsns locally?
 
-#### Comment by peterfarrell on Thu 19 Feb 2009 12:24:27 PM EST
+### <a id="peterfarrell19Feb20091224"></a>Comment by peterfarrell on Thu 19 Feb 2009 12:24:27 PM EST
 
 No you cannot. This really falls into the idiom that all environments
 mirror each other as closely as possible with only minor changes between
@@ -401,7 +438,7 @@ defects (which is more common than you might think). We don't want to
 promote this type of "dangerous" environment setup so we are opting for
 the more enterprise development idiom.
 
-#### Comment by peterfarrell on Thu 19 Feb 2009 03:14:05 PM EST
+### <a id="peterfarrell19Feb20090314"></a>Comment by peterfarrell on Thu 19 Feb 2009 03:14:05 PM EST
 
 Just wanted to clarify what I meant by "minor changes" between
 environments. This would be things like properties values such as all
@@ -416,7 +453,7 @@ are computed from the root of your application (you can define the root
 with something like `expandPath('.')`. IMO, you're just asking for a
 fight if you use absolute paths.
 
-#### Comment by anonymous on Wed 11 Mar 2009 11:12:10 PM UTC
+### <a id="anonymous11Mar20091112"></a>Comment by anonymous on Wed 11 Mar 2009 11:12:10 PM UTC
 
 Couldn't you allow generic \*Servers and matching \*Properties
 parameters so folks could have as many tiers as they want - named
@@ -431,13 +468,13 @@ If you allowed any fooServers / fooProperties parameters to match, you
 could cater to a more flexible environment setup instead of just
 "forcing" development / staging / QA / production on folks.
 
-#### Comment by anonymous on Wed 11 Mar 2009 11:12:53 PM UTC
+### <a id="anonymous11Mar20091252"></a>Comment by anonymous on Wed 11 Mar 2009 11:12:53 PM UTC
 
 Weird, I gave it an email address and it still said I was anonymous.
 
 -- Sean Corfield
 
-#### Comment by mattwoodward on Thu 12 Mar 2009 10:17:49 PM UTC
+### <a id="mattwoodward12Mar20091017"></a>Comment by mattwoodward on Thu 12 Mar 2009 10:17:49 PM UTC
 
 Peter and I discussed this at some length this afternoon and think we
 came up with a more flexible alternative that will still give us some
@@ -468,7 +505,7 @@ is welcome.
 Also for those interested we do have a Mach-II developers list on
 Google--I'll send out details to the mailing list.
 
-#### Comment by mattwoodward on Fri 13 Mar 2009 12:14:30 AM UTC
+### <a id="mattwoodward13Mar20091214"></a>Comment by mattwoodward on Fri 13 Mar 2009 12:14:30 AM UTC
 
 Following up on the above comment--here are more details we'd love to
 get feedback on.
@@ -479,23 +516,25 @@ We are proposing adding a new environmentGroup key, however, that would
 need to be one of a prescribed list of options. The syntax would be
 something like this:
 
-~~~~ {.wiki}
+```
 <!-- parameter name can be anything -->
-<parameter name="mySuperCoolProductionServers">
- <struct>
-   <!-- list of servers in the mySuperCoolProductionServers group -->
-   <key name="servers" value="prod1.sample.com,prod2.sample.com" />
-   <!-- value of environmentGroup is one of a specific list of values; if no match 'production' is used -->
-   <key name="environmentGroup" value="production" />
-   <!-- property values that apply to this group -->
-   <key name="properties">
-     <struct>
-       <key name="dsn" value="myProductionDSN" />
-     </struct>
-   </key>
- </struct>
-</parameter>
-~~~~
+    <parameter name="mySuperCoolProductionServers">
+        <struct>
+            <!-- list of servers in the mySuperCoolProductionServers group -->
+            <key name="servers" value="prod1.sample.com,prod2.sample.com" />
+            
+            <!-- value of environmentGroup is one of a specific list of values; if no match 'production' is used -->
+            <key name="environmentGroup" value="production" />
+            
+            <!-- property values that apply to this group -->
+            <key name="properties">
+                <struct>
+                    <key name="dsn" value="myProductionDSN" />
+                </struct>
+            </key>
+        </struct>
+    </parameter>
+```
 
 The main reason for the change is if we have no control at all over
 anything, it becomes difficult to do things like disable the login for
@@ -525,7 +564,6 @@ Is there other terminology people use that we're missing?
 Thanks for any feedback you may have--as always the success of Mach-II
 depends on your input!
 
-#### Comment by peterfarrell on Wed 25 Mar 2009 07:44:03 AM UTC
+### <a id="peterfarrell25Mar20090744"></a>Comment by peterfarrell on Wed 25 Mar 2009 07:44:03 AM UTC
 
-FYI, Matt's comment above has been entered as ticket
-[\#254](/machii/ticket/254 "defect: EnvironmentProperty's List of Server Environment Names Is Too Restrictive (closed: fixed)").
+FYI, Matt's comment above has been entered as ticket [\#254]
