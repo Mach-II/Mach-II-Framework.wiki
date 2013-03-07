@@ -172,6 +172,7 @@ The `<cfreturn false />` will prevent the HTTP request from starting if the requ
 -   Must be added to every configuration file to be protected and leave a possible security hole if this technique is not applied to all configuration files.
 -   The configuration file is no longer XML and will not automatically validate against a DTD using common XML tools (XMLBuddy, etc). Further steps will need to be taken to validate your XML (CFML `xmlValidate()` function, Mach-II bootstrapper validation, etc)
 
+
 ## <a id="FinalNote"></a>Final Note
 
 Sensitive information should not go in plaintext `.xml` or `.cfm` files, regardless of the protections at the server or application level. Asset passwords (Database, FTP, etc), encryption keys, and other pieces of sensitive information should be stored elsewhere, such as your CFML engine administrator (such as database passwords) or in a database table with limited access. This limits the data's exposure far more than plaintext files on a web server does.
