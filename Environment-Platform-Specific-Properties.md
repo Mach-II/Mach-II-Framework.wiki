@@ -63,8 +63,7 @@ properties that were CFCs and not just static name / value pairs as in
 older version of Mach-II. A Property.cfc is the perfect Mach-II hook to
 allow us to set properties based on the environment our application is
 getting deployed to. If you are unfamiliar with Property CFCs, we
-encourage you read up on [Property
-CFCs](/machii/wiki/NewPropertyDatatypes#MachII.framework.PropertyCFC).
+encourage you read up on [Property CFCs](Mach-II-1.5-Feature%3A-New-Property-Datatypes#wiki-MachIIFrameworkProperties).
 
 #### <a id="DefiningEnvironmentProperty_cfc"></a>Defining Our `EnvironmentProperty.cfc`
 
