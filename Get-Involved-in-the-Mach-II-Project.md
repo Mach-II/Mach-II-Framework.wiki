@@ -13,7 +13,7 @@ Open-source software project flourishes because of you! Our success is directly 
 Using Mach-II products, asking and answering questions, filing bug reports and making enhancement request are a crucial parts of community involvement. Mach-II is community driven - be in the driver's seat!
 
 -   [Join our Mach-II Developer Google Group for development related discussions on future releases](http://groups.google.com/group/mach-ii-developers/)
--   [Download code](https://github.com/Mach-II/Mach-II-Framework)
+-   [Download the code](https://github.com/Mach-II/Mach-II-Framework)
 -   [File a bug reports or make an enhancement requests](https://github.com/Mach-II/Mach-II-Framework/issues)
 
 ## <a id="ContributeandbeaMachstar"></a>Contribute and be a "Machstar"
@@ -21,7 +21,7 @@ Using Mach-II products, asking and answering questions, filing bug reports and m
 In additional to just being an active user of Mach-II products, get involved with making Mach-II products even better. You can help us by being involved with discussions on our development lists, answer questions on our mailing list, build new features (plugins, filters, modules, etc.), provide patches for defects or improve our documentation.
 
 -   Don't be afraid of the wiki. Feel free to work on documentation any time.
--   If you need something to work, check here: [TODO](Todo).
+-   If you need something to work, check here: [Todo](Todo).
 -   Check out [who has contributed](Our-Contributors) and become "Machstars".
 -   Contact Team Mach-II with ideas, comments, suggestion or even volunteer to help by emailing us.
 
@@ -33,4 +33,6 @@ We always like involving more people with Mach-II coding. Remember committer pri
 -   Write or update documentation on the wiki
 -   Build sample applications
 
-If you are wanting to help out with the project, feel free to get in contact with us at info NOSPAM mach-ii.com. A lot of our team members will even help you with your contributions via IM.
+If you are wanting to help out with the project, feel free to get in contact with us. A lot of our team members will even help you with your contributions.
+
+[Back to FAQs](FAQs)
