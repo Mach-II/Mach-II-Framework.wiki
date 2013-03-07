@@ -11,13 +11,17 @@
 A question Mach-II users sometimes ask is whether or not it is possible to perform a `<cfflush />` inside a view. When attempted, the following error will likely be encountered:
 
 ```
-    You have called cfflush in an invalid location, such as inside a cfquery or<br />
+    You have called cfflush in an invalid location, such as inside a cfquery or
     cfthread or between a CFML custom tag start and end tag.
 ```
 
 ## <a id="TheproblemwithcfflushinCFMLframeworks"></a>The problem with \<cfflush\> in CFML frameworks
 
-`<cfflush>` is a tag used to push data from the server to the client at any point during a request. On it's first use in a request, `<cfflush>` also pushes the html header information out to the client and anything that is currently in the output buffer (e.g. HTML, XML, etc.). Because some data leaves the CFML server in a partial form, using `<cfflush>` has some limitations. Many CFML tags rely on modifying the html header in order to function properly. If the html header has already been sent to back to the client via `<cfflush>`, these tags cannot do their jobs. A few examples of CFML tags which rely on their ability to alter the HTML head area are `<cfheader />`, `<cfhtmlheader />`, `<cflocation />`, `<cfform>` and others.
+`<cfflush>` is a tag used to push data from the server to the client at any point during a request. On it's first use in a request, `<cfflush>` also pushes the html header information out to the client and anything that is currently in the output buffer (e.g. HTML, XML, etc.).
+
+Because some data leaves the CFML server in a partial form, using `<cfflush>` has some limitations. Many CFML tags rely on modifying the html header in order to function properly. If the html header has already been sent to back to the client via `<cfflush>`, these tags cannot do their jobs.
+
+A few examples of CFML tags which rely on their ability to alter the HTML head area are `<cfheader />`, `<cfhtmlheader />`, `<cflocation />`, `<cfform>` and others.
 
 Furthermore, other tags will error out if a `<cfflush />` is placed within their body as they will not be able to finish executing appropriately. One example of a tag which cannot have `<cfflush>` in its body is the `<cfsavecontent />` tag. Under the hood, Mach-II uses `<cfsavecontent />` to save the content from a view file and make it available as an argument within the event object. This occurs behind the scenes when Mach-II developers use the "contentArg" attribute in a `<view-page>` command within their XML configuration file.
 
@@ -39,4 +43,4 @@ Usually, `<cfflush />` is used to improve end performance of a page when deliver
 -   Improve network architecture or connections such as poorly performing database connections or saturated outgoing bandwidth
 -   CFML engine tuning
 
-[Back to FAQs](/machii/wiki/FAQs)
+[Back to FAQs](FAQs)
