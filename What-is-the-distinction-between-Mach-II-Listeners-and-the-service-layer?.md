@@ -4,7 +4,7 @@
 
 1.  [MVC Overview](#MVCOverview)
 2.  [Listeners](#Listeners)
-    -   [.xml config](#a_xmlconfig)
+    -   [xml config](#a_xmlconfig)
     -   [user listener](#userlistener)
 3.  [Service Layer](#ServiceLayer)
     -   [user service](#userservice)
@@ -25,7 +25,7 @@ Since Mach-II is an application framework which strongly supports the MVC design
 
 Mach-II listeners are a part of the controller layer. As such, they are involved in application flow as they listen for events and take necessary actions as a result of the announcement of those events. This behavior often includes talking to other objects in order to ensure that the needs of the request are met as specified by the application. Specifically, Mach-II listeners serve as the "connecting tissue" between the controller layer and the model layer. Listeners accomplish this by interacting with service layer of the application's model. To illustrate, how this relationship typically works is the Mach-II config file will specify which method in a listener is called (via a notify or publish command), and that method in the listener will in turn call the necessary method in model's API (service layer), which will in turn may communicate with DAO's, Gateways, and other objects to fulfill the needs of the request. This architecture promotes a highly flexible and maintainable application as changes only impact a very specific part of the system and should not "bleed through" to other layers.
 
-### <a id="a_xmlconfig"></a>.xml config
+### <a id="a_xmlconfig"></a>xml config
 
 ```xml
     <event-handler event="showUserForm" access="public">
