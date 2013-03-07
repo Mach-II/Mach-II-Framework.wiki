@@ -35,7 +35,10 @@ Example from a `mach-ii.xml` file:
 ```cfm
     <mach-ii>
         <properties>
-            <!-- If an exception is caught by the framework, package the exception and announce the 'exception' event. -->
+            <!-- 
+            If an exception is caught by the framework, 
+            package the exception and announce the 'exception' event. 
+            -->
             <property name="exceptionEvent" value="exception" />
             ... additional properties ...
         <properties>
@@ -68,13 +71,13 @@ The `Exception` object models an un-handled exception caught by the framework. T
 
 | **Method Name** | **Description** |
 | --------------- | --------------- |
-|getType|Gets the type of the exception.|
-|getMessage|Gets the message of the exception.|
-|getDetail|Gets the detail of the exception.|
-|getErrorCode|Gets the error code of the exception. Returns zero length string if not available.|
-|getExtendedInfo|Gets the extended information of the exception. Returns zero length string if not available.|
-|getTagContext|Gets the array of the tag call history up until the exception.|
-|getCaughtException|Returns the original cfcatch struct with additional information such as SQL if it is a database error. Returned data varies based on the type of exception.|
+|`getType`|Gets the type of the exception.|
+|`getMessage`|Gets the message of the exception.|
+|`getDetail`|Gets the detail of the exception.|
+|`getErrorCode`|Gets the error code of the exception. Returns zero length string if not available.|
+|`getExtendedInfo`|Gets the extended information of the exception. Returns zero length string if not available.|
+|`getTagContext`|Gets the array of the tag call history up until the exception.|
+|`getCaughtException`|Returns the original cfcatch struct with additional information such as SQL if it is a database error. Returned data varies based on the type of exception.|
 
 Once an un-handled exception occurs, you can get the generated `Exception` object by calling in any Mach-II extended components or views:
 
@@ -119,7 +122,10 @@ If a user mistypes a URL or otherwise requests an event that is not defined, you
             <cfset event = arguments.eventContext.getNextEvent() /> 
         </cfif> 
         
-        <!--- If it is due to the a missing event args and you'll want the missing event as well, you need to do: ---> 
+        <!--- 
+        If it is due to the a missing event args and you'll want the 
+        missing event as well, you need to do: 
+        ---> 
         <cfif arguments.exception.getType() EQ "MachII.framework.EventHandlerNotDefined"> 
             <cfset missingEvent = event.getArg("missingEvent") /> 
         </cfif>
@@ -300,8 +306,8 @@ All of the below exceptions can occur when an user mistypes an URL or clicks on 
 
 All of the below exceptions can occur during the development of your application. Usually, these exceptions are normally discovered during the development of your application and are corrected before being deployed to production. These types of exceptions are truly exceptional in nature and should be logged/reported (via a Mach-II cflog logger and/or email logger) since these types of exceptions indicate a developer error and should be corrected in future versions of your application. The best practice is to treat this an un-handled exception and send a `500 Error` status code to the user with a friend error page.
 
-| **Type Name** | **Reason(s)** |     |     |
-| ------------- | ------------- | --- | --- |
+| **Type Name** | **Reason(s)** |
+| ------------- | ------------- |
 |`MachII.framework.MaxEventsExceededDuringException`|This exception occurs when the maximum number of events exceeds the value listed in the `maxEvents` property. This property is used to stop infinite loops from occurring due to programmer error.|
 |`MachII.framework.RedirectRouteArgsInvalidDatatype`|This exception occurs if you send an incorrect datatype in the `args` argument when using the `redirectRoute` method available in your listeners, filters and plugins. This indicates a syntax error using the method so check the arguments you are passing it against the API.|
 |`MachII.framework.RedirectRoutePersistArgsInvalidDatatype`|This exception occurs if you send an incorrect datatype in the `persistArgs` argument when using the `redirectRoute` method available in your listeners, filters and plugins. This indicates a syntax error using the method so check the arguments you are passing it against the API.|
