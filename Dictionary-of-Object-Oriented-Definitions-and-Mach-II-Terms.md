@@ -17,20 +17,20 @@ A measure of the degree to which a component (or method) has a singular purpose.
 
 ### <a id="Coupling"></a>Coupling
 
-The degree of interdependence between components
+The degree of interdependence between components.
 
 ### <a id=""></a>EncapsulationEncapsulation
 
-The idea that a class or component (CFC) is a cohesive bundle containing methods and properties it is responsible for
+The idea that a class or component (CFC) is a cohesive bundle containing methods and properties it is responsible for.
 
 ### <a id="Inheritance"></a>Inheritance
 
-Implementing a specialization relationship with another class and inheriting its functionality in a way that it can be used as is or specialized
+Implementing a specialization relationship with another class and inheriting its functionality in a way that it can be used as is or specialized.
 
 ### <a id="Supertype"></a>Supertype
 
-The parent type that another type extends
+The parent type that another type extends.
 
 ### <a id="Overriding"></a>Overriding
 
-Keeping the same method signature of a supertype and specializing its functionality
+Keeping the same method signature of a supertype and specializing its functionality.
