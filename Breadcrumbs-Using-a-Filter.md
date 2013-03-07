@@ -40,8 +40,7 @@ In the filter, you'll see some code referring to window number or "wn". This was
 If you want to have your home event always display by default add the following condition: 
 
 ```cfm
-    <cfif local.thisEvent NEQ variables.HomeEvent
-
+    <cfif local.thisEvent NEQ variables.HomeEvent>
 ```
  so that lines 103 - 110 are the following:
  
@@ -59,4 +58,4 @@ If you want to have your home event always display by default add the following 
 
 ## Attachments
 
--   [CrumbsExample.zip](/machii/attachment/wiki/BreadcrumbsFilter/CrumbsExample.zip "View attachment") [![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/BreadcrumbsFilter/CrumbsExample.zip "Download") (14.9 KB) - added by *anonymous* [4 years](/machii/timeline?from=2008-08-29T15%3A54%3A24-05%3A00&precision=second "2008-08-29T15:54:24-05:00 in Timeline") ago.
+-   [CrumbsExample.zip](/machii/attachment/wiki/BreadcrumbsFilter/CrumbsExample.zip "View attachment") [![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/BreadcrumbsFilter/CrumbsExample.zip "Download") (14.9 KB).
