@@ -1,11 +1,11 @@
--   [Mach-II Primer Series Navigation](#MPS0)
--   [Part 1 - Files versus Events](#MPS1)
--   [Part 2 - Variables versus Arguments](#MPS2)
--   [Part 3 - Flip This Code](#MPS3)
--   [Part 4 - Using Gateways to manage record sets](#MPS4)
--   [Part 5 - Mediating events with Listeners](#MPS5)
--   [Part 6 - Getting the details with Beans and DAOs](#MPS6)
--   [Part 7 - Processing data with Beans and DAOs using Event-Filters](#MPS7)
+-   [Mach-II Primer Series Navigation][MPS0]
+-   [Part 1 - Files versus Events][MPS1]
+-   [Part 2 - Variables versus Arguments][MPS2]
+-   [Part 3 - Flip This Code][MPS3]
+-   [Part 4 - Using Gateways to manage record sets][MPS4]
+-   [Part 5 - Mediating events with Listeners][MPS5]
+-   [Part 6 - Getting the details with Beans and DAOs][MPS6]
+-   [Part 7 - Processing data with Beans and DAOs using Event-Filters][MPS7]
 
 [MPS0]: Mach-II-Primer-Series%3A-Navigation
 [MPS1]: Primer-Part-1%3A-Introduction
