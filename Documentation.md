@@ -19,7 +19,7 @@
 
 The bootstrapper is what connects a Mach-II application to CFML engine usually via Application.cfc.
 
-[Using the Application.cfc Bootstrapper](Using-the-Application.cfc-Boostrapper)
+[Using the Application.cfc Bootstrapper](Using-the-Application.cfc-Bootstrapper)
 
 * [I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?](Application-Specific-Mapping-Workaround)
 * [M2SFP Application.cfc Bootstrapper Enhancements](Mach-II-1.6-Bootstrapper-Enhancement)
