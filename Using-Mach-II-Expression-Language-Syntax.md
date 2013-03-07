@@ -145,7 +145,7 @@ example:
     referenced in the M2EL, only methods accessible by the Event object.
 -   This is not meant as a short-hand replacement to access any CFML
     variable and should not be thought of as Mach-II's version of the
-    [ColdFusion?](/machii/wiki/ColdFusion) \#\# syntax. In general, CFML
+    ColdFusion \#\# syntax. In general, CFML
     variable and expression support in the XML is thought of as not good
     practice and should be avoided.
 
