@@ -8,25 +8,24 @@
 
 Open-source software project flourishes because of you! Our success is directly proportional to the involvement from our community.
 
-# Use Mach-II products and give us your feedback
+## <a id="UseMachIIproductsandgiveusyourfeedback"></a>Use Mach-II products and give us your feedback
 
 Using Mach-II products, asking and answering questions, filing bug reports and making enhancement request are a crucial parts of community involvement. Mach-II is community driven - be in the driver's seat!
 
 -   [Join our Mach-II Developer Google Group for development related discussions on future releases](http://groups.google.com/group/mach-ii-developers/)
--   [Download code](http://www.mach-ii.com/index.cfm/go/code/) or use our [bleeding edge releases](/machii/wiki/RepositoryAccess)
--   [File a bug reports or make an enhancement requests](http://trac.mach-ii.com/machii/newticket)
+-   [Download code](https://github.com/Mach-II/Mach-II-Framework)
+-   [File a bug reports or make an enhancement requests](https://github.com/Mach-II/Mach-II-Framework/issues)
 
-## Contribute and be a "Machstar"
+## <a id="ContributeandbeaMachstar"></a>Contribute and be a "Machstar"
 
 In additional to just being an active user of Mach-II products, get involved with making Mach-II products even better. You can help us by being involved with discussions on our development lists, answer questions on our mailing list, build new features (plugins, filters, modules, etc.), provide patches for defects or improve our documentation.
 
--   Don't be afraid of the wiki. Feel free to work on documentation any time. If you want to practice editing, please use the [SandBox](/machii/wiki/SandBox).
--   If you need something to work, check out the list of wiki entries that have been tagged with the keyword [TODO](/machii/wiki/TODO).
--   Check out [who has contributed](/machii/wiki/FAQContributors) and become "Machstars".
--   Contact Team Mach-II with ideas, comments, suggestion or even volunteer to help by emailing us at info NOSPAM mach-ii.com.
+-   Don't be afraid of the wiki. Feel free to work on documentation any time.
+-   If you need something to work, check here: [TODO](Todo).
+-   Check out [who has contributed](Our-Contributors) and become "Machstars".
+-   Contact Team Mach-II with ideas, comments, suggestion or even volunteer to help by emailing us.
 
-## Become a committer
-------------------
+## <a id="Becomeacommitter"></a>Become a committer
 
 We always like involving more people with Mach-II coding. Remember committer privileges are earned by demonstrating your inner "Machstar". Show us your open source dedication!
 
