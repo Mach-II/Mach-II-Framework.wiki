@@ -76,7 +76,7 @@ module's xml.
     </event-filters>
 ```
 
-Notice the syntax of the bindable variables, dollar sign '$' followed by left **curly bracket** '{' followed by the name of the parameter, followed by right **curly bracket** '}'.
+Notice the syntax of the bindable variables, dollar sign '$' followed by left **curly bracket** `{`, followed by the name of the parameter, followed by right **curly bracket** `}`.
 
 The code for the filter to load these arguments can be something like
 this:
