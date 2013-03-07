@@ -36,8 +36,7 @@ One of the more common uses for the utility is see if a file path matches a cert
     <tbody>
     <tr>
         <td style="text-align: left">
-            /views/products/**/*.cfm<br>
-            .
+            /views/products/**/*.cfm
         </td>
         <td>
             <em>Matches:</em><br>
@@ -55,8 +54,7 @@ One of the more common uses for the utility is see if a file path matches a cert
     </tr>
     <tr>
         <td>
-            /views/**/*.cfm<br>
-            .
+            /views/**/*.cfm
         </td>
         <td>
             <em>Matches:</em><br>
@@ -76,8 +74,7 @@ One of the more common uses for the utility is see if a file path matches a cert
     </tr>
     <tr>
         <td>
-            /views/index??.cfm<br>
-            _
+            /views/index??.cfm
         </td>
         <td>
             <em>Matches:</em><br>
