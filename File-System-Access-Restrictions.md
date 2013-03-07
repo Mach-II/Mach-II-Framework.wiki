@@ -4,5 +4,5 @@ On shared hosts, it is not uncommon for your hosting provider to restrict your a
 
 >   Security: The requested template has been denied access to [PATH_TO_YOUR_ROOT]\wwwroot\MachII\framework\AppLoader.cfc.
     <br />The following is the internal exception message: 
-    <br> />access denied (java.io.FilePermission [PATH_TO_YOUR_ROOT]\wwwroot\MachII \framework\AppLoader.cfc read)
+    <br />access denied (java.io.FilePermission [PATH_TO_YOUR_ROOT]\wwwroot\MachII \framework\AppLoader.cfc read)
 
