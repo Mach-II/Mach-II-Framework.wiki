@@ -54,7 +54,7 @@ If you must keep your configuration files within the webroot then it is importan
 
 Within the Apache configuration file, you could add the following in the website's `.conf` file:
 
-```
+```xml
     <Directory "/path/to/your/webroot/config">
         AllowOverride None
         Options None
@@ -65,14 +65,14 @@ Within the Apache configuration file, you could add the following in the website
 
 More globally, this would also work (you may have to enable the `mod_rewrite` package first):
 
-```
+```html
     RewriteEngine On
     RewriteRule .+\.xml$  /index.html [L,NC,QSA,R]
 ```
 
 Combining the two, you could use the following:
 
-```
+```xml
     NameVirtualHost *:80
     
     <VirtualHost *:80>
@@ -105,7 +105,7 @@ Combining the two, you could use the following:
 
 If you only wish to protect xml files inside the /config directory, or any sub directories then this following rewrite will suffice:
 
-```
+```html
     RewriteEngine On
     RewriteRule ^/config/([A-Za-z0-9\-\_\/]+)*?\.xml$ [F]
 ```
