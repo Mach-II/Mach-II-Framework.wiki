@@ -14,7 +14,7 @@
 [MPS4]: Primer-Part-4%3A-Using-Gateways-to-Manage-Record-Sets
 [MPS5]: Primer-Part-5%3A-Mediating-Events-with-Listeners
 [MPS6]: Primer-Part-6%3A-Getting-the-Details-with-Beans-and-DAOs
-[MPS7]: Primer-Part-7:-Processing-Data-with-Beans-and-DAOs-Using-Event-Filters
+[MPS7]: Primer-Part-7%3A-Processing-Data-with-Beans-and-DAOs-Using-Event-Filters
 
 
 ### Attachments
