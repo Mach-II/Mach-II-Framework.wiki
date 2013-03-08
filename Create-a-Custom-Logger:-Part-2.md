@@ -48,7 +48,7 @@ As you may know, Adobe ColdFusion 8 ships with built-in-functions (BIFs) to enco
 
 This is a valid thought, however for the sake of simplicity we won't be adding many configuration parameters to our custom logger. Some parameters might be a flag that only sends the JSON to the browser if the CFML engine's debugging mode is on and the request is coming from an approved IP address. Other options might be mundane as allowing an user to swap in a different .cfm display template (which is not applicable in this case, but very applicable to the Mach-II logger that outputs messages at the bottom of the browser output).
 
-Anatomy of a Logger
+### <a id="AnatomyofaLogger"></a>Anatomy of a Logger
 
 Before we can start coding, we need to look at the data and methods provided by the `MachII.logging.loggers.AbstractLogger`. Our logger is going to extend this component which provides an interface for methods that we will need to implement as well as helper methods to ease the development of the custom logger.
 
