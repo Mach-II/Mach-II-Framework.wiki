@@ -75,7 +75,7 @@ Let's first do something simple and organize the code so that all
 queries (and potentially any business logic) is run at the top of the
 page.
 
-    ```cfm
+```cfm
     <cfquery name="qContacts" datasource="#request.DSN#">
         SELECT
             CONTACT_ID,
