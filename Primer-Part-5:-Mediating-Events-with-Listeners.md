@@ -187,7 +187,10 @@ Finally, update contacts.cfm to reference the event argument "qContacts".
         <cfoutput query="contactList">
             <li>
                 [ <a href="contact_form.cfm?CONTACT_ID=#contactList.CONTACT_ID#">Edit</a> ]
-                <a href="contact_detail.cfm?CONTACT_ID=#contactList.CONTACT_ID#">#contactList.CONTACT_LAST_NAME#, #contactList.CONTACT_FIRST_NAME#</a>
+                <a href="contact_detail.cfm?CONTACT_ID=#contactList.CONTACT_ID#">
+                    #contactList.CONTACT_LAST_NAME#, 
+                    #contactList.CONTACT_FIRST_NAME#
+                </a>
             </li>
         </cfoutput>
     </ul>
