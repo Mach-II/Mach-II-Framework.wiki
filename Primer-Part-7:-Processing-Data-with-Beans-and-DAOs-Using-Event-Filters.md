@@ -10,7 +10,7 @@
 6.  [What is a Mach-II Event Filter?](#WhatIsAMachIIEventFilter)
     - [Definition](#Definition_EventFilter)
     - [Usage](#Usage_EventFilter)
-    - [Chaining ]Events](#ChainingEvents_EventFilter)
+    - [Chaining Events](#ChainingEvents_EventFilter)
 7.  [Other Chapters](#OtherChapters)
 
 We've seen how to convert data list and data detail pages from
@@ -24,10 +24,12 @@ View Item Details or Edit Item.
 
 Clicking on "Add a Company", we get a new Company form.
 
-Here's the procedural version of this page:
+Here's the procedural version of this page: 
 
 ```cfm
+    <!---
     /mach-ii-primer/classic/company_form.cfm
+    --->
     <html>
     <head>
         <title>Classic CF Demo - Company Form</title>
@@ -190,8 +192,11 @@ file.
 The values of the form fields are now being populated by the contents of
 the Company bean.
 
+
 ```cfm
+    <!---
     mach-ii-primer/views/companies/05/company_form.cfm
+    --->
     <cfset company = event.getArg("companyBean") />
 
     <cfoutput>
@@ -221,11 +226,9 @@ the Company bean.
     </cfoutput>
 ```
 
-Optionally, we can move the Javascript to an external file.
+Optionally, we can move the Javascript to an external file (`mach-ii-primer/js/05/companies.js`).
 
-```cfm
-    mach-ii-primer/js/05/companies.js
-    
+```cfm    
     function validateCompany()
     {
         var f = document.companyData;
@@ -277,8 +280,10 @@ company\_form.cfm.
 
 The event-handler for `showCompanyForm`
 
-```cfm
+```xml
+    <!--
     mach-ii.05.xml
+    -->
     <event-handler event="showCompanyForm" access="public">
 
     <event-arg name="pageTitle" value="Manage Company" />
@@ -333,7 +338,9 @@ A different query is run based on which submit button was used to submit
 the form.
 
 ```cfm
+    <!---
     mach-ii-primer/classic/company_form_process.cfm
+    --->
     <cfif structKeyExists(form, "addCompany")>
 
         <cfquery name="qAddCompany" datasource="#request.DSN#">
@@ -431,7 +438,9 @@ you create extends `MachII.framework.EventFilter`.
 The required function `filterEvent` takes 3 arguments.
 
 ```cfm
+    <!---
     filterEvent()
+    --->
     <cffunction name="filterEvent" access="public" output="false" returntype="boolean">
         <cfargument name="event" type="MachII.framework.Event" required="yes" />
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="yes" />
@@ -463,10 +472,9 @@ we proceed to the "home" event.
 
 When a filter returns false, Mach-II stops processing the rest of the
 current event-handler and goes to the next one. Usually you'll announce
-the next event before returning false.
+the next event before returning false. (`mach-ii-primer/m2/filters/05/FilterCompanyAction.cfc`)
 
 ```cfm
-    mach-ii-primer/m2/filters/05/FilterCompanyAction.cfc
     <cfcomponent displayname="FilterCompanyAction" 
         output="no" 
         extends="MachII.framework.EventFilter" 
@@ -547,16 +555,11 @@ If we chose to CREATE a Company
     </event-handler>
 ```
 
-The event `processCompanyCreate` notifies the Listener `CompanyListener`
-to call the method `createCompany`.
+The event `processCompanyCreate` notifies the Listener `CompanyListener` to call the method `createCompany`.
 
-The method `createCompany` creates an instance of the `CompanyDAO`, then
-creates and populates an instance of the Company bean with the form data
-and finally passes the Company bean to the `create()` method of the DAO.
+The method `createCompany` creates an instance of the `CompanyDAO`, then creates and populates an instance of the Company bean with the form data and finally passes the Company bean to the `create()` method of the DAO. (`mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: createCompany()`)
 
 ```cfm
-    mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: createCompany()
-    
     <cffunction name="createCompany" 
         access="public" 
         output="false" 
@@ -580,8 +583,9 @@ and finally passes the Company bean to the `create()` method of the DAO.
         <cfreturn companyDAO.create( company ) />
     </cffunction>
 
-    
+    <!---
     mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: create()
+    --->
     
     <cffunction name="create" 
         access="public" 
@@ -647,11 +651,12 @@ to call the method `updateCompany`.
 
 The method updateCompany creates an instance of the `CompanyDAO`, then
 creates and populates an instance of the Company bean with the form data
-and finally passes the Company bean to the `update()` method of the DAO.
+and finally passes the Company bean to the `update()` method of the DAO. 
 
-```cfm
+```cfm    
+    <!---
     mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: updateCompany()
-    
+    --->
     <cffunction name="updateCompany" 
         access="public" 
         output="false" 
@@ -676,7 +681,9 @@ and finally passes the Company bean to the `update()` method of the DAO.
 
     </cffunction>
     
+    <!---
     mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: update()
+    --->
     
     <cffunction name="update" 
         access="public" 
@@ -734,7 +741,9 @@ COMPANY\_ID only and finally passes the Company bean to the `delete()`
 method of the DAO.
 
 ```cfm
+    <!---
     mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: deleteCompany()
+    --->
     
     <cffunction name="deleteCompany" 
         access="public" 
@@ -752,7 +761,9 @@ method of the DAO.
         <cfreturn companyDAO.delete( company ) />
     </cffunction>
     
+    <!---
     mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: delete()
+    --->
     
     <cffunction name="delete" 
         access="public" 
