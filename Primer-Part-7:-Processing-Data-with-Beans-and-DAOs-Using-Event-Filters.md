@@ -165,7 +165,7 @@ First we need a query that returns a single company record. We already
 have this code in the `CompanyListener`, which uses the Company bean and
 CompanyDAO.
 
->     mach-ii-primer/m2/model/companies/05/CompanyListener.cfc
+> mach-ii-primer/m2/model/companies/05/CompanyListener.cfc
 
 ```xml
     <notify listener="CompanyListener" method="getCompanyDetail" resultArg="companyBean" />
@@ -229,7 +229,9 @@ the Company bean.
     </cfoutput>
 ```
 
-Optionally, we can move the Javascript to an external file (`mach-ii-primer/js/05/companies.js`).
+Optionally, we can move the Javascript to an external file.
+
+> mach-ii-primer/js/05/companies.js
 
 ```cfm
     function validateCompany()
@@ -424,7 +426,7 @@ Now we're going to submit the form to an event instead of a page.
 
 ## <a id="WhatIsAMachIIEventFilter"></a>What is a Mach-II Event Filter?
 
-### #<a id="Definition_EventFilter"></a>Definition
+### <a id="Definition_EventFilter"></a>Definition
 
 An event filter is an object (component/CFC) that allows you to run some
 logic, then return true or false based on the results. Any filter that
@@ -779,7 +781,10 @@ method of the DAO.
                     FROM
                     CF_COMPANIES
                     WHERE
-                    COMPANY_ID = <cfqueryparam value="#arguments.company.getCompanyID()#" cfsqltype="cf_sql_integer" />
+                    COMPANY_ID = <cfqueryparam 
+                                    value="#arguments.company.getCompanyID()#" 
+                                    cfsqltype="cf_sql_integer" 
+                                    />
                 </cfquery>
                 <cfcatch type="database">
                     <cftransaction action="rollback" />
