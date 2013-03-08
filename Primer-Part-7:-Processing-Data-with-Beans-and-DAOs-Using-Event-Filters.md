@@ -165,11 +165,18 @@ First we need a query that returns a single company record. We already
 have this code in the `CompanyListener`, which uses the Company bean and
 CompanyDAO.
 
-```cfm
-    <notify listener="CompanyListener" method="getCompanyDetail" resultArg="companyBean" />
+>     mach-ii-primer/m2/model/companies/05/CompanyListener.cfc
 
-    mach-ii-primer/m2/model/companies/05/CompanyListener.cfc
-    <cffunction name="getCompanyDetail" access="public" output="false" returntype="Company" hint="returns a populated Company Bean.">
+```xml
+    <notify listener="CompanyListener" method="getCompanyDetail" resultArg="companyBean" />
+```
+
+```cfm
+    <cffunction name="getCompanyDetail" 
+        access="public" 
+        output="false" 
+        returntype="Company" 
+        hint="returns a populated Company Bean.">
 
         <cfargument name="event" type="MachII.framework.Event" required="true" />
 
@@ -193,14 +200,14 @@ the Company bean.
 
 > mach-ii-primer/views/companies/05/company_form.cfm
 
-```cfm
+```html
     <cfset company = event.getArg("companyBean") />
 
     <cfoutput>
         <form name="companyData" action="index.cfm?event=processCompanyData" method="post" onSubmit="return validateCompany()">
 
             <input type="hidden" name="COMPANY_ID" value="#company.getCompanyID()#" />
-        
+
             <p>Company Name: <input type="text" name="COMPANY_NAME" value="#company.getName()#" /></p>
             <p>Address Line 1: <input type="text" name="COMPANY_ADDRESS_ONE" value="#company.getAddressOne()#" /></p>
             <p>Address Line 2: <input type="text" name="COMPANY_ADDRESS_TWO" value="#company.getAddressTwo()#" /></p>
@@ -218,14 +225,13 @@ the Company bean.
                 </cfif>
                 <input type="button" name="cancel" value="Cancel" onClick="history.back();" />
             </p>
-
         </form>
     </cfoutput>
 ```
 
 Optionally, we can move the Javascript to an external file (`mach-ii-primer/js/05/companies.js`).
 
-```cfm    
+```cfm
     function validateCompany()
     {
         var f = document.companyData;
