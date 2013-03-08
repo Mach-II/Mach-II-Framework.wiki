@@ -126,10 +126,5 @@ frameworks in general can greatly benefit your development efforts.
 [MPS6]: Primer-Part-6%3A-Getting-the-Details-with-Beans-and-DAOs
 [MPS7]: Primer-Part-7%3A-Processing-Data-with-Beans-and-DAOs-Using-Event-Filters
 
-
-### Attachments
-
--   [mach-ii-primer.zip](/machii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip)
-
 > Special thanks to [Adrian J. Moreno](http://iknowkungfoo.com/) of
 > IKnowKungFoo for contributing this series of primers.

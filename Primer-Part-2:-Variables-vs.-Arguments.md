@@ -2,7 +2,7 @@
 
 ### Table of Contents
 
-1.  [Populating the event object through XML.](#PopulatingtheeventobjectthroughXML.)
+1.  [Populating the event object through XML](#PopulatingtheeventobjectthroughXML)
 2.  [Other Chapters](#OtherChapters)
 
 Trying to output a variable that hasn't been defined will generate a
@@ -10,7 +10,7 @@ CFML error. When trying to output an argument from the event object that
 doesn't exist, the default returned value is an empty string.
 Understanding how, where an#### Table of Contents
 
-## <a id="PopulatingtheeventobjectthroughXML"></a>Populating the event object through XML.
+## <a id="PopulatingtheeventobjectthroughXML"></a>Populating the event object through XML
 
 >This section uses the version 0 files including mach-ii.xml (a.k.a. mach-ii.00.xml).
 
