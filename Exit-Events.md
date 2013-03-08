@@ -44,8 +44,6 @@ In our configuration file, we can indicate these relationships by using XEs.
     </event-handler>
 ```
 
-The functional relationships should now be readily apparent to anyone viewing the configuration file.
-
 XEs are referenced as event args in the view pages, e.g., the form action in the editContact view page in the editContact event would reference the XE for "saveContact" as the event-arg:
 
 ```html
