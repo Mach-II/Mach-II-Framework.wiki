@@ -19,7 +19,7 @@ A measure of the degree to which a component (or method) has a singular purpose.
 
 The degree of interdependence between components.
 
-### <a id=""></a>EncapsulationEncapsulation
+### <a id="Encapsulation"></a>Encapsulation
 
 The idea that a class or component (CFC) is a cohesive bundle containing methods and properties it is responsible for.
 
