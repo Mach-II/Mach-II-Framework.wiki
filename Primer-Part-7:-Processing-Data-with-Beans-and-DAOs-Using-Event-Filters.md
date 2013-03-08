@@ -26,10 +26,9 @@ Clicking on "Add a Company", we get a new Company form.
 
 Here's the procedural version of this page: 
 
+> /mach-ii-primer/classic/company_form.cfm
+
 ```cfm
-    <!---
-    /mach-ii-primer/classic/company_form.cfm
-    --->
     <html>
     <head>
         <title>Classic CF Demo - Company Form</title>
@@ -192,11 +191,9 @@ file.
 The values of the form fields are now being populated by the contents of
 the Company bean.
 
+> mach-ii-primer/views/companies/05/company_form.cfm
 
 ```cfm
-    <!---
-    mach-ii-primer/views/companies/05/company_form.cfm
-    --->
     <cfset company = event.getArg("companyBean") />
 
     <cfoutput>
@@ -337,10 +334,9 @@ In the procedural version, the form submits to a processing page.
 A different query is run based on which submit button was used to submit
 the form.
 
+> mach-ii-primer/classic/company_form_process.cfm
+
 ```cfm
-    <!---
-    mach-ii-primer/classic/company_form_process.cfm
-    --->
     <cfif structKeyExists(form, "addCompany")>
 
         <cfquery name="qAddCompany" datasource="#request.DSN#">
@@ -437,10 +433,9 @@ you create extends `MachII.framework.EventFilter`.
 
 The required function `filterEvent` takes 3 arguments.
 
+> filterEvent()
+
 ```cfm
-    <!---
-    filterEvent()
-    --->
     <cffunction name="filterEvent" access="public" output="false" returntype="boolean">
         <cfargument name="event" type="MachII.framework.Event" required="yes" />
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="yes" />
@@ -582,11 +577,11 @@ The method `createCompany` creates an instance of the `CompanyDAO`, then creates
 
         <cfreturn companyDAO.create( company ) />
     </cffunction>
+```
 
-    <!---
-    mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: create()
-    --->
-    
+> mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: create()
+
+```cfm
     <cffunction name="create" 
         access="public" 
         returntype="boolean" 
@@ -653,10 +648,9 @@ The method updateCompany creates an instance of the `CompanyDAO`, then
 creates and populates an instance of the Company bean with the form data
 and finally passes the Company bean to the `update()` method of the DAO. 
 
-```cfm    
-    <!---
-    mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: updateCompany()
-    --->
+> mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: updateCompany()
+
+```cfm
     <cffunction name="updateCompany" 
         access="public" 
         output="false" 
@@ -680,11 +674,11 @@ and finally passes the Company bean to the `update()` method of the DAO.
         <cfreturn companyDAO.update( company ) />
 
     </cffunction>
-    
-    <!---
-    mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: update()
-    --->
-    
+```
+
+> mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: update()
+
+```cfm
     <cffunction name="update" 
         access="public" 
         returntype="boolean" 
@@ -740,11 +734,9 @@ creates and populates an instance of the Company bean with the
 COMPANY\_ID only and finally passes the Company bean to the `delete()`
 method of the DAO.
 
+> mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: deleteCompany()
+
 ```cfm
-    <!---
-    mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: deleteCompany()
-    --->
-    
     <cffunction name="deleteCompany" 
         access="public" 
         output="false" 
@@ -760,11 +752,10 @@ method of the DAO.
 
         <cfreturn companyDAO.delete( company ) />
     </cffunction>
-    
-    <!---
-    mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: delete()
-    --->
-    
+```
+>    mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: delete()
+
+```cfm
     <cffunction name="delete" 
         access="public" 
         returntype="boolean" 
