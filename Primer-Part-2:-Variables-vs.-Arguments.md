@@ -92,7 +92,7 @@ referenced in the "template" page-view.
 
 ```cfm
     <!--- /m2/views/layout/template.cfm --->
-    <table width="770" cellspa#### Table of Contents
+    <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
         <tr>
             <td id="sideNavigation">
                 <cfoutput>#event.getArg("sideBar")#</cfoutput>

@@ -14,8 +14,7 @@ code into modern, object-oriented applications.
 
 ## <a id="Preparation"></a>Preparation
 
-If you haven't downloaded the project code yet, [click
-here](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip?format=raw).
+If you haven't downloaded the project code yet, [click here](Mach-II-Primer-Series%3A-Navigation).
 
 Make sure that your Mach-II application is setup to always reload the
 configuration file. Depending on your setup, this is done in either
@@ -209,7 +208,7 @@ home
 
 Open the application under Mach-II
 
-> http://localhost/mach-ii-primer/m2/
+`http://localhost/mach-ii-primer/m2/`
 
 and click on Contacts in the left hand navigation.
 
