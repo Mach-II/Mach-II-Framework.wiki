@@ -65,7 +65,9 @@ Open up version 2 of the contact list. It's pretty simple:
         <cfoutput query="qContacts">
             <li>
                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                    #qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#
+                </a>
             </li>
         </cfoutput>
     </ul>
@@ -92,7 +94,9 @@ page.
     <cfoutput query="qContacts">
         <li>
             [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-            <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+            <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                #qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#
+            </a>
         </li>
     </cfoutput>
     </ul>
@@ -149,16 +153,27 @@ Here is `ContactGateway.cfc` which contains two functions.
 
 ```cfm
     <!--- /m2/model/contacts/03/ContactGateway.cfc --->
-    <cfcomponent name="ContactGateway" output="false" hint="Defines Gateway functions for Contacts">
+    <cfcomponent name="ContactGateway" 
+        output="false" 
+        hint="Defines Gateway functions for Contacts">
 
-        <cffunction name="init" access="public" output="false" returntype="ContactGateway" hint="constructor">
+        <cffunction name="init" 
+            access="public" 
+            output="false" 
+            returntype="ContactGateway" 
+            hint="constructor">
             <cfargument name="DSN" type="string" required="true" hint="datasource" />
             
             <cfset variables.DSN = arguments.DSN />
             <cfreturn this />
         </cffunction>
     
-        <cffunction name="getAllContacts" access="public" output="false" returntype="query" hint="returns a query recordset of contacts">
+        <cffunction name="getAllContacts" 
+            access="public" 
+            output="false" 
+            returntype="query" 
+            hint="returns a query recordset of contacts">
+            
             <cfset var qContacts = "" />
       
             <cfquery name="qContacts" datasource="#variables.DSN#">
@@ -187,9 +202,19 @@ The returntype attribute should specify the CFC file name with or
 without the dot separated path to the component.
 
 ```cfm
-    <cffunction name="init" access="public" output="false" returntype="ContactGateway" hint="constructor">
+    <cffunction name="init" 
+        access="public" 
+        output="false" 
+        returntype="ContactGateway" 
+        hint="constructor">
+        
         or
-    <cffunction name="init" access="public" output="false" returntype="model.contacts.ContactGateway" hint="constructor">
+        
+    <cffunction name="init" 
+        access="public" 
+        output="false" 
+        returntype="model.contacts.ContactGateway" 
+        hint="constructor">
 ``` 
 
 In order to pass existing variables into a component, you can inject those values into the object using the variables scope.
@@ -220,7 +245,10 @@ three things to note about this function:
 To create an instance of the Gateway object:
 
 ```cfm
-    <cfset contactGateway = createObject("component", "model.contacts.ContactGateway").init( session.DSN ) />
+    <cfset contactGateway = createObject(
+        "component", 
+        "model.contacts.ContactGateway").init( session.DSN ) 
+        />
 ```
 
 You want to avoid calling shared scoped variables (i.e. application.\*,
@@ -250,7 +278,9 @@ Gateway object
         <cfoutput query="qContacts">
         <li>
             [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-            <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+            <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                #qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#
+            </a>
         </li>
         </cfoutput>
     </ul>

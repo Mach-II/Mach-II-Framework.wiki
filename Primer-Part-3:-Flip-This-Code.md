@@ -100,7 +100,10 @@ Open up /classic/contacts.cfm and look at the code.
                             <cfoutput query="qContacts">
                             <li>
                                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                                    #qContacts.CONTACT_LAST_NAME#, 
+                                    #qContacts.CONTACT_FIRST_NAME#
+                                </a>
                             </li>
                             </cfoutput>
                         </ul>
@@ -292,7 +295,10 @@ procedural application:
                             <cfoutput query="qContacts">
                             <li>
                                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                                    #qContacts.CONTACT_LAST_NAME#, 
+                                    #qContacts.CONTACT_FIRST_NAME#
+                                </a>
                             </li>
                             </cfoutput>
                         </ul>
@@ -332,7 +338,10 @@ All we need is the actual page content.
         <cfoutput query="qContacts">
             <li>
                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                    #qContacts.CONTACT_LAST_NAME#, 
+                    #qContacts.CONTACT_FIRST_NAME#
+                </a>
             </li>
         </cfoutput>
     </ul>
