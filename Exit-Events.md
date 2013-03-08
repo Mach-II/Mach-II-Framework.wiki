@@ -19,7 +19,7 @@ In terms of application flow:
 
 In our configuration file, we can indicate these relationships by using XEs.
 
-```cml
+```xml
     <event-handler event="listContacts" access="public">
         <event-arg name="xe.edit" value="editContact" />
         <event-arg name="xe.delete" value="deleteContact" />
@@ -49,5 +49,6 @@ The functional relationships should now be readily apparent to anyone viewing th
 XEs are referenced as event args in the view pages, e.g., the form action in the editContact view page in the editContact event would reference the XE for "saveContact" as the event-arg:
 
 ```html
-    <form action="#BuildURL(event.getArg('xe.save'))#" ...
+    <form action="#BuildURL(event.getArg('xe.save'))#" ... >
+    </form>
 ```
