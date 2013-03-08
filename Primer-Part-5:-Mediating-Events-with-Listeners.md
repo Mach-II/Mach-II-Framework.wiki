@@ -31,7 +31,10 @@ Last step we stuck contacts.cfm with the job of creating the ContactGateway.cfc 
         <cfoutput query="qContacts">
             <li>
                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                    #qContacts.CONTACT_LAST_NAME#,
+                    #qContacts.CONTACT_FIRST_NAME#
+                </a>
             </li>
         </cfoutput>
     </ul>
@@ -43,18 +46,21 @@ mediator to connect the Model to the View.
 
 ## <a id="TheMachIIListenerObject"></a>The Mach-II Listener Object
 
-A Listener is an Object (CFC) that connects the Model to the Mach-II
+A Listener is an Object (CFC) that connects the Model to the Mach-II framework.
 
 ```cfm
     <ul>
         <cfoutput query="qContacts">
             <li>
                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
+                    #qContacts.CONTACT_LAST_NAME#,
+                    #qContacts.CONTACT_FIRST_NAME#
+                </a>
             </li>
         </cfoutput>
     </ul>
-framework.
+```
 
 Heavy lifting is not in the Listener's job description. Small bits of
 conditional logic is one thing, but large chunks of business logic
@@ -93,7 +99,10 @@ Here is ContactListener.cfc which contains two methods:
             returntype="query" 
             hint="returns a query recordset from the ContactGateway">
    
-            <cfset var contactGateway = createObject("component", "ContactGateway").init( DSN = request.DSN ) />
+            <cfset var contactGateway = createObject("
+                component", 
+                "ContactGateway").init( DSN = request.DSN ) 
+                />
             <cfreturn contactGateway.getAllContacts() />
         </cffunction>
     </cfcomponent>
