@@ -18,7 +18,6 @@ Here are some of our favorite links to learn about REST as an architecture. Ther
 -   [REST & WOA Wiki](http://restpatterns.org/)
 -   [WOA Principles by Don Hinchcliffe](http://hinchcliffe.org/archive/2009/12/14/18179.aspx)
 -   [InfoQ: REST Anti-Patterns](http://www.infoq.com/articles/rest-anti-patterns)
--   [Common REST mistakes](http://www.prescod.net/rest/mistakes/)
 
 ## Security / Authentication / Authorization
 
