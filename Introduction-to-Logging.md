@@ -25,7 +25,7 @@
 
 
 [idwikiPicture_MachIILoggerOutputExample_png]: /machii/attachment/wiki/IntroToLogging/MachIILoggerOutputExample.png
-[idwiki_FAQUsingUtilityConnector]: /machii/wiki/FAQUsingUtilityConnector
+[idwiki_FAQUsingUtilityConnector]: How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F
 
 ## <a id="Overview"></a>Overview
 
