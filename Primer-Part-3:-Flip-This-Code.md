@@ -1,5 +1,10 @@
-Mach-II Primer : 3 : Flip This Code
-===================================
+# Mach-II Primer : 3 : Flip This Code
+
+### Table of Contents
+
+1.  [Preparation](#Preparation)
+2.  [Let's see how it looks](#Letsseehowitlooks)
+3.  [Other Chapters](#OtherChapters)
 
 I'm hooked on those real estate shows where investors find old houses
 and fix them up. Once they've gone through the house and made plans,
@@ -7,8 +12,7 @@ they rip out what they don't want or need, keep what they can reuse and
 then begin new construction. Using Mach-II, we can flip old Coldfusion
 code into modern, object-oriented applications.
 
-Preparation
------------
+## <a id="Preparation"></a>Preparation
 
 If you haven't downloaded the project code yet, [click
 here](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip?format=raw).
@@ -38,7 +42,7 @@ Located in the "/classic/" folder, this application is a standard
 Contact Management System, built in a style common to the late 90's.
 Let's go in the front door and see what's in there.
 
-[http://localhost/mach-ii-primer/classic/](http://localhost/mach-ii-primer/classic/)
+> http://localhost/mach-ii-primer/classic/
 
 From the Homepage, you can access three main areas:
 
@@ -63,53 +67,53 @@ what code you can get rid of and what code you can keep?
 
 Open up /classic/contacts.cfm and look at the code.
 
-~~~~ {.wiki}
-<html>
-   <head>
-      <title>Classic CF Demo - Contact List</title>
-   </head>
+```html
+    <html>
+        <head>
+            <title>Classic CF Demo - Contact List</title>
+        </head>
    
-   <body>
+        <body>
    
-   <cfinclude template="includes/header.cfm">
+            <cfinclude template="includes/header.cfm">
    
-   <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
-      <tr>
-         <td valign="top" bgcolor="Silver" width="100">
-            <cfinclude template="includes/lhs_navigation_menu.cfm">
-         </td>
-         <td valign="top">
-            <h2>Contact List</h2>
+            <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
+                <tr>
+                    <td valign="top" bgcolor="Silver" width="100">
+                        <cfinclude template="includes/lhs_navigation_menu.cfm">
+                    </td>
+                    <td valign="top">
+                        <h2>Contact List</h2>
+                        <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
             
-            <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
+                        <cfquery name="qContacts" datasource="#request.DSN#">
+                            SELECT
+                                CONTACT_ID,
+                                CONTACT_FIRST_NAME,
+                                CONTACT_LAST_NAME
+                            FROM
+                                CF_CONTACTS
+                            ORDER BY
+                                CONTACT_LAST_NAME, CONTACT_FIRST_NAME
+                        </cfquery>
+                        
+                        <ul>
+                            <cfoutput query="qContacts">
+                            <li>
+                                [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
+                                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                            </li>
+                            </cfoutput>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+   
+            <cfinclude template="includes/footer.cfm">
             
-            <cfquery name="qContacts" datasource="#request.DSN#">
-               SELECT
-                  CONTACT_ID,
-                  CONTACT_FIRST_NAME,
-                  CONTACT_LAST_NAME
-               FROM
-                  CF_CONTACTS
-               ORDER BY
-                  CONTACT_LAST_NAME, CONTACT_FIRST_NAME
-            </cfquery>
-            <ul>
-               <cfoutput query="qContacts">
-                  <li>
-                     [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                     <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
-                  </li>
-               </cfoutput>
-            </ul>
-         </td>
-      </tr>
-   </table>
-   
-   <cfinclude template="includes/footer.cfm">
-   
-   </body>
-</html>
-~~~~
+        </body>
+    </html>
+```
 
 Scary, huh?
 
@@ -125,7 +129,7 @@ Plan out construction
 Let's begin by moving the basic "list" pages from the classic
 application to the Mach-II skeleton.
 
-~~~~ {.wiki}
+```cfm
     /classic/index.cfm
     <page-view name="homePage" page="/views/home.cfm" />
 
@@ -146,7 +150,7 @@ application to the Mach-II skeleton.
 
     /classic/includes/footer.cfm
     <page-view name="footer" page="/views/layout/footer.cfm" />
-~~~~
+```
 
 After looking through the classic files, let's copy the \<html\>,
 \<head\> and opening \<body\> tags into header.cfm, copy the closing
@@ -155,62 +159,61 @@ template.cfm and page-view to handle positioning the side navigation and
 page content. (Still in tables as I don't want to get into CSS
 positioning in this primer.)
 
-~~~~ {.wiki}
-<page-view name="template" page="/views/layout/template.cfm" />
+```cfm
+    <page-view name="template" page="/views/layout/template.cfm" />
 
-<!--- file --->
-<table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
-   <tr>
-      <td id="sideNavigation">
-         <cfoutput>#event.getArg("sideBar")#</cfoutput>
-      </td>
-      <td id="mainContent">
-         <cfoutput><h3>#event.getArg("pageTitle")#</h3></cfoutput>
-         
-         <cfoutput>#event.getArg("mainContent")#</cfoutput>
-      </td>
-   </tr>
-</table>
-~~~~
+    <!--- file --->
+    <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
+        <tr>
+            <td id="sideNavigation">
+                <cfoutput>#event.getArg("sideBar")#</cfoutput>
+            </td>
+            <td id="mainContent">
+                <cfoutput><h3>#event.getArg("pageTitle")#</h3></cfoutput>
+                <cfoutput>#event.getArg("mainContent")#</cfoutput>
+            </td>
+        </tr>
+    </table>
+```
 
 Finally, we create new event-handlers for the three main lists, based on
 home
 
-~~~~ {.wiki}
-<event-handler event="showCategories" access="public">
-   <view-page name="header" />
-   <view-page name="lhsMenu" contentArg="sidebar" />
-   <view-page name="categoryList" contentArg="mainContent" />
-   <view-page name="template" />
-   <view-page name="footer" />
-</event-handler>
-<event-handler event="showCompanies" access="public">
-   <view-page name="header" />
-   <view-page name="lhsMenu" contentArg="sidebar" />
-   <view-page name="companyList" contentArg="mainContent" />
-   <view-page name="template" />
-   <view-page name="footer" />
-</event-handler>
-<event-handler event="showContacts" access="public">
-   <view-page name="header" />
-   <view-page name="lhsMenu" contentArg="sidebar" />
-   <view-page name="contactList" contentArg="mainContent" />
-   <view-page name="template" />
-   <view-page name="footer" />
-</event-handler>
-~~~~
+```xml
+    <event-handler event="showCategories" access="public">
+        <view-page name="header" />
+        <view-page name="lhsMenu" contentArg="sidebar" />
+        <view-page name="categoryList" contentArg="mainContent" />
+        <view-page name="template" />
+        <view-page name="footer" />
+    </event-handler>
+    
+    <event-handler event="showCompanies" access="public">
+        <view-page name="header" />
+        <view-page name="lhsMenu" contentArg="sidebar" />
+        <view-page name="companyList" contentArg="mainContent" />
+        <view-page name="template" />
+        <view-page name="footer" />
+    </event-handler>
+    
+    <event-handler event="showContacts" access="public">
+        <view-page name="header" />
+        <view-page name="lhsMenu" contentArg="sidebar" />
+        <view-page name="contactList" contentArg="mainContent" />
+        <view-page name="template" />
+        <view-page name="footer" />
+    </event-handler>
+```
 
-Let's see how it looks
-----------------------
+## <a id="Letsseehowitlooks"></a>Let's see how it looks
 
 Open the application under Mach-II
 
-> [http://localhost/mach-ii-primer/m2/](http://localhost/mach-ii-primer/m2/)
+> http://localhost/mach-ii-primer/m2/
 
 and click on Contacts in the left hand navigation.
 
-You should have received an error: File not found:
-/mach-ii-primer/m2/contacts.cfm.
+You should have received an error: File not found: /mach-ii-primer/m2/contacts.cfm.
 
 We need the left hand navigation menu to link to events instead of
 files. I've created a version that does that already, but we need the
@@ -219,15 +222,15 @@ original version that links to files.
 
 Open up mach-ii.xml and find the definition for the "lhsMenu" page-view
 
-~~~~ {.wiki}
-<page-view name="lhsMenu" page="/views/layout/lhs_navigation_menu.cfm" />
-~~~~
+```xml
+    <page-view name="lhsMenu" page="/views/layout/lhs_navigation_menu.cfm" />
+```
 
 Change it to
 
-~~~~ {.wiki}
-<page-view name="lhsMenu" page="/views/layout/m2_lhs_navigation_menu.cfm" />
-~~~~
+```xml
+    <page-view name="lhsMenu" page="/views/layout/m2_lhs_navigation_menu.cfm" />
+```
 
 Save mach-ii.xml and reload the home page (event) in the browser. The
 left hand navigation now links to events instead of files.
@@ -255,56 +258,54 @@ Begin Demolition
 Let's look at the contact list file that we copied over from the
 procedural application:
 
-~~~~ {.wiki}
-<!--- /m2/views/contacts/01/contacts.cfm --->
-
-
-<html>
-   <head>
-      <title>Classic CF Demo - Contact List</title>
-   </head>
+```cfm
+    <!--- /m2/views/contacts/01/contacts.cfm --->
+    <html>
+        <head>
+            <title>Classic CF Demo - Contact List</title>
+        </head>
+        
+        <body>
+        
+            <cfinclude template="includes/header.cfm">
    
-   <body>
-   
-   <cfinclude template="includes/header.cfm">
-   
-   <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
-      <tr>
-         <td valign="top" bgcolor="Silver" width="100">
-            <cfinclude template="includes/lhs_navigation_menu.cfm">
-         </td>
-         <td valign="top">
-            <h2>Contact List</h2>
+            <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
+                <tr>
+                    <td valign="top" bgcolor="Silver" width="100">
+                        <cfinclude template="includes/lhs_navigation_menu.cfm">
+                    </td>
+                    <td valign="top">
+                        <h2>Contact List</h2>
+                        <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
             
-            <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
+                        <cfquery name="qContacts" datasource="#request.DSN#">
+                            SELECT
+                                CONTACT_ID,
+                                CONTACT_FIRST_NAME,
+                                CONTACT_LAST_NAME
+                            FROM
+                                CF_CONTACTS
+                            ORDER BY
+                                CONTACT_LAST_NAME, CONTACT_FIRST_NAME
+                        </cfquery>
+                        
+                        <ul>
+                            <cfoutput query="qContacts">
+                            <li>
+                                [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
+                                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+                            </li>
+                            </cfoutput>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+   
+            <cfinclude template="includes/footer.cfm">
             
-            <cfquery name="qContacts" datasource="#request.DSN#">
-               SELECT
-                  CONTACT_ID,
-                  CONTACT_FIRST_NAME,
-                  CONTACT_LAST_NAME
-               FROM
-                  CF_CONTACTS
-               ORDER BY
-                  CONTACT_LAST_NAME, CONTACT_FIRST_NAME
-            </cfquery>
-            <ul>
-               <cfoutput query="qContacts">
-                  <li>
-                     [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-                     <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
-                  </li>
-               </cfoutput>
-            </ul>
-         </td>
-      </tr>
-   </table>
-   
-   <cfinclude template="includes/footer.cfm">
-   
-   </body>
-</html>
-~~~~
+        </body>
+    </html>
+```
 
 Since we have page-views for the header, footer and side navigation, we
 can remove the \<cfinclude\>s. The "template" page-view means we can
@@ -313,30 +314,30 @@ page title in the XML.
 
 All we need is the actual page content.
 
-~~~~ {.wiki}
-<!--- /m2/views/contacts/02/contacts.cfm --->
+```cfm
+    <!--- /m2/views/contacts/02/contacts.cfm --->
+    <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
 
-<p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
-
-<cfquery name="qContacts" datasource="#request.DSN#">
-   SELECT
-      CONTACT_ID,
-      CONTACT_FIRST_NAME,
-      CONTACT_LAST_NAME
-   FROM
-      CF_CONTACTS
-   ORDER BY
-      CONTACT_LAST_NAME, CONTACT_FIRST_NAME
-</cfquery>
-<ul>
-   <cfoutput query="qContacts">
-      <li>
-         [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
-         <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
-      </li>
-   </cfoutput>
-</ul>
-~~~~
+    <cfquery name="qContacts" datasource="#request.DSN#">
+        SELECT
+            CONTACT_ID,
+            CONTACT_FIRST_NAME,
+            CONTACT_LAST_NAME
+        FROM
+            CF_CONTACTS
+        ORDER BY
+            CONTACT_LAST_NAME, CONTACT_FIRST_NAME
+    </cfquery>
+    
+    <ul>
+        <cfoutput query="qContacts">
+            <li>
+                [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
+                <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">#qContacts.CONTACT_LAST_NAME#, #qContacts.CONTACT_FIRST_NAME#</a>
+            </li>
+        </cfoutput>
+    </ul>
+```
 
 Once the same changes are made to companies.cfm and categories.cfm, you
 should be able to load the list pages for all three sections of the
@@ -348,8 +349,7 @@ You can see these changes in action by using the version 2 files.
 2.  Rename mach-ii.02.xml to mach-ii.xml
 3.  Reload the page (event) in your browser
 
-Next step
----------
+## <a id="OtherChapters"></a>Other Chapters
 
 We've moved code that manages layout and HTML content or the
 presentation layer into Mach-II components that are controlled by the
@@ -359,22 +359,25 @@ In order to move queries that return multiple records from the View to
 the Model, we need to introduce Gateway Objects using Coldfusion
 Components (CFCs).
 
--   [Part 1 - Files versus Events](/machii/wiki/MachIIPrimerPart1)
--   [Part 2 - Variables versus
-    Arguments](/machii/wiki/MachIIPrimerPart2)
--   [Part 3 - Flip This Code](/machii/wiki/MachIIPrimerPart3)
--   [Part 4 - Using Gateways to manage record
-    sets](/machii/wiki/MachIIPrimerPart4)
--   [Part 5 - Mediating events with
-    Listeners](/machii/wiki/MachIIPrimerPart5)
--   [Part 6 - Getting the details with Beans and
-    DAOs](/machii/wiki/MachIIPrimerPart6)
--   [Part 7 - Processing data with Beans and DAOs using
-    Event-Filters](/machii/wiki/MachIIPrimerPart7)
--   [Source code zip for this
-    series](http://greatbiztoolsllc-trac.cvsdude.com/mach-ii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip?format=raw)
+-   [Mach-II Primer Series Navigation][MPS0]
+-   [Part 1 - Files versus Events][MPS1]
+-   [Part 2 - Variables versus Arguments][MPS2]
+-   [Part 3 - Flip This Code][MPS3]
+-   [Part 4 - Using Gateways to manage record sets][MPS4]
+-   [Part 5 - Mediating events with Listeners][MPS5]
+-   [Part 6 - Getting the details with Beans and DAOs][MPS6]
+-   [Part 7 - Processing data with Beans and DAOs using Event-Filters][MPS7]
 
-* * * * *
+[MPS0]: Mach-II-Primer-Series%3A-Navigation
+[MPS1]: Primer-Part-1%3A-Introduction
+[MPS2]: Primer-Part-2%3A-Variables-vs.-Arguments
+[MPS3]: Primer-Part-3%3A-Flip-This-Code
+[MPS4]: Primer-Part-4%3A-Using-Gateways-to-Manage-Record-Sets
+[MPS5]: Primer-Part-5%3A-Mediating-Events-with-Listeners
+[MPS6]: Primer-Part-6%3A-Getting-the-Details-with-Beans-and-DAOs
+[MPS7]: Primer-Part-7%3A-Processing-Data-with-Beans-and-DAOs-Using-Event-Filters
 
-Special thanks to [Adrian J. Moreno](http://iknowkungfoo.com/) of
-IKnowKungFoo for contributing this series of primers.
+
+> Special thanks to [Adrian J. Moreno](http://iknowkungfoo.com/) of
+> IKnowKungFoo for contributing this series of primers.
+
