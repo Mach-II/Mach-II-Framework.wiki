@@ -34,7 +34,7 @@ In this subroutine, we will retrieve some news from the news listener, generate 
 
 In this example, the body of the layout page is pretty simple:
 
-```html
+```cfm
     <body>
         <div>
             <h1>Layout Using Subroutines</h1>
@@ -49,4 +49,4 @@ We test for the presence of the content argument in the event object, then displ
 
 ## <a id="Attachments"></a>Attachments
 
--   [Subs.zip](/machii/attachment/wiki/HowToCreateViewLayoutsTemplating/Subs.zip "View attachment") [![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/HowToCreateViewLayoutsTemplating/Subs.zip "Download") (9.1 KB) - added by *Joel Cox* [5 years](/machii/timeline?from=2008-08-07T14%3A06%3A24-05%3A00&precision=second "2008-08-07T14:06:24-05:00 in Timeline") ago. “source code for view layout”
+-   [Subs.zip](/machii/attachment/wiki/HowToCreateViewLayoutsTemplating/Subs.zip "View attachment") (9.1 KB) - added by *Joel Cox*
