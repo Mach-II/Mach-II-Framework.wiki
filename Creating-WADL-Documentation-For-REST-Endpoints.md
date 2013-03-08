@@ -2,28 +2,28 @@
 
 ### Table of Contents
 
-1.  What is WADL?
-2.  Why is it useful?
-3.  Annotations
-    -  Component Annotations
-    -  Method Annotations
-    -  Argument Annotations
+1.  [What is WADL?](#WhatIsWADL)
+2.  [Why is it useful?](#WhiIsItUseful)
+3.  [Annotations](#Annotations)
+    -  [Component Annotations](#ComponentAnnotations)
+    -  [Method Annotations](#MethodAnnotations)
+    -  [Argument Annotations](#ArgumentAnnotations)
 
 **NOTE: This feature is still in active development and annotation definitions are subject to change**
 
-## What is WADL?
+## <a id="WhatIsWADL"></a>What is WADL?
 
 > TODO
 
-## Why is it useful?
+## <a id=""></a>Why is it useful?
 
 > TODO
 
-## Annotations
+## <a id="Annotations"></a>Annotations
 
 WADL documentation can be auto generated for REST Endpoints without any additional effort. However there are some additional annotations that can be used to improve the generated documentation
 
-### Component Annotations
+### <a id="ComponentAnnotations"></a>Component Annotations
 
 All component level annotations are done via `cfproperty` tags.
 
@@ -31,7 +31,7 @@ All component level annotations are done via `cfproperty` tags.
 | -------------- | --------------- |
 |rest:representation:\<format\>:\<id\>|Creates a reference to a global representation. Format can be any mime type file extension (eg: json, html, xml). ID is the name referenced in the request or response|
 
-### Method Annotations
+### <a id="MethodAnnotations"></a>Method Annotations
 
 All method level annotations are done as attributes via `cffunctions` tags.
 
@@ -40,7 +40,7 @@ All method level annotations are done as attributes via `cffunctions` tags.
 |rest:response:\<format\>|Specifies the possible response codes and representations for the specified format. This must be supplied in the format: \<status\>=XXX|element=representation:\<id\>|
 |rest:queryType|Specifies the type of request media type. Defaults to `multipart/form-data` for PUT / POST methods and `application/x-www-form-urlencoded` for all other method types.|
 
-### Argument Annotations
+### <a id="ArgumentAnnotations"></a>Argument Annotations
 
 All argument level annotations are done as attributes via `cfarguments` tags.
 
@@ -79,5 +79,6 @@ Here is an example:
                 hint="The locale of the item being requested"
                 />
         </cffunction>
+        
     </cfcomponent>
 ```
