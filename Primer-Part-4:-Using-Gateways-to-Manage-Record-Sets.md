@@ -207,15 +207,15 @@ without the dot separated path to the component.
         output="false" 
         returntype="ContactGateway" 
         hint="constructor">
-        
+
         or
-        
+
     <cffunction name="init" 
         access="public" 
         output="false" 
         returntype="model.contacts.ContactGateway" 
         hint="constructor">
-``` 
+```
 
 In order to pass existing variables into a component, you can inject those values into the object using the variables scope.
 
