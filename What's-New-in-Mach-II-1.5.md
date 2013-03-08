@@ -383,7 +383,7 @@ Use of the new `BuildUrl()` and `BuildUrlToModule()` methods is very simple, and
 
 If the default URL building parameters are used, this generates the URL `index.cfm?event=showLogin`.
 
-To pass arguments to the event announcement, the arguments are added as the second argument to the [BuildUrl?](/machii/wiki/BuildUrl)() method:
+To pass arguments to the event announcement, the arguments are added as the second argument to the [BuildUrl()](URL-Management-Features#wiki-BuildUrl) method:
 
 ```cfm
     BuildUrl("showLogin", "usr=#event.getArg('usr')#")
