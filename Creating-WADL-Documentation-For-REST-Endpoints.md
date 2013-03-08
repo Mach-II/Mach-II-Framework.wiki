@@ -15,7 +15,7 @@
 
 > TODO
 
-## <a id=""></a>Why is it useful?
+## <a id="WhiIsItUseful"></a>Why is it useful?
 
 > TODO
 
@@ -58,7 +58,8 @@ Here is an example:
         output="false"
         hint="RESTful endpoint for the Content Service.">
 
-        <cfproperty name="rest:representation:json:contentItem" value="http://www.example.com/entities/contentItem">
+        <cfproperty name="rest:representation:json:contentItem" 
+            value="http://www.example.com/entities/contentItem">
 
         <cffunction name="getContentItem" access="public" returntype="String" output="false"
             hint="Retrieves an individual content item."
