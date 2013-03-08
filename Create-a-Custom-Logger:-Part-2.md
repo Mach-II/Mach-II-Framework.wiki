@@ -20,7 +20,7 @@
 
 ## <a id="Objective"></a>Objective
 
-The object of this how-to document is to help Mach-II developers learn how to the leverage the Mach-II logging package so they can create loggers that perform functionality that is not provided by the bundled loggers in the framework. This is part two in a series on How-To: Create a Custom Logger. If you have not read part one, check out [Part One - Introduction and Concept Overview](/machii/wiki/CreateCustomLogger) before continuing.
+The object of this how-to document is to help Mach-II developers learn how to the leverage the Mach-II logging package so they can create loggers that perform functionality that is not provided by the bundled loggers in the framework. This is part two in a series on How-To: Create a Custom Logger. If you have not read part one, check out [Part One - Introduction and Concept Overview][CRTCSTLOG1] before continuing.
 
 ## <a id="WhereWeLeftOff"></a>Where We Left Off
 
@@ -28,7 +28,7 @@ In the previous part of this series, we left off with the objective of creating 
 
 I want to also note that is how-to's code will probably not bullet proof as certain application servers (like Tomcat) don't like HTTP headers over a certain size. If this was being build for a production system, we would probably add additional logic to break the JSON data into smaller HTTP header packets to account for this potential defect.
 
-Deciding On Our Technical Needs
+## <a id="DecidingOnOurTechnicalNeeds"></a>Deciding On Our Technical Needs
 
 There are several technical decisions we need to make before we can start coding. Let's look in depth at some of them.
 
@@ -42,7 +42,7 @@ As we discussed in part one of this series, the Mach-II logging package allows y
 
 ### <a id="IsourloggerplatformspecificorneedtobecrossCFMLenginecompatible"></a>Is our logger platform specific or need to be cross CFML engine compatible?
 
-As you may know, Adobe ColdFusion 8 ships with built-in-functions (BIFs) to encode CFML data types into JSON. Other CFML engines (at the time of the writing of this part), do not have BIFs that accomplish this functionality. We will be using a UDF available from [ CFLib called JSONEncode](http://cflib.org/udf/jsonencode) to accomplish the task. This allows our example logger we are building to be cross CFML compatible. On a side bar, this is an important consideration to take into account when building application that *may* be deployed to one or more CFML engines. If you are building an application that is being sold/leased/open-sourced, your business objects probably include supporting multiple CFML engines.
+As you may know, Adobe ColdFusion 8 ships with built-in-functions (BIFs) to encode CFML data types into JSON. Other CFML engines (at the time of the writing of this part), do not have BIFs that accomplish this functionality. We will be using a UDF available from [CFLib called JSONEncode](http://cflib.org/udf/jsonencode) to accomplish the task. This allows our example logger we are building to be cross CFML compatible. On a side bar, this is an important consideration to take into account when building application that *may* be deployed to one or more CFML engines. If you are building an application that is being sold/leased/open-sourced, your business objects probably include supporting multiple CFML engines.
 
 ### <a id="Arewegoingtohaveanyfancyconfigurationparameters"></a>Are we going to have any fancy configuration parameters?
 

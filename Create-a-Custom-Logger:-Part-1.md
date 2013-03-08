@@ -29,7 +29,7 @@ The object of this how-to document is to help Mach-II developers learn how to th
 
 Creating a custom logger is an easy process. Essentially, the loggers that are bundled with the core framework download are "custom" loggers. The only difference is that they exist is all downloads of the framework, whereas any custom loggers are the maintained by you and are separate from the core files. A logger consists of two CFCs that make up a logger packager - a "logger" CFC and a "log adapter". A logger packager may also leverage a "channel filter" which is optional and may or may not be used depending on the logger you are designing. It's ok that you don't know what these three different CFCs do right now since we'll dig into this soon.
 
-If you are unfamiliar with Mach-II logging, we highly suggest that you read the [Introduction to Logging](/machii/wiki/IntroToLogging) before you continue with this wiki entry as this entry builds on the vocabulary and concepts introduced in that wiki entry.
+If you are unfamiliar with Mach-II logging, we highly suggest that you read the [Introduction to Logging](Introduction-to-Logging) before you continue with this wiki entry as this entry builds on the vocabulary and concepts introduced in that wiki entry.
 
 ## <a id="LoggingTerms"></a>Logging Terms
 
@@ -60,7 +60,7 @@ A log adapter is an intermediate point for log messages and is one of the CFC th
 In order to understand the Mach-II logging package, it is best to understand how a log message is processed by the system from the point it is logged to the final end point.
 
 1.  In a fictitious `NewsService`, a message is logged such `getLog().debug("Paris Hilton got another driving violation - #Now()#.")`. Each log is broadcasted on a channel name. It is best practice to set the channel name as dot path to the CFC (e.g. `myApp.model.news.NewsService`).
-2.  The log CFC broadcasts the message, the channel name and the logging level to **all** log adapters currently registered.
+2.  The log CFC broadcasts the message, the channel name and the logging level to *all* log adapters currently registered.
 3.  Each registered log adapter decided what to do with the log message. This is based on criteria which is user configurable such as channel name(s), logging level or other criteria. The adapter then processes the message in the manner the adapter was designed. The simplest log adapter simply appends the message to an array in a CF scope.
 4.  A logger retrieves log messages. In our example, it gets the messages from a CF scope and then displays them at the end of the request at the bottom of the output in the CFML page.
 
@@ -100,8 +100,6 @@ There is limitless possibilities on what criteria is used for filtering. A filte
 ## <a id="BuildingaLogger"></a>Building a Logger
 
 Building a logger requires you to extend specific Mach-II components which is not unlike creating a listener, plugin or filter. Extending these components gives you an API to implement so the logging package an utilize your logger and utility methods that will provide functionality and aid the development of your logger.
-
-During this How-To article, we're going to create a logger that takes log messages, uses JSON to encode them and sends the JSON as HTTP headers back to the browser to be read by the Firefox [FireBug?](/machii/wiki/FireBug) plugin or Live Headers. Since this article is an on going process, we will explore all the options as we go along.
 
 ## <a id="ContinueReadingHowTo_CreateaCustomLogger"></a>Continue Reading How-To: Create a Custom Logger
 
