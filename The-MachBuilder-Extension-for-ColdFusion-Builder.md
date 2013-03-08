@@ -10,7 +10,7 @@
 
 MachBuilder is an extension for ColdFusion Builder 2 or later. The extension ships with ColdFusion Builder 2 and can be found in the "extensions" folder inside in the ColdFusion Builder 2 install directory. You can also get it as part of the core Mach-II 1.9 download.
 
-It resides in the [tooling directory](http://trac.mach-ii.com/machii/browser/framework/1-9-0/trunk/tooling).
+It resides in the [tooling directory](https://github.com/Mach-II/Mach-II-Framework/tree/master/1-9-0/trunk/tooling).
 
 MachBuilder currently has two major features:
 
