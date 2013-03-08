@@ -28,7 +28,7 @@ Here's the procedural version of this page:
 
 > /mach-ii-primer/classic/company_form.cfm
 
-```cfm
+```html
     <html>
     <head>
         <title>Classic CF Demo - Company Form</title>
@@ -144,7 +144,7 @@ Here's the procedural version of this page:
 
         <cfinclude template="includes/footer.cfm">
 
-        </body>
+    </body>
     </html>
 ```
 
