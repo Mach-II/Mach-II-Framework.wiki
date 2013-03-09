@@ -26,11 +26,11 @@
 8.  [Anatomy of Mach-II Series](#AnatomyofMachIISeries)
 
 
-[idwiki_attachments]: /machii/wiki/BeginnersGuide#tkt-changes-hdr
-[idwiki_AnatomyOfMachIIPart1]: /machii/wiki/AnatomyOfMachIIPart1
-[idwiki_AnatomyOfMachIIPart2]: /machii/wiki/AnatomyOfMachIIPart2
+[idwiki_attachments]: #Attachments
+[idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II---Part-1%3A-The-Application-Startup-Process
+[idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II---Part-2%3A-The-Request-Process
 
-[idwiki_xbox1_zip]: /machii/attachment/wiki/BeginnersGuide/xbox1.zip
+[idwiki_xbox1_zip]: wiki-attachment/A-Beginner's-Guide-to-Mach-II/xbox1.zip
 
 [idext_greatbiztools_com]: http://www.greatbiztools.com
 [idext_machii_com]: http://www.mach-ii.com
@@ -335,7 +335,8 @@ You can refer to the references section below for more information on these new 
 
 ### <a id="GeneralThoughts"></a>General Thoughts
 
--   Where Should Server-Side Form Validation Go?: [http://www.remotesynthesis.com/blog/index.cfm/2007/10/10/Where-Should-ServerSide-Form-Validation-Go][idext_remotesynthesis_com_Where_Should_ServerSide_Form_Validation_Go]
+-   Where Should Server-Side Form Validation Go?
+    [http://www.remotesynthesis.com/blog/index.cfm/2007/10/10/Where-Should-ServerSide-Form-Validation-Go][idext_remotesynthesis_com_Where_Should_ServerSide_Form_Validation_Go]
 
 ### <a id="Attachments"></a>Attachments
 
