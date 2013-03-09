@@ -14,18 +14,17 @@
     -  [The `extractPathWithoutPattern()` Method](#TheextractPathWithoutPatternMethod)
     -  [The `pathClean()` Method](#ThepathCleanMethod)
 
-[![](/machii/raw-attachment/wiki/FilePatternMatcher/Results1.png)](/machii/attachment/wiki/FilePatternMatcher/Results1.png)
-[![](/machii/raw-attachment/wiki/FilePatternMatcher/Results2.png)](/machii/attachment/wiki/FilePatternMatcher/Results2.png)
+[ANTPatternMatcher]: ANT-Style-Pattern-Matcher
+[MachII18SpecificationViewLoaders]: View-Loaders
 
-[idwiki_ANTPatternMatcher]: /machii/wiki/ANTPatternMatcher
-[idwiki_MachII18SpecificationViewLoaders]: /machii/wiki/MachII1.8SpecificationViewLoaders
-
+[Results1_png]: wiki-attachment/FilePatternMatcher/Results1.png  "Example: Matching Files with Absolute Path Results "
+[Results2_png]: wiki-attachment/FilePatternMatcher/Results2.png  "Example: Matching Files with Relative Path Results "
 
 ## <a id="Overview"></a>Overview
 
 The `MachII.util.matching.FileMatcher` is a specialty utility that performs a pattern match against a group of files and filters the results. The results are a CFML query data type and has the same columns as results returned by `cfdirectory` (including two additional columns we're discuss more later).
 
-In all reality, the File Pattern Matcher is a specialized version of the [ANT Style Pattern Matcher][idwiki_ANTPatternMatcher] that works with results from `cfdirectory`. This matcher is one of the main utilities that drive [View Loaders][idwiki_MachII18SpecificationViewLoaders] that was introduced in Mach-II 1.8.
+In all reality, the File Pattern Matcher is a specialized version of the [ANT Style Pattern Matcher][ANTPatternMatcher] that works with results from `cfdirectory`. This matcher is one of the main utilities that drive [View Loaders][MachII18SpecificationViewLoaders] that was introduced in Mach-II 1.8.
 
 
 ### <a id="Wildcards"></a>Wildcards
@@ -181,8 +180,7 @@ Example code (find all `.png` files starting with the letter `a` including all f
 
 Example output:
 
-> **Todo: Picture**
-[![](/machii/raw-attachment/wiki/FilePatternMatcher/Results1.png)](/machii/attachment/wiki/FilePatternMatcher/Results1.png)
+[![Example: Matching Files with Absolute Path Results][Results1_png]
 
 
 As you can see in the dump, we found all the PNG files that start with the letter `a` in the Mach-II Dashboard assets. Notice two additional columns in the result:
@@ -200,8 +198,7 @@ Example code (find all `.cfm` files starting with "snip\_" including all files i
 
 Example output (partial results):
 
-> **Todo: Picture**
-[![](/machii/raw-attachment/wiki/FilePatternMatcher/Results2.png)](/machii/attachment/wiki/FilePatternMatcher/Results2.png)
+[![Example: Matching Files with Absolute Relative Results][Results2_png]
 
 As you can see in the dump, we found all the files that started with "snip\_\*.cfm" in the Dashboard views. Notice the `modifiedPath` has the value from `removeRootPath` from it so we can use in cfincludes:
 
