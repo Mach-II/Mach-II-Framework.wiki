@@ -236,7 +236,7 @@ Finally, you can use ColdSpring in your module, but not worry about utilizing be
 
 **Using `BuildURL()` and `BuildURLToModule()`**
 
-By using `BuildURL()` and `BuildURLToModule()`, you let Mach-II handle the writing of your <a href> tags. These functions are available in views only, and not inside plugins, filters, or listeners. If you use Mach-II modules, you're going to want to use `BuildURLToModule()` over `BuildURL()` in most cases. Here's why:
+By using `BuildURL()` and `BuildURLToModule()`, you let Mach-II handle the writing of your `<a href>` tags. These functions are available in views only, and not inside plugins, filters, or listeners. If you use Mach-II modules, you're going to want to use `BuildURLToModule()` over `BuildURL()` in most cases. Here's why:
 
 -   `BuildURLToModule()` ensures that the module is preprended to the event name in the resulting URL. This ensures that the user is routed to the right module when the event is requested.
 -   `BuildURLToModule()` allows for an empty module name in the module argument of the function. This lets you write events which point to the main/parent application and forces the request to go to the main/parent application.
