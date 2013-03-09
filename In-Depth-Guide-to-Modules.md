@@ -247,7 +247,7 @@ It's a good idea to use `BuildURLToModule()` instead of `BuildURL()` in both the
 
 **Using the `<view>` Library**
 
-    The [\<view:a\> tag][idwiki_MachII18SpecificationViewTagLib_theATag] is a handy way to let Mach-II write your `<a href>` links. It does much of what the `BuildURL()` and `BuildURLToModule()` functions have done for some time now, only in a simpler and more elegant wrapper.
+The [\<view:a\> tag][idwiki_MachII18SpecificationViewTagLib_theATag] is a handy way to let Mach-II write your `<a href>` links. It does much of what the `BuildURL()` and `BuildURLToModule()` functions have done for some time now, only in a simpler and more elegant wrapper.
 
 The basic format of generating a link is as follows:
 
