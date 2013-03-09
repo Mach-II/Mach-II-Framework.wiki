@@ -23,9 +23,6 @@
 [idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II---Part-1%3A-The-Application-Startup-Process
 [idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II---Part-2%3A-The-Request-Process
 
-[idwiki_AppManager]: /machii/wiki/AppManager
-[idext_machblog_com]: http://www.machblog.com
-
 > Contributed by [Brian Rinaldi](http://www.remotesynthesis.com)
 
 ## <a id="Introduction"></a>Introduction
@@ -70,7 +67,7 @@ Includes are a new means of including a separate Mach-II XML configuration file,
 
 #### <a id="Misc"></a>Misc.
 
-The following step creates the actual AppManager.cfc object and sets the appKey property of it. It then, based upon the arguments passed to the `createAppManager()` method determines if this has a parent [AppManager][idwiki_AppManager]. This code is also for handling modules, which have their own appManager as a child of the main application's AppManager.
+The following step creates the actual AppManager.cfc object and sets the appKey property of it. It then, based upon the arguments passed to the `createAppManager()` method determines if this has a parent AppManager. This code is also for handling modules, which have their own appManager as a child of the main application's AppManager.
 
 Next the `Utils.cfc` is loaded, which currently only has two functions within it. According to Peter Farrell, lead developer for the Mach-II project, this class was added since several managers in Mach-II need these functions and it is not best practice to just copy and paste the function inside the required managers. As the framework grows, I suspect that this `Utils.cfc` will become more widely utilized.
 
@@ -114,7 +111,7 @@ Within the Mach-II framework code, plugins are handled much like the listeners a
 
 #### <a id="Modules"></a>Modules
 
-Modules are a major addition to Mach-II in version 1.5. Modules are similar to includes in that they are an independent XML configuration that can be included into the primary configuration file. However, modules have some unique features that are specifically tailored towards including third party applications without actually needing to modify the included applications XML configuration. Within a module definition, you can override the properties, listeners, views, plugins, etc. of the module application without touching the module XML configuration. This makes upgrading a module application, for example [MachBlog][idext_machblog_com], a simple process.
+Modules are a major addition to Mach-II in version 1.5. Modules are similar to includes in that they are an independent XML configuration that can be included into the primary configuration file. However, modules have some unique features that are specifically tailored towards including third party applications without actually needing to modify the included applications XML configuration. Within a module definition, you can override the properties, listeners, views, plugins, etc. of the module application without touching the module XML configuration. This makes upgrading a module application a simple process.
 
 The framework loads modules into `module.cfc" instances that contain the name of the module, the location of the XML configuration file and whether this configuration overrides the parent configuration or not (for instance if element names overlap). The module configuration isn't actually loaded at this point but is loaded during the configure process. This is because modules are child applications of the parent - the parent application needs to be completely loaded before a module can start loading. However, the loading of a module is no different than the parent except that instead of using the Application.cfc as the bootstrapper, the parent AppManager begins the process.
 
