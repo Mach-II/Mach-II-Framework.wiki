@@ -506,9 +506,7 @@ with properties from the event.
     </event-handler>
 ```
 
-**The `type` attribute is only optional if you want to use a bean from
-an event-arg. Omitting the `type` attribute automatically sets the
-`reinit` attribute to `false`.**
+> The `type` attribute is only optional if you want to use a bean from an event-arg. Omitting the `type` attribute automatically sets the `reinit` attribute to `false`.
 
 #### <a id="inner-bean"></a>inner-bean
 
@@ -766,46 +764,23 @@ For more information on URL routes, please read about [SES Improvements in Mach-
 
 #### <a id="Warning-ConfigMode"></a>Warning - Config Mode
 
-**If the `MACHII_CONFIG_MODE` in your Application.cfc (bootstrapper) is
-set to `1` (always reload), redirect persist will not function correctly
-because it loses the reference to the persistence cache when the
-application is reloaded. Set your `MACHII_CONFIG_MODE` to `0` or `-1`.**
+>  If the `MACHII_CONFIG_MODE` in your Application.cfc (bootstrapper) is set to `1` (always reload), redirect persist will not function correctly because it loses the reference to the persistence cache when the application is reloaded. Set your `MACHII_CONFIG_MODE` to `0` or `-1`.
 
 #### <a id="Warning-IncorrectURLs"></a>Warning - Incorrect URLs
 
-**Just like the `buildUrl()` method and related methods, the redirect
-command generates URLs based on the values of properties set in your XML
-configuration file. If redirect URLs are incorrect, your settings are
-incorrect. Please read [properties that affect how URLs are constructed](URL-Management-Features#wiki-PropertiesThatAffectHowURLsAreConstructed)
-for more information. Usually the most common developer error is that
-the value of urlBase is incorrect. The urlBase property must be an
-absolute path (no domain required). For example, if your application
-lives at `http://www.example.com/myapp/index.cfm` then change the value
-to "/myapp/index.cfm". This causes all generated urls ti be relative
-thus causing strange urls parsed by the browser such as appending a
-clicked link on top of another link or have an incorrect path if your
-application do not live at the root of your domain (the default value of
-the urlBase property).**
+>  Just like the `buildUrl()` method and related methods, the redirect command generates URLs based on the values of properties set in your XML configuration file. If redirect URLs are incorrect, your settings are incorrect. Please read [properties that affect how URLs are constructed](URL-Management-Features#wiki-PropertiesThatAffectHowURLsAreConstructed) for more information. Usually the most common developer error is that the value of urlBase is incorrect. The urlBase property must be an absolute path (no domain required). For example, if your application lives at `http://www.example.com/myapp/index.cfm` then change the value to "/myapp/index.cfm". This causes all generated urls ti be relative thus causing strange urls parsed by the browser such as appending a clicked link on top of another link or have an incorrect path if your application do not live at the root of your domain (the default value of the urlBase property).
 
 #### <a id="Warning-ImmediateEndingofRequests"></a>Warning - Immediate Ending of Requests
 
-Redirects in Mach-II are no different than `<cflocation>`. When a
-redirect is encountered, the browser is immediately sent headers to
-request a new URL. Any events that are in the Mach-II event queue will
-**not** be processed because the CFML engine aborts the request after
-`<cflocation>`.
+>  Redirects in Mach-II are no different than `<cflocation>`. When a redirect is encountered, the browser is immediately sent headers to request a new URL. Any events that are in the Mach-II event queue will **not** be processed because the CFML engine aborts the request after `<cflocation>`.
 
 #### <a id="Warning-RoutesandRedirectPersist"></a>Warning - Routes and Redirect Persist
 
-**If you are using normal redirect persists in which the persist id in
-append to the URL, redirect persist will not work with URL routes. You
-must either use redirect persist using the cookies option or not just
-use redirect persist in conjunction with URL routes.**
+>  If you are using normal redirect persists in which the persist id in append to the URL, redirect persist will not work with URL routes. You must either use redirect persist using the cookies option or not just use redirect persist in conjunction with URL routes.
 
 ### <a id="view-page"></a>view-page
 
-Specifies a [\<page-view\>](#page-view)
-to display and optionally place in an event-arg.
+Specifies a [\<page-view\>](#page-view) to display and optionally place in an event-arg.
 
 ```xml
     <event-handler>
@@ -1114,7 +1089,7 @@ event in the application.
 | event            |                                | required       |              | specifies the event to handle
 | access           | `public`, `private`            | optional       | public       | specifies whether the event should be able to be called from the URL
 | mapping          |                                | optional       |              | Used in conjunction with the `overrideAction` attribute with the value of `addFormParent` to map a differently named parent event-handler to this event-handler declaration. Only applies to Mach-II module XML configuration files.
-| overrideAction   | `useParent`, `addFromParent`   | optional       |              | Used in override XML in Mach-II modules override a module event-handler with an event-handler that exists in the parent. A value of `useParent` removes the event-handler from module context. While modules do inherit parent event-handlers, you cannot directly invoked an in inherited event-handler in the context of a module via the URL. Effectively, `useParent` does not allow you to announce an event handler in the context of the module and forces you to use the URL to the parent event-handler. A value of `addFromParent` "copies" the parent event-handler into the module context. This value can be used in conjunction with the `mapping` attribute. See [here:](Multiple-Configuration-Files-with-includes-and-modules#wiki-OverridingdefaultmodulebehaviorwithuseParentandaddFromParent) for examples.
+| overrideAction   | `useParent`, `addFromParent`   | optional       |              | Used in override XML in Mach-II modules override a module event-handler with an event-handler that exists in the parent. A value of `useParent` removes the event-handler from module context. While modules do inherit parent event-handlers, you cannot directly invoked an in inherited event-handler in the context of a module via the URL. Effectively, `useParent` does not allow you to announce an event handler in the context of the module and forces you to use the URL to the parent event-handler. A value of `addFromParent` "copies" the parent event-handler into the module context. This value can be used in conjunction with the `mapping` attribute. See [here](Multiple-Configuration-Files-with-includes-and-modules#wiki-OverridingdefaultmodulebehaviorwithuseParentandaddFromParent) for examples.
 | secure           | true, false                    | optional       | null         | Defines whether this event-handler contained should be secure or non-secures (http/https)
 
 ```xml
@@ -1128,7 +1103,7 @@ event in the application.
 ### <a id="event-handlers"></a>event-handlers
 
 `<event-handlers>` is the parent node node for all
-[\`\<event-handler\>\`](#event-hanlder)
+[\`\<event-handler\>\`](#event-handler)
 nodes.
 
 | **Attribute**   | **Values**    | **Required**   | **Default**   | **Description**
