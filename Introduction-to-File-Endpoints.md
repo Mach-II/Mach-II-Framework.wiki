@@ -23,8 +23,8 @@
 7.  [Differences Between cfcontent and Apache mod\_xsendfile](#DifferencesBetweencfcontentandApachemod_xsendfile)
 
 
-[idext_tn123_ath_cx_mod_xsendfile]: (http://tn123.ath.cx/mod_xsendfile/)
-[idwiki_SimplePatternmatcher]: /machii/wiki/SimplePatternMatcher
+[idext_tn123_ath_cx_mod_xsendfile]: http://tn123.ath.cx/mod_xsendfile/
+[idwiki_SimplePatternmatcher]: File-Pattern-Matcher
 
 ## <a id="IntroductiontoEndpoints"></a>Introduction to Endpoints
 
@@ -94,7 +94,8 @@ The file endpoint is setup by adding it to your Mach-II configuration file just 
                         <element value="/css/basic.cfm" />
                         <element value="/css/dialog.cfm" />
                         <element value="/css/combined.cfm" />
-                        <!-- Alternatively for all .cfm files in this directory which is based off the basePath parameter -->
+                        <!-- Alternatively for all .cfm files in this 
+                            directory which is based off the basePath parameter -->
                         <element value="/css/*.cfm" />
                         <!-- 
                         Alternatively for all .cfm files in this directory which is 
