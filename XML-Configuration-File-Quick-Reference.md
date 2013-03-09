@@ -1066,8 +1066,7 @@ With configure parameters:
 
 ### <a id="event-filters"></a><event-filters>
 
-`<element-filters>` is the parent node node for all
-[\`\<element-filter\>\`](#event-filters)
+`<element-filters>` is the parent node node for all [\`\<element-filter\>\`](#event-filters)
 nodes.
 
 
