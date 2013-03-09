@@ -10,21 +10,21 @@
     -  [Code Walk-Through](#CodeWalkThrough)
 4.  [In Closing](#InClosing)
 
-[idwiki_MachII18SpecificationToolkitEnhancements_SimplePatternMatchingwithSimplePatternMatcher]: /machii/wiki/MachII1.8SpecificationToolkitEnhancements#SimplePatternMatchingwithSimplePatternMatcher.cfc
-[idwiki_EnvironmentSpecificProperities_ConfiguringtheEnvironmentProperty]: /machii/wiki/EnvironmentSpecificProperities#ConfiguringtheEnvironmentProperty
-[idwiki_EnvironmentSpecificProperities]: (/machii/wiki/EnvironmentSpecificProperities)
-[idwiki_NewPropertyDatatypes_MachII_framework_PropertyCFC]: /machii/wiki/NewPropertyDatatypes#MachII.framework.PropertyCFC
-[idwiki_SimplePatternMatcher]: /machii/wiki/SimplePatternMatcher
+[MachII18SpecificationToolkitEnhancements_SimplePatternMatchingwithSimplePatternMatcher]: Toolkit-Enhancements#wiki-SimplePatternMatchingwithSimplePatternMatcher_cfc
+[EnvironmentSpecificProperities_ConfiguringtheEnvironmentProperty]: Environment-Platform-Specific-Properties#wiki-ConfiguringTheEnvironmentProperty
+[EnvironmentSpecificProperities]: Environment-Platform-Specific-Properties
+[NewPropertyDatatypes_MachII_framework_PropertyCFC]: Mach-II-1.5-Feature%3A-New-Property-Datatypes#wiki-MachIIFrameworkProperties
+[SimplePatternMatcher]: Simple-Pattern-Matcher
 
 ## <a id="Introduction"></a>Introduction
 
 Sometimes in your application you might create event-handlers that are used during development, but should not be available when your application is deployed to a production environment. Such events are commonly used to test pages, as development utilities, or as database quick view pages which do not have any security measures in place.
 
-The simplest solution is to manually delete these event-handlers from your XML configuration file before deploying your application to your production environment, however this is an error prone and messy process. In this wiki entry, we will explore a programmatic solution that will remove the event-handlers you define using the Mach-II API, the [Simple Pattern Matcher][idwiki_MachII18SpecificationToolkitEnhancements_SimplePatternMatchingwithSimplePatternMatcher.cfc] utility included in Mach-II 1.8+, the [Environment Property][idwiki_EnvironmentSpecificProperities_ConfiguringtheEnvironmentProperty] included in Mach-II 1.8+, and a plugin we will write.
+The simplest solution is to manually delete these event-handlers from your XML configuration file before deploying your application to your production environment, however this is an error prone and messy process. In this wiki entry, we will explore a programmatic solution that will remove the event-handlers you define using the Mach-II API, the [Simple Pattern Matcher][MachII18SpecificationToolkitEnhancements_SimplePatternMatchingwithSimplePatternMatcher.cfc] utility included in Mach-II 1.8+, the [Environment Property][EnvironmentSpecificProperities_ConfiguringtheEnvironmentProperty] included in Mach-II 1.8+, and a plugin we will write.
 
 ## <a id="HowWeAreGoingToDoIt"></a>How We Are Going To Do It
 
-Instead of manually commenting out the event-handlers we do not want to deploy to production, we are going to remove them programmatically from the Mach-II `EventManager` when the application is run on production. We're making full use of the `EnvironmentProperty` that is bundled with Mach-II 1.8+ so you may want to read [that documentation][idwiki_EnvironmentSpecificProperities] before continuing here.
+Instead of manually commenting out the event-handlers we do not want to deploy to production, we are going to remove them programmatically from the Mach-II `EventManager` when the application is run on production. We're making full use of the `EnvironmentProperty` that is bundled with Mach-II 1.8+ so you may want to read [that documentation][EnvironmentSpecificProperities] before continuing here.
 
 Another consideration is that in certain applications you may have many event-handlers to remove. Instead of listing each event-handler by name, we are going to use the Mach-II `SimplePatternMatcher` CFC which allows us to use the RegEx like wildcard character `*` (asterisk or star). If you've used a convention when naming your event-handlers, like `test.this` or `test.that`-- you can use a pattern like `test.*` to easily remove those events.
 
@@ -32,7 +32,7 @@ Lastly, we are going the use the API available to us in the `EventManager` to re
 
 ## <a id="UsingaPlugin"></a>Using a Plugin
 
-The example in this article shows the usage of a plugin to remove the event-handlers, but you could use a [Property CFC][idwiki_NewPropertyDatatypes_MachII_framework_PropertyCFC] as well if you prefer.
+The example in this article shows the usage of a plugin to remove the event-handlers, but you could use a [Property CFC][NewPropertyDatatypes_MachII_framework_PropertyCFC] as well if you prefer.
 
 ### <a id="ConfiguringOurPlugin"></a>Configuring Our Plugin
 
@@ -55,9 +55,9 @@ Below is a plugin that we've defined in the XML configuration file. Notice that 
 
 Honestly, the code behind all of this is rather simple and straightforward. We only want to remove the event-handlers that match the patterns on our `production` environment group, so this code will only run if the application is deployed on a production environment as defined by the `EnvironmentProperty`.
 
-If you don't have any environments setup, this code will run because the default environment group is `production` if you are **not** using the `EnvironmentProperty`. Setting up environments is a snap with the `EnvironmentProperty` so, again, you may want to read [that documentation][idwiki_EnvironmentSpecificProperities] before proceeding.
+If you don't have any environments setup, this code will run because the default environment group is `production` if you are **not** using the `EnvironmentProperty`. Setting up environments is a snap with the `EnvironmentProperty` so, again, you may want to read [that documentation][EnvironmentSpecificProperities] before proceeding.
 
-Another work horse in this example is the [Simple Pattern Matcher][idwiki_SimplePatternMatcher] which makes matches by allowing you to use a simple `*` wildcard. This allows us to check our event name against an event name pattern that utilizes the `*` wildcard.
+Another work horse in this example is the [Simple Pattern Matcher][SimplePatternMatcher] which makes matches by allowing you to use a simple `*` wildcard. This allows us to check our event name against an event name pattern that utilizes the `*` wildcard.
 
 ```cfm
     <cfcomponent
