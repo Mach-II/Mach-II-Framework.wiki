@@ -13,10 +13,9 @@
     -  [Run-time Parameters](#RuntimeParameters)
         - [Using M2EL Syntax in Runtime Parameters](#UsingM2ELSyntaxinRuntimeParameters)
 
-
-[idwiki_FAQDifferenceBetweenUsingInitAndConfig]: /machii/wiki/FAQDifferenceBetweenUsingInitAndConfig
+[idwiki_FAQDifferenceBetweenUsingInitAndConfig]: Difference-between-Using-init%28%29-and-configure%28%29
 [idwiki_FAQCFCDocs]: /machii/wiki/FAQCFCDocs
-[idwiki_M2ELSyntaxQuickReference]: /machii/wiki/M2EL-Syntax-Quick-Reference
+[idwiki_M2ELSyntaxQuickReference]: Using-Mach-II-Expression-Language-Syntax
 
 This article looks at event-filters and how they should be used. Filters enable per-event flow control in Mach-II applications, and are easily added to Mach-II events through a single line in the XML configuration file. A simple example would be the addition of security or logging to a specific Mach-II event, or conditionally redirecting to a different event based on some value. By developing a filter and adding this filter to the event, this additional functionality can be added to or removed from the event without touching the business logic involved.
 
@@ -79,7 +78,7 @@ The `configure()` method is required and called by Mach-II when the framework lo
 
 ### <a id="filterEventMethod"></a>filterEvent() Method
 
-The `filterEvent()` method is called by Mach-II when it encounters a `<filter>` command inside an event-handler and is where you perform your filter's business logic. This method takes three arguments, `Event`, `EventContext` and an optional `paramArgs` objects. Using the first two objects you can access eventArgs, announce other events and execute subroutines. For more information on this functionality, be sure to take a look at the [API documentation][idwiki_FAQCFCDocs] and look the `Event` and `EventContext` objects to see what public methods are available.
+The `filterEvent()` method is called by Mach-II when it encounters a `<filter>` command inside an event-handler and is where you perform your filter's business logic. This method takes three arguments, `Event`, `EventContext` and an optional `paramArgs` objects. Using the first two objects you can access eventArgs, announce other events and execute subroutines. For more information on this functionality take a look at the `Event` and `EventContext` objects to see what public methods are available.
 
 **Filters typically return a boolean in order to affect processing of the event.** Returning *true* will cause the current event to continue processing, while returning *false* will cause the current event to stop processing immediately and the next event in the queue will start processing. When returning *false*, be sure to announce a new event to reflect the change in the application flow, otherwise nothing will happen.
 
