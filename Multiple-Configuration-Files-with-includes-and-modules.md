@@ -30,8 +30,8 @@
 9.  [References](#References)
 
 
-[idwiki_EnvironmentSpecificProperities_ConfiguringtheEnvironmentProperty]: /machii/wiki/EnvironmentSpecificProperities#ConfiguringtheEnvironmentProperty
-[idwiki_InDepthGuideToModules]: /machii/wiki/InDepthGuideToModules
+[idwiki_EnvironmentSpecificProperities_ConfiguringtheEnvironmentProperty]: Environment-Platform-Specific-Properties#wiki-ConfiguringTheEnvironmentProperty
+[idwiki_InDepthGuideToModules]: In-Depth-Guide-to-Modules
 [idext_struts_apache_org_package_configuration]: http://struts.apache.org/2.x/docs/package-configuration.html
 
 
