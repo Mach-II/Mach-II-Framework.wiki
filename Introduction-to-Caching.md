@@ -20,8 +20,8 @@
     - [Persisting the cache across multiple applications on the same server by …](#PersistingthecacheacrossmultipleapplicationsonthesameserverbyusingtheserverscopeandthescopeKeyparameter)
 7.  [General Usage Notes](#GeneralUsageNotes)
 
-[idwiki_deprecated_contentkey]: (/machii/wiki/OfficiallyDeprecatedElements#ContentKeyandResultKey))
-[idwiki_dashboard]: /machii/wiki/Dashboard
+[idwiki_deprecated_contentkey]: Officially-Deprecated-Elements#wiki-ContentKeyandResultKey
+[idwiki_dashboard]: Dashboard
 
 [idext_google_original_caching_spec]: http://docs.google.com/Doc?id=dg34pd8q_5dr2xhbc9
 [idext_danga_com_memcached]: http://www.danga.com/memcached/
@@ -43,8 +43,7 @@ Developers have the ability to write their own and have it extend the `AbstractC
 
 This tutorial will show you how to use the Caching Property and how to alter the defaults to your liking. This tutorial assumes you already have a basic understanding of Mach-II (editing the config.xml, calling an event, etc.).
 
-This feature was developed under the Mach-II specification and feedback process (M2SFP). For information on the evolution of this feature, please read the [original caching specification][idext_google_original_caching_spec].
-
+This feature was developed under the Mach-II specification and feedback process (M2SFP).
 
 ## <a id="GettingStarted"></a>Getting Started
 
@@ -521,6 +520,5 @@ Caching data can yield unexpected results if not used correctly. Here are some g
 -   Cache will not replay text inserted in the head via `<cfhtmlhead>`. Use `addHTMLHeadElement("textToInsert")` in views or `arguments.eventContext.addHTMLHeadElement("textToInsert")` in places where there is access to the EventContext to have the cache replay.
 -   Cache will not replay headers set via `<cfheader>`. Use `addHTTPHeader(name="some", value="thing", charset="utf-8")`, `addHTTPHeader(statuscode="500", statustext="Some Text")`, `addHTTPHeaderByName(name, value)` or `addHTTPHeaderByStatus(statuscode, statustext)` in views or same method names in the EventContext to have the cache replay.
 
-```
-    Special thanks to Matt Williams (mgw4jc@…) for contributing the initial version of this wiki entry.
-```
+
+> Special thanks to Matt Williams (mgw4jc@…) for contributing the initial version of this wiki entry.
