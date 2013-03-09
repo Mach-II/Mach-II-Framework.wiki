@@ -112,13 +112,13 @@ The utility uses three different wildcards.
                 /views/indexA.cfm<br />
                 /views/indexOther.cfm<br />
                 /views/anotherDir/index01.cfm<br />
+                <br />
+                <br />
+                (Remember that `?` matches a single character, so the above example matches only files that start with "index", followed by two wildcard characters and then ".cfm".)
             </td>
         </tr>
     </tbody>
 </table>
-
-
-> (Remember that `?` matches a single character, so the above example matches only files that start with "index", followed by two wildcard characters and then ".cfm".)|
 
 ## <a id="PublicMethods"></a>Public Methods
 
