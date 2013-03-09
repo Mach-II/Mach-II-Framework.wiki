@@ -19,7 +19,7 @@
 [idext_remotesynthesis_com_catID_24A39BADA46972B5]: http://www.remotesynthesis.com/cfopensourcelist/index.cfm?event=public.home&categoryID=8474EB08-DB24-BAF7-24A39BADA46972B5
 
 
-[idwiki_IntroductionToBeans_Resources]: Introduction-to-Beans#wiki-Resources
+[idwiki_IntroductionToBeans_Resources]:  Introduction-to-Beans#wiki-Resources
 [idwiki_machII18SpecificationFormTagLib]: The-Form-Tag-Library
 
 ## <a id="Introduction"></a>Introduction
