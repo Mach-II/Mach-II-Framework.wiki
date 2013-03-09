@@ -30,7 +30,7 @@
 [idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II---Part-1%3A-The-Application-Startup-Process
 [idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II---Part-2%3A-The-Request-Process
 
-[idwiki_xbox1_zip]: wiki-attachment/A-Beginner's-Guide-to-Mach-II/xbox1.zip
+[idwiki_xbox1_zip]: wiki-attachment/A-Beginners-Guide-to-Mach-II/xbox1.zip
 
 [idext_greatbiztools_com]: http://www.greatbiztools.com
 [idext_machii_com]: http://www.mach-ii.com
