@@ -16,7 +16,7 @@
     - [Retry Task On Failure](#RetryTaskOnFailure)
 7.  [Generating endpoint specific URLs](#GeneratingendpointspecificURLs)
 
-[idwiki_MachII19Endpoints]: /machii/wiki/MachII1.9Endpoints
+[idwiki_MachII19Endpoints]: Mach-II-1.9-Endpoints
 
 ## <a id="IntroductiontoEndpoints"></a>Introduction to Endpoints
 
@@ -113,7 +113,10 @@ In our example, we are going to define a few tasks:
             <cfset getUserService().sendPromotionalEmails() />
         </cffunction>
 
-        <!--- The task:startDate indicates when to start the task. 10/10/10 is a Sunday so this task will be run every Sunday --->
+        <!---
+        The task:startDate indicates when to start the task. 
+        10/10/10 is a Sunday so this task will be run every Sunday 
+        --->
         <cffunction name="generateSalesReports" access="public" returntype="void" output="false"
             hint="Generates a sales report."
             task:interval="weekly"
