@@ -124,7 +124,7 @@ Using getParameters() to grab configure-time parameters for use in the method:
     </cffunction> 
 ```
 
-For a full list of the methods available to the filters, check out the cfcdocs for [MachII.framework.BaseComponent](http://www.mach-ii.com/cfcdocs/1-6-0/MachII.framework/BaseComponent.html), which is the parent of `MachII.framework.EventFilter`. Remember, your filter will extend from `MachII.framework.EventFilter`, so by nature, it also inherits the methods from the `BaseComponent`.
+For a full list of the methods available to the filters, remember your filter will extend from `MachII.framework.EventFilter`, so by nature, it also inherits the methods from the `BaseComponent`.
 
 ### <a id="RuntimeParameters"></a>Run-time Parameters
 
