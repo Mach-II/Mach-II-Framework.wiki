@@ -23,7 +23,7 @@
 6.  [Parent/Child Bean Factories Configuration for Use with Modules](#ParentChildBeanFactoriesConfigurationforUsewithModules)
 7.  [Using Mach-II Properties within ColdSpring](#UsingMachIIPropertieswithinColdSpring)
 8.  [Using Autowire by Depends Attribute](#UsingAutowirebyDependsAttribute)
-        [Setting up autowire by dynamic method generation](#Settingupautowirebydynamicmethodgeneration)
+    -   [Setting up autowire by dynamic method generation](#Settingupautowirebydynamicmethodgeneration)
     -   [Example before and after code](#Examplebeforeandaftercode)
         -   [Available Methods When Using Dynamic Method Injection Autowiring](#AvailableMethodsWhenUsingDynamicMethodInjectionAutowiring)
 9.  [Common Errors Using the `ColdSpringProperty`](#CommonErrorsUsingtheColdSpringProperty)
