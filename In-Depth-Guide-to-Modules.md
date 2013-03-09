@@ -196,7 +196,7 @@ Here's what each parameter does:
 
 **An example**
 
-This example assumes that you have a userService that is defined in your base [ColdSpring?](/machii/wiki/ColdSpring) XML file. This is a common scenario, as you'll most likely need that userService (for things like getting user information) throughout your application, and in all of your modules. The userService defined in the base ColdSpring XML file as follows:
+This example assumes that you have a userService that is defined in your base ColdSpring XML file. This is a common scenario, as you'll most likely need that userService (for things like getting user information) throughout your application, and in all of your modules. The userService defined in the base ColdSpring XML file as follows:
 
 ```xml
     <beans>
@@ -247,7 +247,7 @@ It's a good idea to use `BuildURLToModule()` instead of `BuildURL()` in both the
 
 **Using the `<view>` Library**
 
-The [<view:a> tag][idwiki_MachII18SpecificationViewTagLib_theATag] is a handy way to let Mach-II write your `<a href>` links. It does much of what the `BuildURL()` and `BuildURLToModule()` functions have done for some time now, only in a simpler and more elegant wrapper.
+    The [\<view:a\> tag][idwiki_MachII18SpecificationViewTagLib_theATag] is a handy way to let Mach-II write your `<a href>` links. It does much of what the `BuildURL()` and `BuildURLToModule()` functions have done for some time now, only in a simpler and more elegant wrapper.
 
 The basic format of generating a link is as follows:
 
