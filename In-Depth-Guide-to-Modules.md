@@ -8,14 +8,14 @@
 4.  [A Few Good Practices When Building Applications with Many Modules](#AFewGoodPracticesWhenBuildingApplicationswithManyModules)
 
 [idext_iterateme_com]: http://www.iterateme.com/
-[idwiki_includesAndModules]: /machii/wiki/IncludesAndModules
-[idwiki_configFileExplained]: /machii/wiki/ConfigFileExplained
-[idwiki_UsingColdSpringWithMach]: /machii/wiki/UsingColdSpringWithMach-II
-[idwiki_UsingAutowirebyDependsAttribute]: /machii/wiki/UsingColdSpringWithMach-II#UsingAutowirebyDependsAttribute
-[idwiki_Coldspring]: /machii/wiki/ColdSpring
-[idwiki_URLManagementFeatures]: /machii/wiki/URLManagementFeatures
-[idwiki_MachII18SpecificationViewTagLib]: /machii/wiki/MachII1.8SpecificationViewTagLib
-[idwiki_MachII18SpecificationViewTagLib_theATag]: /machii/wiki/MachII1.8SpecificationViewTagLib#TheaTag
+
+[idwiki_includesAndModules]: Multiple-Configuration-Files-with-includes-and-modules
+[idwiki_configFileExplained]: XML-Configuration-File-Quick-Reference
+[idwiki_UsingColdSpringWithMach]: Using-ColdSpring-With-Mach-II
+[idwiki_UsingAutowirebyDependsAttribute]: Using-ColdSpring-With-Mach-II#wiki-UsingAutowirebyDependsAttribute
+[idwiki_URLManagementFeatures]: URL-Management-Features
+[idwiki_MachII18SpecificationViewTagLib]: The-View-Tag-Library
+[idwiki_MachII18SpecificationViewTagLib_theATag]: The-View-Tag-Library#wiki-TheaTag
 
 
 If you have not already reviewed the information in [Introduction to Includes and Modules][idwiki_includesAndModules], you should do so before reviewing the content on this page.
@@ -226,7 +226,7 @@ In your module's ColdSpring XML file, you can then utilize the userService like 
     </beans>
 ```
 
-**You don't define the userService in the module's ColdSpring XML file.** Because you've defined it in the parent/base app's [ColdSpring?][idwiki_Coldspring] XML file, and you set the parentBeanFactoryScope property to "application" (because that's where the parent bean factory is stored) and you set the beanFactoryPropertyName property to the same value as defined in the parent/base app's ColdSpring XML file, Mach-II's ColdSpring property will grab the userService and put it in the right place.
+**You don't define the userService in the module's ColdSpring XML file.** Because you've defined it in the parent/base app's ColdSpring XML file, and you set the parentBeanFactoryScope property to "application" (because that's where the parent bean factory is stored) and you set the beanFactoryPropertyName property to the same value as defined in the parent/base app's ColdSpring XML file, Mach-II's ColdSpring property will grab the userService and put it in the right place.
 
 You do need to be careful when using ColdSpring and Mach-II modules that there are no bean name collisions. If you define a bean in your parent/base app called "page" and you also define a bean in your module ColdSpring XML called "page," the one defined in the module takes precedence over the one in the parent/base app. You should always use module-specific bean names for the beans defined in your module's ColdSpring XML file to avoid naming collisions.
 
