@@ -23,7 +23,7 @@
 7.  [Differences Between cfcontent and Apache mod\_xsendfile](#DifferencesBetweencfcontentandApachemod_xsendfile)
 
 
-[idext_tn123_ath_cx_mod_xsendfile]: http://tn123.ath.cx/mod_xsendfile/
+[idext_tn123_ath_cx_mod_xsendfile]: https://tn123.org/mod_xsendfile/
 [idwiki_SimplePatternmatcher]: File-Pattern-Matcher
 
 ## <a id="IntroductiontoEndpoints"></a>Introduction to Endpoints
@@ -143,7 +143,10 @@ One of the features of the File endpoint is a feature that allows you to referen
 When the browser needs the CSS file, it actually is calling a File endpoint for the dashboard. Mach-II processes the "mock" CSS file that is really a `.cfm` file and pipes the results back to the browser as the correct MIME type for CSS (`text/css`). This is done by using the `pipe` directive (`:css`) in the URI of the CSS file:
 
 ```html
-    <view:style endpoint="dashboard.serveAsset" p:file="/css/basic.cfm:css" media="screen,projection" outputType="inline" />
+    <view:style endpoint="dashboard.serveAsset" 
+        p:file="/css/basic.cfm:css" 
+        media="screen,projection" 
+        outputType="inline" />
 ```
 
 Because serving allowing the ability to serve `.cfm` files as other MIME types is a potential security hazard, you must explicitly name the relative path to all `.cfm` files you want to process and pipe through a File endpoint. You can indicate which `.cfm` you desire in the `cfmFile` parameter when configuring the endpoint.
