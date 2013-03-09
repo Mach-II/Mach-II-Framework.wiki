@@ -78,9 +78,9 @@
     -  [There are no width / height for images](#Therearenowidthheightforimages)
 11. [Planned Future Enhancements for Mach-II Integrity (1.9)](#PlannedFutureEnhancementsforMachIIIntegrity1_9)
 
-[idwiki_HTMLHelperProperty_SupportforIEConditionals]: /machii/wiki/HTMLHelperProperty#SupportforIEConditionals
-[idwiki_EnvironmentSpecificProperities_SolutionforMachII1_8]: /machii/wiki/EnvironmentSpecificProperities#SolutionforMachII1_8
-[idwiki_HTMLHelperProperty_addAssetPackage]: /machii/wiki/HTMLHelperProperty#addAssetPackage()
+[idwiki_HTMLHelperProperty_SupportforIEConditionals]: HTML-Helper-Property#wiki-SupportforIEConditionals
+[idwiki_EnvironmentSpecificProperities_SolutionforMachII1_8]: Environment-Platform-Specific-Properties#wiki-SolutionForMachII_1_8Plus
+[idwiki_HTMLHelperProperty_addAssetPackage]: HTML-Helper-Property#wiki-addAssetPackageandtheassetcustomtag
 
 [idext_yahoo_performance_rules]: http://developer.yahoo.com/performance/rules.html
 [idext_google_ajax_librairies_api]: http://code.google.com/apis/ajaxlibs/
@@ -148,7 +148,7 @@ We've reviewed and research all of the [Yahoo! Best Practices][idext_yahoo_perfo
 
 -   Add an Expires or a Cache-Control Header -- using the helper's asset cache timestamps
 -   Put Stylesheets at the Top -- using `outputType="head"` when using script / style methods and custom tags
--   Put Scripts at the Bottom -- we have ticket [\#230](/machii/ticket/230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)") filed for this already
+-   Put Scripts at the Bottom -- we have ticket [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)") filed for this already
 -   Minify Javascript and CSS -- we have proof of concept in the works for JS compression however, CSS compression is a bit trickier without an external library
 -   Remove Duplicate Scripts -- the helper keeps track of JS / CSS files already included so duplicates includes will not happen
 -   Split Components Across Domains -- we've discussed this for to split assets served by the helper across multiple sub-domains if the helper is configured as so (asset hosts -- it's been discussed on the Mach-II Developers list)
