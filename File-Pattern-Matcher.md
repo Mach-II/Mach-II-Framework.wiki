@@ -17,8 +17,8 @@
 [ANTPatternMatcher]: ANT-Style-Pattern-Matcher
 [MachII18SpecificationViewLoaders]: View-Loaders
 
-[Results1_png]: wiki-attachment/FilePatternMatcher/Results1.png  "Example: Matching Files with Absolute Path Results "
-[Results2_png]: wiki-attachment/FilePatternMatcher/Results2.png  "Example: Matching Files with Relative Path Results "
+[Results1_png]: wiki-attachment/FilePatternMatcher/Results1.png  "Image: Matching Files with Absolute Path Results "
+[Results2_png]: wiki-attachment/FilePatternMatcher/Results2.png  "Image: Matching Files with Relative Path Results "
 
 ## <a id="Overview"></a>Overview
 
@@ -180,7 +180,7 @@ Example code (find all `.png` files starting with the letter `a` including all f
 
 Example output:
 
-![Example: Matching Files with Absolute Path Results][Results1_png]
+![Image: Matching Files with Absolute Path Results][Results1_png]
 
 
 As you can see in the dump, we found all the PNG files that start with the letter `a` in the Mach-II Dashboard assets. Notice two additional columns in the result:
@@ -198,7 +198,7 @@ Example code (find all `.cfm` files starting with "snip\_" including all files i
 
 Example output (partial results):
 
-![Example: Matching Files with Absolute Relative Results][Results2_png]
+![Image: Matching Files with Absolute Relative Results][Results2_png]
 
 As you can see in the dump, we found all the files that started with "snip\_\*.cfm" in the Dashboard views. Notice the `modifiedPath` has the value from `removeRootPath` from it so we can use in cfincludes:
 
