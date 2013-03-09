@@ -48,7 +48,7 @@
     -   [event-handlers](#event-handlers)
 9.  [Includes & Modules](#IncludesModules)
     -   [include](#include)
-        -   [Warning: Include File Must Be a DTD Compliant File](#Warning:IncludeFileMustBeaDTDCompliantFile)
+        -   [Warning: Include File Must Be a DTD Compliant File](#Warning_IncludeFileMustBeaDTDCompliantFile)
     -   [includes](#includes)
     -   [module](#module)
     -   [modules](#modules)
@@ -227,14 +227,7 @@ The `<cache>` command does not cache data that:
 | criteria        |                                | optional       |               | Comma delimited list of optional criteria to further identify which items in the cache you want to clear. See below for more information.
 | condition       | expression                     | optional       | true          | A expression that must be met in order for the cache to be cleared.
 
-**N.B. A few attribute names differ from the attributes available in the
-`cache` command. Those attributes are `aliases`, `ids` and
-`strategyNames` which are all plural however in the `cache` command they
-are singular. This is because `cache-clear` support clearing multiple
-aliases, id or cache strategies by name at once. Please beware of these
-differences as leaving of `aliases` or `ids` when trying to clear a
-specific element will essentially clear the entire cache because no
-aliases or ids were specified.**
+>    A few attribute names differ from the attributes available in the `cache` command. Those attributes are `aliases`, `ids` and `strategyNames` which are all plural however in the `cache` command they are singular. This is because `cache-clear` support clearing multiple aliases, id or cache strategies by name at once. Please beware of these differences as leaving of `aliases` or `ids` when trying to clear a specific element will essentially clear the entire cache because no aliases or ids were specified.
 
 The cache-clear command also accepts the `strategyNames` attribute, so
 an entire caching strategy may be cleared programmatically in one
@@ -490,8 +483,7 @@ Defining complex datatypes (1.8+) - array:
     </event-handler>
 ```
 
-N.B. As of Mach-II 1.9, you can nest M2EL syntax in complex datatypes
-like structs and arrays.
+>  As of Mach-II 1.9, you can nest M2EL syntax in complex datatypes like structs and arrays.
 
 ### <a id="event-bean"></a>event-bean
 
@@ -558,8 +550,7 @@ field tag inside of an inner-bean tag.
 | ignore          |              | optional       | false         | ensure that this field is not populated by the event-bean command
 | value           |              | optional       |               | the value to place in the field which can be an expression or a static string value
 
-For more information on beans, see our [Introduction to
-Beans](/machii/wiki/IntroductionToBeans)
+For more information on beans, see our [Introduction to Beans](Introduction-to-Beans)
 
 ### <a id="event-mapping"></a>event-mapping
 
@@ -682,12 +673,9 @@ nodes.
     </event-handler>
 ```
 
-For more information on filters, see [Introduction to
-Event-Filters](/machii/wiki/IntroToFilters).
+For more information on filters, see [Introduction to Event-Filters](Introduction-to-Event-Filters).
 
-**N.B. Filter commands cannot next other event-handler commands in them
-as they will be ignored. The only child nodes filter commands can
-contain is are `<parameter>` nodes.**
+> Filter commands cannot next other event-handler commands in them as they will be ignored. The only child nodes filter commands can contain is are `<parameter>` nodes.
 
 ### <a id="notify"></a>notify
 
@@ -774,8 +762,7 @@ Dynamic event name (1.8+):
     </event-handler>
 ```
 
-For more information on URL routes, please read about [SES Improvements
-in Mach-II 1.8](/machii/wiki/MachII1.8SESImprovements).
+For more information on URL routes, please read about [SES Improvements in Mach-II 1.8](Search-Engine-Safe-and-URL-Improvements).
 
 #### <a id="Warning-ConfigMode"></a>Warning - Config Mode
 
@@ -789,8 +776,7 @@ application is reloaded. Set your `MACHII_CONFIG_MODE` to `0` or `-1`.**
 **Just like the `buildUrl()` method and related methods, the redirect
 command generates URLs based on the values of properties set in your XML
 configuration file. If redirect URLs are incorrect, your settings are
-incorrect. Please read [properties that affect how URLs are
-constructed](/machii/wiki/URLManagementFeatures#PropertiesThatAffectHowURLsAreConstructed)
+incorrect. Please read [properties that affect how URLs are constructed](URL-Management-Features#wiki-PropertiesThatAffectHowURLsAreConstructed)
 for more information. Usually the most common developer error is that
 the value of urlBase is incorrect. The urlBase property must be an
 absolute path (no domain required). For example, if your application
@@ -1128,7 +1114,7 @@ event in the application.
 | event            |                                | required       |              | specifies the event to handle
 | access           | `public`, `private`            | optional       | public       | specifies whether the event should be able to be called from the URL
 | mapping          |                                | optional       |              | Used in conjunction with the `overrideAction` attribute with the value of `addFormParent` to map a differently named parent event-handler to this event-handler declaration. Only applies to Mach-II module XML configuration files.
-| overrideAction   | `useParent`, `addFromParent`   | optional       |              | Used in override XML in Mach-II modules override a module event-handler with an event-handler that exists in the parent. A value of `useParent` removes the event-handler from module context. While modules do inherit parent event-handlers, you cannot directly invoked an in inherited event-handler in the context of a module via the URL. Effectively, `useParent` does not allow you to announce an event handler in the context of the module and forces you to use the URL to the parent event-handler. A value of `addFromParent` "copies" the parent event-handler into the module context. This value can be used in conjunction with the `mapping` attribute. See [IncludesAndModules\#OverridingdefaultmodulebehaviorwithuseParentandaddFromParent](/machii/wiki/IncludesAndModules#OverridingdefaultmodulebehaviorwithuseParentandaddFromParent) for examples.
+| overrideAction   | `useParent`, `addFromParent`   | optional       |              | Used in override XML in Mach-II modules override a module event-handler with an event-handler that exists in the parent. A value of `useParent` removes the event-handler from module context. While modules do inherit parent event-handlers, you cannot directly invoked an in inherited event-handler in the context of a module via the URL. Effectively, `useParent` does not allow you to announce an event handler in the context of the module and forces you to use the URL to the parent event-handler. A value of `addFromParent` "copies" the parent event-handler into the module context. This value can be used in conjunction with the `mapping` attribute. See [here:](Multiple-Configuration-Files-with-includes-and-modules#wiki-OverridingdefaultmodulebehaviorwithuseParentandaddFromParent) for examples.
 | secure           | true, false                    | optional       | null         | Defines whether this event-handler contained should be secure or non-secures (http/https)
 
 ```xml
@@ -1176,7 +1162,7 @@ the include in which the path must start with `./` to indicate it is a
 relative. You can also use `../` within a path to indicate that you want
 to move up a directory.
 
-#### <a id="Warning:IncludeFileMustBeaDTDCompliantFile"></a>Warning: Include File Must Be a DTD Compliant File
+#### <a id="Warning_IncludeFileMustBeaDTDCompliantFile"></a>Warning: Include File Must Be a DTD Compliant File
 
 All include files must have a root node of `<mach-ii>` just like all
 other Mach-II XML configuration files. Other child nodes are optional
@@ -1267,8 +1253,7 @@ subscriber to a particular message. Support for beans (using
 call-method) is available in Mach-II 1.8+. Using the bean attribute is
 exactly like using the call-method command in event-handlers.
 
-Using the bean attribute requires the use of
-[ColdSpring?](/machii/wiki/ColdSpring) or other IoC framework. Beans can
+Using the bean attribute requires the use of ColdSpring or other IoC framework. Beans can
 be manually wired into subscribers using a custom property and the
 callback architecture provided by the framework.
 
@@ -1293,8 +1278,7 @@ callback architecture provided by the framework.
 </message-subscribers>
 ```
 
-**N.B. Nested `<arg>` nodes are only supported in Mach-II Simplicity
-(1.8) and higher.**
+>  Nested `<arg>` nodes are only supported in Mach-II Simplicity (1.8) and higher.
 
 
 ## <a id="Views"></a>Views
