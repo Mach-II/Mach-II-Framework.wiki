@@ -23,8 +23,8 @@
 [haltingEventProcessingfromthePreEventPluginPoint]: #haltingEventProcessingfromthePreEventPluginPoint
 [additionalNotesandConsiderations]: #additionalNotesandConsiderations
 
-[idwiki_HowToGetEventInPreProcess]: /machii/wiki/FAQHowToGetEventInPreProcess
-[idwiki_DifferenceBetweenUsingInitAndConfig]: (/machii/wiki/FAQDifferenceBetweenUsingInitAndConfig)
+[idwiki_HowToGetEventInPreProcess]: How-do-I-get-an-event-object-in-the-preProcess%28%29-method-of-my-plugins%3F
+[idwiki_DifferenceBetweenUsingInitAndConfig]: Difference-between-Using-init%28%29-and-configure%28%29
 
 Along with Filters, Listeners, and Properties, Plugins make up one of the four developer defined controller layer objects used in Mach-II applications. What makes plugins so powerful is their unique "cross-cutting" ability, which enables developers to define specific functionality that will run on any every request in the application. Plugins offer very precise control through nine plugin points that allow developers to specify exactly when in the request a certain piece of functionality will run. On each request, each of the nine plugin points is called automatically by Mach-II.
 
