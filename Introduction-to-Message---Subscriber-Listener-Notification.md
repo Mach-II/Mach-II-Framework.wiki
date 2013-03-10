@@ -14,8 +14,8 @@
 5.  [Additional Information and Considerations](#AdditionalInformationandConsiderations)
 
 [idext_docs_google_com__dhjcwfn4_38gnmpfc]: http://docs.google.com/Doc?id=dhjcwfn4_38gnmpfc
-[idwiki_MachII18CallMethodCall]: /machii/wiki/MachII1.8CallMethodCommand
-[idwiki_FAQUsingThreadingAdapater]: /machii/wiki/FAQUsingThreadingAdapter
+[idwiki_MachII18CallMethodCall]: M2SFP-1.8---Call-Method-Command
+[idwiki_FAQUsingThreadingAdapater]: Using-the-Threading-Adapter-Package
 
 ## <a id="Overview"></a>Overview
 
@@ -23,7 +23,7 @@ Mach-II 1.6 allows multiple listener notifications via a single `publish` comman
 
 Publishing messages decouples listeners from the event handlers whereas using the `notify` command couples listeners to event handlers. The "publish" layer of abstraction would allow you to register an audit / logging layer by merely adding it as a subscriber to the published message instead of adding a notify to each and every event handler. Also, message publishing lets you easily swap listeners by changing the messages it is subscribed to and saves you from editing event handlers (and possibly introducing new errors). As a few people have pointed out in past discussions, these two reasons are a bigger maintenance issue than most developers realize.
 
-This enhancement was developed under the Mach-II specification and feedback process (M2SFP). For information on the evolution of these enhancements, please read the original [Message / Subscriber Listener Invoking Specification][idext_docs_google_com__dhjcwfn4_38gnmpfc].
+This enhancement was developed under the Mach-II specification and feedback process (M2SFP). 
 
 ## <a id="UsingMessageSubscriberListenerNotification"></a>Using Message / Subscriber Listener Notification
 
@@ -154,4 +154,5 @@ The EventContext is available as an argument to all of the plugin points, so the
 
 -   Favor using "need" instead of "get" for message names. This is because the messages are indirect and thus "shout out" - "I need XZY" instead of "getting stuff directly".
 -   `waitForThreads` and `timeout` attributes of the `<message>` tag are ignored if `multithreaded` is false.
--   All listeners that subscribe to a single message have access to the same event object. ***Subscribed listeners are called in a "random" order" and are not invoked in the order they are defined due to the asynchronous nature of multithreaded code.***
+-   All listeners that subscribe to a single message have access to the same event object. 
+-   *Subscribed listeners are called in a "random" order" and are not invoked in the order they are defined due to the asynchronous nature of multithreaded code.*
