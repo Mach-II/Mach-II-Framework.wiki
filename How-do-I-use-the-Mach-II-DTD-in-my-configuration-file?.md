@@ -41,21 +41,18 @@ All stable/final/BER DTDs are always located at (directory listing is enabled):
     http://www.mach-ii.com/dtds/
 ```
 
-Webserver directory listings are available for this directory. Accessing that directory will give you a list of all the currently available DTDs.
+| **DTD Release**   | **Location** | **Note** |
+| ----------------- | ------------ | -------- |
+| mach-ii_1_1_1.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_1_1.dtd](http://www.mach-ii.com/dtds/mach-ii_1_1_1.dtd) | |
+| mach-ii_1_5_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_5_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_5_0.dtd) | |
+| mach-ii_1_6_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_6_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_6_0.dtd) | |
+| mach-ii_1_6_1.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_6_1.dtd](http://www.mach-ii.com/dtds/mach-ii_1_6_1.dtd) | |
+| mach-ii_1_8_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_8_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_8_0.dtd) | |
+| mach-ii_1_8_1.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_8_1.dtd](http://www.mach-ii.com/dtds/mach-ii_1_8_1.dtd) | Latest stable release DTD |
+| mach-ii_1_9_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd) | Latest BER DTD |
 
-The latest stable release DTD (currently Mach-II 1.8.1) is located at:
 
-```
-    http://www.mach-ii.com/dtds/mach-ii_1_8_1.dtd
-```
-
-The latest BER of the Mach-II 1.9 DTD is located at:
-
-```
-    http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd
-```
-
-Bleeding edge release DTDs are updated to the above URL on each nightly ZIP release.
+Bleeding edge release (BER) DTDs are updated to the above URL on each nightly ZIP release.
 
 ## <a id="Example"></a>Example
 ```xml
