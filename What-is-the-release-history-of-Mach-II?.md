@@ -22,9 +22,9 @@
     -  [1.5.0](#a1_5_0)
     -  [1.6.0](#a1_6_0)
     -  [1.6.1](#a1_6_1)
-    -  [1.8.0 - "Simplicity"](#a1_8_0-Simplicity)
+    -  [1.8.0 - "Simplicity"](#a1_8_0_Simplicity)
     -  [1.8.1](#a1_8_1)
-    -  [1.9.0 - "Integrity"](#a1_9_0-Integrity)
+    -  [1.9.0 - "Integrity"](#a1_9_0_Integrity)
     -  [2.0.0 = "Velocity"](#a2_0_0Velocity)
 
 [idwiki_IntroductionToImplicitInvocationArchitectures]: Introduction-to-Implicit-Invocation-Architectures
@@ -41,7 +41,7 @@
 [Enhanced_Redirect_Functionality_M2SFP]: Redirect-Enhancements
 [EnvironmentProperty_cfc]: Environment-Platform-Specific-Properties#wiki-SolutionForMachII_1_8Plus
 [HTMLHelperProperty_cfc]: HTML-Helper-Property
-[Search_Engine_Safeand_buildURLImprovementsM2SFP]: Search-Engine-Safe-and-URL-Improvements
+[Search_Engine_Safeand_buildURLImprovements_M2SFP]: Search-Engine-Safe-and-URL-Improvements
 [All_1_8_tickets]: http://trac.mach-ii.com/machii/query?version=1.8.0+-+Framework&groupdesc=1&group=resolution&order=priority&row=description
 
 
@@ -204,26 +204,26 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 
 -   Buglet fixes for 1.6.0 release (maintenance release)
 
-### <a id="a1_8_0"></a>1.8.0 - "Simplicity"
+### <a id="a1_8_0_Simplicity"></a>1.8.0 - "Simplicity"
 
 > *Things should be made as simple as possible, but not simpler. (Albert Einstein, 1879–1955)
 
--   [View-Loaders M2SFP](/machii/wiki/MachII1.8SpecificationViewLoaders)
--   [Form Tag Library M2SFP](/machii/wiki/MachII1.8SpecificationFormTagLib)
--   [View Tag Library M2SFP](/machii/wiki/MachII1.8SpecificationViewTagLib)
--   [Call-Method Command M2SFP](/machii/wiki/MachII1.8CallMethodCommand)
--   [Toolkit Enhancements M2SFP](/machii/wiki/MachII1.8SpecificationToolkitEnhancements)
--   [Enhanced Redirect Functionality M2SFP](/machii/wiki/MachII1.8Redirect)
--   [EnvironmentProperty.cfc](/machii/wiki/EnvironmentSpecificProperities#SolutionforMach-II1.8)
--   [HTMLHelperProperty.cfc](/machii/wiki/HTMLHelperProperty)
--   [Search Engine Safe and buildURL() Improvements M2SFP](/machii/wiki/MachII1.8SESImprovements)
--   Various tickets and small feature enhancements - [All 1.8 tickets](http://trac.mach-ii.com/machii/query?version=1.8.0+-+Framework&groupdesc=1&group=resolution&order=priority&row=description)
+-   [View-Loaders M2SFP][View_Loaders_M2SFP]
+-   [Form Tag Library M2SFP][Form_Tag_Library_M2SFP]
+-   [View Tag Library M2SFP][View_Tag_Library_M2SFP]
+-   [Call-Method Command M2SFP][Call_Method_Command_M2SFP]
+-   [Toolkit Enhancements M2SFP][Toolkit_Enhancements_M2SFP]
+-   [Enhanced Redirect Functionality M2SFP][Enhanced_Redirect_Functionality_M2SFP]
+-   [EnvironmentProperty.cfc][EnvironmentProperty_cfc]
+-   [HTMLHelperProperty.cfc][HTMLHelperProperty_cfc]
+-   [Search Engine Safe and buildURL() Improvements M2SFP][Search_Engine_Safeand_buildURLImprovements_M2SFP]
+-   Various tickets and small feature enhancements - [All 1.8 tickets][All_1_8_tickets]
 
 ### <a id="a1_8_1"></a>1.8.1
 
 -   Buglet fixes for 1.8.0 release (maintenance release)
 
-### <a id="a1_9_0"></a>1.9.0 - "Integrity"
+### <a id="a1_9_0_Integrity"></a>1.9.0 - "Integrity"
 
 > *Integrity is the essence of everything successful. (Richard Buckminster "Bucky" Fuller, 1895-1983)
 
@@ -260,7 +260,7 @@ Milestone 2 target for Mach-II 1.9.0 - Integrity:
 
 Milestone 3 for Mach-II 1.9.0 Integrity:
 
--   [Endpoints](/machii/wiki/ProjectMeetings/12202009#Endpoints) - [\#15](http://trac.mach-ii.com/machii/ticket/15) "enhancement: Provide a remote adapter for Mach-II event handling (Endpoints) (closed: fixed)")
+-   Endpoints - Project-Meetings, 2009-12-20 - [\#15](http://trac.mach-ii.com/machii/ticket/15) "enhancement: Provide a remote adapter for Mach-II event handling (Endpoints) (closed: fixed)")
 -   Improvements to bootstrapping and options
     -   Isolation of module loading - [\#320](http://trac.mach-ii.com/machii/ticket/320) "enhancement: Isolation of module loading (closed: fixed)")
     -   Add the ability to set certain bootstrapper variables via Environment property (i.e. config mode) - [\#444](http://trac.mach-ii.com/machii/ticket/444) "enhancement: Add the ability to set certain bootstrapper variables via Environment ... (closed: fixed)")
@@ -268,7 +268,7 @@ Milestone 3 for Mach-II 1.9.0 Integrity:
 
 Milestone 4 for Mach-II 1.9.0 Integrity:
 
--   [Validation](/machii/wiki/ProjectMeetings/12202009#Validation) - needs ticket
+-   Validation - Project-Meetings, 2009-20-12 - needs ticket
 -   Various improvements
     -   Refactor `ExpressionEvaluator` - [\#212](http://trac.mach-ii.com/machii/ticket/212) "task: Refactor ExpressionEvaluator (closed: Moved to GitHub)")
     -   Implement a pattern loader that allows listener, filters, and plugins to be loaded by convention - [\#220](http://trac.mach-ii.com/machii/ticket/220) "enhancement: Implement a pattern loader that allows listener, filters, and plugins to ... (closed: Moved to GitHub)")
