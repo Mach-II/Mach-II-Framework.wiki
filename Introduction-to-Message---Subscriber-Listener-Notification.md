@@ -155,4 +155,4 @@ The EventContext is available as an argument to all of the plugin points, so the
 -   Favor using "need" instead of "get" for message names. This is because the messages are indirect and thus "shout out" - "I need XZY" instead of "getting stuff directly".
 -   `waitForThreads` and `timeout` attributes of the `<message>` tag are ignored if `multithreaded` is false.
 -   All listeners that subscribe to a single message have access to the same event object. 
--   *Subscribed listeners are called in a "random" order" and are not invoked in the order they are defined due to the asynchronous nature of multithreaded code.*
+-   ***Subscribed listeners are called in a "random" order" and are not invoked in the order they are defined due to the asynchronous nature of multithreaded code.***
