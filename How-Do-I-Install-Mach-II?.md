@@ -20,7 +20,7 @@
 [idwiki_machii_com]: http://mach-ii.com/
 [idwiki_Download_the_core_framework_code]: https://github.com/Mach-II/Mach-II-Framework
 [idwiki_Download_the_core_framework_code_1_8_1]: http://mach-ii.com/code/MachII_1-8-1.zip
-[idwiki_Mach_II_Skeleton_available_at_mach_ii_com][https://github.com/Mach-II/Mach-II-Framework]
+[idwiki_Mach_II_Skeleton_available_at_mach_ii_com]: https://github.com/Mach-II/Mach-II-Framework
 [idwiki_Help_I_am_getting_errors_when_Upgrading]: I-am-getting-errors-when-I-upgraded-my-install-of-Mach-II.-What-are-the-common-problems%3F
 [idwiki_I_am_upgrading_to_newer_version]: I%27m-upgrading-from-an-earlier-version-of-Mach-II-to-a-newer-version.-Am-I-going-to-have-any-problems%3F
 [idwiki_What_elements_have_been_officially_deprecated]: Officially-Deprecated-Elements
@@ -31,7 +31,7 @@ Watching somebody do it is worth a thousand words. Just see how
 dead simple it is to install Mach-II and the application skeleton
 with Brian FitzGerald:
 
-![Mach-II Installation][idextVideo_Mach_II_Installation] from
+[Mach-II Installation][idextVideo_Mach_II_Installation] from
 [Brian FitzGerald][idextVideo_Brian_FitzGerald] on
 [Vimeo][idext_Vimeo].
 
