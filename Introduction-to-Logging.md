@@ -311,7 +311,8 @@ The Email Logger will send the output to one or more email addresses specified. 
                     <!-- Optional - value to wait for mail server and defaults to 60 -->
                     <key name="timeout" value="60" />
                     
-                    <!-- Optional - Take the text of the first message that caused the trigger and append it to the subject -->
+                    <!-- Optional - Take the text of the first message that caused 
+                        the trigger and append it to the subject -->
                     <key name="appendMessageToSubject" value="false" />
                     
                     <!-- Optional -->
@@ -587,6 +588,4 @@ Here is a sample setup of how to do this (with some optional keys omitted). The 
 
 -   [How do I use the MachII.util.UtilityConnector to leverage caching and logging within ColdSpring or other bean factories?] [idwiki_FAQUsingUtilityConnector]
 
-* * * * *
-
-Special thanks to Matt Williams (mgw4jc@…) for initially contributing this entry.
+> Special thanks to Matt Williams (mgw4jc@…) for initially contributing this entry.
