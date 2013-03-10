@@ -31,10 +31,10 @@
 14. [Frequently Asked Questions](#FrequentlyAskedQuestions)
 
 
-[idwiki_restresources]: /machii/wiki/RESTResources
-[idwiki_usingcoldspring]: /machii/wiki/UsingColdSpringWithMach-II
-[idwiki_accessingAnnotations]: /machii/wiki/IntroToRESTEndpoints#AccessingCustomMetadataViaAnnotations
-[idwiki_wadlDocGenerator]: /machii/wiki/WadlDocumentationGenerator
+[idwiki_restresources]: REST-Development-%26-Service-Online-Resources
+[idwiki_usingcoldspring]: Using-ColdSpring-With-Mach-II
+[idwiki_accessingAnnotations]: Introduction-to-REST-Endpoints#wiki-AccessingCustomMetadataViaAnnotations
+[idwiki_wadlDocGenerator]: Creating-WADL-Documentation-For-REST-Endpoints
 
 [idext_infoq_com_rest_introduction]: http://www.infoq.com/articles/rest-introduction
 [idext_tomayko_com_resttomywife]: http://tomayko.com/writings/rest-to-my-wife
