@@ -24,8 +24,8 @@
 9.  [Additional Resources](#AdditionalResources)
 
 
-[idwikiPicture_MachIILoggerOutputExample_png]: /machii/attachment/wiki/IntroToLogging/MachIILoggerOutputExample.png
 [idwiki_FAQUsingUtilityConnector]: How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F
+[idwikiPicture_MachIILoggerOutputExample_png]: wiki-attachment/FilePatternMatcher/MachIILoggerOutputExample.png  "Image: Example Mach-II Logger Output"
 
 ## <a id="Overview"></a>Overview
 
@@ -45,7 +45,7 @@ The simplest way to add the Logging Property is to put the following line of xml
 
 Adding the above code and then reloading your Mach-II application (if your application is not in dynamic reload mode) will show something like the image below at the bottom of your page in a browser.
 
-> **TODO: Picture: idwikiPicture_MachIILoggerOutputExample_png**
+![Image: Example Mach-II Logger Output][idwikiPicture_MachIILoggerOutputExample_png]
 
 The output will show each filter, plugin, listener, view and even Mach-II core files that are accessed. Below that list you can also see the event name, module name, Mach-II version and a time stamp. This is the output you get using the default settings of the LoggingProperty.
 
