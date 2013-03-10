@@ -202,14 +202,16 @@ The following in an example. The session facade is autowired in by ColdSpring. T
                 <cfset setIgnoreEvents(getParameter("ignoreEvents")) />
             <cfelse>
                 <cfthrow type="LoginPlugin.invalidParameter"
-                    message="The parameter named 'ingoreEvents' is either not defined in the plugin registration XML or not a struct." />
+                    message="The parameter named 'ingoreEvents' is either not 
+                        defined in the plugin registration XML or not a struct." />
             </cfif>
             
             <cfif isParameterDefined("notLoggedInEvent") AND Len(getParameter("notLoggedInEvent"))>
                 <cfset setNotLoggedInEvent(getParameter("notLoggedInEvent")) />
             <cfelse>
                 <cfthrow type="LoginPlugin.invalidParameter"
-                    message="The parameter named 'notLoggedInEvent' is either not defined in the plugin registration XML or does not have a value." />
+                    message="The parameter named 'notLoggedInEvent' is either not 
+                        defined in the plugin registration XML or does not have a value." />
             </cfif>
         </cffunction>
         
