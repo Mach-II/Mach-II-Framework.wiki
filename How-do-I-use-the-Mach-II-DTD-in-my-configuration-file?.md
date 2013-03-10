@@ -15,7 +15,7 @@ Another important reason is there can be some un-intended behavior if certain th
 
 So if you will indulge us being on our soapbox a little longer, take our advice and add in a \<DOCTYPE\> declaration to your XML configuration files and use the DTD with your XML editor (simple text editors like notepad do not support DTD validation so this is another excuse to use real XML editor).
 
-<a id="DefiningtheDTD"></a>Defining the DTD
+## <a id="DefiningtheDTD"></a>Defining the DTD
 
 The DTD is used to support validation of the configuration file, include one of the following DOCTYPE elements at the beginning (after the "xml" declaration):
 
