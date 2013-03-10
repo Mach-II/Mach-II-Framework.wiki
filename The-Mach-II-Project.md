@@ -17,21 +17,21 @@
 
 The Mach-II Dashboard is a Mach-II module that is designed to assist developers create and manage the development of applications. As of Mach-II 1.9, the Dashboard is included in the core download.
 
-* Dashboard Home
+* [Dashboard Home](Dashboard)
 
 ### Sample Applications
 
-* Sample Applications Home
+* [Sample Applications Home](Mach-II-Sample-Applications)
 
 
 ### Project and Paid Training / Commercial Support
 
 Information about the Mach-II Project and how it works.
 
-* Get help on our community Google Group
-* About our on-site training costs / prices and commercial support available for your organization
-* Get involved in the Mach-II project
-* Read Team Mach-II Project Meeting Minutes
+* [Get help on our community Google Group](http://groups.google.com/group/mach-ii-for-coldfusion)
+* [About our on-site training costs / prices and commercial support available for your organization](Mach-II-On-Site-Training-Workshops-and-Commercial-Support)
+* [Get involved in the Mach-II project](Get-Involved-in-the-Mach-II-Project)
+* [Read Team Mach-II Project Meeting Minutes](Project-Meetings)
 
 ## Using this Wiki & Making Edits
 
