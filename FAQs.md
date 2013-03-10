@@ -53,7 +53,7 @@ All non-FAQ documentation can be found in our documentation section.
 * [How can Exit Events (XEs) help me to document and organize my configuration?](Exit-Events)
 * How can I implement a graceful missing event handler??
 * What is a good way to add "remember me" functionality into my application??
-* [Is it possible to do a <cfflush> inside a view?](Where-can-I-use-cfflush-in-my-Mach-II-application%3F)
+* [Is it possible to do a \<cfflush\> inside a view?](Where-can-I-use-cfflush-in-my-Mach-II-application%3F)
 * [What is the distinction between Mach-II Listeners and the Service layer?](What-is-the-distinction-between-Mach-II-Listeners-and-the-service-layer%3F)
 * [Why do I get an error if I hit my browser's reload button after a redirect using persist="true"?](Why-do-I-get-an-error-if-I-hit-my-browser%27s-reload-button-after-a-redirect-using-persist%3D%22true%22%3F)
 * [How do I remove event-handlers for security reasons?](Removing-Event-Handlers-for-Security-Reasons)
