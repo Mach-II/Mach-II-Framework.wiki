@@ -17,7 +17,7 @@ All non-FAQ documentation can be found in our documentation section.
 ## Installing Mach-II
 
 * [How do I install Mach-II?](How-Do-I-Install-Mach-II%3F)
-* [What CFML engines does Mach-II run on?](What-CFML-engines-does-Mach-II-run-on%3F)
+* [What CFML engines does Mach-II run on?](What-platforms-does-Mach-II-run-on%3F)
 
 ## Upgrading Mach-II
 
