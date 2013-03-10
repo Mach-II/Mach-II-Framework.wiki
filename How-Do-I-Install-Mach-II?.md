@@ -31,6 +31,13 @@ Watching somebody do it is worth a thousand words. Just see how
 dead simple it is to install Mach-II and the application skeleton
 with Brian FitzGerald:
 
+<object width="500" height="375">
+    <param value="true" name="allowfullscreen">
+    <param value="always" name="allowscriptaccess">
+    <param value="http://vimeo.com/moogaloop.swf?clip_id=6375031&server=vimeo.com&show_title=1&show_byline=1&show_portrait=0&color=00ADEF&fullscreen=1" name="movie">
+    <embed width="500" height="375" allowscriptaccess="always" allowfullscreen="true" type="application/x-shockwave-flash" src="http://vimeo.com/moogaloop.swf?clip_id=6375031&server=vimeo.com&show_title=1&show_byline=1&show_portrait=0&color=00ADEF&fullscreen=1">
+</object>
+
 [Mach-II Installation][idextVideo_Mach_II_Installation] from
 [Brian FitzGerald][idextVideo_Brian_FitzGerald] on
 [Vimeo][idext_Vimeo].
