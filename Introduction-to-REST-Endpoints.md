@@ -56,7 +56,7 @@
 
 Implementing web services with REST has been called Web-Oriented Architecture (WOA), Resource-Oriented Architecture (ROA), and has become recognized as a leading method to provide shared services to be consumed by a diverse web clients. REST services are much simpler than alternative SOA technologies, but when well designed, they scale to handle the load of any well-designed web application.
 
-There are a [large][idext_infoq_com_rest_introduction] [number][idext_tomayko_com_resttomywife] of outstanding [resources][idext_wikipedia_restful] [online][idext_blueoxen_net] that discuss [RESTful][idext_hinchcliffe_org] [web][idext_xfront_com] [services][idext_petefreitag], [standards][idext_ics_uci_edu], and show [examples][idext_elkstein_org]. There are also a couple of [great][idext_oreilly_260] [books][idext_oreilly_694] on the subject.
+There are a [large][idext_infoq_com_rest_introduction] [number][idext_tomayko_com_resttomywife] of outstanding [resources][idext_wikipedia_restful] that discuss [RESTful][idext_hinchcliffe_org] [web][idext_xfront_com] [services][idext_petefreitag], [standards][idext_ics_uci_edu], and show [examples][idext_elkstein_org]. There are also a couple of [great][idext_oreilly_260] [books][idext_oreilly_694] on the subject.
 
 ColdFusion developers can ramp-up quickly to develop scalable REST services by applying their current CFML knowledge and experience and applying REST standards and methods. Then, they can deploy and scale their REST service solutions in the same way they currently manage their other web-apps.
 
@@ -359,7 +359,7 @@ By default, the REST endpoint performs `content-length` header checks automatica
 -   Check that `Content-Length` header is present
 -   Check that byte size of the document body of the request is the same byte size indicated in the `Content-Length` header
 
-**N.B.** The `Content-Length` header indicates the size of the document body in bytes and not the length of the document body. In normal ASCII, each character is one byte however once other encodings are used (i.e. UTF-8) characters in extended regions of the character encoding may use two or more bytes per character. This is why we check the byte size of the document and not `Len(documentBody)` instead.
+>  The `Content-Length` header indicates the size of the document body in bytes and not the length of the document body. In normal ASCII, each character is one byte however once other encodings are used (i.e. UTF-8) characters in extended regions of the character encoding may use two or more bytes per character. This is why we check the byte size of the document and not `Len(documentBody)` instead.
 
 You can turn off this feature by setting the follow code in the pseudo-constructor of your CFC that implements the REST endpoint:
 
@@ -403,7 +403,9 @@ For any endpoint that returns JSON formatted data, you can optionally supply a c
 
 ### <a id="RequestBodyParsingSupportforNonStandardHTTPMethodTypes"></a>Request Body Parsing Support for Non-Standard HTTP Method Types
 
-Tomcat and JRun by default do not parse the request body to form variables (i.e. `application/x-www-form-urlencoded`), which are put in the Event object, for HTTP methods other than `POST`. The most common complaint is that some REST clients send data that is form encoded for `PUT` and `DELETE` HTTP method however Tomcat and JRun servlet containers do not parse the request body. N.B. Jetty does parse the request body for `PUT`. The HTTP specification does not indicate that form encoded request bodies are invalid however the Java Servlet specification implies that it is only required for `POST` HTTP method requests.
+Tomcat and JRun by default do not parse the request body to form variables (i.e. `application/x-www-form-urlencoded`), which are put in the Event object, for HTTP methods other than `POST`. The most common complaint is that some REST clients send data that is form encoded for `PUT` and `DELETE` HTTP method however Tomcat and JRun servlet containers do not parse the request body.
+
+>  Jetty does parse the request body for `PUT`. The HTTP specification does not indicate that form encoded request bodies are invalid however the Java Servlet specification implies that it is only required for `POST` HTTP method requests.
 
 In order to support form encoded request bodies, you can turn on this feature in the REST endpoint by listing the alternate HTTP methods that you want the REST endpoint to parse the request body. By default, we do not parse the request body unless indicated.
 
@@ -506,14 +508,18 @@ In the end, the basic HTTP access authentication module takes care of checking t
         <cfargument name="event" type="MachII.framework.Event" required="true" />
         <cfargument name="exception" type="MachII.util.Exception" required="true"
             hint="The Exception that was thrown/caught by the endpoint request processor." />
-                    
+
         <!--- Handle notFound --->
         <cfif arguments.exception.getType() EQ "MachII.dashboard.endpoints.notAuthorized">
             <cfset addHTTPHeaderByStatus(401) />
             <cfset addHTTPHeaderByName("machii.endpoint.error", arguments.exception.getMessage()) />
-            <cfsetting enablecfoutputonly="false" /><cfoutput><cfinclude template="/MachII/security/http/basic/defaultUnauthorized.cfm" /></cfoutput><cfsetting enablecfoutputonly="true" />
-        
-        <!--- Default exception handling --->
+            <cfsetting enablecfoutputonly="false" />
+
+            <cfoutput>
+                <cfinclude template="/MachII/security/http/basic/defaultUnauthorized.cfm" />
+            </cfoutput><cfsetting enablecfoutputonly="true" />
+
+            <!--- Default exception handling --->
         <cfelse>
             <cfset super.onException(arguments.event, arguments.exception) />
         </cfif>
