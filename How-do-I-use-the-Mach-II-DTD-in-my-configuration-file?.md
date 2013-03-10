@@ -35,7 +35,7 @@ You may have to modify the path to the DTD if you are hosting the DTD on your lo
 
 ## <a id="WherearetheofficialfinalreleaseDTDslocatedurl"></a>Where are the official final release DTDs located (url)?
 
-All stable/final/BER DTDs are always located at (directory listing is enabled):
+All stable/final/BER (Bleeding Edge Release) DTDs are always located at:
 
 ```
     http://www.mach-ii.com/dtds/
@@ -49,10 +49,7 @@ All stable/final/BER DTDs are always located at (directory listing is enabled):
 | mach-ii_1_6_1.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_6_1.dtd](http://www.mach-ii.com/dtds/mach-ii_1_6_1.dtd) | |
 | mach-ii_1_8_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_8_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_8_0.dtd) | |
 | mach-ii_1_8_1.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_8_1.dtd](http://www.mach-ii.com/dtds/mach-ii_1_8_1.dtd) | Latest stable release DTD |
-| mach-ii_1_9_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd) | Latest BER DTD |
-
-
-Bleeding edge release (BER) DTDs are updated to the above URL on each nightly ZIP release.
+| mach-ii_1_9_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd) | Latest DTD |
 
 ## <a id="Example"></a>Example
 ```xml
