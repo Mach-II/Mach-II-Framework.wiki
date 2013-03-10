@@ -33,6 +33,18 @@
 [idwiki_dashboard]: Dashboard
 [idext_greatbiztools_com]: http://www.greatbiztools.com
 
+[View_Loaders_M2SFP]: View-Loaders
+[Form_Tag_Library_M2SFP]: The-Form-Tag-Library
+[View_Tag_Library_M2SFP]: The-View-Tag-Library
+[Call_Method_Command_M2SFP]: M2SFP-1.8---Call-Method-Command
+[Toolkit_Enhancements_M2SFP]: Toolkit-Enhancements
+[Enhanced_Redirect_Functionality_M2SFP]: Redirect-Enhancements
+[EnvironmentProperty_cfc]: Environment-Platform-Specific-Properties#wiki-SolutionForMachII_1_8Plus
+[HTMLHelperProperty_cfc]: HTML-Helper-Property
+[Search_Engine_Safeand_buildURLImprovementsM2SFP]: Search-Engine-Safe-and-URL-Improvements
+[All_1_8_tickets]: http://trac.mach-ii.com/machii/query?version=1.8.0+-+Framework&groupdesc=1&group=resolution&order=priority&row=description
+
+
 ## <a id="ABriefHistory"></a>A Brief History
 
 The Mach-II framework was originally developed by Hal Helms and Ben Edwards to address maintenance issues using an OO style. The original name of Mach-II was Fusebox MX however it was renamed because Mach-II's OO style bares no resemblance with the procedural style framework like Fusebox. Mach-II has been publicly available for several years now with consistent releases throughout its history. Mach-II is based on an [implicit invocation architecture][idwiki_IntroductionToImplicitInvocationArchitectures] and uses [model-view-controller design pattern (MVC)][idwiki_WhatisMVC].
@@ -205,7 +217,7 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   [EnvironmentProperty.cfc](/machii/wiki/EnvironmentSpecificProperities#SolutionforMach-II1.8)
 -   [HTMLHelperProperty.cfc](/machii/wiki/HTMLHelperProperty)
 -   [Search Engine Safe and buildURL() Improvements M2SFP](/machii/wiki/MachII1.8SESImprovements)
--   Various tickets and small feature enhancements - [All 1.8 tickets](/machii/query?version=1.8.0&groupdesc=1&group=resolution&order=priority&row=description)
+-   Various tickets and small feature enhancements - [All 1.8 tickets](http://trac.mach-ii.com/machii/query?version=1.8.0+-+Framework&groupdesc=1&group=resolution&order=priority&row=description)
 
 ### <a id="a1_8_1"></a>1.8.1
 
