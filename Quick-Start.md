@@ -14,6 +14,37 @@
     - [Mach-II Configuration Files](#MachIIConfigurationFiles)
 7.  [CFC API Documentation](#CFCAPIDocumentation)
 
+[CFCP0]: CFML-Components%3A-A-Primer
+[CFCP1]: CFC-Primer-Part-1%3A-Definition-and-History
+[CFCP2]: CFC-Primer-Part-2%3A-Structure-of-CFCs
+[CFCP3]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCs
+[CFCP4]: CFC-Primer-Part-4%3A-Encapsulation-and-Information-Hiding
+[CFCP5]: CFC-Primer-Part-5%3A-Using-the-Person-CFC
+
+[M2PP1]: Primer-Part-1%3A-Introduction
+[M2PP2]: Primer-Part-2%3A-Variables-vs.-Arguments
+[M2PP3]: Primer-Part-3%3A-Flip-This-Code
+[M2PP4]: Primer-Part-4%3A-Using-Gateways-to-Manage-Record-Sets
+[M2PP5]: Primer-Part-5%3A-Mediating-Events-with-Listeners
+[M2PP6]: Primer-Part-6%3A-Getting-the-Details-with-Beans-and-DAOs
+[M2PP7]: Primer-Part-7%3A-Processing-Data-with-Beans-and-DAOs-Using-Event-Filters
+
+[XMLQREF]: XML-Configuration-File-Quick-Reference
+
+[idwiki_CFC_API_Documentation]: CFC-API-Documentation
+[idwiki_HowDoIInstallMachII]: How-Do-I-Install-Mach-II%3F
+[idwiki_10QuestionsAboutMachII]: 10-Questions-About-Mach-II
+[idwiki_QuickStartGuide]: Quick-Start-Guide-Series%3A-Introduction-to-Mach-II
+[idwiki_TheMachIIEventObjectAndListeners]: Quick-Start-Guide-Series%3A-The-Mach-II-Event-Object-and-Listeners
+
+[idwiki_Screencasts]: Screencasts
+[idwiki_Screencasts_mach_ii_quick_start_captivate_zip]: wiki-attachments/screencasts/mach-ii_quick_start_captivate.zip
+[idwiki_Screencasts_head_first_mach_ii_captivate_zip]: wiki-attachments/screencasts/head_first_mach-ii_captivate.zip
+
+[idwikiCode_mach_ii_primer_zip]: attachments/code/mach-ii-primer.zip
+
+[idext_Screencasts_experts_na3_acrobat_com_p82402792]: http://experts.na3.acrobat.com/p82402792/
+[idext_groupGoogleMachII]: http://groups.google.com/group/mach-ii-for-coldfusion
 
 ## <a id="Introduction"></a>Introduction
 
@@ -25,9 +56,9 @@ If you are new to Object-Oriented concepts, you'll have a little more of a learn
 
 ## <a id="GettingStarted"></a>Getting Started
 
-* How to install the Mach-II core framework and skeleton (a quickstart zip for new applications)
-* 10 Questions About Mach-II
-* One of the first things you should do is join the  Mach-II email list on Google Groups if you have not joined already. This is the best place to get help from Mach-II large and helpful community. Don't worry about being a n00b -- we were all there at one point. No question is a stupid question however we suggest using the search tool on this wiki first because you just may find your answer here first!
+* [How to install the Mach-II core framework and skeleton (a quickstart zip for new applications)][idwiki_HowDoIInstallMachII]
+* [10 Questions About Mach-II][idwiki_10QuestionsAboutMachII]
+* One of the first things you should do is join the  [Mach-II email list on Google Groups][idext_groupGoogleMachII] if you have not joined already. This is the best place to get help from Mach-II large and helpful community. Don't worry about being a n00b -- we were all there at one point. No question is a stupid question however we suggest using the search tool on this wiki first because you just may find your answer here first!
 
 ## <a id="Screencasts"></a>Screencasts
 
@@ -35,34 +66,33 @@ If you are new to Object-Oriented concepts, you'll have a little more of a learn
 
 All of these videos are hosted on Vimeo and a great way to learn about Mach-II in fast paced "visual way". Check back often because we're constantly making new videos:
 
-* Screencasts
+* [Screencasts][idwiki_Screencasts]
 
 ### <a id="TraditionalPresentations"></a>Traditional Presentations
 
-* Quick Start - Matt Woodward (approximately 15 minutes - zip file)
-* Head First 2009 - Matt Woodward (approximately 1 hour - Adobe Connect recording)
-* Head First 2007 - Matt Woodward (approximately 1 hour - zip file)
+* [Quick Start][idwiki_Screencasts_mach_ii_quick_start_captivate_zip] - Matt Woodward (approximately 15 minutes - zip file)
+* [Head First 2009][idext_Screencasts_experts_na3_acrobat_com_p82402792] - Matt Woodward (approximately 1 hour - Adobe Connect recording)
+* [Head First 2007][idwiki_Screencasts_head_first_mach_ii_captivate_zip] - Matt Woodward (approximately 1 hour - zip file)
 
 ## <a id="QuickStartGuideSeries"></a>Quick Start Guide Series
 
 These guides won't teach you everything you need to know about Mach-II, but it will walk you through installing Mach-II and verifying the installation as well as the basic Mach-II concepts you'll need to begin writing your own Mach-II applications. We'll even build a very simple sample application to help you get your feet wet with Mach-II. Before you know it you'll be talking listeners, views, filters, and plugins with great aplomb and impressing friends and strangers alike with your Mach-II knowledge. Don’t worry; we'll get you there gradually.
 
-* Introduction to Mach-II
-* The Mach-II Event Object and Listeners
-* Growing Into Mach-II?
+* [Introduction to Mach-II][idwiki_QuickStartGuide]
+* [The Mach-II Event Object and Listeners][idwiki_TheMachIIEventObjectAndListeners]
 
 ## <a id="MachIIPrimerSeries"></a>Mach-II Primer Series
 
 This primer series take you step-by-step from using a traditionally developed application through the process of converting it into an Object-Oriented Mach-II application. We include the source code so you can follow along right in your IDE as you journey to becoming a MachStar!
 
-* Part 1 - Files versus Events
-* Part 2 - Variables versus Arguments
-* Part 3 - Flip This Code
-* Part 4 - Using Gateways to manage record sets
-* Part 5 - Mediating events with Listeners
-* Part 6 - Getting the details with Beans and DAOs
-* Part 7 - Processing data with Beans and DAOs using Event-Filters
-* Source code zip for this series
+* [Part 1 - Files versus Events][M2PP1]
+* [Part 2 - Variables versus Arguments][M2PP2]
+* [Part 3 - Flip This Code][M2PP3]
+* [Part 4 - Using Gateways to manage record sets][M2PP4]
+* [Part 5 - Mediating events with Listeners][M2PP5]
+* [Part 6 - Getting the details with Beans and DAOs][M2PP6]
+* [Part 7 - Processing data with Beans and DAOs using Event-Filters][M2PP7]
+* [Source code zip for this series][idwikiCode_mach_ii_primer_zip]
 
 ## <a id="ReferencesAndPrimers"></a>References & Primers
 
@@ -79,23 +109,11 @@ ColdFusion Components (CFCs) serve as the basis for object-oriented programming 
 - [Part 4: Encapsulation and Information Hiding][CFCP4]
 - [Part 5: Using the Person CFC][CFCP5]
 
-[CFCP0]: CFML-Components%3A-A-Primer
-[CFCP1]: CFC-Primer-Part-1%3A-Definition-and-History
-[CFCP2]: CFC-Primer-Part-2%3A-Structure-of-CFCs
-[CFCP3]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCs
-[CFCP4]: CFC-Primer-Part-4%3A-Encapsulation-and-Information-Hiding
-[CFCP5]: CFC-Primer-Part-5%3A-Using-the-Person-CFC
-
 ### <a id="MachIIConfigurationFiles"></a>Mach-II Configuration File
 
 - [Configuration File XML Quick Reference][XMLQREF]
 
-[XMLQREF]: XML-Configuration-File-Quick-Reference
-
 ## <a id="CFCAPIDocumentation"></a>CFC API Documentation
 
-Mach-II Version	Online	Downloads
-1.1.1 Stable	html version | html frames version	html zip (166k) | pdf (395k)
-1.5.0 Stable	html version | html frames version	html zip (187k) | pdf (611k)
-1.6.0 Stable	html version | html frames version	html zip (944k) | pdf (1.4Mb)
+The CFC API-Documentation can be found [here][idwiki_CFC_API_Documentation].
 
