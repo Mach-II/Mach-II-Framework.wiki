@@ -38,10 +38,10 @@
 [idwiki_TheMachIIEventObjectAndListeners]: Quick-Start-Guide-Series%3A-The-Mach-II-Event-Object-and-Listeners
 
 [idwiki_Screencasts]: Screencasts
-[idwiki_Screencasts_mach_ii_quick_start_captivate_zip]: wiki-attachments/screencasts/mach-ii_quick_start_captivate.zip
-[idwiki_Screencasts_head_first_mach_ii_captivate_zip]: wiki-attachments/screencasts/head_first_mach-ii_captivate.zip
+[idwiki_Screencasts_mach_ii_quick_start_captivate_zip]: wiki-attachment/screencasts/mach-ii_quick_start_captivate.zip
+[idwiki_Screencasts_head_first_mach_ii_captivate_zip]: wiki-attachment/screencasts/head_first_mach-ii_captivate.zip
 
-[idwikiCode_mach_ii_primer_zip]: attachments/code/mach-ii-primer.zip
+[idwikiCode_mach_ii_primer_zip]: wiki-attachment/code/mach-ii-primer.zip
 
 [idext_Screencasts_experts_na3_acrobat_com_p82402792]: http://experts.na3.acrobat.com/p82402792/
 [idext_groupGoogleMachII]: http://groups.google.com/group/mach-ii-for-coldfusion
