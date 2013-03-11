@@ -7,11 +7,7 @@
 * [Documentation](Documentation) - Including XML quick reference, What's New in Mach-II... documents and all framework related documentation.
 * [FAQs](FAQs)
 * [Screencasts](Screencasts)
-* Framework API
- * 1.5.0 Online | PDF
- * 1.6.0 Online | PDF
- * 1.8.0 Online | PDF | HTML ZIP
-
+* [Framework FC-API-Documentation](CFC-API-Documentation)
 
 ### Dashboard
 
@@ -70,4 +66,4 @@ GreatBizTools, LLC (GBT) is the principal commercial entity supporting the Mach-
 
 GBT is a consulting firm that specializes in designing, developing, and implementing human resource management systems. They offer practical, cost-effective business solutions through their management products, web-based testing system, and consulting services. Using the Mach-II and ColdSpring frameworks to build their website, GreatBizTools proudly supports Mach-II.
 
-More information on GreatBizTools, LLC
+[More information on GreatBizTools, LLC](Who-is-GreatBizTools%3F)
