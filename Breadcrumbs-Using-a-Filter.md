@@ -58,4 +58,4 @@ If you want to have your home event always display by default add the following 
 
 ## Attachments
 
--   [CrumbsExample.zip](/machii/attachment/wiki/BreadcrumbsFilter/CrumbsExample.zip "View attachment") [![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/BreadcrumbsFilter/CrumbsExample.zip "Download") (14.9 KB).
+-   [CrumbsExample.zip](wiki-attachment/code/CrumbsExample.zip) (14.9 KB).
