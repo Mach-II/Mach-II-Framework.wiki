@@ -11,11 +11,14 @@
 7.  [The Login Form and Login Events](#TheLoginFormAndLoginEvents)
 8.  [Summary](#Summary)
 
+[idwiki_QuickstartGuide]: Quick-Start-Guide-Series%3A-Introduction-to-Mach-II
+[idwikiCode_hello_mach_ii_zip]: wiki-attachment/code/hello_mach-ii.zip
+
 ## <a id="Introduction"></a>Introduction
 
-In the Quick Start Guide Series [Introduction to Mach-II](/machii/wiki/QuickstartGuide), you got your hands dirty with Mach-II and, whether you realize it or not, you also learned a great deal about how Mach-II works. In this guide we're going to extend that knowledge by introducing you to two of the most fundamental concepts in building more real-world Mach-II applications: the Event object and Listeners. The Event object is at the very heart of Mach-II, and as we saw in the Quick Start Guide everything in Mach-II revolves around announcing and handling events.
+In the Quick Start Guide Series [Introduction to Mach-II][idwiki_QuickstartGuide], you got your hands dirty with Mach-II and, whether you realize it or not, you also learned a great deal about how Mach-II works. In this guide we're going to extend that knowledge by introducing you to two of the most fundamental concepts in building more real-world Mach-II applications: the Event object and Listeners. The Event object is at the very heart of Mach-II, and as we saw in the Quick Start Guide everything in Mach-II revolves around announcing and handling events.
 
-In the Hello World application you built in the [Introduction to Mach-II](/machii/wiki/QuickstartGuide) your `sayHello` event simply displayed a view using the view-page command. While displaying views is of course going to be a very common occurrence in your application (yes, those pesky users are rearing their ugly heads again, and they actually expect to see things on the screen when they're using an application), displaying simple views isn't going to get you very far with respect to building a real-world web application.
+In the Hello World application you built in the [Introduction to Mach-II][idwiki_QuickstartGuide] your `sayHello` event simply displayed a view using the view-page command. While displaying views is of course going to be a very common occurrence in your application (yes, those pesky users are rearing their ugly heads again, and they actually expect to see things on the screen when they're using an application), displaying simple views isn't going to get you very far with respect to building a real-world web application.
 
 In order to take the next step with Mach-II you'll need to grasp the Event object and Listeners, both of which are extremely simple concepts. If you think of the Quick Start Guide as laying the foundation of your Mach-II knowledge, you can think of this guide as starting to add the framing upon which you'll build your own Mach-II applications very quickly.
 
@@ -23,7 +26,7 @@ Since we're going to be building upon the simple `Hello World`
 application that is outlined in the Introduction to Mach-II, if you
 haven't created that application you can either refer back to the
 Introduction to Mach-II and work through that or download the
-`Hello World` application [source code](/machii/attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Attachment 'hello_mach-ii.zip' in QuickstartGuide") [![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Download").
+`Hello World` application [source code][idwikiCode_hello_mach_ii_zip].
 
 ## <a id="TheMachIIEventObject"></a>The Mach-II Event Object
 
@@ -53,11 +56,7 @@ won't Mach-II talk to me? Does it just not like me?
 Thankfully this is easy enough to resolve and will be a great way to
 show a very simple example of how the Event object works. Using the
 Hello Mach-II code as a starting point let's make things a bit more
-friendly. If you have the code handy (or if not, download the [source
-code](/machii/attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Attachment 'hello_mach-ii.zip' in QuickstartGuide")
-[![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Download"))
-please open the `hello.cfm` file in your views directory. In its
-original form it looks like this:
+friendly. If you have the code handy (or if not, download the [source code][idwikiCode_hello_mach_ii_zip]), please open the `hello.cfm` file in your views directory. In its original form it looks like this:
 
 ```html
     <html>
