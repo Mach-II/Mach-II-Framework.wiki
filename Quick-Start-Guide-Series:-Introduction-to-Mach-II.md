@@ -20,6 +20,7 @@
 [idwiki_QuickstartEventObjectAndListeners]: Quick-Start-Guide-Series%3A-The-Mach-II-Event-Object-and-Listeners
 [idwiki_ApplicationSpecificMappingWorkaround]: Application-Specific-Mapping-Workaround
 [idext_mach_ii_com]: http://www.mach-ii.com
+[idwikiImage_HelloMachIIDirectoryStructure_gif]: wiki-attachment/Quick-Start-Guide-Introduction/HelloMachIIDirectoryStructure.gif "Image: Directory Structure"
 
 ## <a id="Introduction"></a>Introduction
 
@@ -123,7 +124,7 @@ Mach-II application skeleton from [http://www.mach-ii.com][idext_mach_ii_com]. U
 files to a directory called "HelloMachII" in your web root. When you
 look inside this directory it should look something like this:
 
-[![](/machii/raw-attachment/wiki/QuickstartGuide/HelloMachIIDirectoryStructure.gif)](/machii/attachment/wiki/QuickstartGuide/HelloMachIIDirectoryStructure.gif)
+[![Image: Directory Structure][idwikiImage_HelloMachIIDirectoryStructure_gif]]
 
 If you don't want to build an application as you follow along, just download [source code for this guide][idext_code_mach_ii_1_8_1].
 
