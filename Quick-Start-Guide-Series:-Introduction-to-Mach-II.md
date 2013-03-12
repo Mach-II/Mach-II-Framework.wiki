@@ -15,7 +15,8 @@
     - [Step 5: Say Hello, Mach-II!](#SayHelloMachII)
 6.  [What Did I Just Do?](#WhatDidIJustDo)
 
-[idext_code_mach_ii_1_8_1]: http://mach-ii.com/code/MachII_1-8-1.zip
+[idwiki_code_mach_ii_1_8_1]: http://mach-ii.com/code/MachII_1-8-1.zip
+[idwikiCode_hello_mach_ii_zip]: wiki-attachment/code/hello_mach-ii.zip
 [idwiki_UpgradingNotice]: How-Do-I-Install-Mach-II%3F#wiki-UpgradingNotice
 [idwiki_QuickstartEventObjectAndListeners]: Quick-Start-Guide-Series%3A-The-Mach-II-Event-Object-and-Listeners
 [idwiki_ApplicationSpecificMappingWorkaround]: Application-Specific-Mapping-Workaround
@@ -92,7 +93,7 @@ The installation process for Mach-II is so utterly simple “installation”
 might even be considered a misnomer. In order to install Mach-II simply
 do the following:
 
-1.  [Download the core framework code][idext_code_mach_ii_1_8_1].
+1.  [Download the core framework code][idwiki_code_mach_ii_1_8_1].
 2.  Unzip the framework core to your web root.
     -   For example, on Windows the default web root is
         [DRIVE]:\\Inetpub\\wwwroot, or if you are using your CFML
@@ -124,9 +125,9 @@ Mach-II application skeleton from [http://www.mach-ii.com][idext_mach_ii_com]. U
 files to a directory called "HelloMachII" in your web root. When you
 look inside this directory it should look something like this:
 
-[![Image: Directory Structure][idwikiImage_HelloMachIIDirectoryStructure_gif]]
+![Image: Directory Structure][idwikiImage_HelloMachIIDirectoryStructure_gif]
 
-If you don't want to build an application as you follow along, just download [source code for this guide][idext_code_mach_ii_1_8_1].
+If you don't want to build an application as you follow along, just download [source code for this guide][idwikiCode_hello_mach_ii_zip].
 
 Let's take a look at each of these files and directories briefly.
 
