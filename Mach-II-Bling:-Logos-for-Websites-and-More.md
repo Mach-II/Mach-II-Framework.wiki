@@ -19,14 +19,17 @@ We hope to post more Mach-II related items here in the future, but here are appr
 ### <a id="OfficialLogo"></a>Official Logo
 
 ![Official Full Color Logo][idwikiImage_FullColorLogoWeb]
+
 [Download][idwikiImage_FullColorLogoWeb]
 
 ### <a id="WebsiteBadge"></a>Website Badge
 
 ![Mach-II Powered By Badge][idwikiImage_PoweredByBadge]
+
 [Download][idwikiImage_PoweredByBadge]
 
 ### <a id="Version_1_0_RetroLogo"></a>Version 1.0 Retro Logo
 
 ![Mach-II Retro Logo Version 1.0][idwikiImage_RetroLogo]
+
 [Download][idwikiImage_RetroLogo]
