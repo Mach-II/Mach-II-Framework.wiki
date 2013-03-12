@@ -50,6 +50,8 @@ Here are some of our favorite links to learn about REST as an architecture. Ther
 
 ## Building a RESTful Service Presentation Resources
 
+<!-- Ressource "restful_service_demo_app.zip" not found, ThoFrey, 2013-03.12: 
 -   [Complete Demo App (Tomcat, CF9, Mach-II 1.9)](http://www.mach-ii.com/resources/restful_service_demo_app.zip)
+-->
 -   [CFMeetup Online User Group Presentation Recording (stream)](http://experts.na3.acrobat.com/p99836802/)
 -   [Presentation Slides](http://dl.dropbox.com/u/12411108/restful_service_presentation_cfmeetup.pdf)
