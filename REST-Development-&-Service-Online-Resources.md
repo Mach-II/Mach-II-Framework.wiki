@@ -45,7 +45,7 @@ Here are some of our favorite links to learn about REST as an architecture. Ther
 
 ## Browser Utilities
 
--   [JSONView Plugin for FireFox](https://addons.mozilla.org/en-US/firefox/addon/10869/) (view pretty JSON)
+-   [JSONView Plugin for FireFox (view pretty JSON)](https://addons.mozilla.org/en-US/firefox/addon/10869/)
 -   [REST console plugin for Chrome](https://chrome.google.com/webstore/detail/cokgbflfommojglbmbpenpphppikmonn)
 
 ## Building a RESTful Service Presentation Resources
