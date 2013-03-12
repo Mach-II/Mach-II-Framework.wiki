@@ -113,7 +113,7 @@ framework files. See [I cannot use server-wide mappings or place Mach-II in my w
 
 Just three simple steps and you are done. The Mach-II framework is just
 another CFML application, so it will operate and behave just like any
-other CFML application. Please read the [upgrading notes][idwiki_UpgradingNotice]if you are
+other CFML application. Please read the [upgrading notes][idwiki_UpgradingNotice] if you are
 upgrading your installation of Mach-II.
 
 ## <a id="TheMachIIApplicationSkeleton"></a>The Mach-II Application Skeleton
