@@ -49,7 +49,7 @@ Often when writing Mach II applications the developer is required to create a me
 
 Properties in Mach-II applications are a convenient way to make variables available throughout an entire Mach-II application. Properties are declared in mach-ii.xml and after the application initializes, properties may be accessed via a simple getProperty() method call from anywhere within the application, including within all Mach-II object types (Listeners, Filters, Plugins) as well as in views. In addition to declaring properties in mach-ii.xml, they may also be added to Mach-II's property manager programmatically.
 
-[Introduction to Properties](Mach-II-1.5-Feature:-New-Property-Datatypes)
+[Introduction to Properties](Mach-II-1.5-Feature%3A-New-Property-Datatypes)
 
 * [Using Bindable Property Placeholders](Using-Bindable-Property-Placeholders)
 * [ColdSpringProperty.cfc - Integrating ColdSpring with Mach-II](Using-ColdSpring-With-Mach-II)
@@ -60,36 +60,36 @@ Properties in Mach-II applications are a convenient way to make variables availa
 
 Filters enable per-event flow control in Mach-II applications. A simple example would be the addition of security or logging to a specific Mach-II event, or conditionally redirecting to a different event based on some value. By developing a filter and adding this filter to the event, this additional functionality can be added to or removed from the event without touching the business logic involved.
 
-Introduction to Event-Filters
+[Introduction to Event-Filters](Introduction-to-Event-Filters)
 
-* What are event filters and what do they do in Mach-II?
-* What is the difference between event-filters and plugins?
-* How do I execute a subroutine from an event filter?
-* How do I dynamically display a view from an event-filter?
-* From within my filter, can I redirect to another event and make sure its Pre-Process plugin points are triggered?
-* Breadcrumbs with a Filter
-* Basic Permissions with a Filter
+* [What are event filters and what do they do in Mach-II?](What are Filters?)
+* [What is the difference between event-filters and plugins?](What%27s-the-difference-between-event-filters-and-plugins%3F)
+* [How do I execute a subroutine from an event filter?](How-do-I-execute-a-subroutine-from-an-event-filter%3F)
+* [How do I dynamically display a view from an event-filter?](How-do-I-dynamically-display-a-view-by-using-an-event-filter%3F)
+* [From within my filter, can I redirect to another event and make sure its Pre-Process plugin points are triggered?](Redirecting-from-a-Filter-and-ensuring-Pre-Process-plugin-points-are-triggered)
+* [Breadcrumbs with a Filter](Breadcrumbs-Using-a-Filter)
+* [Basic Permissions with a Filter](Permissions-Filter)
 
 ## Plugins
 
 A plugin is a developer-defined CFC that extends the Mach-II framework. The plugin architecture provides robust extensibility for plugin point for cross-cutting event actions. This means each defined plugin point fires on every request and matching point area. Plugins are useful for executing application wide business login such as loading locale resource bundles before views, checking that the request is secured through SSL or loading specific args into the eventobject on each request.
 
-Introduction to Plugins
+[Introduction to Plugins](Introduction-to-Plugins)
 
-* What are plugins and what do they do in Mach-II?
-* What is the difference between event-filters and plugins?
-* In what order are plugins called by the framework?
-* How do I get an event object in the preProcess() method of my plugins?
+* [What are plugins and what do they do in Mach-II?](What-are-plugins-and-what-do-they-do-in-Mach-II%3F)
+* [What is the difference between event-filters and plugins?](What%27s-the-difference-between-event-filters-and-plugins%3F)
+* [In what order are plugins called by the framework?](In-what-order-are-plugins-called-by-the-framework%3F)
+* [How do I get an event object in the preProcess() method of my plugins?](How-do-I-get-an-event-object-in-the-preProcess%28%29-method-of-my-plugins%3F)
 
 ## Logging
 
 The logging package gives developers a full blown logging package with several bundled loggers and the extensibility to meet all needs through customized loggers. The logging package allows you to logs exactly what happens for each request lifecycle and the ability output and use the logging data in a multitude of ways.
 
-Introduction to Logging
+[Introduction to Logging](Introduction-to-Logging)
 
-* Leveraging logging within ColdSpring or other bean factories
-* Building a Custom Logger - Part One
-* Building a Custom Logger - Part Two
+* [Leveraging logging within ColdSpring or other bean factories](How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F#wiki-SettinguptheUtilityConnector)
+* [Building a Custom Logger - Part One](Create-a-Custom-Logger%3A-Part-1)
+* [Building a Custom Logger - Part Two](Create-a-Custom-Logger%3A-Part-2)
 
 ## Caching
 
