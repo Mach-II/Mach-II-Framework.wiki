@@ -11,9 +11,9 @@ Unless a contribution is being committed on behalf of an individual by a contrib
 
 Please return completed and signed ICLA/OCLAs to:
 
->    GreatBizTools, LLC
->    Attn: Peter J. Farrell
->    987 County Road C2 W
+>    GreatBizTools, LLC      <br />
+>    Attn: Peter J. Farrell  <br />
+>    987 County Road C2 W    <br />
 >    Roseville, MN 55113-1960
 
 Any questions or comments regarding the ICLA/OCLAs can be directed to Peter J. Farrell via email at peter@….
