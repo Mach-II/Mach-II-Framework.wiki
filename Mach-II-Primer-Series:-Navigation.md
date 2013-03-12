@@ -19,7 +19,7 @@
 
 ### Attachments
 
--   [mach-ii-primer.zip](/machii/attachment/wiki/MachIIPrimerSeriesNavigation/mach-ii-primer.zip)
+-   [mach-ii-primer.zip](wiki-attachment/code/mach-ii-primer.zip)
 
 > Special thanks to [Adrian J. Moreno](http://iknowkungfoo.com/) of
 > IKnowKungFoo for contributing this series of primers.
