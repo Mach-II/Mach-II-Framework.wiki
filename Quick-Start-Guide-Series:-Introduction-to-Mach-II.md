@@ -15,6 +15,10 @@
     - [Step 5: Say Hello, Mach-II!](#SayHelloMachII)
 6.  [What Did I Just Do?](#WhatDidIJustDo)
 
+[idext_code_mach_ii_1_8_1]: http://mach-ii.com/code/MachII_1-8-1.zip
+[idwiki_UpgradingNotice]: How-Do-I-Install-Mach-II%3F#wiki-UpgradingNotice
+[idwiki_QuickstartEventObjectAndListeners]: Quick-Start-Guide-Series%3A-The-Mach-II-Event-Object-and-Listeners
+[idext_mach_ii_com]: http://www.mach-ii.com
 
 ## <a id="Introduction"></a>Introduction
 
@@ -86,7 +90,7 @@ The installation process for Mach-II is so utterly simple “installation”
 might even be considered a misnomer. In order to install Mach-II simply
 do the following:
 
-1.  [Download the core framework code](http://mach-ii.com/code/MachII_1-8-1.zip).
+1.  [Download the core framework code][idext_code_mach_ii_1_8_1].
 2.  Unzip the framework core to your web root.
     -   For example, on Windows the default web root is
         [DRIVE]:\\Inetpub\\wwwroot, or if you are using your CFML
@@ -107,7 +111,7 @@ do the following:
 
 Just three simple steps and you are done. The Mach-II framework is just
 another CFML application, so it will operate and behave just like any
-other CFML application. Please read the [upgrading notes](How-Do-I-Install-Mach-II%3F#wiki-UpgradingNotice) if you are
+other CFML application. Please read the [upgrading notes][idwiki_UpgradingNotice]if you are
 upgrading your installation of Mach-II.
 
 ## <a id="TheMachIIApplicationSkeleton"></a>The Mach-II Application Skeleton
@@ -115,13 +119,13 @@ upgrading your installation of Mach-II.
 Typically you'll start each of your Mach-II applications from a set of
 files forming an application template typically referred to as the
 "skeleton files." If you haven't done so already please download the
-Mach-II application skeleton from [http://www.mach-ii.com](http://www.mach-ii.com). Unzip the skeleton
+Mach-II application skeleton from [http://www.mach-ii.com][idext_mach_ii_com]. Unzip the skeleton
 files to a directory called "HelloMachII" in your web root. When you
 look inside this directory it should look something like this:
 
 [![](/machii/raw-attachment/wiki/QuickstartGuide/HelloMachIIDirectoryStructure.gif)](/machii/attachment/wiki/QuickstartGuide/HelloMachIIDirectoryStructure.gif)
 
-If you don't want to build an application as you follow along, just download [source code for this guide](/machii/attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Attachment 'hello_mach-ii.zip' in QuickstartGuide") [![Download](/machii/chrome/common/download.png)](/machii/raw-attachment/wiki/QuickstartGuide/hello_mach-ii.zip?format=raw "Download").
+If you don't want to build an application as you follow along, just download [source code for this guide][idext_code_mach_ii_1_8_1].
 
 Let's take a look at each of these files and directories briefly.
 
@@ -454,8 +458,7 @@ world of CFML application development with the Mach-II framework. Even
 though this was a very simple way to begin, many of the principles you
 learned in building the Mach-II version of Hello World will be used in
 even the most complex Mach-II development. Armed with your new Mach-II
-knowledge you can now move on to [Introduction to the Event Object and
-Listeners](/machii/wiki/QuickstartEventObjectAndListeners). This next
+knowledge you can now move on to [Introduction to the Event Object and Listeners][idwiki_QuickstartEventObjectAndListeners]. This next
 step in your Mach-II education will teach you all about the event object
 and listeners, which are a key part of building real-world Mach-II
 applications. Go read it now!
