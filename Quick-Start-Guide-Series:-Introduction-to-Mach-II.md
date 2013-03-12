@@ -18,6 +18,7 @@
 [idext_code_mach_ii_1_8_1]: http://mach-ii.com/code/MachII_1-8-1.zip
 [idwiki_UpgradingNotice]: How-Do-I-Install-Mach-II%3F#wiki-UpgradingNotice
 [idwiki_QuickstartEventObjectAndListeners]: Quick-Start-Guide-Series%3A-The-Mach-II-Event-Object-and-Listeners
+[idwiki_ApplicationSpecificMappingWorkaround]: Application-Specific-Mapping-Workaround
 [idext_mach_ii_com]: http://www.mach-ii.com
 
 ## <a id="Introduction"></a>Introduction
@@ -104,8 +105,7 @@ do the following:
         location that is different from your webroot, just create a
         mapping called "MachII" in your CFML engine's administrator
         that points this mapping to the location where you placed the
-        framework files. See [I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?](Application-Specific-Mapping-Workaround) for additional options.
--  If you use sandbox security on your CFML engine, you may have to add
+framework files. See [I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?][idwiki_ApplicationSpecificMappingWorkaround] for additional options. -  If you use sandbox security on your CFML engine, you may have to add
     the framework's directory to your sandbox otherwise your CFML engine
     may throw an java security exception.
 
