@@ -49,4 +49,4 @@ We test for the presence of the content argument in the event object, then displ
 
 ## <a id="Attachments"></a>Attachments
 
--   [Subs.zip](/machii/attachment/wiki/HowToCreateViewLayoutsTemplating/Subs.zip "View attachment") (9.1 KB) - added by *Joel Cox*
+-   [Subs.zip](wiki-attachment/code/Subs.zip) (9.1 KB) - added by *Joel Cox*
