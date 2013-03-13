@@ -254,7 +254,7 @@ configured and cached by the framework, i.e. Listeners, Event Filters,
 and Plugins (more details below). The configuration settings behave as
 follows:
 
--   "1" (always)--the application is reloaded on every request.\
+>   "1" (always)--the application is reloaded on every request.\
 
 Pros: changes to objects managed by Mach-II (Listeners, Filters, and
 Plugins) are picked up immediately.\
@@ -264,8 +264,7 @@ because if the listener stores data in the variables scope, it will
 behave as data in the request scope since the listener is recreated for
 each request.
 
--   "0" (dynamic)--the application is reloaded only when the timestamp
-    of mach-ii.xml changes.\
+>   "0" (dynamic)--the application is reloaded only when the timestamp of mach-ii.xml changes.\
 
 Pros: increased speed, and the listener instance data behaves correctly
 (i.e. persists from request to request). In addition, it is easy to
@@ -275,9 +274,7 @@ file must be changed in order for the framework to pick up listener,
 filter, and plugin changes, because Mach-II configures these object
 types for you and stores them in the Application scope.
 
--   "-1" (never)--the application will never be reloaded unless
-    Coldfusion is restarted , the
-    application times out, or a reload is forced programmatically.\
+>   "-1" (never)--the application will never be reloaded unless Coldfusion is restarted , the application times out, or a reload is forced programmatically.\
 
 Pros: increased speed, and creates a stable production environment
 because builds can be deployed to productions servers without changing
