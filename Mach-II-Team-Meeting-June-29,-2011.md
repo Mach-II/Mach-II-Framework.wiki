@@ -21,7 +21,7 @@ Attendees: Peter Farrell, Kurt Wiersma, Jason York, Mike Rogers, Matt Woodward
     -   Complete?
     -   Mike recalls that the user could change the locale based on a URL parameter, but needs to be reviewed
 
--   Ticket [\#679](http://trac.mach-ii.com/machii/ticket/679) "enhancement: Modify BuildURL to be Locale-sensitive (closed: Moved to GitHub)") -- making [BuildUrl?](/machii/wiki/ProjectMeetings/BuildUrl) locale sensitive
+-   Ticket [\#679](http://trac.mach-ii.com/machii/ticket/679) "enhancement: Modify BuildURL to be Locale-sensitive (closed: Moved to GitHub)") -- making `BuildUrl` locale sensitive
     -   internationalization wiki page is pretty up to date in terms of where we are
     -   Peter: need to get this out the door, been 16 months since last stable release doesn’t need to be 100% complete as compared to milestone goals
 
@@ -35,7 +35,7 @@ Attendees: Peter Farrell, Kurt Wiersma, Jason York, Mike Rogers, Matt Woodward
         -   preference would be not to have to track threads, get into race conditions, heavy-weight process, etc.
         -   Basically have to track thread IDs and see if they were started before deconfigure is called
         -   want to get newly spawned threads calling the new app manager so you know it’s OK to call deconfigure because nothing is still using the old app manager
-            -   e.g. say there’s 10 threads in the pool -- can get the IDs of live threads in the pool if a thread is reused from the pool the internal ID changes--these get reused but it’s infrequent enough that it’s not an issue (at least based on [ApacheBench?](/machii/wiki/ProjectMeetings/ApacheBench) testing)
+            -   e.g. say there’s 10 threads in the pool -- can get the IDs of live threads in the pool if a thread is reused from the pool the internal ID changes--these get reused but it’s infrequent enough that it’s not an issue (at least based on ApacheBench testing
             -   Peter emailed with Sean on CFGuru and the speculation is something changed under the hood in CF 9 related to how struct loops are handled
             -   Will probably try running thread tracking all the time to see if there’s a negative performance impact
             -   May add a configurable parameter to set how long the old app manager hangs around before it gets destroyed
@@ -52,6 +52,7 @@ Attendees: Peter Farrell, Kurt Wiersma, Jason York, Mike Rogers, Matt Woodward
 ## <a id="Enlist"></a>Enlist
 
 -   couple of blockers in new version of OpenBD for GAE are about fixed
+
 <!-- thofrey: commented, resource not in trac-wiki, 2013-03-13
     -   [JavaCast?](/machii/wiki/ProjectMeetings/JavaCast) array, XMLSearch()
 -->
