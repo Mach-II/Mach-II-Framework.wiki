@@ -1,6 +1,5 @@
 # Development Guide
 
-
 >   THIS DOCUMENT IS OUTDATED AND INCOMPLETE!
     <br />
     We are in the process
