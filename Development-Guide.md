@@ -1,13 +1,13 @@
 # Development Guide
 
 >   THIS DOCUMENT IS OUTDATED AND INCOMPLETE!
-    <br />
-    We are in the process
-    of updating it for Mach-II 1.8. It was originally done by Sean Corfield
-    for Macromedia many moons ago, and it was updated in July of 2007 for
-    Mach-II 1.1.1. Obviously Mach-II has changed a lot since then so much in
-    this guide will be dated, but it's important enough as a resource to get
-    it out there.
+>   <br />
+>   We are in the process
+>   of updating it for Mach-II 1.8. It was originally done by Sean Corfield
+>   for Macromedia many moons ago, and it was updated in July of 2007 for
+>   Mach-II 1.1.1. Obviously Mach-II has changed a lot since then so much in
+>   this guide will be dated, but it's important enough as a resource to get
+>   it out there.
 
 ## Purpose and Overview
 
@@ -191,7 +191,7 @@ included in the core Mach-II files:
 When using Application.cfc, the inclusion of mach-ii.cfm in index.cfm
 outlined above is instead handled by Mach-II's ` handleRequest()` method.
 The call to Mach-II's ` handleRequest()` method should be placed in the
-``onRequestStart()` method in Application.cfc. In addition, a call to
+`onRequestStart()` method in Application.cfc. In addition, a call to
 Mach-II's `loadFramework()` method is placed in the `onApplicationStart()`
 method in Application.cfc. Other variables discussed below are set as
 variables in the default constructor area of Application.cfc.
@@ -205,7 +205,7 @@ Note: With the use of Application.cfc, an empty index.cfm file is still
 required; otherwise, 404 errors would be thrown due to the lack of an
 index file. Also note that although the output attribute of
 Application.cfc as a whole is set to false, the output attribute of the
-``onRequestStart()` method must be set to true, because the page output
+`onRequestStart()` method must be set to true, because the page output
 occurs during the execution of this method.
 
 ### Mach-II Configuration Settings
@@ -336,7 +336,7 @@ applications in CFML using Mach-II.
 This section explains how to structure applications for Mach-II and
 contains recommended standard directory structure guidelines.
 
--   mach-ii.xml\
+### mach-ii.xml
 
 As discussed in the "Mach-II Core Files" section above, this is the
 central configuration file for a Mach-II application that specifies all
@@ -347,7 +347,7 @@ purposes, because it may contain sensitive information such as
 datasource names that should not be exposed to end-users of the
 application.
 
--   The Mach-II Application Skeleton Directory Structure\
+### The Mach-II Application Skeleton Directory Structure
 
 The Mach-II application skeleton contains directoris for filters,
 listeners, model, and plugins. This is the minimal directory structure
@@ -357,7 +357,7 @@ your Listeners are not considered to be part of the Model layer of your
 application, and that the model directory contains only business logic
 CFCs.
 
--   Recommended Directory Structure\
+###   Recommended Directory Structure
 
 The directory structure of the Mach-II application skeleton is not
 required by Mach-II, and a different directory structure adhering to a
@@ -552,7 +552,7 @@ your listeners as possible and create an API-based service layer between
 the listeners and the true Model layer of your application. This ensures
 maximum abstraction and reusability of your business logic components.
 
-## Anatomy Of a Listener
+## Anatomy of a Listener
 
 The following is an example of a minimal Listener CFC that uses the `EventInvoker` invoker type (which is the default invoker type as of Mach-II 1.1.0):
 
@@ -584,7 +584,7 @@ inside this configure method.
 
 The method ` someMethod()` can be invoked from an event handler declared in
 mach-ii.xml by using the `<notify>` command. In the example above, the
-returned value instanceOfSomeType should be of type [SomeType?](/machii/wiki/SomeType). A return type of any should only be
+returned value instanceOfSomeType should be of type `SomeType`. A return type of any should only be
 used if the method truly requires a dynamic return type. If you know the
 data type that should be returned by the method, whether that be a
 native Coldfusion datatype such as a query
@@ -598,7 +598,7 @@ A listener is declared in mach-ii.xml as follows:
     <listener name="listenerName" type="Path.To.YourListener" />
 ```
 
-This imples that the default [EventInvoker?](/machii/wiki/EventInvoker)
+This imples that the default `EventInvoker`
 invoker type will be used, which places all the URL and form variables
 into an instance of MachII.framework.Event. This object is then passed
 to the invoked listener method as a single argument, making the event
@@ -615,7 +615,7 @@ If a different invoker type is required, it is declared as follows:
 ```
 
 The `<invoker>` tag specifies how the methods are invoked on the
-listener. In the example above, the [EventArgsInvoker?](/machii/wiki/EventArgsInvoker) type that ships with
+listener. In the example above, the `EventArgsInvoker` type that ships with
 Mach-II is used. This invoker passes URL and form variables to listener
 methods as individual named arguments as opposed to placing them all in
 an instance of MachII.framework.Event. See the "Invokers and Listeners"
@@ -689,27 +689,27 @@ Listeners](/machii/wiki/IntroToListeners)
 ## Invokers and Listeners
 
 When a listener is declared in mach-ii.xml, if an invoker type is not
-specified the default [EventInvoker?](/machii/wiki/EventInvoker) is
-used. As explained above, the [EventInvoker?](/machii/wiki/EventInvoker)
+specified the default `EventInvoker` is
+used. As explained above, the `EventInvoker`
 passes the current event object to the invoked method as a single
 argument. In versions of Mach-II prior to 1.1.0, declaring an invoker
 type for each listener was required. Declaring an invoker type is now
 only required if using an invoker other than the default
-[EventInvoker?](/machii/wiki/EventInvoker), which is typically not
+`EventInvoker`, which is typically not
 necessary.
 
 The invoker affects how arguments are passed to the listener methods in
 a `<notify>` tag, and also affects what happens to the data returned
-from the method called. As noted above, the default [EventInvoker?](/machii/wiki/EventInvoker) causes the whole event object
-to be passed as a single argument of type MachII.framework.Event to the method, whereas the [EventArgsInvoker?](/machii/wiki/EventArgsInvoker)
+from the method called. As noted above, the default `EventInvoker` causes the whole event object
+to be passed as a single argument of type MachII.framework.Event to the method, whereas the `EventArgsInvoker`
 causes all of the event arguments to be passed to the listener method as
 separate named arguments. Both invokers store the result of method calls
 in the variable specified in the resultArg attribute of the `<notify>`
 command, and this variable is in turn put into the event object. In the
-majority of cases the default [EventInvoker?](/machii/wiki/EventInvoker)
+majority of cases the default `EventInvoker`
 will be used, but there are some issues to consider:
 
--   [EventArgsInvoker?](/machii/wiki/EventArgsInvoker) may seem to
+-   `EventArgsInvoker` may seem to
     provide better type safety since the type of each argument, whether
     or not each argument is required and, if not, whether or not the
     argument should have a default can all be specified. However,
@@ -717,23 +717,23 @@ will be used, but there are some issues to consider:
     the URL and form data is not very robust. Particularly for data that
     will be put into the application's database, more robust data
     validation is necessary.
--   [EventInvoker?](/machii/wiki/EventInvoker) provides more
+-   `EventInvoker` provides more
     flexibility, but at the expense of requiring additional code inside
     your listener method to access and validate the event arguments. In
-    the case of the [EventArgsInvoker?](/machii/wiki/EventArgsInvoker),
+    the case of the `EventArgsInvoker`,
     each event argument is accessed as arguments.argName. The
-    [EventInvoker?](/machii/wiki/EventInvoker) encapsulates individual
+    `EventInvoker` encapsulates individual
     arguments into a single event object, and the event arguments are
     then accessed via the `getArg()` method of the event object. For
     example, to access an argument called argName, the following method
     call would be used: `arguments.event.getArg("argName")`
 -   In general, use the default
-    [EventInvoker?](/machii/wiki/EventInvoker) because it provides a
+    `EventInvoker` because it provides a
     great deal of additional convenience, and consider using event
     filters (more details on event filters are provided below) or other
     type checking to enhance the type safety of your application.
 
-When the [EventInvoker?](/machii/wiki/EventInvoker) is used, the
+When the `EventInvoker` is used, the
 listener method is passed a single argument that should be declared as
 follows:
 
@@ -752,7 +752,7 @@ provided, use the `isArgDefined()` method on the event:
 
 Since URL and form variables are inherently strings as far as HTTP is
 concerned, it is better to explicitly validate the event argument types
-in the code itself rather than using [EventArgsInvoker?](/machii/wiki/EventArgsInvoker) and declaring method
+in the code itself rather than using `EventArgsInvoker` and declaring method
 arguments for individual URL or form variables. The CFML engine will
 attempt to (and typically does a good job) of type converting form and
 URL variables, but if for some reason the type cannot be converted, for
