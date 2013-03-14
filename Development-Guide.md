@@ -96,7 +96,7 @@ below for additional information.
 In addition to being based on the MVC design pattern, Mach-II is also
 based on an Implicit Invocation architecture, which is represented by
 the "II" in the name Mach-II. Please refer to the excellent article
-entitled [An Introduction to Implicit Invocation Architectures](/machii/wiki/IntroductionToImplicitInvocationArchitectures)
+entitled [An Introduction to Implicit Invocation Architectures][idwiki_IntroductionToImplicitInvocationArchitectures](/machii/wiki/IntroductionToImplicitInvocationArchitectures)
 by Ben Edwards (creator of Mach-II) for more information.
 
 The basic premise behind implicit invocation is that rather than one
@@ -254,7 +254,7 @@ configured and cached by the framework, i.e. Listeners, Event Filters,
 and Plugins (more details below). The configuration settings behave as
 follows:
 
->   "1" (always)--the application is reloaded on every request.\
+>   "1" (always)--the application is reloaded on every request.
 
 Pros: changes to objects managed by Mach-II (Listeners, Filters, and
 Plugins) are picked up immediately.\
@@ -264,7 +264,7 @@ because if the listener stores data in the variables scope, it will
 behave as data in the request scope since the listener is recreated for
 each request.
 
->   "0" (dynamic)--the application is reloaded only when the timestamp of mach-ii.xml changes.\
+>   "0" (dynamic)--the application is reloaded only when the timestamp of mach-ii.xml changes.
 
 Pros: increased speed, and the listener instance data behaves correctly
 (i.e. persists from request to request). In addition, it is easy to
@@ -274,12 +274,13 @@ file must be changed in order for the framework to pick up listener,
 filter, and plugin changes, because Mach-II configures these object
 types for you and stores them in the Application scope.
 
->   "-1" (never)--the application will never be reloaded unless Coldfusion is restarted , the application times out, or a reload is forced programmatically.\
+>   "-1" (never)--the application will never be reloaded unless Coldfusion is restarted , the application times out, or a reload is forced programmatically.
 
-Pros: increased speed, and creates a stable production environment
+_Pros_: increased speed, and creates a stable production environment
 because builds can be deployed to productions servers without changing
-the application behavior until the application is restarted.\
- Cons: in order for changes to be picked up by Mach-II,
+the application behavior until the application is restarted.
+
+_Cons_: in order for changes to be picked up by Mach-II,
 ColdFusion must be restarted, or the
 configuration mode must be changed from -1 to 0 or 1, and then changed
 back to -1 to put the application back in production mode.
@@ -991,7 +992,7 @@ upon via an encapsulated bean, which allows for performing validation
 (see “Designing Event Filters” below), persistence, or whatever
 additional functionality is required.
 
-For more information on writing and using beans, refer to the article [Beans, Beans, the Musical Fruit.](/machii/wiki/IntroductionToBeans)
+For more information on writing and using beans, refer to the article [Beans, Beans, the Musical Fruit.](Introduction-to-Beans)
 
 ## Database Access Objects (DAOs)
 
@@ -1378,8 +1379,7 @@ Since data from these scopes is automatically transferred to the event
 object, views should never reference URL or form scope directly. Form
 data should be handled through a bean that aggregates the form into a
 single event argument, either by using the `<event-bean>` command or a
-filter like the [ContactBeanerFilter?](/machii/wiki/ContactBeanerFilter)
-in the Contact Manager sample application. Views can retrieve URL and
+filter like the `ContactBeanerFilter` in the Contact Manager sample application. Views can retrieve URL and
 form scope values from the event object using event.getArg("argName").
 
 # 5. Designing Event Handlers For Mach-II
@@ -1896,11 +1896,9 @@ arguments as the current event plus the following additional arguments:
 For more complex web form handling, a bean should be created to
 encapsulate the web form data, and the `<event-bean>` command can be
 used to create the bean object from the event arguments. In addition,
-the bean may provide a `validate()` method that returns a boolean. If the
-bean is constructed in this way, an external validator object such as
-the `ValidateFormObject` filter available at [http://corfield.org/index.cfm/event/machii.downloads](http://corfield.org/index.cfm/event/machii.downloads)
-can be used to invoke the `validate()` method and handle any failure. The `ValidateFormObject` filter takes two
-required and one optional parameter:
+the bean may provide a `validate()` method that returns a boolean. 
+
+The `ValidateFormObject` filter takes two required and one optional parameter:
 
 1.  formObjectName: the name of the event argument on which to invoke
     validate()
@@ -1957,14 +1955,14 @@ parameters each time, or the default values may be overridden:
 
 When user authorization needs to be performed on certain events, an
 event filter is probably the simplest way to achieve this. The Mach-II
-framework provides the [PermissionsFilter](/machii/wiki/PermissionsFilter) event filter to
+framework provides the [PermissionsFilter](Permissions-Filter) event filter to
 support simple permission-based authorization checking. This filter
 checks that the current user has all of the necessary permissions
 (specified as a comma-separated list) and if they do not, it announces
 the event specified after optionally clearing the event queue. See the
 comments in the source code for more detail.
 
-Extending the [PermissionsFilter](/machii/wiki/PermissionsFilter)
+Extending the [PermissionsFilter](Permissions-Filter)
 component to implement a different security model would be relatively
 trivial, and would involve overriding the getUserPermissions() method to
 return a comma-separated list of user permissions. If the default
@@ -1985,11 +1983,11 @@ section concerning event filters above.
 
 ## Anatomy Of A Plugin
 
-A plugin is a component that provides methods that are called with the current eventContext (which is an instance of the MachII.framework.[EventContext?](/machii/wiki/EventContext) object), and offers access to perform actions at various points during the request lifecycle as follows:
+A plugin is a component that provides methods that are called with the current eventContext (which is an instance of the `MachII.framework.EventContext` object), and offers access to perform actions at various points during the request lifecycle as follows:
 
 1.  preProcess(): called at the start of each request. At this point the
     eventContext has the current event in the event queue but
-    getCurrentEvent() will not yet return that event; see “Processing
+    `getCurrentEvent()` will not yet return that event; see “Processing
     The First Event In A Request” below for additional details.
 2.  preEvent(): called for each event immediately prior to execution of
     the relevant `<event-handler>` tag. At this point the eventContext
@@ -2008,7 +2006,7 @@ A plugin is a component that provides methods that are called with the current e
     handled and concluded.
 6.  postProcess(): called at the end of each request. At this point the
     eventContext no longer contains an event.
-7.  handleException(): called whenever an exception is thrown back to
+7.  `handleException()`: called whenever an exception is thrown back to
     the framework. When an exception occurs, the eventContext contains
     the current event if there is one. This plugin method is also passed
     an exception object of type MachII.util.Exception.
@@ -2080,7 +2078,7 @@ a new event cannot be announced since the event queue is cleared after
 to the current event object, and this information can then be retrieved
 in the exception event handler as follows:
 
-```cmk
+```cfm
     <cfif arguments.eventContext.hasCurrentEvent()>
         <cfset arguments.eventContext.getCurrentEvent().setArg("argName",argValue) />
     </cfif>
