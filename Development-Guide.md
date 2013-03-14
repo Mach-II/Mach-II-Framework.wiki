@@ -681,8 +681,7 @@ listener's `configure()` method (which is called automatically by Mach-II
 when the application first initializes) and then stored in the
 listener's variables scope.
 
-For more information on writing listeners, refer to [Intro to Mach-II
-Listeners](/machii/wiki/IntroToListeners)
+For more information on writing listeners, refer to [Intro to Mach-II Listeners](Introduction-to-Listeners)
 
 ## Invokers and Listeners
 
@@ -1906,7 +1905,7 @@ The `ValidateFormObject` filter takes two required and one optional parameter:
 3.  clearEventQueue: an optional boolean that indicates whether or not
     to clear the event queue before announcing invalidEvent
 
-If validate() returns false, the filter also returns false after optionally clearing the event queue and then announcing the specified event with the same arguments as the current event, and it also adds the an additional argument called formObjectName, which is the name passed into the filter.
+If `validate()` returns false, the filter also returns false after optionally clearing the event queue and then announcing the specified event with the same arguments as the current event, and it also adds the an additional argument called formObjectName, which is the name passed into the filter.
 
 It is up to the specified event handler to determine how to deal with reporting the validation failure, which is likely to involve additional calls to the data object and, therefore, additional event filter invocations to manage that interaction.
 
@@ -1964,7 +1963,7 @@ comments in the source code for more detail.
 
 Extending the [PermissionsFilter](Permissions-Filter)
 component to implement a different security model would be relatively
-trivial, and would involve overriding the getUserPermissions() method to
+trivial, and would involve overriding the `getUserPermissions()` method to
 return a comma-separated list of user permissions. If the default
 inclusive permission checking behavior is not desired, or the user
 permissions for a particular application are more complex than a
