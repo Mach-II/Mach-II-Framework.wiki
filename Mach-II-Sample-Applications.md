@@ -8,7 +8,7 @@
 
 Download the Roulette sample application (originally written for Mach-II 1.1.1, but it is simpler in functionality so it good learning resource for new users of the framework): 
 
-[Roulette-zip](wiki-attachment/code/roulette_110.zip)
+-  [Roulette-zip](wiki-attachment/code/roulette_110.zip)
 
 ## Contact Manager
 
