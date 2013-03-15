@@ -76,6 +76,12 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
     </tbody>
 </table>
 
+<!--
+<img title="Image: Matching Files with Absolute Path Results " alt="Image: Matching Files with Absolute Path Results" src="wiki-attachment/FilePatternMatcher/Results1.png">
+-->
+| **Info** | **Config** | **Logging** | **Caching** | **Debugging** | **RegEx Tester** | 
+| ![Image: Dashboard Information][idwikiImage_Information] ||||||
+
 ## <a id="GettheCode"></a>Get the Code
 
 The 1.0.1 version of the Dashboard is currently **stable** for **Mach-II 1.6 series only**. The 1.1.0 version of the Dashboard is currently **stable** for **Mach-II 1.8 series only**.
@@ -96,14 +102,14 @@ The 1.0.1 version of the Dashboard is currently **stable** for **Mach-II 1.6 ser
 
 ## <a id="HowtoInstall"></a>How to Install
 
-1.  Download the dashboard code from one of the resources above
+*  Download the dashboard code from one of the resources above
 
-2.  Unzip the dashboard to your web root.
+*  Unzip the dashboard to your web root.
     1.  For example, on Windows the default web root is `[DRIVE]:\Inetpub\wwwroot`, or if you are using your CFML server's built-in web server, your web root is likely `[DRIVE]:\CFusionMX\wwwroot`. If you are on a Unix system, your web root will vary.
     2.  The end result of this step is that you should have the directory `MachIIDashboard` (no hyphen) in your web root. Inside this directory you will find the dashboard files.
     3.  If you wish to place the core Mach-II Dashboard files in a location that is different from your webroot, just create a mapping called `MachIIDashboard` in the CFML administrator / control panel that points this mapping to the location where you placed the dashboard files.
 
-1.  Add the dashboard as a module in your Mach-II application configuration file and set the password in the override XML section:
+*  Add the dashboard as a module in your Mach-II application configuration file and set the password in the override XML section:
 
 ```xml
     <modules>
@@ -117,7 +123,7 @@ The 1.0.1 version of the Dashboard is currently **stable** for **Mach-II 1.6 ser
     </modules>
 ```
 
-2.  Reload your Mach-II application and navigate to:
+* Reload your Mach-II application and navigate to:
 
 ```html
     http://www.example.com/index.cfm?event=dashboard:info.index
