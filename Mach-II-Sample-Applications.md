@@ -14,8 +14,8 @@ Download the Roulette sample application (originally written for Mach-II 1.1.1, 
 
 Download the Contact Manager sample application (which was originally written against Mach-II 1.1.1 however since it is simpler in functionality it remains a good resource for new developers): 
 
-[ContactManager.zip](wiki-attachment/code/contactManager_110.zip)
-[ContactManagerDB.zip](wiki-attachment/code/mach-ii_contact_manager_db.zip)
+-  [ContactManager.zip](wiki-attachment/code/contactManager_110.zip)
+-  [ContactManagerDB.zip](wiki-attachment/code/mach-ii_contact_manager_db.zip)
 
 <!-- 
     thofrey. 2013-03-15 - commented as no code to be found; 
