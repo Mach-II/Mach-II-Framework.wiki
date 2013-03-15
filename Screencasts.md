@@ -1,20 +1,20 @@
 ## MachStart Series
 
-* [Installation][] - Brian FitzGerald (6:30)
-* [Events - Part I][] - Brian FitzGerald (7:10)
-* [Events - Part II][] - Brian FitzGerald (7:13)
-* [Introduction to the Event Object][] - Brian FitzGerald (8:25)
-* [Templating in a Mach-II Application - Part I][] - Brian FiztGerald (17:45)
+* [Installation][idextVideo_Installation] - Brian FitzGerald (6:30)
+* [Events - Part I][idextVideo_EventsPart_I] - Brian FitzGerald (7:10)
+* [Events - Part II][idextVideo_EventsPart_II] - Brian FitzGerald (7:13)
+* [Introduction to the Event Object][idextVideo_IntroductionToTheEventObject] - Brian FitzGerald (8:25)
+* [Templating in a Mach-II Application - Part I][idextVideo_TemplatingPart_I] - Brian FiztGerald (17:45)
 
 ## Quickstart
 
-* [Quick Start (zip)][] - Matt Woodward (approximately 15 minutes)
-* [Head First Start (zip)][] - Matt Woodward (approximately 1 hour)
-* [Building a Contact Manager Start (zip)][] - Matt Woodward
+* [Quick Start (zip)][idwikiScreencasts_QuickStart] - Matt Woodward (approximately 15 minutes)
+* [Head First Start (zip)][idwikiScreencasts_HeadFirstStart] - Matt Woodward (approximately 1 hour)
+* [Building a Contact Manager Start (zip)][idwikiScreencasts_BuildingAContactManager] - Matt Woodward
 
 ## In Depth
 
-* [Building a RESTFul Service Using Mach-II Endpoints][] - Doug Smith (approximately 1 hour)
+* [Building a RESTFul Service Using Mach-II Endpoints][idextVideo_BuildingARESTfulServiceMachIIEndpoints] - Doug Smith (approximately 1 hour)
 
 [idextVideo_Installation]: http://vimeo.com/6375031
 [idextVideo_EventsPart_I]: http://vimeo.com/6477804
