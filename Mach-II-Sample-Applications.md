@@ -2,7 +2,7 @@
 
 ## AppBooster
 
-[AppBooster](http://appbooster.riaforge.org/) is a sample/starter application which uses [Mach-II](http://www.mach-ii.com Mach II), [ColdSpring](http://www.coldspringframework.org) and [Transfer ORM](http://www.transfer-orm.com Transfer ORM) to create a skeleton app you can use as the base for your next application. AppBooster comes with a simple admin interface for managing user accounts and roles. It shows how to build CRUD applications using Mach II, ColdSpring, and Transfer. 
+[AppBooster](http://appbooster.riaforge.org/) is a sample/starter application which uses [Mach-II](http://www.mach-ii.com), [ColdSpring](http://www.coldspringframework.org) and [Transfer ORM](http://www.transfer-orm.com) to create a skeleton app you can use as the base for your next application. AppBooster comes with a simple admin interface for managing user accounts and roles. It shows how to build CRUD applications using Mach II, ColdSpring, and Transfer. 
 
 ## Roulette
 
