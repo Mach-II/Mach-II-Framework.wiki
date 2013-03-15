@@ -17,12 +17,12 @@
     -   [Release History](#ReleaseHistory)
 5.  [Additional Information and Common Errors](#AdditionalInformationandCommonErrors)
 
-[idwikiImage_Caching]:     wiki-attachment/Dashboard/dashboard_caching.png "Image: Caching"
-[idwikiImage_Config]:      wiki-attachment/Dashboard/dashboard_config.png "Image: Config"
-[idwikiImage_Debugging]:   wiki-attachment/Dashboard/dashboard_debugging.png "Image: Debugging"
+[idwikiImage_Caching]: wiki-attachment/Dashboard/dashboard_caching.png "Image: Caching"
+[idwikiImage_Config]: wiki-attachment/Dashboard/dashboard_config.png "Image: Config"
+[idwikiImage_Debugging]: wiki-attachment/Dashboard/dashboard_debugging.png "Image: Debugging"
 [idwikiImage_Information]: wiki-attachment/Dashboard/dashboard_information.png "Image: Information"
-[idwikiImage_Logging]:     wiki-attachment/Dashboard/dashboard_logging.png "Image: Logging"
-[idwikiImage_Regex]:       wiki-attachment/Dashboard/dashboard_regex.png "Image: RegEx"
+[idwikiImage_Logging]: wiki-attachment/Dashboard/dashboard_logging.png "Image: Logging"
+[idwikiImage_Regex]: wiki-attachment/Dashboard/dashboard_regex.png "Image: RegEx"
 
 ## <a id="Overview"></a>Overview
 
