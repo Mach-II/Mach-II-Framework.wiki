@@ -67,11 +67,12 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
     <tbody>
         <tr>
             <td><a href="wiki-attachment/Dashboard/dashboard_information.png"><img width="75%" title="Image: Dashboard Information" alt="Image: Dashboard Information" src="wiki-attachment/Dashboard/dashboard_information.png"></a></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td><a href="wiki-attachment/Dashboard/dashboard_config.png"><img width="75%" title="Image: Dashboard Configuration" alt="Image: Dashboard Configuration" src="wiki-attachment/Dashboard/dashboard_config.png"></a></td>
+            <td><a href="wiki-attachment/Dashboard/dashboard_logging.png"><img width="75%" title="Image: Dashboard Logging" alt="Image: Dashboard Logging" src="wiki-attachment/Dashboard/dashboard_logging.png"></a></td>
+
+            <td><a href="wiki-attachment/Dashboard/dashboard_caching.png"><img width="75%" title="Image: Dashboard Caching" alt="Image: Dashboard Caching" src="wiki-attachment/Dashboard/dashboard_caching.png"></a></td>
+            <td><a href="wiki-attachment/Dashboard/dashboard_debugging.png"><img width="75%" title="Image: Dashboard Debugging" alt="Image: Dashboard Debugging" src="wiki-attachment/Dashboard/dashboard_debugging.png"></a></td>
+            <td><a href="wiki-attachment/Dashboard/dashboard_regex.png"><img width="75%" title="Image: Dashboard RegEx Tester" alt="Image: Dashboard RegEx Tester" src="wiki-attachment/Dashboard/dashboard_regex.png"></a></td>
         </tr>
     </tbody>
 </table>
