@@ -53,8 +53,29 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
 
 ### <a id="Screenshots"></a>Screenshots
 
-| **Info** | **Config** | **Logging** | **Caching** | **Debugging** | **RegEx Tester** | 
-| ![Image: Dashboard Information][idwikiImage_Information] | ![Image: Dashboard Config][idwikiImage_Config] | ![Image: Dashboard Logging][idwikiImage_Logging] | ![Image: Dashboard Caching][idwikiImage_Caching] | ![Image: Dashboard Debugging][idwikiImage_Debugging] | ![Image: Dashboard Regex Tester][idwikiImage_Regex] |
+<table>
+    <thead>
+        <tr>
+            <th>Info</th>
+            <th>Config</th>
+            <th>Logging</th>
+            <th>Caching</th>
+            <th>Debugging</th>
+            <th>RegEx Tester</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><img title="Image: Dashboard Information" alt="Image: Dashboard Information" src="wiki-attachment/Dashboard/dashboard_information.png"</td>
+            <td>![Image: Dashboard Config][idwikiImage_Config]</td>
+            <td>![Image: Dashboard Logging][idwikiImage_Logging]</td>
+            <td>![Image: Dashboard Caching][idwikiImage_Caching]</td>
+            <td>![Image: Dashboard Debugging][idwikiImage_Debugging]</td>
+            <td>![Image: Dashboard Regex Tester][idwikiImage_Regex]</td>
+        </tr>
+    </tbody>
+</table>
+
 
 ## <a id="GettheCode"></a>Get the Code
 
