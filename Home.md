@@ -5,20 +5,20 @@
 ### Framework
 
 * [Quickstart](wiki/Quick-Start)
-* [Documentation](Documentation) - Including XML quick reference, What's New in Mach-II... documents and all framework related documentation.
-* [FAQs](FAQs)
-* [Screencasts](Screencasts)
-* [Framework API-Documentation](CFC-API-Documentation)
+* [Documentation](wiki/Documentation) - Including XML quick reference, What's New in Mach-II... documents and all framework related documentation.
+* [FAQs](wiki/FAQs)
+* [Screencasts](wiki/Screencasts)
+* [Framework API-Documentation](wiki/CFC-API-Documentation)
 
 ### Dashboard
 
 The Mach-II Dashboard is a Mach-II module that is designed to assist developers create and manage the development of applications. As of Mach-II 1.9, the Dashboard is included in the core download.
 
-* [Dashboard Home](Dashboard)
+* [Dashboard Home](wiki/Dashboard)
 
 ### Sample Applications
 
-* [Sample Applications Home](Mach-II-Sample-Applications)
+* [Sample Applications Home](wiki/Mach-II-Sample-Applications)
 
 
 ### Project and Paid Training / Commercial Support
@@ -26,9 +26,9 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
 Information about the Mach-II Project and how it works.
 
 * [Get help on our community Google Group](http://groups.google.com/group/mach-ii-for-coldfusion)
-* [About our on-site training costs / prices and commercial support available for your organization](Mach-II-On-Site-Training-Workshops-and-Commercial-Support)
-* [Get involved in the Mach-II project](Get-Involved-in-the-Mach-II-Project)
-* [Read Team Mach-II Project Meeting Minutes](Project-Meetings)
+* [About our on-site training costs / prices and commercial support available for your organization](wiki/Mach-II-On-Site-Training-Workshops-and-Commercial-Support)
+* [Get involved in the Mach-II project](wiki/Get-Involved-in-the-Mach-II-Project)
+* [Read Team Mach-II Project Meeting Minutes](wiki/Project-Meetings)
 
 ## Using this Wiki & Making Edits
 
@@ -67,4 +67,4 @@ GreatBizTools, LLC (GBT) is the principal commercial entity supporting the Mach-
 
 GBT is a consulting firm that specializes in designing, developing, and implementing human resource management systems. They offer practical, cost-effective business solutions through their management products, web-based testing system, and consulting services. Using the Mach-II and ColdSpring frameworks to build their website, GreatBizTools proudly supports Mach-II.
 
-[More information on GreatBizTools, LLC](Who-is-GreatBizTools%3F)
+[More information on GreatBizTools, LLC](wiki/Who-is-GreatBizTools%3F)
