@@ -4,7 +4,7 @@
 
 ### Framework
 
-* [Quickstart](Quick-Start)
+* [Quickstart](wiki/Quick-Start)
 * [Documentation](Documentation) - Including XML quick reference, What's New in Mach-II... documents and all framework related documentation.
 * [FAQs](FAQs)
 * [Screencasts](Screencasts)
