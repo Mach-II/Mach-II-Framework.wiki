@@ -14,7 +14,7 @@
 
 [idext_java_math_RoundingMode]: http://docs.oracle.com/javase/1.5.0/docs/api/java/math/RoundingMode.html
 [idext_java_Decimal_Pattern_Format]: http://docs.oracle.com/javase/tutorial/i18n/format/decimalFormat.html
-[idext_simpleDateFormat]: http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html<
+[idext_simpleDateFormat]: http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html
 
 ## <a id="Introduction"></a>Introduction
 
