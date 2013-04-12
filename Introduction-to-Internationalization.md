@@ -138,13 +138,13 @@ Here is an example `i18n` property declaration including these two parameters:
 ```xml
     <property name="i18n" type="MachII.globalization.GlobalizationLoaderProperty"> 
         <parameters> 
+            <!-- The default is 'MachII.globalization.persistence.SessionPersistenceMethod' -->
             <parameter name="localePersistenceClass" 
                 value="MachII.globalization.persistence.CookiePersistenceMethod"/> 
-            
-            <!-- The default is 'MachII.globalization.persistence.SessionPersistenceMethod' --> 
+           
+            <!-- The default is '_locale' --> 
             <parameter name="localeUrlParam" value="__LOCALE__"/> 
             
-            <!-- The default is '_locale' --> 
             <parameter name="bundles"> 
                 <array> 
                     <element value="./config/resources/test"/> 
