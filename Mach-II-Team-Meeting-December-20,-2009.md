@@ -161,7 +161,7 @@ Three main features: endpoints, validation, and packages
         <sets>
         
             <set name="registration">
-                <bean path="address" ref-set="address />
+                <bean path="address" ref-set="address" />
             </set>
             
             <set name="addresss">
