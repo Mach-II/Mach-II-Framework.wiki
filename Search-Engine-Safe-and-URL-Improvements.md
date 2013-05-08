@@ -36,7 +36,7 @@ By Kurt Wiersma (kurt@…)
 
 > This document has not been completed.
 
-> This M2SFP feature has been filed under ticket [\#32](http://trac.mach-ii.com/machii/ticket/32), [\#237](http://trac.mach-ii.com/machii/ticket/237) [\#238](http://trac.mach-ii.com/machii/ticket/238) and [\#241](http://trac.mach-ii.com/machii/ticket/241).
+> This M2SFP feature has been filed under ticket (trac-wiki) #32, #237, #238 and #241.
 
 
 ## <a id="Overview"></a>Overview
@@ -143,15 +143,15 @@ Below is how a route is defined in the Mach II configuration file. You can confi
                 <struct>
                     <!-- optional defaults to the current module -->
                     <key name="module" value="home" />
-                    
+
                     <key name="event" value="showProduct" />
-                    
+
                     <!-- optional defaults to the name of the route (in this case "product") -->
                     <key name="urlAlias" value="p" />
-                    
+
                     <!-- optional -->
                     <key name="requiredParameters" value="productId" />
-                    
+
                     <!-- optional -->
                     <key name="optionalParameters" value="title:'',displayType=simple>" />
                 </struct>
@@ -170,17 +170,17 @@ Below is how a route is defined in the Mach II configuration file. You can confi
                     <!-- optional defaults to the current module -->
                     <key name="module" value="home" />
                     <key name="event" value="showProduct" />
-                    
+
                     <!-- optional defaults to the name of the route (in this case "product") -->
                     <key name="urlAlias" value="p" />
-                    
+
                     <key name="requiredParameters">
                         <array>
                             <element value="productId" />
                         </array>
                     </key>
-                    
-                    <key name="optionalParameters" > 
+
+                    <key name="optionalParameters" >
                         <array>
                             <element value="title:''>default" />
                             <element value="displayType:simple" />
@@ -356,7 +356,7 @@ Actually, if you are using the query string parameters for additional parameters
 ```xml
     <struct>
         <key name="event" value="showMusicCategory" />
-        <key name="requiredArgs" value="catId" /> 
+        <key name="requiredArgs" value="catId" />
     </struct>
 ```
 

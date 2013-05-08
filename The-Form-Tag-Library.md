@@ -668,7 +668,7 @@ The one-dimensional array of structs allows you control the order with each stru
 If a query is provided for `items` and contains query columns of `label` and `value`, those will be used as the label and value for each radio input. If the query does not contain columns named `label` and `value`, the `labelCol` and `valueCol` attributes of the `radioGroup` tag must be provided. As with the struct example outlined above, if a query object is used as the `items` attribute, the `labels` attribute is redundant and therefore is ignored if provided.
 
 ```cfm
-    <!--- This query has columns 'id' and 'name' where the the 'name' is the name 
+    <!--- This query has columns 'id' and 'name' where the the 'name' is the name
         of the season and the 'id' is the unique database row id. --->
     <cfset variables.seasons = "QUERY HERE" />
 
@@ -781,7 +781,7 @@ Assuming the `uploadFile` event notifies a listener and calls the method `proces
 ```cfm
     <cffunction name="processFileUpload" access="public" output="false" returntype="void">
         <cfargument name="event" type="MachII.framework.Event" required="true" />
-      
+
         <cfset var uploadResults = uploadFile("theFile", ExpandPath("/"), "overwrite", "application/msword") />
     </cffunction>
 ```
@@ -791,7 +791,7 @@ This would upload the file contained in the form field `theFile` (note that you 
 As of Mach-II Integrity (1.9.0), the `accept` attribute accepts a list of mixed file extensions (which must start with a dot) and/or MIME types:
 
 ```cfm
-    <cfset var uploadResults = uploadFile("theFile", ExpandPath("/"), 
+    <cfset var uploadResults = uploadFile("theFile", ExpandPath("/"),
         "overwrite", ".jpg,.gif,.pdf,application/msword") />
 ```
 
@@ -804,10 +804,10 @@ This tag renders an HTML `select` tag. This tag supports rendering `option` tags
 Let's continue with our example, let's say we have a struct of holidays where the key name will be used as the option value and key value will be used as the option label.
 
 ```cfm
-    <cfset variables.seasons = { 
-        easter="Easter", 
-        valentines="Valentine's Day", 
-        independenceDay="Fourth of July" 
+    <cfset variables.seasons = {
+        easter="Easter",
+        valentines="Valentine's Day",
+        independenceDay="Fourth of July"
         } />
     <form:select path="favoriteHoliday" items="#variables.seasons#">
         <form:option value="-" label="Choose a holiday" />
@@ -908,10 +908,10 @@ This tag renders multiple HTML `option` tags and takes lists, arrays, queries an
 Let's continue with our example, let's say we have a struct of holidays where the key name will be used as the option value and key value will be used as the option label. Looping over structs does not always produce the same output order. By default, the `options` tag performs a `StructSort` text ascending before looping over the struct. You can control the sorting of the struct (since structs are unordered datatypes) via the `displayOrder` attribute.
 
 ```cfm
-    <cfset variables.holidays = { 
-        easter="Easter", 
-        valentines="Valentine's Day", 
-        independenceDay="Fourth of July" 
+    <cfset variables.holidays = {
+        easter="Easter",
+        valentines="Valentine's Day",
+        independenceDay="Fourth of July"
         } />
 
     <form:select path="favoriteHoliday">
@@ -934,10 +934,10 @@ This produces the following output:
 Let's say we wanted Valentine's Day be the first holiday displayed, we could make use of the `displayOrder` attribute. `displayOrder` expects a list of key names and/or an `*`. The `*` is used to indicate all keys except the any other key names in the list. For example, to get Valentine's Day to be displayed first we would do this:
 
 ```cfm
-    <cfset variables.holidays = { 
-        easter="Easter", 
-        valentines="Valentine's Day", 
-        independenceDay="Fourth of July" 
+    <cfset variables.holidays = {
+        easter="Easter",
+        valentines="Valentine's Day",
+        independenceDay="Fourth of July"
         } />
 
     <form:select path="favoriteHoliday">
@@ -960,10 +960,10 @@ This produces the following output:
 For example, to get Easter to be displayed last we would do this:
 
 ```cfm
-    <cfset variables.holidays = { 
-        easter="Easter", 
-        valentines="Valentine's Day", 
-        independenceDay="Fourth of July" 
+    <cfset variables.holidays = {
+        easter="Easter",
+        valentines="Valentine's Day",
+        independenceDay="Fourth of July"
         } />
 
     <form:select path="favoriteHoliday">
@@ -1297,7 +1297,7 @@ Mach-II 1.8 using the following UDF to create cleaned versions for `id`:
 ```cfm
     <cffunction name="createCleanId" access="public" returntype="string" output="false"
         hint="
-            Creates a cleaned version to be used as an 'id'. 
+            Creates a cleaned version to be used as an 'id'.
             Changes spaces to '_' and removes most punctuation (that conforms to RegEx '[[:punct:]]')." >
         <cfargument name="dirtyId" type="string" required="true"  />
 
@@ -1305,7 +1305,7 @@ Mach-II 1.8 using the following UDF to create cleaned versions for `id`:
 
         <cfset cleanedId = REReplaceNoCase(cleanedId, "[[:punct:]]", "", "all") />
         <cfset cleanedId = ReplaceNoCase(cleanedId, " ", "_", "all") />
-        
+
         <cfreturn cleanedId />
     </cffunction>
 ```
@@ -1399,8 +1399,8 @@ this would output the following html code:
 
 ## <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
-The M2SFP for this feature were filed under multiple tickets:
--   [\#211](http://trac.mach-ii.com/machii/ticket/211) "task: Implement Form Tag Library (closed: completed)")
--   [\#242](http://trac.mach-ii.com/machii/ticket/242) "task: Add "radioGroup" form tag lib (closed: completed)")
--   [\#323](http://trac.mach-ii.com/machii/ticket/323) "task: Add "checkboxGroup" form tag lib (closed: completed)") and 
--   [\#354](http://trac.mach-ii.com/machii/ticket/354) "task: Add "bind" tag to form tag library (closed: fixed)").
+The M2SFP for this feature were filed under multiple tickets (numbers from former trac-wiki)
+-   #211 "task: Implement Form Tag Library (closed: completed)")
+-   #242 "task: Add "radioGroup" form tag lib (closed: completed)")
+-   #323 "task: Add "checkboxGroup" form tag lib (closed: completed)") and
+-   #354 "task: Add "bind" tag to form tag library (closed: fixed)").

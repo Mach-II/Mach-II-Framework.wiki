@@ -50,9 +50,9 @@
 
 Various minor to somewhat large toolkit enhancements have been planned for Mach-II 1.8. The purpose of this document is to provide details on the proposed implementation of these various enhancements:
 
--   [Assert Documentation](Assertions-via-Assert.cfc-Utility)- [\#216](http://trac.mach-ii.com/machii/ticket/216) "enhancement: Implement a simple assertion utility (closed: completed)")
--   [Simple Pattern Matcher Documentation](Simple-Pattern-Matcher)- [\#215](http://trac.mach-ii.com/machii/ticket/215) "enhancement: Implement Simple Pattern Matcher (closed: completed)")
--   [ANT Path Matcher Documentation](ANT-Style-Pattern-Matcher) - [\#217](http://trac.mach-ii.com/machii/ticket/217) "enhancement: Implement ANT path matcher utility (closed: completed)")
+-   [Assert Documentation](Assertions-via-Assert.cfc-Utility)- (trac-wiki) #216 "enhancement: Implement a simple assertion utility (closed: completed)")
+-   [Simple Pattern Matcher Documentation](Simple-Pattern-Matcher)- (trac-wiki) #215 "enhancement: Implement Simple Pattern Matcher (closed: completed)")
+-   [ANT Path Matcher Documentation](ANT-Style-Pattern-Matcher) - (trac-wiki) #217 "enhancement: Implement ANT path matcher utility (closed: completed)")
 
 ## <a id="AssertionsviaAssert_cfc"></a>Assertions via `Assert.cfc`
 
@@ -434,7 +434,7 @@ This is how you would create an instance of the utility (1.8):
 ```cfm
     <!--- Using the default path separator --->
     <cfset matcher = CreateObject("component", "MachII.util.AntPathMatcher").init() />
-    
+
     <!--- Setting with a path separator of '.' --->
     <cfset matcher = CreateObject("component", "MachII.util.AntPathMatcher").init(".") />
 ```

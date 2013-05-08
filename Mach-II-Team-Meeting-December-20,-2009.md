@@ -18,28 +18,28 @@ Attendees: Peter Farrell, Matt Woodward, Kurt Wiersma, Mike Rogers
 
 ## <a id="Mach_II_1_8Final_RemainingTickets"></a>Mach-II 1.8 Final - Remaining Tickets
 
-Ticket [\#474](http://trac.mach-ii.com/machii/ticket/474) "enhancement: 'Overwrite' boolean attribute for call-method command (closed: fixed)") - add overwrite boolean for event-beans when call-method is used
+Ticket (trac-wiki) #474 "enhancement: 'Overwrite' boolean attribute for call-method command (closed: fixed)") - add overwrite boolean for event-beans when call-method is used
 
 -   Submitted by Mike Rogers
 -   Peter, Matt, and Kurt concur this would be useful
 -   Will be added for 1.8 final
 -   Ticket assigned to Mike
 
-Ticket [\#471](http://trac.mach-ii.com/machii/ticket/471) "enhancement: Add support for IE conditional in the javascript tag in the ... (closed: fixed)") - add conditional support for IE for script tag in HTML helper property
+Ticket (trac-wiki) #471 "enhancement: Add support for IE conditional in the javascript tag in the ... (closed: fixed)") - add conditional support for IE for script tag in HTML helper property
 
 -   Peter taking this on
 
-Ticket [\#412](http://trac.mach-ii.com/machii/ticket/412) "defect: Error in formTagBuilder.cfm (closed: fixed)") - error in form tag builder due to screwy way CF 9 handles nulls (specifically in ORM in this case)
+Ticket (trac-wiki) #412 "defect: Error in formTagBuilder.cfm (closed: fixed)") - error in form tag builder due to screwy way CF 9 handles nulls (specifically in ORM in this case)
 
 -   We'll add in a check to see if the variable still exists and if it doesn't, we'll return a zero-length string
 -   This won't break anything in Railo or OpenBD
 
-Ticket [\#472](http://trac.mach-ii.com/machii/ticket/472) "enhancement: Event-bean should support 'prefix' like inner-bean does (closed: wontfix)") - support prefix in event-bean since it's in inner-bean?
+Ticket (trac-wiki) #472 "enhancement: Event-bean should support 'prefix' like inner-bean does (closed: wontfix)") - support prefix in event-bean since it's in inner-bean?
 
 -   Consensus was no--couldn't think of a use case where it would be necessary, and there are definitely simple workaround
 -   Peter resolving as "won't fix"
 
-Ticket [\#473](http://trac.mach-ii.com/machii/ticket/473) "enhancement: All form tags that generate names as well as 'form' and 'bind' should ... (closed: fixed)") - support prefix in form tag library `form` and `bind`
+Ticket (trac-wiki) #473 "enhancement: All form tags that generate names as well as 'form' and 'bind' should ... (closed: fixed)") - support prefix in form tag library `form` and `bind`
 
 -   Will fix for 1.8 final
 -   Peter accepted ticket
@@ -159,35 +159,35 @@ Three main features: endpoints, validation, and packages
         </validators>
 
         <sets>
-        
+
             <set name="registration">
                 <bean path="address" ref-set="address" />
             </set>
-            
+
             <set name="addresss">
-            
+
                 <use validator="string">
                     <map from="firstName" />
                 </use>
                 <property name="firstName">
                     <use validator="string"/>
                 </property>
-                
+
                 <use ref="address">
                     <map from="address"/>
                 </use>
                 <property name="address">
                     <use ref="address"/>
                 </property>
-                
+
             </set>
-            
+
         </sets>
 
         <resources>
             <resource file=""/>
         </resources>
-        
+
     </validation>
 ```
 

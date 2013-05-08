@@ -24,7 +24,7 @@
 
 > Comments regarding this M2SFP are welcome. Please leave your comments by using the form at the bottom of this entry.
 
-> This M2SFP feature has been filed under ticket [\#30](http://trac.mach-ii.com/machii/ticket/30) "enhancement: Add redirectEvent for filters/plugins (closed: fixed)").
+> This M2SFP feature has been filed under ticket (trac-wiki) #30 "enhancement: Add redirectEvent for filters/plugins (closed: fixed)").
 
 ## <a id="Overview"></a>Overview
 
@@ -118,7 +118,7 @@ The method signature for the new redirectEventInModule method:
         proceed = true;
     }
     else
-    { 
+    {
         arguments.event.setArg("message", "You need to login to access this feature!");
         redirectEventInModule("MachBlog", "showLoginForm", "", true, "message");
     }

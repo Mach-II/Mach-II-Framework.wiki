@@ -171,28 +171,28 @@ when configuring the `ColdspringProperty`.
 
             <!-- Path to the ColdSpring config file (required) -->
             <parameter name="configFile" value="/path/to/services.xml"/>
-            
+
             <!-- Whether path is relative (mapped) or absolute - Default: FALSE -->
             <parameter name="configFilePathIsRelative" value="true"/>
-            
+
             <!-- Whether to resolve dependencies for listeners/filters/plugins - Default: FALSE -->
             <parameter name="resolveMachIIDependencies" value="false"/>
-            
+
             <!-- scope to pull in a parent bean factory into a child bean factory - Default: application -->
             <parameter name="parentBeanFactoryScope" value="application"/>
-            
+
             <!-- key to pull in a parent bean factory from the application scope - Default: FALSE -->
             <parameter name="parentBeanFactoryKey" value="serviceFactory"/>
-                    
+
             <!-- Whether to place the bean factory in the application scope - Default: FALSE -->
             <parameter name="placeFactoryInApplicationScope" value="false" />
 
             <!-- Whether to place the bean factory in the server scope - Default: FALSE -->
             <parameter name="placeFactoryInServerScope" value="false" />
-            
+
             <!-- Whether to automatically generate remote proxies for you - Default: FALSE -->
             <parameter name="generateRemoteProxies" value="true" />
-                    
+
             <!-- Autowire attribute name to introspect in cfcomponent tags - Default: 'depends' -->
             <parameter name="autowireAttributeName" value="depends" />
 
@@ -202,12 +202,12 @@ when configuring the `ColdspringProperty`.
                     DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT
             <parameter name="cfcGenerationLocation" value="PathThatCanBeExpanded" />
             -->
-            
+
             <!-- Indicates the dot path to where the temporary CFCs of the dynamic autowire method
                     generation feature.
                     DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT
             <parameter name="dotPathToCfcGenerationLocation" value="DotPathToCFCGenerationLocation" />
-            -->             
+            -->
 
             <!-- Struct of bean names and corresponding Mach-II property
                     names for injecting back into Mach-II
@@ -375,7 +375,7 @@ model objects into the Mach-II property manager.
 ```xml
     <property name="coldspringProperty" type="MachII.properties.ColdspringProperty">
         <parameters>
-            <parameter name="configFile" value="/path/to/config/services.xml" />                
+            <parameter name="configFile" value="/path/to/config/services.xml" />
             <parameter name="beanFactoryPropertyName" value="serviceFactory"/>
             <parameter name="autowireAttributeName" value="depends" />
             <parameter name="placeFactoryInApplicationScope" value="true"/>
@@ -461,9 +461,9 @@ you need to pass in structures or arrays previously defined as machii
 properties, update your Coldspring config with:
 
 ```xml
-    <bean id="SomeCFC" class="model.com.SomeCFC">    
+    <bean id="SomeCFC" class="model.com.SomeCFC">
         <property name="someProperty">
-            <map>${someStruct}</map> 
+            <map>${someStruct}</map>
         </property>
         <property name="anotherProperty"
             <list>${someArray}</list>
@@ -492,7 +492,7 @@ properties and plugins:
         <cfargument name="someService" type="component" required="true"/>
         <cfset variables.someService = arguments.someService />
     </cffunction>
-    
+
     <cffunction name="getSomeService" access="public" returntype="component" output="false"
         <cfreturn variables.someService />
     </cffunction>
@@ -539,7 +539,7 @@ Sample `ColdSpringProperty` definition:
         </parameters>
     </property>
 ```
-    
+
 ### <a id="Examplebeforeandaftercode"></a>Example before and after code
 
 Using autowire by dynamic method generation, it allows you to take your
@@ -632,7 +632,7 @@ temporary file. If your CFML server does not have write permissions, it
 will throw an error similar to this:
 
 ```
-    An error occurred when performing a file operation write 
+    An error occurred when performing a file operation write
     on file /path/to/MachII/properties/79CA8568FB6F49E4384F1F41E3A289F7.cfc.
 ```
 
@@ -645,8 +645,8 @@ Some deployments of CFML engines seem to mess up the temporary CFC
 generation location. You might get an exception like this:
 
 ```
-    Please check that the dot path location '9B11663F57F7D926B0B63CEB348C0847' 
-    and cfcGenerationLocation 'E:\JRun4\servers\Q5CF9\cfusion.ear\cfusion.war' 
+    Please check that the dot path location '9B11663F57F7D926B0B63CEB348C0847'
+    and cfcGenerationLocation 'E:\JRun4\servers\Q5CF9\cfusion.ear\cfusion.war'
     point to the same directory.
 ```
 
@@ -704,7 +704,7 @@ findImports()](The-bundled-ColdSpring-property-cannot-find-a-method-named-findIm
     inheritance tree and check the parent object for `depends` or
     setters to autowire in. A feature enhancement was filed for this on
     ticket
-    [\#86](/machii/ticket/86 "enhancement: Walking Inheritance Tree in Listeners/Plugins (closed: Moved to GitHub)").
+    (trac-wiki) #86 "enhancement: Walking Inheritance Tree in Listeners/Plugins (closed: Moved to GitHub)").
 -   This new feature requires ColdSpring 1.2 Stable or higher (such as
     bleeding edge release from a source code repository).
 

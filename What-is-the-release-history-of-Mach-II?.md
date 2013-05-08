@@ -217,7 +217,7 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 -   [EnvironmentProperty.cfc][EnvironmentProperty_cfc]
 -   [HTMLHelperProperty.cfc][HTMLHelperProperty_cfc]
 -   [Search Engine Safe and buildURL() Improvements M2SFP][Search_Engine_Safeand_buildURLImprovements_M2SFP]
--   Various tickets and small feature enhancements - [All 1.8 tickets][All_1_8_tickets]
+-   Various tickets and small feature enhancements
 
 ### <a id="a1_8_1"></a>1.8.1
 

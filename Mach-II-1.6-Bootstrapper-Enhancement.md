@@ -50,7 +50,7 @@ for easy integration, I hope you agree in my conclusions.
     however a developer still must place a line of code in their
     Application.cfc that calls this property and executes the desired
     `onSessionStart/End` code. This is a better approach than solution
-    [\#1](/machii/ticket/1 "defect: Redirect Does Not Work on BlueDragon (closed: fixed)"),
+    from ticket #1 (trac-wiki) "defect: Redirect Does Not Work on BlueDragon (closed: fixed)"),
     but it still requires the developer to copy a code.
 
 3.  Add a construct in Mach-II for `onSessionStart/End` that registers
@@ -88,29 +88,29 @@ require a developer use this integration unless they wish.
         <!---
         PROPERTIES
         --->
-        
+
         <!---
         INITIALIZATION / CONFIGURATION
         --->
         <cffunction name="configure" access="public" returntype="void" output="false"
             hint="Configures the plugin.">
         </cffunction>
-        
+
         <!---
         PUBLIC FUNCTIONS
         --->
 
-        ... preProcess, preEvent, postEvent, preView, postView, 
+        ... preProcess, preEvent, postEvent, preView, postView,
             postProcess and handleException plugin points ...
 
         <cffunction name="onSessionStart" access="public" returntype="void" output="false">
             ... code to run when a session starts ...
         </cffunction>
-        
+
         <cffunction name="onSessionEnd" access="public" returntype="void" output="false">
             <cfargument name="sessionScope" type="struct" required="true"
                 hint="Session scope is passed in as required by the onSessionEnd event in Application.cfc." />
-                ... code to run when a session ends (must use the arguments.sessionScope 
+                ... code to run when a session ends (must use the arguments.sessionScope
                     instead of accessing the session scope directly) ...
         </cffunction>
 
@@ -161,16 +161,16 @@ from this:
         <cfset MACHII_APP_KEY = this.name />
         <cfset MACHII_CONFIG_MODE = -1 />
 
-        
+
         <!---
         PUBLIC FUNCTIONS
         --->
-        <cffunction name="onApplicationStart" access="public" returntype="boolean" output="false">               
-            <cfsetting requestTimeout="#REQUEST_TIMEOUT#" />           
-            <cfset LoadFramework() />           
+        <cffunction name="onApplicationStart" access="public" returntype="boolean" output="false">
+            <cfsetting requestTimeout="#REQUEST_TIMEOUT#" />
+            <cfset LoadFramework() />
             <cfreturn TRUE />
         </cffunction>
-        
+
         <cffunction name="onRequestStart" access="public" returntype="void" output="true">
             <cfargument name="targetPage" type="string" required="true" />
             <cfif arguments.targetPage EQ "/index.cfm">
@@ -209,7 +209,7 @@ To this:
         <cfset MACHII_APP_KEY = this.name />
         <cfset MACHII_CONFIG_MODE = -1 />
         <cfset MACHII_ONLOAD_REQUEST_TIMEOUT = 100 />
-        
+
     </cfcomponent>
 ```
 

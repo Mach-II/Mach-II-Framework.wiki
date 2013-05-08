@@ -36,7 +36,7 @@ Available Methods:
 |join|`threadingAdapeter.join(`*threadIds*`, `*timeout*`)`|Joins a list, array or struct keys of threadIds together and waits until timeout is reached.|an cfcatch struct if an exception occurred in any of the threads|
 |allowThreading|`threadAdapter.allowThreading()`|Checks if threading is allowed.|boolean|
 
-Support for `sleep` and `terminate` actions have been suggested for inclusion on [\#93](/machii/ticket/93 "enhancement: Add Sleep and Terminate support to ThreadingAdapters (closed: Moved to GitHub)").
+Support for `sleep` and `terminate` actions have been suggested for inclusion on (trac-wiki) #93 "enhancement: Add Sleep and Terminate support to ThreadingAdapters (closed: Moved to GitHub)").
 
 ## <a id="ObtainingaThreadingAdapter"></a>Obtaining a Threading Adapter
 
@@ -45,7 +45,7 @@ The easiest way to obtain a threading adapter is instantiate a utility class `Ma
 Returns a threading adapter:
 
 ```cfm
-    <cfset threadingAdapter = 
+    <cfset threadingAdapter =
         CreateObject("component", "MachII.util.Utils").init().creatThreadingAdapter() />
 ```
 
@@ -59,7 +59,7 @@ You must check whether or not threading is available by calling the `allowThread
         <!---
         PROPERTIES
         --->
-        <cfset variables.threadingAdapter = 
+        <cfset variables.threadingAdapter =
             CreateObject("component", "MachII.util.Utils").init().createThreadingAdapter() />
 
         <!---
@@ -84,7 +84,7 @@ You must check whether or not threading is available by calling the `allowThread
 
             <!--- Check if multiple threads should be be used --->
             <cfif threadingAdapter.allowThreading()>
-            
+
                 <!--- "Run" returns a thread id which we'll need to join the thread together --->
                 <cfloop collection="#arguments.urls" item="key'>
                     <cfset parameters.url = arguments.urls[key] />
@@ -102,7 +102,7 @@ You must check whether or not threading is available by calling the `allowThread
                 <cfloop collection="#threadResults#" item="key">
                     <cfset results[key] = threadResults[key].resultData />
                 </cfloop>
-                
+
                 <cfelse>
                     <!--- No threading available so run in serial --->
                     <cfloop collection="#arguments.urls" item="key'>

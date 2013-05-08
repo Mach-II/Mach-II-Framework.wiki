@@ -94,28 +94,28 @@
 
     <tr><td><a href="#addJavascriptBodyandthescriptcustomtag">addJavascriptBody(body:string [, outputType:string:"head", forIEVersion:string:""])</a></td></tr>
     <tr><td><em>New in Mach-II 1.9</em> Allows the addition of inline content and wraps the code with an HTML script tag and CDATA to XHTML standards.</td></tr>
-    
+
     <tr><td><a href="#addStylesheetandthestylecustomtag">addStylesheet(href [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])</a></td></tr>
     <tr><td>Takes a web-accessible path to a .css file and adds this file using valid HTML syntax to the head element (by default) at the end of the request.</td></tr>
-    
+
     <tr><td><a href="#addStylesheetBodyandthestylecustomtag">addStylesheetBody(body:string [, attributes:string/struct:StructNew(), outputType:string:"head", forIEVersion:string:""])</a></td></tr>
     <tr><td><em>New in Mach-II 1.9</em> Allows the addition of inline styles and wraps the code with an HTML style tag and CDATA to XHTML standards.</td></tr>
-    
+
     <tr><td><a href="#addMetaandthemetacustomtag">addMeta(type:string, content:string [, outputType:string:"head"])</a></td></tr>
     <tr><td>Adds an HTML meta tag into the HTML head section.</td></tr>
-    
+
     <tr><td><a href="#addLinkandthelinkcustomtag">addLink(type:string, href:string [, attributes:struct/string:StructNew(), outputType:string:"head"])</a></td></tr>
     <tr><td>Used to output HTML links into the HTML head section such as rss feeds or icons links.</td></tr>
-    
+
     <tr><td><a href="#addImageandtheimagetag">addImage(src:string [, width:string:"-1", height:string:"-1", alt:string:"", attributes:string/struct:StructNew()])</a></td></tr>
     <tr><td>Used to generate an HTML img tag with an asset timestamp.</td></tr>
-    
+
     <tr><td><a href="#addDocTypeanddoctypecustomtag">addDocType([type:string:"xhtml-1.0-strict"])</td></tr>
     <tr><td>Outputs the specified doctype to the head.</td></tr>
-    
+
     <tr><td><a href="#addCharsetandcharsetcustomtag">addCharset([charset:string:"utf-8", outputType:string:"head"])</a></td></tr>
     <tr><td>Adds an HTML meta tag with a http-equiv that will indicate the character set of the document.</td></tr>
-    
+
     <tr><td><a href="#addAssetPackageandtheassetcustomtag">addAssetPackage(package:string [, outputType:string:"head"])</a></td></tr>
     <tr><td>Adds a group of assets (javascript and/or CSS files) to the document.</td></tr>
 </table>
@@ -148,7 +148,7 @@ We've reviewed and research all of the [Yahoo! Best Practices][idext_yahoo_perfo
 
 -   Add an Expires or a Cache-Control Header -- using the helper's asset cache timestamps
 -   Put Stylesheets at the Top -- using `outputType="head"` when using script / style methods and custom tags
--   Put Scripts at the Bottom -- we have ticket [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)") filed for this already
+-   Put Scripts at the Bottom -- we have ticket (trac-wiki) #230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)") filed for this already
 -   Minify Javascript and CSS -- we have proof of concept in the works for JS compression however, CSS compression is a bit trickier without an external library
 -   Remove Duplicate Scripts -- the helper keeps track of JS / CSS files already included so duplicates includes will not happen
 -   Split Components Across Domains -- we've discussed this for to split assets served by the helper across multiple sub-domains if the helper is configured as so (asset hosts -- it's been discussed on the Mach-II Developers list)
@@ -164,7 +164,7 @@ In true Mach-II spirit, adding and using this helper property is extremely simpl
         <parameters>
             <parameter name="metaTitleSuffix" value=" - Mach-II" />
             <parameter name="cacheAssetPaths" value="false" />
-        
+
             <!-- OR using environments groups / names -->
             <parameter name="cacheAssetPaths">
                 <struct>
@@ -175,20 +175,20 @@ In true Mach-II spirit, adding and using this helper property is extremely simpl
                     <key name="specificEnvironmentName" value="true" />
                 </struct>
             </parameter>
-            
+
             <!-- Defaults to ExpandPath(".") -->
             <parameter name="webrootBasePath" value="/path/to/webroot" />
-            
+
             <!-- Defaults to webroot base path + "/js" -->
             <parameter name="jsBasePath" value="/path/to/webroot/js" />
-            
+
             <!-- Defaults to webroot base path + "/css" -->
             <parameter name="cssBasePath" value="/path/to/webroot/css" />
-            
+
             <!-- Defaults to webroot base path + "/img" -->
             <parameter name="imgBasePath" value="/path/to/webroot/img" />
-            
-            <!--- See addPackage() method documentation for information 
+
+            <!--- See addPackage() method documentation for information
                     on configuration the packages parameter -->
         </parameters>
     </property>
@@ -439,7 +439,7 @@ The `script` tag takes any nested javascript code and wraps the code with an HTM
 
     <view:script>
         Event.observe(window, 'load', startTimer);
-                    
+
         function startTimer() {
             var timer = new Timer(300);
         }
@@ -452,7 +452,7 @@ The `script` tag takes any nested javascript code and wraps the code with an HTM
     <script type="text/javascript">
     // <![CDATA[
       Event.observe(window, 'load', startTimer);
-                    
+
       function startTimer() {
         var timer = new Timer(300);
       }
@@ -490,7 +490,7 @@ By default if you do not pass a full path (i.e. `/css/basic.js`), the helper wil
 ```cfm
     <!-- Using full paths -->
     <cfset getProperty("html").addStylesheet("/css/lightbox.css", "media=screen") />
-    
+
     <!-- Using shorthand paths -->
     <cfset getProperty("html").addStylesheet("lightbox", "media=screen") />
 ```
@@ -524,7 +524,7 @@ The `script` tag takes any nested CSS code and wraps the code with an HTML style
 ```cfm
     <link type="text/css" href="/css/lightbox.css?1194373101" rel="stylesheet" media="screen" />
 ```
-    
+
 #### <a id="SupportforIEConditionals"></a>Support for IE Conditionals
 
 The `addStylesheet` method and `script` tag supports optionally wrapping the generated `style` tag with IE conditions. Only IE obeys these conditionals while non-IE browsers ignore the stylesheet because the conditional is inside an HTML comment (e.g. `<!-- comment -->`).
@@ -1379,8 +1379,8 @@ Common error messages:
 
 ## <a id="PlannedFutureEnhancementsforMachIIIntegrity1_9"></a>Planned Future Enhancements for Mach-II Integrity (1.9)
 
--   Adding JS/CSS to bottom of html body - ticket [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
--   Configurable asset hosts - ticket [\#340](http://trac.mach-ii.com/machii/ticket/340) "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
--   Improve asset packages to allow events / endpoints - ticket [\#431](http://trac.mach-ii.com/machii/ticket/431) "enhancement: Improve asset packages to allow event/module and url parameters (closed: fixed)")
--   JS/CSS file compression and concatenation - ticket [\#274](http://trac.mach-ii.com/machii/ticket/274) "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
--   Add support for nested "inline" JS in asset packages - ticket [\#469](http://trac.mach-ii.com/machii/ticket/469) "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
+-   Adding JS/CSS to bottom of html body - ticket (trac-wiki) #230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
+-   Configurable asset hosts - ticket (trac-wiki) #340 "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
+-   Improve asset packages to allow events / endpoints - ticket (trac-wiki) #431 "enhancement: Improve asset packages to allow event/module and url parameters (closed: fixed)")
+-   JS/CSS file compression and concatenation - ticket (trac-wiki) #274 "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
+-   Add support for nested "inline" JS in asset packages - ticket (trac-wiki) #469 "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")

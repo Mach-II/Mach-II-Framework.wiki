@@ -103,13 +103,13 @@ The REST endpoint is easily secured via the `onAuthenticate()` method either wit
 Example:
 
 ```cfm
-    <cffunction name="getUser" 
-        rest:uri="/user/{userId}" 
-        rest:accept="GET" 
-        rest:format="json,html"> 
-        <cfargument name="userId" required="true" type="String" /> 
-        ... 
-    </cffunction> 
+    <cffunction name="getUser"
+        rest:uri="/user/{userId}"
+        rest:accept="GET"
+        rest:format="json,html">
+        <cfargument name="userId" required="true" type="String" />
+        ...
+    </cffunction>
 ```
 
 Extend: `MachII.endpoints.rest.BaseEndpoint`
@@ -118,7 +118,7 @@ Extend: `MachII.endpoints.rest.BaseEndpoint`
 **Additional Planned Functionality - Mach-II 2.0**
 
 -   Respond to requested response format provided in request header (Accepts: application/json)
--   Provide a standard collection of response codes and a pattern for returning them - ticket [\#717](/machii/ticket/717 "task: Research common return headers for REST endpoints and implement helper ... (closed: wontfix)")
+-   Provide a standard collection of response codes and a pattern for returning them - ticket (trac-wiki) #717 "task: Research common return headers for REST endpoints and implement helper ... (closed: wontfix)")
 -   Caching with possible ETag support
 
 ### <a id="CustomEndpoints"></a>Custom Endpoints

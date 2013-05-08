@@ -24,7 +24,7 @@
 
 > This is a working document and is subject to change.
 
-> Some features in this M2SFP are under tickets [\#239](http://trac.mach-ii.com/machii/ticket/239) "enhancement: New "a" tag for the view taglib (closed: completed)").
+> Some features in this M2SFP are under tickets (trac-wiki) #239 "enhancement: New "a" tag for the view taglib (closed: completed)").
 
 ## <a id="Overview"></a>Overview
 
@@ -60,19 +60,19 @@ The `a` tag in the view tag library can build a URL with link text between an op
     <cfimport prefix="view" taglib="/MachII/customtags/view" />
 
     <p>
-        Create a link to 
+        Create a link to
         <view:a event="showProduct" p="productId=1268">some product</view:a></p>
     <p>
-        Create a link using a different syntax to 
+        Create a link using a different syntax to
         <view:a event="showProduct" p="productId=1268" label="Look ma! No nested link text." />
     </p>
 
     <p>
-        Create a link using a module to 
+        Create a link using a module to
         <view:a event="showProduct" module="adminConsole" p="productId=1268" label="some product" /></p>
     <p>
-        Create a link using expressions to 
-        <view:a event="showProduct" 
+        Create a link using expressions to
+        <view:a event="showProduct"
             p="productId=${event.product.productId}">grab event data for the product id</view:a>
     </p>
 ```
@@ -91,13 +91,13 @@ The `a` tag support using URL routes as well with link test between an opening a
     </p>
 
     <p>
-        Create a link using a different syntax to 
+        Create a link using a different syntax to
         <view:a route="showProduct" p="productId=1268" label="Look ma! No nested link text." />
     </p>
 
     <p>
         Create a link that has additional query string attributes
-        <view:a event="showProduct" p="productId=1268" q="sortBy=name" 
+        <view:a event="showProduct" p="productId=1268" q="sortBy=name"
             label="Look ma! No nested link text." />
     </p>
 ```
@@ -141,17 +141,17 @@ For example (using the same example from above), if we want to use name / value 
     </p>
 
     <p>
-        I am the same as using 
+        I am the same as using
         <view:a event="showProduct" p="productId=1268|displayType=fancy">some product</view:a>
     </p>
 
     <p>
-        Which is the same as doing 
+        Which is the same as doing
         <a href="#BuildUrl('event', 'productId=1268|displayType=fancy')>some product</a>
     </p>
 
     <p>
-        You can also use expressions to make 
+        You can also use expressions to make
         <view:a event="showProduct" p:productId="${event.product.productId}">getting at deeply nested data easier</view:a>
     </p>
 ```

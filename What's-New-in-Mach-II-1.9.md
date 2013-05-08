@@ -53,17 +53,17 @@ Although in terms of version numbering Mach-II 1.9 is only a "1 point release" o
 
 ### <a id="Milestone1"></a>Milestone 1
 
--   Boostrapper "loading page" option - [\#195](http://trac.mach-ii.com/machii/ticket/195) "enhancement: Loading Page option in Bootstrapper (closed: completed)")
--   Add 'prepend' attribute to the view-page command - [\#420](http://trac.mach-ii.com/machii/ticket/420) "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
+-   Boostrapper "loading page" option - (trac-wiki) #195 "enhancement: Loading Page option in Bootstrapper (closed: completed)")
+-   Add 'prepend' attribute to the view-page command - (trac-wiki) #420 "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
 -   Improvements to the logging package
-    -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - [\#439](http://trac.mach-ii.com/machii/ticket/439) "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
-    -   Allow for `MachIILogger` use IP list to show debugging output - [\#329](http://trac.mach-ii.com/machii/ticket/329) "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
+    -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - (trac-wiki) #439 "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
+    -   Allow for `MachIILogger` use IP list to show debugging output - (trac-wiki) #329 "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
 -   Improvements to the `HtmlHelperProperty`
-    -   Add support for nested "inline" JS in asset packages - [\#469](http://trac.mach-ii.com/machii/ticket/469) "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
-    -   Add option to add JS before HTML body in `HtmlHelperProperty` - [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
+    -   Add support for nested "inline" JS in asset packages - (trac-wiki) #469 "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
+    -   Add option to add JS before HTML body in `HtmlHelperProperty` - (trac-wiki) #230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
 -   Miscellaneous improvements
-    -   Add ability to use a module event as default event - [\#382](http://trac.mach-ii.com/machii/ticket/382) "enhancement: Add ability to use a module event as default event (closed: fixed)")
-    -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - [\#467](http://trac.mach-ii.com/machii/ticket/467) "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
+    -   Add ability to use a module event as default event - (trac-wiki) #382 "enhancement: Add ability to use a module event as default event (closed: fixed)")
+    -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - (trac-wiki) #467 "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
 
 ## <a id="DifferencesinBehavior"></a>Differences in Behavior
 
@@ -99,7 +99,7 @@ If you'd like to help further, there are many ways to do so:
 -   Write an FAQ or other documentation on the wiki
 -   Report a bug
 -   Request a new feature
--   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!) 
+-   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!)
 -   Contact us to set up an interview or case study that we can publish on [mach-ii.com](http://www.mach-ii.com)
 -   Tell your friends and colleagues about Mach-II
 

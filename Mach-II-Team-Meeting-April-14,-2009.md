@@ -42,9 +42,9 @@ Time: Listed in Eastern time zone.
 10:07
 
 -   Peter: update on his tickets
--   Peter: [\#226](http://trac.mach-ii.com/machii/ticket/226) "defect: View-loaders Infrastructure improvements (closed: fixed)") view loaders improvements
--   Peter: [\#252](http://trac.mach-ii.com/machii/ticket/252) "defect: Needed properties not available when needed by the framework when defined ... (closed: fixed)") setting default properties by environment property
--   Peter: [\#214](http://trac.mach-ii.com/machii/ticket/214) "enhancement: Add support to message-subscribers for call-method (closed: fixed)") add support for call-method to method-subscribers, how should we do the syntax?
+-   Peter: (trac-wiki) #226 "defect: View-loaders Infrastructure improvements (closed: fixed)") view loaders improvements
+-   Peter: (trac-wiki) #252 "defect: Needed properties not available when needed by the framework when defined ... (closed: fixed)") setting default properties by environment property
+-   Peter: (trac-wiki) #214 "enhancement: Add support to message-subscribers for call-method (closed: fixed)") add support for call-method to method-subscribers, how should we do the syntax?
     -   add "bean" attribute name to subscriber node to keep syntax similar with call-method
 
 10:20
