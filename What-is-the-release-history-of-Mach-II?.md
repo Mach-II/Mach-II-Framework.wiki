@@ -42,7 +42,7 @@
 [EnvironmentProperty_cfc]: Environment-Platform-Specific-Properties#wiki-SolutionForMachII_1_8Plus
 [HTMLHelperProperty_cfc]: HTML-Helper-Property
 [Search_Engine_Safeand_buildURLImprovements_M2SFP]: Search-Engine-Safe-and-URL-Improvements
-[All_1_8_tickets]: http://trac.mach-ii.com/machii/query?version=1.8.0+-+Framework&groupdesc=1&group=resolution&order=priority&row=description
+
 
 
 ## <a id="ABriefHistory"></a>A Brief History
