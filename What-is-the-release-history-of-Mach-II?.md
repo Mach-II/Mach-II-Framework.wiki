@@ -229,49 +229,49 @@ Read more [about our version number philosophy][idwiki_VersionNumberPhilosphy]
 
 Milestone 1 target for Mach-II 1.9.0 - Integrity:
 
--   Boostrapper "loading page" option - [\#195](http://trac.mach-ii.com/machii/ticket/195) "enhancement: Loading Page option in Bootstrapper (closed: completed)")
--   Add 'prepend' attribute to the view-page command - [\#420](http://trac.mach-ii.com/machii/ticket/420) "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
+-   Boostrapper "loading page" option - (trac-wiki) #195 "enhancement: Loading Page option in Bootstrapper (closed: completed)")
+-   Add 'prepend' attribute to the view-page command - (trac-wiki) #420 "enhancement: Add 'prepend' attribute to the view-page command (closed: fixed)")
 -   Improvements to the logging package
-    -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - [\#439](http://trac.mach-ii.com/machii/ticket/439) "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
-    -   Allow for `MachIILogger` use IP list to show debugging output - [\#329](http://trac.mach-ii.com/machii/ticket/329) "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
+    -   Use `<cfhtmlbody>` for M2 logger output when on Open BD - (trac-wiki) #439 "task: Use <cfhtmlbody> for M2 logger output when on Open BD (closed: fixed)")
+    -   Allow for `MachIILogger` use IP list to show debugging output - (trac-wiki) #329 "enhancement: Allow for MachIILogger use IP list to show debugging output (closed: completed)")
 
 -   Improvements to the `HtmlHelperProperty`
-    -   Add support for nested "inline" JS in asset packages - [\#469](http://trac.mach-ii.com/machii/ticket/469) "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
-    -   Add option to add JS before HTML body in `HtmlHelperProperty` - [\#230](http://trac.mach-ii.com/machii/ticket/230) "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
+    -   Add support for nested "inline" JS in asset packages - (trac-wiki) #469 "enhancement: Add support for nested "inline" JS in asset packages (closed: fixed)")
+    -   Add option to add JS before HTML body in `HtmlHelperProperty` - (trac-wiki) #230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
 
 -   Miscellaneous improvements
-    -   Add ability to use a module event as default event - [\#382](http://trac.mach-ii.com/machii/ticket/382) "enhancement: Add ability to use a module event as default event (closed: fixed)")
-    -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - [\#467](http://trac.mach-ii.com/machii/ticket/467) "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
+    -   Add ability to use a module event as default event - (trac-wiki) #382 "enhancement: Add ability to use a module event as default event (closed: fixed)")
+    -   Add helper methods to `ViewContext` and `BaseComponent` for environment related functionality - (trac-wiki) #467 "enhancement: Add helper methods to ViewContext and BaseComponent for environment ... (closed: fixed)")
 
 Milestone 2 target for Mach-II 1.9.0 - Integrity:
 
--   SSL support for event-handlers requires secure/non-secure URLs via `BuildUrl` and like methods - [\#287](http://trac.mach-ii.com/machii/ticket/287) "enhancement: Redirect Command and Function Support for http/https Redirection (closed: fixed)")
+-   SSL support for event-handlers requires secure/non-secure URLs via `BuildUrl` and like methods - (trac-wiki) #287 "enhancement: Redirect Command and Function Support for http/https Redirection (closed: fixed)")
 -   Native i18n support - new ticket and M2SFP document
 -   Improvements to the `HtmlHelperProperty`
-    -   Compression and concatenation of JS / CSS files into single assets - [\#274](http://trac.mach-ii.com/machii/ticket/274) "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
-    -   Asset hosts - [\#340](http://trac.mach-ii.com/machii/ticket/340) "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
+    -   Compression and concatenation of JS / CSS files into single assets - (trac-wiki) #274 "enhancement: Adding Compression and File Concatenation to HtmlHelperProperty (closed: Moved to GitHub)")
+    -   Asset hosts - (trac-wiki) #340 "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")
 
 -   Miscellaneous items for enhancement and improvement
-    -   Add support to auto-format route parameters in URL routes - [\#392](http://trac.mach-ii.com/machii/ticket/392) "enhancement: Add support to auto-format route parameters (closed: fixed)")
-    -   Implement threading adapter for Railo and !OpenBD - [\#85](http://trac.mach-ii.com/machii/ticket/85) "enhancement: Implement threading adapter for Railo (closed: fixed)") / [\#112](http://trac.mach-ii.com/machii/ticket/112 "enhancement: Implement threading adapter for OpenBD (closed: fixed)")
-    -   Add support for file extension to MIME-type conversion in accept attribute in `uploadFile()` - [\#455](http://trac.mach-ii.com/machii/ticket/455) "enhancement: Add support for file extension to MIME-type conversion in accept attribute ... (closed: fixed)")
-    -   Add support for `optgroup` form tag - [\#527](http://trac.mach-ii.com/machii/ticket/527) "enhancement: Support the optgroup form tag (closed: fixed)")
-    -   Performance improvements and whitespace reduction changes to form custom tags - [\#529](http://trac.mach-ii.com/machii/ticket/529) "task: Improve whitespace output and speed of checkboxgroup form tag (closed: fixed)"), [\#530](http://trac.mach-ii.com/machii/ticket/530 "task: Improve whitespace output and speed of radiogroup form tag (closed: fixed)")
+    -   Add support to auto-format route parameters in URL routes - (trac-wiki) #392 "enhancement: Add support to auto-format route parameters (closed: fixed)")
+    -   Implement threading adapter for Railo and !OpenBD - (trac-wiki) #85 "enhancement: Implement threading adapter for Railo (closed: fixed)") / (trac-wiki) #112 "enhancement: Implement threading adapter for OpenBD (closed: fixed)")
+    -   Add support for file extension to MIME-type conversion in accept attribute in `uploadFile()` - (trac-wiki) #455 "enhancement: Add support for file extension to MIME-type conversion in accept attribute ... (closed: fixed)")
+    -   Add support for `optgroup` form tag - (trac-wiki) #527 "enhancement: Support the optgroup form tag (closed: fixed)")
+    -   Performance improvements and whitespace reduction changes to form custom tags - (trac-wiki) #529 "task: Improve whitespace output and speed of checkboxgroup form tag (closed: fixed)"), #530 "task: Improve whitespace output and speed of radiogroup form tag (closed: fixed)")
 
 Milestone 3 for Mach-II 1.9.0 Integrity:
 
--   Endpoints - Project-Meetings, 2009-12-20 - [\#15](http://trac.mach-ii.com/machii/ticket/15) "enhancement: Provide a remote adapter for Mach-II event handling (Endpoints) (closed: fixed)")
+-   Endpoints - Project-Meetings, 2009-12-20 - (trac-wiki) #15 "enhancement: Provide a remote adapter for Mach-II event handling (Endpoints) (closed: fixed)")
 -   Improvements to bootstrapping and options
-    -   Isolation of module loading - [\#320](http://trac.mach-ii.com/machii/ticket/320) "enhancement: Isolation of module loading (closed: fixed)")
-    -   Add the ability to set certain bootstrapper variables via Environment property (i.e. config mode) - [\#444](http://trac.mach-ii.com/machii/ticket/444) "enhancement: Add the ability to set certain bootstrapper variables via Environment ... (closed: fixed)")
-    -   Add ability for dynamic config mode to watch for changed cfcs - [\#445](http://trac.mach-ii.com/machii/ticket/445) "enhancement: Add ability for dynamic config mode to watch for changed cfcs (closed: fixed)")
+    -   Isolation of module loading - (trac-wiki) #320 "enhancement: Isolation of module loading (closed: fixed)")
+    -   Add the ability to set certain bootstrapper variables via Environment property (i.e. config mode) - (trac-wiki) #444 "enhancement: Add the ability to set certain bootstrapper variables via Environment ... (closed: fixed)")
+    -   Add ability for dynamic config mode to watch for changed cfcs - (trac-wiki) #445 "enhancement: Add ability for dynamic config mode to watch for changed cfcs (closed: fixed)")
 
 Milestone 4 for Mach-II 1.9.0 Integrity:
 
 -   Validation - Project-Meetings, 2009-20-12 - needs ticket
 -   Various improvements
-    -   Refactor `ExpressionEvaluator` - [\#212](http://trac.mach-ii.com/machii/ticket/212) "task: Refactor ExpressionEvaluator (closed: Moved to GitHub)")
-    -   Implement a pattern loader that allows listener, filters, and plugins to be loaded by convention - [\#220](http://trac.mach-ii.com/machii/ticket/220) "enhancement: Implement a pattern loader that allows listener, filters, and plugins to ... (closed: Moved to GitHub)")
+    -   Refactor `ExpressionEvaluator` - (trac-wiki) #212 "task: Refactor ExpressionEvaluator (closed: Moved to GitHub)")
+    -   Implement a pattern loader that allows listener, filters, and plugins to be loaded by convention - (trac-wiki) #220 "enhancement: Implement a pattern loader that allows listener, filters, and plugins to ... (closed: Moved to GitHub)")
 
 ### <a id="a2_0_0Velocity"></a>2.0.0 = "Velocity"
 
