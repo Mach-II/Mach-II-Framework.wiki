@@ -106,7 +106,7 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
     <tbody>
         <tr>
             <td> Pattern / Prefix / Name Delimiter</td>
-            <td> Pattern Resullts </td>
+            <td> Pattern Results </td>
         </tr>
         <tr>
             <td style="text-align: left">
@@ -175,8 +175,8 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
 ## <a id="AdditionalImplementationInformation"></a>Additional Implementation Information
 
 -   View loaders are configured and run in the order they are defined in the XML.
--   Static `<page-view>` cannot be overrided by views registered by a view loader.
--   The `PatternViewLoader` generates `<page-view>` names starting with directories and file name starting with the path that starts after the pattern. Use the prefix attribute to prepend a string in front of the generated page view name.
+-   Static `<page-view>` cannot be overridden by views registered by a view loader.
+-   The `PatternViewLoader` generates `<page-view>` names starting with directories and file names starting with the path that starts after the pattern. Use the prefix attribute to prepend a string in front of the generated page view name.
 
 ## <a id="CommonErrors"></a>Common Errors
 
