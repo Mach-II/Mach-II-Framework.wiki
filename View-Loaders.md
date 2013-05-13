@@ -16,7 +16,7 @@
 
 ## <a id="Overview"></a>Overview
 
-One of the Mach-II XML configuration file sections that can become rather unruly is the \<page-views\> section. A smart developer will use some sort of convention when structuring views and page-view names. However, this becomes rather tedious over time as the size of the application grows because you have to manually add each `<page-view>` in XML. It can be prone to error because it's an to forget to add a new `<page-view>`. View loaders are a CFC that would allow a developers to load views based on convention such as using an ANT-style path matching pattern.
+One of the Mach-II XML configuration file sections that can become rather unruly is the \<page-views\> section. A smart developer will use some sort of convention when structuring views and page-view names. However, this becomes rather tedious over time as the size of the application grows because you have to manually add each `<page-view>` in XML. It can be prone to error because it's easy to forget to add a new `<page-view>`. View loaders are a CFC that would allow a developers to load views based on convention such as using an ANT-style path matching pattern.
 
 Using the pattern view loader, each directory and file name would be translated into a page-view name using a configurable delimiter. For example if a view with the path of `/aboutUs/index.cfm` was found, it would be translated into a page-view name of `aboutUs.index`. The translation starts with directories and the file name that **start** after the ANT-style pattern end. Therefore, a deeply nested directory may require a prefix.
 
