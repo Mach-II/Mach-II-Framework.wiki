@@ -1,4 +1,4 @@
-# What's New in Mach-II "Simplicity" (1.8)
+﻿# What's New in Mach-II "Simplicity" (1.8)
 
 **A Quickstart for Current Mach-II Developers**
 
@@ -109,7 +109,7 @@ The addition of view loaders would allow developers to auto-register page-views 
 
 ### <a id="Call_MethodCommand"></a>Call-Method Command
 
-Often when writing Mach II applications the developer is required to create a method in a listener that simply calls a method in the application's service layer with out any additional logic. This requires the developer to write extra listener methods that don't really serve any purpose. Mach II should make this easier by providing a command that can be used in the Mach II configuration file to allow the framework to call a method in the service layer and optionally put the result in an event argument. Simple argument passing should be allowed via the use of the new expression syntax for access elements in the event or properties objects. [View the full spec](M2SFP-1.8---Call-Method-Command).
+Often when writing Mach II applications the developer is required to create a method in a listener that simply calls a method in the application's service layer with out any additional logic. This requires the developer to write extra listener methods that don't really serve any purpose. Mach II should make this easier by providing a command that can be used in the Mach II configuration file to allow the framework to call a method in the service layer and optionally put the result in an event argument. Simple argument passing should be allowed via the use of the new expression syntax for access elements in the event or properties objects. [View the full spec](M2SFP-1.8-Call-Method-Command).
 
 ### <a id="EnhancedRedirectFunctionality"></a>Enhanced Redirect Functionality
 

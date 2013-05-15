@@ -1,4 +1,4 @@
-# Mach-II Primer : 6 : Getting the details with Beans and DAOs
+﻿# Mach-II Primer : 6 : Getting the details with Beans and DAOs
 
 ### Table of Contents
 
@@ -66,23 +66,23 @@ You can see that we're notifying the Listener CompanyListener, calling its metho
 `model/companies/03/CompanyListener.cfc`
 
 ```cfm
-    <cfcomponent name="CompanyListener" displayname="CompanyListener" 
-        output="false" 
-        extends="MachII.framework.Listener" 
+    <cfcomponent name="CompanyListener" displayname="CompanyListener"
+        output="false"
+        extends="MachII.framework.Listener"
         hint="CompanyListener for CF Contact Manager Demo">
 
-        <cffunction name="configure" access="public" 
-            output="false" 
-            returntype="void" 
+        <cffunction name="configure" access="public"
+            output="false"
+            returntype="void"
             hint="Configures this listener as part of the Mach-II framework">
             <!--- do nothing for now --->
         </cffunction>
 
-        <cffunction name="getCompanyList" access="public" 
-            output="false" 
-            returntype="query" 
+        <cffunction name="getCompanyList" access="public"
+            output="false"
+            returntype="query"
             hint="returns a query recordset from the CompanyGateway">
-            
+
             <cfset var companyGateway = createObject("component", "CompanyGateway").init( DSN = request.DSN ) />
             <cfreturn companyGateway.getAllCompanies() />
         </cffunction>
@@ -96,24 +96,24 @@ recordset.
 `model/companies/03/CompanyGateway.cfc`
 
 ```
-    <cfcomponent name="CompanyGateway" output="false" 
+    <cfcomponent name="CompanyGateway" output="false"
         hint="Defines Gateway functions for Companies">
 
-    <cffunction name="init" access="public" 
-            output="false" 
-            returntype="CompanyGateway" 
+    <cffunction name="init" access="public"
+            output="false"
+            returntype="CompanyGateway"
             hint="constructor">
             <cfargument name="DSN" type="string" required="true" hint="datasource" />
-            
+
             <cfset variables.DSN = arguments.DSN />
             <cfreturn this />
         </cffunction>
 
-        <cffunction name="getAllCompanies" access="public" 
-            output="false" 
-            returntype="query" 
+        <cffunction name="getAllCompanies" access="public"
+            output="false"
+            returntype="query"
             hint="returns a query recordset of companies">
-            
+
             <cfset var qCompanies = "" />
             <cfquery name="qCompanies" datasource="#variables.DSN#">
                 SELECT
@@ -130,7 +130,7 @@ recordset.
                 ORDER BY
                     COMPANY_NAME
             </cfquery>
-            
+
             <cfreturn qCompanies />
         </cffunction>
 
@@ -168,13 +168,13 @@ New event-handler
     <event-handler event="showCompanyDetail" access="public">
 
         <event-arg name="pageTitle" value="Company Detail" />
-        
+
         <!--- [1] --->
         <notify listener="CompanyListener" method="getCompanyDetail" resultArg="companyBean" />
 
         <view-page name="header" />
         <view-page name="lhsMenu" contentArg="sidebar" />
-        
+
         <!--- [2] --->
         <view-page name="companyDetail" contentArg="mainContent" />
         <view-page name="template" />
@@ -342,7 +342,7 @@ injecting the DSN value through the `init()` method.
 
         <cffunction name="init" access="public" output="false" returntype="CompanyDAO" hint="constructor">
             <cfargument name="DSN" type="string" required="true" hint="datasource" />
-            
+
             <cfset variables.DSN = arguments.DSN />
             <cfreturn this />
         </cffunction>
@@ -367,7 +367,7 @@ DAO is not creating another instance of the company bean.
         <cfargument name="Company" type="Company" required="true" hint="The arguments accepts a Company bean." />
         <cfset var qCompanies = "" />
 
-        <!--- If COMPANY_ID is blank or Zero, bypass query and return the empty bean--->
+        <!--- If COMPANY_ID is blank or Zero, bypass query and return the empty bean --->
         <cfif val( arguments.Company.getCompanyID() ) gt 0>
 
             <!--- run the query based on the ID loaded from the Listener function --->
@@ -388,7 +388,7 @@ DAO is not creating another instance of the company bean.
             </cfquery>
 
             <!--- re-initialize the bean with data from the query --->
-            <cfset arguments.Company.init( 
+            <cfset arguments.Company.init(
                 CompanyID = qCompanies.COMPANY_ID,
                 Name = qCompanies.COMPANY_NAME,
                 AddressOne = qCompanies.COMPANY_ADDRESS_ONE,
@@ -396,7 +396,7 @@ DAO is not creating another instance of the company bean.
                 City = qCompanies.COMPANY_CITY,
                 State = qCompanies.COMPANY_STATE,
                 Zip = qCompanies.COMPANY_ZIP,
-                PhoneMain = qCompanies.COMPANY_PHONE_MAIN 
+                PhoneMain = qCompanies.COMPANY_PHONE_MAIN
                 ) />
 
             <!--- return true means that the bean was populated --->
@@ -447,7 +447,7 @@ is defined as
 
         <blockquote>
             #company.getAddressOne()#<br />
-        
+
             <cfif company.getAddressTwo() neq "">
                 #company.getAddressTwo()#<br />
             </cfif>

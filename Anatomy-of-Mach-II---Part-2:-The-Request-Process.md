@@ -1,4 +1,4 @@
-# Anatomy of Mach-II - Part 2 - The Request Process
+﻿# Anatomy of Mach-II - Part 2 - The Request Process
 
 
 ### Table of Contents
@@ -10,8 +10,8 @@
 2.  [What We've Learned](#WhatWeveLearned)
 3.  [Other Parts in the Anatomy of Mach-II Series](#OtherPartsintheAnatomyofMachIISeries)
 
-[idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II---Part-1%3A-The-Application-Startup-Process
-[idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II---Part-2%3A-The-Request-Process
+[idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II-Part-1%3A-The-Application-Startup-Process
+[idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II-Part-2%3A-The-Request-Process
 
 
 > Contributed by [Brian Rinaldi](http://www.remotesynthesis.com)

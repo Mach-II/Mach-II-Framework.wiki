@@ -1,4 +1,4 @@
-# What is the release history of Mach-II?
+﻿# What is the release history of Mach-II?
 
 ### Table of Contents
 
@@ -36,7 +36,7 @@
 [View_Loaders_M2SFP]: View-Loaders
 [Form_Tag_Library_M2SFP]: The-Form-Tag-Library
 [View_Tag_Library_M2SFP]: The-View-Tag-Library
-[Call_Method_Command_M2SFP]: M2SFP-1.8---Call-Method-Command
+[Call_Method_Command_M2SFP]: M2SFP-1.8-Call-Method-Command
 [Toolkit_Enhancements_M2SFP]: Toolkit-Enhancements
 [Enhanced_Redirect_Functionality_M2SFP]: Redirect-Enhancements
 [EnvironmentProperty_cfc]: Environment-Platform-Specific-Properties#wiki-SolutionForMachII_1_8Plus

@@ -1,4 +1,4 @@
-# Anatomy of Mach-II - Part 1 - The Application Startup Process
+﻿# Anatomy of Mach-II - Part 1 - The Application Startup Process
 
 
 ### Table of Contents
@@ -20,8 +20,8 @@
 3.  [What We've Learned](#WhatWeveLearned)
 4.  [Other Parts in the Anatomy of Mach-II Series](#OtherPartsintheAnatomyofMachIISeries)
 
-[idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II---Part-1%3A-The-Application-Startup-Process
-[idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II---Part-2%3A-The-Request-Process
+[idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II-Part-1%3A-The-Application-Startup-Process
+[idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II-Part-2%3A-The-Request-Process
 
 > Contributed by [Brian Rinaldi](http://www.remotesynthesis.com)
 
@@ -50,7 +50,7 @@ Essentially, the first thing this method does is to try to read your base config
             action="READ"
             file="#arguments.configXmlPath#"
             variable="configXmlFile" />
-            
+
             <cfcatch type="any">
                 <cfthrow type="MachII.framework.CannotFindBaseConfigFile"
                     message="Unable to find the base config file."

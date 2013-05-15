@@ -1,4 +1,4 @@
-## Installation
+﻿## Installation
 
 * [How do I install Mach-II?](How-Do-I-Install-Mach-II%3F)
 
@@ -43,7 +43,7 @@ Listeners are the "connecting tissue" between Mach-II and your model by acting a
 
 Often when writing Mach II applications the developer is required to create a method in a listener that simply calls a method in the application's service layer with out any additional logic. This requires the developer to write extra listener methods that don't really serve any purpose. Mach II makes this easier by providing the call-method command which allow the framework to call a method in the service layer and optionally put the result in a event argument.
 
-[Using the Call-Method Command](M2SFP-1.8---Call-Method-Command)
+[Using the Call-Method Command](M2SFP-1.8-Call-Method-Command)
 
 ## Properties
 
@@ -180,7 +180,7 @@ Mach-II comes bundled with utilities that can help you do perform complex patter
 
 ## Using Advanced Features and Utilities
 
-* [Introduction to Message / Subscriber Listener Notification](Introduction-to-Message---Subscriber-Listener-Notification)
+* [Introduction to Message / Subscriber Listener Notification](Introduction-to-Message-Subscriber-Listener-Notification)
 * [Using the Threading Adapter](Using-the-Threading-Adapter-Package)
 * [Using the Utility Connector](How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F)
 
@@ -221,8 +221,8 @@ Mach-II comes bundled with utilities that can help you do perform complex patter
 
 ## Behind the Scenes in Mach-II
 
-* [Anatomy of Mach-II - Part One - Application Startup Process](Anatomy-of-Mach-II---Part-1%3A-The-Application-Startup-Process)
-* [Anatomy of Mach-II - Part Two - The Request Process](Anatomy-of-Mach-II---Part-2%3A-The-Request-Process)
+* [Anatomy of Mach-II - Part One - Application Startup Process](Anatomy-of-Mach-II-Part-1%3A-The-Application-Startup-Process)
+* [Anatomy of Mach-II - Part Two - The Request Process](Anatomy-of-Mach-II-Part-2%3A-The-Request-Process)
 * [Beginner's Guide To Mach-II](A-Beginner%27s-Guide-to-Mach-II)
 
 ## Performance and Debugging

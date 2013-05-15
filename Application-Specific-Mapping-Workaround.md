@@ -1,4 +1,4 @@
-## Overview
+﻿## Overview
 
 This does not affect BlueDragon users as application specific
 mappings via `<cfmapping ... />` work as expected.
@@ -20,7 +20,7 @@ find the `MachII.mach-ii` CFC.
 This occurs because application specific mappings are ***only available
 after*** the psuedo-constructor area is run (the part outside of any
 functions; usually at the top of a CFC right below the `cfcomponent`
-tag). 
+tag).
 
 Your `Application.cfc` needs to inherit (i.e.
 `<cfcomponent extends="MachII.mach-ii">`) from the `MachII.mach-ii` CFC,
@@ -72,18 +72,18 @@ mapping is required at for inheritence):
         <!---
         PROPERTIES - MACH-II SPECIFIC
         --->
-        
-        <!---Set the path to the application's mach-ii.xml file --->
+
+        <!--- Set the path to the application's mach-ii.xml file --->
         <cfset MACHII_CONFIG_PATH = ExpandPath("/path/to/config/mach-ii.xml") />
-        
+
         <!--- Set the app key for sub-applications within a single cf-application. --->
         <cfset MACHII_APP_KEY = "YourApplication" />
-        
+
         <!--- Set the configuration mode (when to reload): -1=never, 0=dynamic, 1=always --->
         <cfset MACHII_CONFIG_MODE = -1 />
-   
+
         <!---
-        onApplicationStart() and onRequestStart() methods are inherited and do not need 
+        onApplicationStart() and onRequestStart() methods are inherited and do not need
         to be defined unless customized functionality is required
         --->
     </cfcomponent>

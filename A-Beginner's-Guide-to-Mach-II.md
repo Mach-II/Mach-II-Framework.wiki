@@ -1,4 +1,4 @@
-### Table of Contents
+﻿### Table of Contents
 
 1.  [A Beginner's Guide to Mach-II](#ABeginnersGuideToMachII)
 2.  [Basics of MVC](#BasicsofMVC)
@@ -27,14 +27,14 @@
 
 
 [idwiki_attachments]: #Attachments
-[idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II---Part-1%3A-The-Application-Startup-Process
-[idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II---Part-2%3A-The-Request-Process
+[idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II-Part-1%3A-The-Application-Startup-Process
+[idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II-Part-2%3A-The-Request-Process
 
 [idwiki_xbox1_zip]: wiki-attachment/A-Beginners-Guide-to-Mach-II/xbox1.zip
 
 [idext_greatbiztools_com]: http://www.greatbiztools.com
 [idext_machii_com]: http://www.mach-ii.com
-[idext_remotesynthesis_com_Objects_and_Composition_in_CFCs]: http://www.remotesynthesis.com/blog/index.cfm/2007/6/1/Objects-and-Composition-in-CFCs 
+[idext_remotesynthesis_com_Objects_and_Composition_in_CFCs]: http://www.remotesynthesis.com/blog/index.cfm/2007/6/1/Objects-and-Composition-in-CFCs
 [idext_remotesynthesis_com_Objects_and_Composition_in_CFCs__Part_2_ColdSpring]: http://www.remotesynthesis.com/blog/index.cfm/2007/6/5/Objects-and-Composition-in-CFCs--Part-2-ColdSpring
 [idext_remotesynthesis_com_Objects_and_Composition_Part_3__Using_Transfer]: http://www.remotesynthesis.com/blog/index.cfm/2007/6/20/Objects-and-Composition-Part-3--Using-Transfer
 [idext_remotesynthesis_com_Objects_and_Composition_Connecting_to_Flex]: http://www.remotesynthesis.com/blog/index.cfm/2007/7/20/Objects-and-Composition-Connecting-to-Flex
@@ -150,31 +150,31 @@ As stated earlier, there are only two requirements when creating a listener: it 
 
 ```cfm
     <cffunction name="configure" access="public" returntype="void" output="false">
-    
+
         <cfset var dsn = getProperty('dsn') />
-        <cfset var consoleDAO = createObject("component", 
+        <cfset var consoleDAO = createObject("component",
             "m2.com.xbox.consoleDAO").init(dsn) />
-        <cfset var consoleGateway = createObject("component", 
+        <cfset var consoleGateway = createObject("component",
             "m2.com.xbox.consoleGateway").init(dsn) />
-        
-        <cfset var controlDAO = createObject("component", 
+
+        <cfset var controlDAO = createObject("component",
             "m2.com.xbox.controls.controlDAO").init(dsn) />
-        <cfset var controlGateway = createObject("component", 
+        <cfset var controlGateway = createObject("component",
             "m2.com.xbox.controls.controlGateway").init(dsn) />
-        
-        <cfset var accessoryDAO = createObject("component", 
+
+        <cfset var accessoryDAO = createObject("component",
             "m2.com.xbox.accessories.accessoryDAO").init(dsn) />
-        <cfset var accessoryGateway = createObject("component", 
+        <cfset var accessoryGateway = createObject("component",
             "m2.com.xbox.accessories.accessoryGateway").init(dsn) />
-        
-        <cfset var gameDAO = createObject("component", 
+
+        <cfset var gameDAO = createObject("component",
             "m2.com.xbox.games.gameDAO").init(dsn) />
-        <cfset var gameGateway = createObject("component", 
+        <cfset var gameGateway = createObject("component",
             "m2.com.xbox.games.gameGateway").init(dsn) />
 
-        <cfset variables.consoleService = createObject("component", 
-                "m2.com.xbox.consoleService").init(consoleDAO, consoleGateway, 
-                controlDAO, controlGateway, accessoryDAO, accessoryGateway, 
+        <cfset variables.consoleService = createObject("component",
+                "m2.com.xbox.consoleService").init(consoleDAO, consoleGateway,
+                controlDAO, controlGateway, accessoryDAO, accessoryGateway,
                 gameDAO, gameGateway) />
     </cffunction>
 ```
@@ -213,14 +213,14 @@ Looking at the getConsole method within our listener, you will notice it is pret
 ```cfm
     <cffunction name="getConsole" access="public" returntype="any" output="false">
         <cfargument name="event" type="MachII.framework.Event" required="true" />
-      
+
         <cfset var consoleID = event.getArg("consoleID") />
-        
+
         <!--- if no id is defined, just get at empty console with a new id --->
         <cfif not len(consoleID)>
             <cfset consoleID = createUUID() />
         </cfif>
-        
+
         <cfreturn variables.consoleService.getConsole(consoleID) />
     </cffunction>
 ```
@@ -236,7 +236,7 @@ Beyond the standard `configure()` method, a filter is required to have a `filter
         <event-mapping event="success" mapping="home" />
         <event-mapping event="failed" mapping="games.add" />
         <filter name="gameValidation" />
-        
+
         <event-bean name="game" type="m2.com.xbox.games.game" />
         <notify listener="consoleListener" method="saveGame" />
     </event-handler>
@@ -250,24 +250,24 @@ The filter's filterEvent method is fairly simple. It simply sets a boolean value
     <cffunction name="filterEvent" access="public" output="false" returntype="boolean">
         <cfargument name="event" type="MachII.framework.Event" required="true" />
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
-        
+
         <cfset var proceed = true />
         <cfset var errors = arrayNew(1) />
-        
+
         <cfif not len(trim(event.getArg("gameName")))>
             <cfset arrayAppend(errors,"You must enter a game name") />
         </cfif>
-        
+
         <cfif not len(trim(event.getArg("specialEdition")))>
             <cfset event.setArg("specialEdition",0) />
         </cfif>
-        
+
         <cfif arrayLen(errors)>
             <cfset proceed = false />
             <cfset event.setArg("errors",errors) />
             <cfset announceEvent("failed", arguments.event.getArgs()) />
         </cfif>
-        
+
         <cfreturn proceed />
     </cffunction>
 ```
@@ -292,22 +292,22 @@ In the following example, my preEvent method simply looks for a "console" object
     <cffunction name="preEvent" access="public" returntype="void" output="false">
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
         <cfset var event = arguments.eventContext.getCurrentEvent() />
-        
+
         <cfif structKeyExists(session,"console") and not event.isArgDefined('consoleID')>
             <cfset event.setArg('consoleID',session.console.getConsoleID()) />
         </cfif>
-        
+
         <cfif structKeyExists(session,"console") and not event.isArgDefined('console')>
             <cfset event.setArg('console',session.console) />
         </cfif>
     </cffunction>
-  
+
     <cffunction name="preView" access="public" returntype="void" output="false">
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
-        
+
         <cfset var event = arguments.eventContext.getCurrentEvent() />
-      
-        <cfif event.isArgDefined('console') and (not structKeyExists(session,"console") 
+
+        <cfif event.isArgDefined('console') and (not structKeyExists(session,"console")
             or event.isArgDefined('clearConsole'))>
             <cfset session.console = event.getArg('console') />
         </cfif>

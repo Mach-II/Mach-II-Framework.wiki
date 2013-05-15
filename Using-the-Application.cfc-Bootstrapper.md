@@ -1,4 +1,4 @@
-# Using the Application.cfc Bootstrapper
+﻿# Using the Application.cfc Bootstrapper
 
 ### Table of Contents
 
@@ -97,24 +97,24 @@ As you can see, your Application.cfc file must extend a the MachII.mach-ii CFC i
         <!---
         PROPERTIES - MACH-II SPECIFIC
         --->
-        <!---Set the path to the application's mach-ii.xml file --->
+        <!--- Set the path to the application's mach-ii.xml file --->
         <cfset MACHII_CONFIG_PATH = ExpandPath("/path/to/config/mach-ii.xml") />
-        
+
         <!--- Set the app key for sub-applications within a single cf-application. --->
         <cfset MACHII_APP_KEY = "YourApplication" />
-        
+
         <!--- Set the configuration mode (when to reload): -1=never, 0=dynamic, 1=always --->
         <cfset MACHII_CONFIG_MODE = -1 />
-        
-        <!--- Note the addition of this optional property. As applications grow, then tend to exceed request 
-        timeouts. Adding this property would allow the developer to set the timeout for application startup 
-        and if applications need to be reloaded if the config mode is 0 (dynamic). This is implemented  behind the 
+
+        <!--- Note the addition of this optional property. As applications grow, then tend to exceed request
+        timeouts. Adding this property would allow the developer to set the timeout for application startup
+        and if applications need to be reloaded if the config mode is 0 (dynamic). This is implemented  behind the
         scenes using <cfsetting requestTimeout="#MACHII_ONLOAD_REQUEST_TIMEOUT#"> and is automatically applied when
         the framework (re)loads --->
         <cfset MACHII_ONLOAD_REQUEST_TIMEOUT = 240 />
 
         <!---
-        onApplicationStart() and onRequestStart() methods are inherited and do not need 
+        onApplicationStart() and onRequestStart() methods are inherited and do not need
         to be defined unless customized functionality is required
         --->
 
@@ -138,15 +138,15 @@ By default, the `mach-ii` bootstrapper for Application.cfc provides a few method
         <!---
         PROPERTIES - MACH-II SPECIFIC
         --->
-        <!---Set the path to the application's mach-ii.xml file --->
+        <!--- Set the path to the application's mach-ii.xml file --->
         <cfset MACHII_CONFIG_PATH = ExpandPath("/path/to/config/mach-ii.xml") />
-        
+
         <!--- Set the app key for sub-applications within a single cf-application. --->
         <cfset MACHII_APP_KEY = "YourApplication" />
-        
+
         <!--- Set the configuration mode (when to reload): -1=never, 0=dynamic, 1=always --->
         <cfset MACHII_CONFIG_MODE = -1 />
-        
+
         <cffunction name="onApplicationStart" access="public" returntype="void" output="false">
             <!--- Add a higher request timeout if you application takes a long time to load
             <cfsetting requesttimeout="60" />
@@ -156,7 +156,7 @@ By default, the `mach-ii` bootstrapper for Application.cfc provides a few method
 
         <cffunction name="onRequestStart" access="public" returntype="void" output="true">
             <cfargument name="targetPage" type="string" required="true" />
-            
+
             <!--- Only handle requests from the base index.cfm file --->
             <cfif arguments.targetPage EQ "/index.cfm">
                 <cfset handleRequest() />
@@ -195,12 +195,12 @@ You will need to set the "recommended" Mach-II specific properties next - we'll 
     <!---
     PROPERTIES - MACH-II SPECIFIC
     --->
-    <!---Set the path to the application's mach-ii.xml file --->
+    <!--- Set the path to the application's mach-ii.xml file --->
     <cfset MACHII_CONFIG_PATH = ExpandPath("/myApplication/config/mach-ii.xml") />
-    
+
     <!--- Set the app key for sub-applications within a single cf-application. --->
     <cfset MACHII_APP_KEY =  this.name />
-    
+
     <!--- Set the configuration mode (when to reinit): -1=never, 0=dynamic, 1=always --->
     <cfset MACHII_CONFIG_MODE = 0 />
 ```

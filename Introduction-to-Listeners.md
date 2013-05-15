@@ -1,4 +1,4 @@
-### Table of Contents
+﻿### Table of Contents
 
 1.  [Introduction][introduction]
 2.  [What are Listeners?][whatarelisteners]
@@ -29,7 +29,7 @@
 
 [idwiki_introImplicitInvocation]: Introduction-to-Implicit-Invocation-Architectures
 [idwiki_whatisMVC]: What-is-the-Model-View-Controller-%28MVC%29-pattern%3F
-[idwiki_callmethod]: M2SFP-1.8---Call-Method-Command
+[idwiki_callmethod]: M2SFP-1.8-Call-Method-Command
 [idwiki_varScoping]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCs#wiki-TheVarScope
 
 ## <a id="introduction"></a>Introduction

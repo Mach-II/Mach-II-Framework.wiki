@@ -1,4 +1,4 @@
-# What's New in Mach-II 1.6
+﻿# What's New in Mach-II 1.6
 
 **A Quickstart for Current Mach-II Developers**
 
@@ -145,7 +145,7 @@ In addition to the convenience and decoupled aspect of this style of listener no
 
 By multithreading listener notifications, each notification within the message block will be executed simultaneously in an independent thread, which typically results in improved performance. The `waitForThreads` attribute indicates that all threads within the message block must complete before the execution of the event handler resumes. If one of the listener notifications is a background process, such as starting a lengthy report generation process, performing logging, etc. then waiting for all the threads to complete may not be necessary.
 
-Additional information about the new publish/subscribe listener invocation in Mach-II 1.6 may be found in the [Intro to Message / Subscriber Listener Notification](Introduction-to-Message---Subscriber-Listener-Notification).
+Additional information about the new publish/subscribe listener invocation in Mach-II 1.6 may be found in the [Intro to Message / Subscriber Listener Notification](Introduction-to-Message-Subscriber-Listener-Notification).
 
 ### <a id="ImprovedApplication_cfcBootstrapper"></a>Improved Application.cfc Bootstrapper
 
@@ -171,10 +171,10 @@ In previous versions of Mach-II, ColdSpring integration was handled with a ColdS
 Beginning with Mach-II 1.6, the ColdSpring Property supports a new `depends` attribute in CFCs that extend any Mach-II framework objects such as Listeners, Filters, Plugins, etc. This allows for dependencies in CFCs to be resolve by ColdSpring without the necessity of creating getters and setters for these dependencies or using constructor argument injection. For example, if `PersonListener` has a dependency on `PersonService`, the `<cfcomponent>` tag can include the new `depends` attribute and provide a comma-delimited list of bean IDs that are defined in the ColdSpring XML configuration file:
 
 ```cfm
-    <cfcomponent 
-        displayname="PersonListener" 
-        output="false" 
-        extends="MachII.framework.Listener" 
+    <cfcomponent
+        displayname="PersonListener"
+        output="false"
+        extends="MachII.framework.Listener"
         depends="personService">
 ```
 
@@ -243,10 +243,10 @@ First and foremost, thank you for using Mach-II! We continue to strive to make M
 
 If you'd like to help further, there are many ways to do so:
 
--   Write an FAQ or other documentation on the wiki 
+-   Write an FAQ or other documentation on the wiki
 -   Report a bug
 -   Request a new feature
--   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!) 
+-   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!)
 -   Contact us to set up an interview or case study that we can publish on [mach-ii.com](http://www.mach-ii.com)
 -   Tell your friends and colleagues about Mach-II
 

@@ -1,4 +1,4 @@
-# Introduction to Message / Subscriber Listener Notification
+﻿# Introduction to Message / Subscriber Listener Notification
 
 ### Table of Contents
 
@@ -14,7 +14,7 @@
 5.  [Additional Information and Considerations](#AdditionalInformationandConsiderations)
 
 [idext_docs_google_com__dhjcwfn4_38gnmpfc]: http://docs.google.com/Doc?id=dhjcwfn4_38gnmpfc
-[idwiki_MachII18CallMethodCall]: M2SFP-1.8---Call-Method-Command
+[idwiki_MachII18CallMethodCall]: M2SFP-1.8-Call-Method-Command
 [idwiki_FAQUsingThreadingAdapater]: Using-the-Threading-Adapter-Package
 
 ## <a id="Overview"></a>Overview
@@ -23,7 +23,7 @@ Mach-II 1.6 allows multiple listener notifications via a single `publish` comman
 
 Publishing messages decouples listeners from the event handlers whereas using the `notify` command couples listeners to event handlers. The "publish" layer of abstraction would allow you to register an audit / logging layer by merely adding it as a subscriber to the published message instead of adding a notify to each and every event handler. Also, message publishing lets you easily swap listeners by changing the messages it is subscribed to and saves you from editing event handlers (and possibly introducing new errors). As a few people have pointed out in past discussions, these two reasons are a bigger maintenance issue than most developers realize.
 
-This enhancement was developed under the Mach-II specification and feedback process (M2SFP). 
+This enhancement was developed under the Mach-II specification and feedback process (M2SFP).
 
 ## <a id="UsingMessageSubscriberListenerNotification"></a>Using Message / Subscriber Listener Notification
 
@@ -90,7 +90,7 @@ Also, subscribers of the `bean` type support nested `<arg>` tags using positiona
 
 If you use nested arg tags when you subscribe a bean, you must either choose name/value pairs or positional arguments. A combination of both is not supported. Subscribe with bean works exactly like the `call-method` command available in event-handlers which was introduced in Mach-II Simplicity (1.8). Read our [M2SFP on call-method][idwiki_MachII18CallMethodCall] for more information.
 
-In addition to the convenience and decoupled aspect of this style of listener notification, by using publish/subscribe the calls to the listeners may be multithreaded by use of the multithreaded attribute in the message declaration. This functionality leverages the new `<cfthread>` tag in Adobe ColdFusion 8. Due to the differences in implementation of `<cfthread>` among the different CFML engines, the multithreaded attribute of message declaration is currently ignored in other CFML engines. We are targeting to add concrete adapters for Railo and OpenBD and in Mach-II 1.9 once those CFML engines support threading in a manner we can leverage. 
+In addition to the convenience and decoupled aspect of this style of listener notification, by using publish/subscribe the calls to the listeners may be multithreaded by use of the multithreaded attribute in the message declaration. This functionality leverages the new `<cfthread>` tag in Adobe ColdFusion 8. Due to the differences in implementation of `<cfthread>` among the different CFML engines, the multithreaded attribute of message declaration is currently ignored in other CFML engines. We are targeting to add concrete adapters for Railo and OpenBD and in Mach-II 1.9 once those CFML engines support threading in a manner we can leverage.
 
 See [Using the Threading Adapter][idwiki_FAQUsingThreadingAdapater] for more information on the threading package which is used by the message / subscriber listener notification feature.
 
@@ -127,8 +127,8 @@ These advanced techniques will show how to notify a message-subscriber programma
 In the listener, the AppManager is going to be the API access point for accessing the MessageHandler and EventContext objects. By design, we don't make the EventContext available in listeners (I'll leave out the laundry list of reasons) but the message handler needs it in this case. The MessageHandler is used to retrieve a specific Message object. The EventContext object is needed to pass as an argument in in the message handler. The MessageHandler.handleMessage() function returns a boolean if it was able to successfully broadcast all the messages
 
 ```cfm
-    <cfset var messageHandler = getAppManager().getMessageManager().getMessageHandler("nameOfMessage") /> 
-    <cfset var eventContext = getAppManager().getRequestManager().getRequestHandler().getEventContext() /> 
+    <cfset var messageHandler = getAppManager().getMessageManager().getMessageHandler("nameOfMessage") />
+    <cfset var eventContext = getAppManager().getRequestManager().getRequestHandler().getEventContext() />
     <cfset var result = messageHandler.handleMessage(arguments.event, eventContext) />
 ```
 
@@ -154,5 +154,5 @@ The EventContext is available as an argument to all of the plugin points, so the
 
 -   Favor using "need" instead of "get" for message names. This is because the messages are indirect and thus "shout out" - "I need XZY" instead of "getting stuff directly".
 -   `waitForThreads` and `timeout` attributes of the `<message>` tag are ignored if `multithreaded` is false.
--   All listeners that subscribe to a single message have access to the same event object. 
+-   All listeners that subscribe to a single message have access to the same event object.
 -   ***Subscribed listeners are called in a "random" order" and are not invoked in the order they are defined due to the asynchronous nature of multithreaded code.***

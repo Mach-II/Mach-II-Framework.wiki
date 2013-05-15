@@ -1,4 +1,4 @@
-# Mach-II 1.6 Spec - Application.cfc Bootstrapper Enhancements and `onSessionStart` / `onSessionEnd` Integration
+﻿# Mach-II 1.6 Spec - Application.cfc Bootstrapper Enhancements and `onSessionStart` / `onSessionEnd` Integration
 
 ### Table of Contents
 
@@ -204,7 +204,7 @@ To this:
         <!---
         PROPERTIES - MACH-II SPECIFIC
         --->
-        <!---Set the path to the application's mach-ii.xml file --->
+        <!--- Set the path to the application's mach-ii.xml file --->
         <cfset MACHII_CONFIG_PATH = ExpandPath("/m2harness/config/mach-ii.xml") />
         <cfset MACHII_APP_KEY = this.name />
         <cfset MACHII_CONFIG_MODE = -1 />

@@ -1,4 +1,4 @@
-# Introduction
+﻿# Introduction
 
 ### Table of Contents
 
@@ -77,7 +77,7 @@ Configure-time parameters can be accessed within the plugin using a variety of m
 Parameters are used so you do not have to hard-code data within your plugin and allows you to pass data to your plugin at configuration time (runtime). This architectural building block enables you to build reusable plugins that can be used as a common set of developer extended components to the framework across all of your applications. Parameters let your plugin act in the manner that is appropriate in respects to the application that defines the plugin without having to hard-code data within the plugin source code. This type of flexibility is important to consider when developing plugins - favor passing in parameters instead of hard-coding values such as event names within the plugin directly. While re-usability is great by-product, this approach was used to reduce coupling between logic within the plugin relying on particular data being defined within the XML.
 
 Remember, your plugin will extend from `MachII.framework.Plugin`, so by nature, it also inherits the methods from the `BaseComponent`.
- 
+
 ```
     Your Plugin -> MachII.framework.Plugin -> MachII.framework.BaseComponent
 ```
@@ -107,62 +107,62 @@ While you would typically not render any output from a plugin, the example below
 
 
 ```xml
-    <cfcomponent extends="MachII.framework.Plugin" output="false"> 
+    <cfcomponent extends="MachII.framework.Plugin" output="false">
 
         <cffunction name="configure" access="public" output="false" returntype="void"
-            hint="Configures the plugin"> 
+            hint="Configures the plugin">
             <!--- Add logic here for custom configuration --->
-        </cffunction> 
+        </cffunction>
 
         <cffunction name="preProcess" access="public" returntype="void" output="true">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfoutput>&nbsp;SimplePlugin.preProcess()<br /></cfoutput>
         </cffunction>
-        
+
         <cffunction name="preEvent" access="public" returntype="void" output="true">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfoutput>&nbsp;SimplePlugin.preEvent()<br /></cfoutput>
         </cffunction>
-        
+
         <cffunction name="postEvent" access="public" returntype="void" output="true">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfoutput>&nbsp;SimplePlugin.postEvent()<br /></cfoutput>
         </cffunction>
-        
+
         <cffunction name="preView" access="public" returntype="void" output="true">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfoutput>&nbsp;SimplePlugin.preView()<br /></cfoutput>
         </cffunction>
-        
+
         <cffunction name="postView" access="public" returntype="void" output="true">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfoutput>&nbsp;SimplePlugin.postView()<br /></cfoutput>
         </cffunction>
-        
+
         <cffunction name="postProcess" access="public" returntype="void" output="true">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfoutput>&nbsp;SimplePlugin.postProcess()<br /></cfoutput>
         </cffunction>
 
         <cffunction name="onSessionStart" access="public" returntype="void" output="true">
-            <!--- There is no access to the eventContext since sessions start asynchronously 
-                from the Mach-II request life cycle--->
+            <!--- There is no access to the eventContext since sessions start asynchronously
+                from the Mach-II request life cycle --->
         </cffunction>
-        
+
         <cffunction name="onSessionEnd" access="public" returntype="void" output="true">
             <cfargument name="sessionScope" type="struct" required="true"
                 hint="The session scope is passed in since direct access to it is not available." />
             <!--- There is no access to the eventContext since sessions end asynchronously
-                from the Mach-II request life cycle--->
+                from the Mach-II request life cycle --->
         </cffunction>
-        
+
         <cffunction name="handleException" access="public" returntype="void" output="true">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfargument name="exception" type="MachII.util.Exception" required="true" />
             <cfoutput>&nbsp;SimplePlugin.handleException()<br /></cfoutput>
         </cffunction>
 
-    </cfcomponent> 
+    </cfcomponent>
 ```
 
 The first thing to notice is that the all developer defined plugin components must extend `MachII.framework.Plugin`. Next, note that the plugin does not define nor implement an init() method as doing so would override the init() defined in its superclass which is used by the framework. Instead, the plugin performs any necessary configuration in its configure() method, which is called automatically on application start up by Mach-II. Initializing the plugin in this way, allows Mach-II to load the plugin into application memory for use on each request. See this FAQ for a description on [init() versus configure()][idwiki_DifferenceBetweenUsingInitAndConfig].
@@ -191,47 +191,47 @@ The following in an example. The session facade is autowired in by ColdSpring. T
         PROPERTIES
         --->
         <cfset variables.instance = StructNew() />
-        
+
         <!---
         INITIALIZATION / CONFIGURATION
         --->
         <cffunction name="configure" access="public" returntype="void" output="false"
             hint="Configures the plugin.">
-            
+
             <cfif isParameterDefined("ignoreEvents") AND IsStruct(getParameter("ignoreEvents"))>
                 <cfset setIgnoreEvents(getParameter("ignoreEvents")) />
             <cfelse>
                 <cfthrow type="LoginPlugin.invalidParameter"
-                    message="The parameter named 'ingoreEvents' is either not 
+                    message="The parameter named 'ingoreEvents' is either not
                         defined in the plugin registration XML or not a struct." />
             </cfif>
-            
+
             <cfif isParameterDefined("notLoggedInEvent") AND Len(getParameter("notLoggedInEvent"))>
                 <cfset setNotLoggedInEvent(getParameter("notLoggedInEvent")) />
             <cfelse>
                 <cfthrow type="LoginPlugin.invalidParameter"
-                    message="The parameter named 'notLoggedInEvent' is either not 
+                    message="The parameter named 'notLoggedInEvent' is either not
                         defined in the plugin registration XML or does not have a value." />
             </cfif>
         </cffunction>
-        
+
         <!---
         PUBLIC FUNCTIONS
         --->
         <cffunction name="preProcess" access="public" returntype="void" output="false"
             hint="Checks to see if the user is logged in during the preProcess plugin point.">
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
-            
+
             <cfset var event = arguments.eventContext.getNextEvent() />
             <cfset var eventName = event.getRequestName() />
-            
-            <cfif NOT StructKeyExists(getIgnoreEvents(), eventName) 
+
+            <cfif NOT StructKeyExists(getIgnoreEvents(), eventName)
                 AND NOT getSessionFacade().isLoggedIn()>
                 <cfset arguments.eventContext.clearEventQueue() />
                 <cfset announceEvent(getNotLoggedInEvent(), event.getArgs()) />
             </cfif>
         </cffunction>
-        
+
         <!---
         PROTECTED FUNCTIONS
         --->
@@ -239,16 +239,16 @@ The following in an example. The session facade is autowired in by ColdSpring. T
             <cfargument name="ignoreEvents" type="struct" required="true" />
             <cfset variables.instance.ignoreEvents = arguments.ignoreEvents />
         </cffunction>
-        
+
         <cffunction name="getIgnoreEvents" access="private" returntype="struct" output="false">
             <cfreturn variables.instance.ignoreEvents />
         </cffunction>
-        
+
         <cffunction name="setNotLoggedInEvent" access="private" returntype="void" output="false">
             <cfargument name="notLoggedInEvent" type="string" required="true" />
             <cfset variables.instance.notLoggedInEvent = arguments.notLoggedInEvent />
         </cffunction>
-        
+
         <cffunction name="getNotLoggedInEvent" access="private" returntype="string" output="false">
             <cfreturn variables.instance.notLoggedInEvent />
         </cffunction>
@@ -289,19 +289,19 @@ Building on the login plugin above, the following example shows how the login ch
     <cffunction name="preEvent" access="public" returntype="void" output="false">
         hint="Checks to see if the user is logged in during the preEvent plugin point.">
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
-            
+
         <cfset var event = arguments.eventContext.getCurrentEvent() />
         <cfset var eventName = event.getName() />
-            
-        <cfif NOT StructKeyExists(getIgnoreEvents(), eventName) 
+
+        <cfif NOT StructKeyExists(getIgnoreEvents(), eventName)
             AND NOT getSessionFacade().isLoggedIn()>
-            
+
             <!--- Clear all but the current event being processed, which is no longer in the queue --->
             <cfset arguments.eventContext.clearEventQueue() />
-            
+
             <!--- Announce the new event --->
             <cfset announceEvent(getNotLoggedInEvent(), event.getArgs()) />
-            
+
             <!--- Stop processing the current event --->
             <cfset abortEvent() />
         </cfif>
