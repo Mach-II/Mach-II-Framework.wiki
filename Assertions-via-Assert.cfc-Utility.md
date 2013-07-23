@@ -1,4 +1,4 @@
-# Assertions via `Assert.cfc` Utility
+<!-- # Assertions via `Assert.cfc` Utility -->
 
 ### Table of Contents
 
@@ -53,10 +53,10 @@ Below is an example using an assertion that will throw an exception if the expre
 
 ```
     <cfif isParameterDefined("timespan")
-        AND getAssert().isTrue(getParameter("timespan") EQ "forever" 
+        AND getAssert().isTrue(getParameter("timespan") EQ "forever"
         OR ListLen(getParameter("timespan")) EQ 4>
         <cfthrow type="MachII.caching.strategies.TimeSpanCache"
-            message="Invalid timespan of '#getParameter("timespan")#'.", 
+            message="Invalid timespan of '#getParameter("timespan")#'.",
             "Timespan must be set to 'forever' or a list of 4 numbers (days, hours, minutes, seconds).")>
             <cfset setTimespanString(getParameter("timespan")) />
     </cfif>
@@ -85,7 +85,7 @@ The `doesNotContain` method asserts that the given text does not contain the giv
 ```cfm
     <cfset assert = CreateObject("component", "MachII.util.Assert).init() />
     <cfset substring = "Jumps" />
-    <cfset assert.doesNotContain("The quick brown fox jumps over the lazy dog", 
+    <cfset assert.doesNotContain("The quick brown fox jumps over the lazy dog",
         substring, "The string contains substring which it should not.") />
 ```
 

@@ -1,4 +1,4 @@
-# Mach-II Primer: 2 : Variables vs. Arguments
+<!-- # Mach-II Primer: 2 : Variables vs. Arguments -->
 
 ### Table of Contents
 

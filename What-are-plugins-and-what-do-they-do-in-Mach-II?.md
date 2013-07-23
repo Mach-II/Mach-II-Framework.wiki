@@ -1,4 +1,4 @@
-# What are plugins and what do they do in Mach-II?
+<!-- # What are plugins and what do they do in Mach-II? -->
 
 A plugin is a developer-defined CFC that extends the Mach-II framework. The plugin architecture provides robust extensibility for plugin point for cross-cutting event actions. This means each defined plugin point fires on every request and matching point area. Plugins are useful for executing application wide business login such as loading locale resource bundles before views, checking that the request is secured through SSL or loading specific args into the eventobject on each request.
 

@@ -1,4 +1,4 @@
-# Mach-II Primer : 4 : Using Gateways to manage record sets
+<!-- # Mach-II Primer : 4 : Using Gateways to manage record sets -->
 
 ### Table of Contents
 
@@ -60,7 +60,7 @@ Open up version 2 of the contact list. It's pretty simple:
         ORDER BY
             CONTACT_LAST_NAME, CONTACT_FIRST_NAME
     </cfquery>
-    
+
     <ul>
         <cfoutput query="qContacts">
             <li>
@@ -153,29 +153,29 @@ Here is `ContactGateway.cfc` which contains two functions.
 
 ```cfm
     <!--- /m2/model/contacts/03/ContactGateway.cfc --->
-    <cfcomponent name="ContactGateway" 
-        output="false" 
+    <cfcomponent name="ContactGateway"
+        output="false"
         hint="Defines Gateway functions for Contacts">
 
-        <cffunction name="init" 
-            access="public" 
-            output="false" 
-            returntype="ContactGateway" 
+        <cffunction name="init"
+            access="public"
+            output="false"
+            returntype="ContactGateway"
             hint="constructor">
             <cfargument name="DSN" type="string" required="true" hint="datasource" />
-            
+
             <cfset variables.DSN = arguments.DSN />
             <cfreturn this />
         </cffunction>
-    
-        <cffunction name="getAllContacts" 
-            access="public" 
-            output="false" 
-            returntype="query" 
+
+        <cffunction name="getAllContacts"
+            access="public"
+            output="false"
+            returntype="query"
             hint="returns a query recordset of contacts">
-            
+
             <cfset var qContacts = "" />
-      
+
             <cfquery name="qContacts" datasource="#variables.DSN#">
                 SELECT
                     CONTACT_ID,
@@ -186,7 +186,7 @@ Here is `ContactGateway.cfc` which contains two functions.
                 ORDER BY
                     CONTACT_LAST_NAME, CONTACT_FIRST_NAME
             </cfquery>
-      
+
             <cfreturn qContacts />
         </cffunction>
     </cfcomponent>
@@ -202,18 +202,18 @@ The returntype attribute should specify the CFC file name with or
 without the dot separated path to the component.
 
 ```cfm
-    <cffunction name="init" 
-        access="public" 
-        output="false" 
-        returntype="ContactGateway" 
+    <cffunction name="init"
+        access="public"
+        output="false"
+        returntype="ContactGateway"
         hint="constructor">
 
         or
 
-    <cffunction name="init" 
-        access="public" 
-        output="false" 
-        returntype="model.contacts.ContactGateway" 
+    <cffunction name="init"
+        access="public"
+        output="false"
+        returntype="model.contacts.ContactGateway"
         hint="constructor">
 ```
 
@@ -246,8 +246,8 @@ To create an instance of the Gateway object:
 
 ```cfm
     <cfset contactGateway = createObject(
-        "component", 
-        "model.contacts.ContactGateway").init( session.DSN ) 
+        "component",
+        "model.contacts.ContactGateway").init( session.DSN )
         />
 ```
 
@@ -273,7 +273,7 @@ Gateway object
     <cfset qContacts = createObject("component", "model.contacts.ContactGatway").init( request.DSN ) />
 
     <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
-    
+
     <ul>
         <cfoutput query="qContacts">
         <li>

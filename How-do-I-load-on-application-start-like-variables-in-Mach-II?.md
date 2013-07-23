@@ -1,4 +1,4 @@
-# How do I load on application start like variables in Mach-II?
+<!-- # How do I load on application start like variables in Mach-II? -->
 
 ### Table of Contents
 
@@ -11,9 +11,9 @@ If you are converting from a none frameworked app then you probably had an appli
 ```cfm
     <cffunction name="onApplicationStart" returnType="void" output="false"
         hint="Only runs when the App is started.">
-        
+
         <cfset application.myVar1="Some Info">
-        <cfset application.myVar2="Some Other Info">      
+        <cfset application.myVar2="Some Other Info">
     </cffunction>
 ```
 
@@ -47,19 +47,19 @@ This type of technique can be used to set platform or environment specific prope
 The cfc should look something along the lines of:
 
 ```cfm
-    <cfcomponent 
-        displayname="appProperty" 
-        output="false" 
-        extends="MachII.framework.Property" 
-        hint="My app property CFC for my app"> 
+    <cfcomponent
+        displayname="appProperty"
+        output="false"
+        extends="MachII.framework.Property"
+        hint="My app property CFC for my app">
 
-        <cffunction name="configure" access="public" output="false" returntype="void" 
-            hint="Called automatically by Mach-II on application initialization"> 
-            <cfset loadApplicationVariables() /> 
-        </cffunction> 
+        <cffunction name="configure" access="public" output="false" returntype="void"
+            hint="Called automatically by Mach-II on application initialization">
+            <cfset loadApplicationVariables() />
+        </cffunction>
 
-        <cffunction name="loadApplicationVariables" access="public" output="false" returntype="void" 
-            hint="Some method to load you application variables"> 
+        <cffunction name="loadApplicationVariables" access="public" output="false" returntype="void"
+            hint="Some method to load you application variables">
 
             <cfset setProperty('myVar1',aString)>
             <cfset setProperty('myVar2',aStruct)>
@@ -82,9 +82,9 @@ The variables you have set in step 2 can then be used throughout your app by usi
 They can also be accessed in Coldspring as below:
 
 ```xml
-    <bean id="someBean" class="dot.path.to.CFC"> 
-        <property name="serverName"><value>${myVar2}</value></property> 
-    </bean> 
+    <bean id="someBean" class="dot.path.to.CFC">
+        <property name="serverName"><value>${myVar2}</value></property>
+    </bean>
 ```
 
 [Back to FAQs](FAQs)

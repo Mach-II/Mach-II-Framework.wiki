@@ -68,10 +68,9 @@
     -   [parameter](#parameter)
     -   [parameters](#parameters)
 
-    
 ## <a id="Introduction"></a>Introduction
 
-Since its inception, part of the core mission of team Mach-II and the 
+Since its inception, part of the core mission of team Mach-II and the
 Mach-II framework has been to promote the development of flexible,
 powerful, and easily maintainable CFML applications. A significant part of
 the architecture which has made these goals reality is the mach-ii.xml
@@ -159,7 +158,7 @@ handy FAQ on [Using the DTD](How-do-I-use-the-Mach-II-DTD-in-my-configuration-fi
 | [value](#value)                              |                                                                                   | specifies the value of an array element or struct key
 | [view-loader](#view-loader)                  | type                                                                              | specifies a view-load that loads view by convention over configuration (1.8+)
 | [view-page](#view-page)                      | name, [contentArg, append, prepend]                                               | specifies a page-view to display
- 
+
 
 # Tag Detail
 
@@ -364,7 +363,7 @@ use this feature.
 | **Attribute**   | **Values**   | **Required**   | **Default**                                                             | **Description**
 | --------------- | ------------ | -------------- | ----------------------------------------------------------------------- | -----------------------------------------------------------------------------------------------------------
 | bean            |              | required       |                                                                         | specifies the name of the bean (service object) to use (corresponds to the bean id when using ColdSpring)
-| method          |              | required       | specifies the name of the method to call in the bean (service object)   | 
+| method          |              | required       | specifies the name of the method to call in the bean (service object)   |
 | args            |              | optional       |                                                                         | arguments to be passed into the method as a comma delimited list of values or a list of name value pairs
 | resultArg       |              | optional       |                                                                         | the name of the event-arg to place the result of the method call (do not use if returns void
 | overwrite       | true,false   | optional       | true                                                                    | whether or not to overwrite a bean of the same name if it already exists in the event object
@@ -1203,8 +1202,8 @@ a given publish command in any event handler.
 | multithreaded    | true,false                | required       | specifies whether or not the message will be multi-threaded
 | waitForThreads   | true,false                | required       | specifies whether or not the message will wait for other threads to complete before processing. If nothing is specified, then wait until the request timeout is reached.
 | timeout          | numeric                   | optional       | The time to wait to join threads in seconds before throwing an error (only applies in multi-thread environments when `waitForThreads` is true)
-| overrideAction   | useParent,addFromParent   | optional       | 
-| mapping          |                           | optional       | 
+| overrideAction   | useParent,addFromParent   | optional       |
+| mapping          |                           | optional       |
 
 ```xml
     <message-subscribers>

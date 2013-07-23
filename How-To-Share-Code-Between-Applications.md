@@ -1,4 +1,4 @@
-# How To Share Code Between Applications
+<!-- # How To Share Code Between Applications -->
 
 ### Table of Contents
 
@@ -23,12 +23,12 @@ You must figure out where you can break your application into a core "base" appl
 Look at this code:
 
 ```xml
-    <mach-ii> 
-        <includes> 
-            <include file="/mach-ii_core.xml"/> 
-            <include file="/mach-ii_example-com.xml" override="true"/> 
-        </includes> 
-    </mach-ii> 
+    <mach-ii>
+        <includes>
+            <include file="/mach-ii_core.xml"/>
+            <include file="/mach-ii_example-com.xml" override="true"/>
+        </includes>
+    </mach-ii>
 ```
 
 The base config file is nothing more an that a giant mixer. You include the core functionality with the first include and the customizations for example.com in the second. Notice the override attribute. Without it, Mach-II would throw exceptions if say both includes contain a definition for a listener named "sample".

@@ -1,4 +1,4 @@
-# Introduction to Scheduled Task Endpoints
+<!-- # Introduction to Scheduled Task Endpoints -->
 
 ### Table of Contents
 
@@ -106,7 +106,7 @@ In our example, we are going to define a few tasks:
 
         <!--- The task:interval indicates to run the task every 30 minutes (using CreateTimespan like syntax) --->
         <cffunction name="sendPromotionalEmails" access="public" returntype="void" output="false"
-            hint="Sends some emails." 
+            hint="Sends some emails."
             task:interval="0,0,30,0">
             <cfargument name="event=" type="MachII.framework.Event" required="true" />
 
@@ -114,8 +114,8 @@ In our example, we are going to define a few tasks:
         </cffunction>
 
         <!---
-        The task:startDate indicates when to start the task. 
-        10/10/10 is a Sunday so this task will be run every Sunday 
+        The task:startDate indicates when to start the task.
+        10/10/10 is a Sunday so this task will be run every Sunday
         --->
         <cffunction name="generateSalesReports" access="public" returntype="void" output="false"
             hint="Generates a sales report."

@@ -1,4 +1,4 @@
-# What is the Event object and what does it do?
+<!-- # What is the Event object and what does it do? -->
 
 Mach-II is event-driven. The event object is at the heart of the Mach-II
 request lifecycle. Mach-II automatically puts all the form and URL

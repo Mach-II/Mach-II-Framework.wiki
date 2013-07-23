@@ -1,4 +1,5 @@
-# What does the MACH_CONFIG_MODE variable in the index.cfm file or my Application.cfc do?
+<!--  # What does the MACH_CONFIG_MODE variable in the index.cfm file or my Application.cfc do? -->
+
 
 This variables tells Mach-II when the configuration file (mach-ii.xml) should be reloaded to reconfigure your application components and model.
 

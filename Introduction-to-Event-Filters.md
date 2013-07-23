@@ -1,4 +1,4 @@
-# Introduction to Event-Filters
+<!-- # Introduction to Event-Filters -->
 
 ### Table of Contents
 
@@ -50,22 +50,22 @@ Feel free to add other typical examples.
 ## <a id="BasicEventFilterCFC"></a>Basic Event-Filter CFC
 
 ```cfm
-    <cfcomponent extends="MachII.framework.EventFilter" output="false"> 
+    <cfcomponent extends="MachII.framework.EventFilter" output="false">
 
         <cffunction name="configure" access="public" output="false" returntype="void"
-            hint="Configures the filter"> 
+            hint="Configures the filter">
             <!--- Does nothing --->
-        </cffunction> 
+        </cffunction>
 
         <cffunction name="filterEvent" access="public" output="false" returntype="boolean"
-            hint="Runs the filter event"> 
-            <cfargument name="event" type="MachII.framework.Event" required="true" /> 
-            <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" /> 
+            hint="Runs the filter event">
+            <cfargument name="event" type="MachII.framework.Event" required="true" />
+            <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
 
-            <cfreturn true|false /> 
-        </cffunction> 
-        
-    </cfcomponent> 
+            <cfreturn true|false />
+        </cffunction>
+
+    </cfcomponent>
 ```
 
 ## <a id="AnatomyofaFilter"></a>Anatomy of a Filter
@@ -113,15 +113,15 @@ Configure-time parameters can then be accessed within the filter using a variety
 Using getParameters() to grab configure-time parameters for use in the method:
 
 ```cfm
-    <cffunction name="filterEvent" access="public" returntype="boolean"> 
-        <cfargument name="event" type="MachII.framework.Event" required="yes" /> 
+    <cffunction name="filterEvent" access="public" returntype="boolean">
+        <cfargument name="event" type="MachII.framework.Event" required="yes" />
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="yes" />
 
-        <!--- grab configure-time parameters --->  
+        <!--- grab configure-time parameters --->
         <cfset var myConfigureTimeParams = getParameters() />
-      
-        <cfreturn true|false /> 
-    </cffunction> 
+
+        <cfreturn true|false />
+    </cffunction>
 ```
 
 For a full list of the methods available to the filters, remember your filter will extend from `MachII.framework.EventFilter`, so by nature, it also inherits the methods from the `BaseComponent`.
@@ -144,15 +144,15 @@ The first thing to note is that when created at run-time within a `<filter>` com
 The second thing to note is that run-time parameters can **NOT** be accessed from within the filter CFC using the methods outlined above, and instead, they are passed as an argument via `<cfargument>` called `paramArgs` that is passed to the `filterEvent()` method by Mach-II.
 
 ```cfm
-    <cffunction name="filterEvent" access="public" returntype="boolean"> 
-        <cfargument name="event" type="MachII.framework.Event" required="true" /> 
+    <cffunction name="filterEvent" access="public" returntype="boolean">
+        <cfargument name="event" type="MachII.framework.Event" required="true" />
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
-        <cfargument name="paramArgs" type="struct" required="false" default="#StructNew()#" /> 
-      
+        <cfargument name="paramArgs" type="struct" required="false" default="#StructNew()#" />
+
         <!--- notice the third argument above, paramArgs is automatically passed in by Mach-II --->
-        
-        <cfreturn true|false /> 
-    </cffunction> 
+
+        <cfreturn true|false />
+    </cffunction>
 ```
 
 Now we can see that we have access to both configure-time parameters and run-time parameters within the filter CFC.

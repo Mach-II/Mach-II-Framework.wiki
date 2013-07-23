@@ -1,4 +1,4 @@
-# Using the Caching API
+<!-- # Using the Caching API -->
 
 ### Table of Contents
 
@@ -17,7 +17,7 @@ Mach-II comes bundled with an advanced and flexible enterprise ready caching sub
 You can access cache strategies programatically from any Mach-II developer extended CFC. To do this, you should first create a reference to the cache in your Mach-II developer extended component `configure()` method, as follows:
 
 ```cfm
-    <cfset variables.myCache = getAppManager().getCacheManager().getCacheStrategyManager().getCacheStrategyByName("nameOfTheCacheYouWant") /> 
+    <cfset variables.myCache = getAppManager().getCacheManager().getCacheStrategyManager().getCacheStrategyByName("nameOfTheCacheYouWant") />
 ```
 
 While this is not required, it's a useful convenience over having to type all of the above each and every time you want to reference a cache in your listener / filter / plugin / endpoint.
@@ -95,15 +95,15 @@ Code Example Adding to cache with alias:
 
 ```cfm
       getShortLifeCache().put(cacheKey, cacheValue);
-                                    
+
       // if a cache group is passed in, add the key to that group
-      if (cacheAlias neq "") {                              
+      if (cacheAlias neq "") {
             cachedHashSet = getShortLifeCache().get(cacheAlias);
-                                    
+
             if (not isDefined("cachedHashSet")) {
                     cachedHashSet = CreateObject("java", "java.util.HashSet").init();
             }
-                                            
+
             cachedHashSet.add(cacheKey);
             getShortLifeCache().put(cacheAlias, cachedHashSet);
       }
@@ -112,15 +112,15 @@ Code Example Adding to cache with alias:
 Code Example removing from cache by alias:
 
 ```cfm
-       cachedHashSet = getShortLifeCache().get(cacheAlias); 
+       cachedHashSet = getShortLifeCache().get(cacheAlias);
        if (isDefined("cachedHashSet")) {
             cachedKeySet = cachedHashSet.toArray();
             cachedHashSet.clear();
-                                            
+
             for (intVar = 1; intVar lte ArrayLen(cachedKeySet); intVar = (intVar+1)) {
                     getShortLifeCache().remove(cachedKeySet[intVar]);
             }
-                                            
+
             // remove the group key from the cache
             getShortLifeCache().remove(cacheAlias);
        }

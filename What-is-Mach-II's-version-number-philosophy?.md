@@ -1,4 +1,4 @@
-# What is Mach II's version number philosophy?
+<!-- # What is Mach II's version number philosophy? -->
 
 Version numbers have no correlation to [release history](What-is-the-release-history-of-Mach-II%3F) or maturity of the a software product. As a whole, Mach-II has been very conservative with our version number philosophy. We released our first release in 2003 and have released several major releases since then. Mach-II is a mature framework as demonstrated by our release history. Instead of incrementing the version number we usually increase the version as a dot release. Major past releases of the framework include 1.0, 1.1.0, 1.5, 1.6, "Simplicity" (1.8), "Integrity" (1.9) and "Velocity" (2.0).
 

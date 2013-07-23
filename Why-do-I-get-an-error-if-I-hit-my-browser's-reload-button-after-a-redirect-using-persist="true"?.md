@@ -1,4 +1,4 @@
-# Why do I get an error if I hit my browser's reload button after a redirect using persist="true"?
+<!-- # Why do I get an error if I hit my browser's reload button after a redirect using persist="true"? -->
 
 The redirect command with a persist attribute set to true is used to persist complex objects across the redirect. The reason this is necessary is because a redirect is done on the client side, which means that a new request is made from the client to the server. This is the point of a redirect because redirects are used when it's desired to have the URL change in the browser so that any actions that were taken prior to the redirect will not be repeated if the user reloads the page in their browser.
 

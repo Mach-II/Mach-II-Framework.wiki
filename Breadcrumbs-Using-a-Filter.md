@@ -1,6 +1,4 @@
-# Breadcrumbs Using a Filter
-==========================
-
+<!-- # Breadcrumbs Using a Filter -->
 
 > Breadcrumb example app is attached (see below). [Demo site](http://www.mattjanell.com/CrumbsExample/).
 
@@ -14,7 +12,7 @@ To use the filter, define it in the \<event-filters\> section of your config.xml
             <parameter name="HomeText" value="Home" />
             <parameter name="TrailMax" value="6" />
         </parameters>
-    </event-filter> 
+    </event-filter>
 ```
 
 -   `HomeEvent` is the name of your default or home event name.
@@ -27,7 +25,7 @@ To have an event show up in the crumb trail, within an \<event-handler\>, put th
     <filter name="BreadCrumbsFilter">
         <parameter name="page" value="Home" />
         <parameter name="isEntryPoint" value="true" />
-    </filter> 
+    </filter>
 ```
 
 The page parameter is what will be displayed in the crumb trail. `isEntryPoint` is optional and defaults to false. Setting it to true will reset the trail and make that event the first in the trail (after Home).
@@ -37,13 +35,13 @@ The output can be found in the `/views/nav.cfm` page. Put it where ever makes se
 In the filter, you'll see some code referring to window number or "wn". This was my attempt to handle links that open new windows or tabs. I did not get too far with this and for now everything defaults to 1.
 
 
-If you want to have your home event always display by default add the following condition: 
+If you want to have your home event always display by default add the following condition:
 
 ```cfm
     <cfif local.thisEvent NEQ variables.HomeEvent>
 ```
  so that lines 103 - 110 are the following:
- 
+
 ```cfm
     <!--- If event was found, delete everything from end of trail to that point. --->
     <!--- we want to show the home crumb by default so add this condition --->

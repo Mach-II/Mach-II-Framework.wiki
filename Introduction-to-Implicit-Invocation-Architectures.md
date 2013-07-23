@@ -1,4 +1,4 @@
-# An Introduction to Implicit Invocation Architectures
+<!-- # An Introduction to Implicit Invocation Architectures -->
 
 by Benjamin Edwards
 
@@ -13,7 +13,7 @@ by Benjamin Edwards
 [idfootnote_1]: #idfootnote_1
 
 
-[idext_cs_cmu_edu_into_softarch]: http://www.cs.cmu.edu/afs/cs/project/able/ftp/intro_softarch/intro_softarch.pdf 
+[idext_cs_cmu_edu_into_softarch]: http://www.cs.cmu.edu/afs/cs/project/able/ftp/intro_softarch/intro_softarch.pdf
 
 > **Form follows function - that has been misunderstood. Form and function should be one...**
 > *Frank Lloyd Wright*
@@ -80,7 +80,7 @@ Ben Edwards is a software developer, entrepreneur, consultant, author, and train
 
 Special thanks to Hal Helms for his contributions to this article.
 
-* * * 
+* * *
 
 <a id="idfootnote_1"></a>**FootNote**
->  While all good software engineering practice calls for separation of display and logic, not all such systems conform to a true Model-View-Controller design. The key to MVC is the controller. Used properly, the controller decouples the model from the view in a way that increases flexibility and reuse. View and model components are independent of each other and can literally be swapped out without affecting each other.)?. 
+>  While all good software engineering practice calls for separation of display and logic, not all such systems conform to a true Model-View-Controller design. The key to MVC is the controller. Used properly, the controller decouples the model from the view in a way that increases flexibility and reuse. View and model components are independent of each other and can literally be swapped out without affecting each other.)?.

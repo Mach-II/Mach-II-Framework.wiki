@@ -1,4 +1,4 @@
-# Exit Events (XEs)
+<!-- # Exit Events (XEs) -->
 
 The concept of an eXitEvent (XE) is derived from the [Fusebox](http://www.fusebox.org/) practice of eXitFuseAction, whereby event names are not hard-coded into views, but referenced as event arguments defined in the configuration. This practice provides at least two advantages:
 

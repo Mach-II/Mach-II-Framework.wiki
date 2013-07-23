@@ -16,7 +16,6 @@
 [MPS6]: Primer-Part-6%3A-Getting-the-Details-with-Beans-and-DAOs
 [MPS7]: Primer-Part-7%3A-Processing-Data-with-Beans-and-DAOs-Using-Event-Filters
 
-
 ### Attachments
 
 -   [mach-ii-primer.zip](wiki-attachment/code/mach-ii-primer.zip)

@@ -1,4 +1,4 @@
-﻿# Mach-II Primer : 6 : Getting the details with Beans and DAOs
+﻿<!-- # Mach-II Primer : 6 : Getting the details with Beans and DAOs -->
 
 ### Table of Contents
 

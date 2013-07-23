@@ -1,4 +1,4 @@
-# Mach-II Official List of Deprecated Elements
+<!-- # Mach-II Official List of Deprecated Elements -->
 
 ### Table of Contents
 

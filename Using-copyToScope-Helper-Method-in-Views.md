@@ -1,4 +1,4 @@
-# Using copyToScope Helper Method in Views
+<!-- # Using copyToScope Helper Method in Views -->
 
 **This feature was added in Mach-II 1.8+**
 

@@ -1,4 +1,4 @@
-# Mach-II Internationalization
+<!-- # Mach-II Internationalization -->
 
 ### Table of Contents
 
@@ -136,21 +136,21 @@ There are multiple ways to persist the new locale. Currently they are via `sessi
 Here is an example `i18n` property declaration including these two parameters:
 
 ```xml
-    <property name="i18n" type="MachII.globalization.GlobalizationLoaderProperty"> 
-        <parameters> 
+    <property name="i18n" type="MachII.globalization.GlobalizationLoaderProperty">
+        <parameters>
             <!-- The default is 'MachII.globalization.persistence.SessionPersistenceMethod' -->
-            <parameter name="localePersistenceClass" 
-                value="MachII.globalization.persistence.CookiePersistenceMethod"/> 
-           
-            <!-- The default is '_locale' --> 
-            <parameter name="localeUrlParam" value="__LOCALE__"/> 
-            
-            <parameter name="bundles"> 
-                <array> 
-                    <element value="./config/resources/test"/> 
-                </array> 
-            </parameter> 
-        </parameters> 
+            <parameter name="localePersistenceClass"
+                value="MachII.globalization.persistence.CookiePersistenceMethod"/>
+
+            <!-- The default is '_locale' -->
+            <parameter name="localeUrlParam" value="__LOCALE__"/>
+
+            <parameter name="bundles">
+                <array>
+                    <element value="./config/resources/test"/>
+                </array>
+            </parameter>
+        </parameters>
     </property>
 ```
 

@@ -1,4 +1,4 @@
-# Using REST Endpoints
+<!-- # Using REST Endpoints -->
 
 ### Table of Contents
 
@@ -314,14 +314,14 @@ Here's a full REST endpoint example with a few of methods.
             <cfloop collection="#stcHeaders#" item="strHeaderName">
                 <cfset addHttpHeaderByName(strHeaderName, stcHeaders[strHeaderName]) />
             </cfloop>
-            
+
             <cfset getLog().error("Service Error Headers", stcHeaders) />
             <cfset getLog().error("Service Error cfcatch detail", arguments.cfcatch) />
 
         </cffunction>
     </cfcomponent>
 ```
-    
+
 ### <a id="TheRESTAnnotations"></a>The `REST` Annotations
 
 There are several annotation based options to configure your REST endpoint methods. Annotations provide syntactical metadata and are embedded in your REST endpoint source code that influence the runtime the behavior of your endpoint.
@@ -341,7 +341,7 @@ It is easy to access custom metadata for an endpoint method. You can get all the
     <cffunction name="onAuthentication" access="public" returntype="void" output="false" rest:someCustom="temp"
         hint="Runs authentication.">
         <cfargument name="event" type="MachII.framework.Event" required="true" />
-    
+
         <cfset var restUri = arguments.event.getArg("restUri") />
     <cfset var someCustom = restUri.getUriMetadataParameter("someCustom", "defaultValue") />
     </cffunction>
@@ -376,23 +376,23 @@ The REST endpoint provides the ability to build URLs specific to endpoints. Ther
 Calls from within your REST endpoint differ than calling `buildEndpointUrl()` from elsewhere in your Mach-II application.
 
 ```cfm
-    <!--- Positional arguments ---> 
+    <!--- Positional arguments --->
     <cfset endpointURL = buildEndpointUrl("method=methodName", arg1, arg2, arg3) />
-    <!--- Named arguments ---> 
+    <!--- Named arguments --->
     <cfset endpointURL = buildEndpointUrl("method=methodName", id="1", arg2="foobar") />
 ```
-    
+
 **External**
 
 Calling `buildEndpointUrl()` outside of an endpoint, the endpoint name is required.
 
 ```cfm
-    <!--- Positional arguments ---> 
+    <!--- Positional arguments --->
     <cfset endpointURL = buildEndpointUrl("endpointName", "method=methodName", arg1, arg2, arg3) />
-    <!--- Named arguments ---> 
+    <!--- Named arguments --->
     <cfset endpointURL = buildEndpointUrl("endpointName", "method=methodName", id="1", arg2="foobar") />
 ```
-    
+
 ### <a id="UsingJSONPSupport"></a>Using JSONP Support
 
 For any endpoint that returns JSON formatted data, you can optionally supply a callback function name via the 'jsonp' argument. This will cause the endpoint to wrap the response body and change the content type to 'application/javascript'. For example:
@@ -481,21 +481,21 @@ In the end, the basic HTTP access authentication module takes care of checking t
     --->
     <cffunction name="configure" access="public" returntype="void" output="false"
         hint="Configures the API endpoint.">
-        
+
         <cfset variables.authentication = CreateObject("component", "MachII.security.http.basic.Authentication").init("Dashboard API", getParameter("apiCredentialFilePath")) />
-                
+
         <cfset super.configure() />
     </cffunction>
-        
+
     <!---
     PUBLIC METHODS - REQUEST
     --->
     <cffunction name="onAuthenticate" access="public" returntype="void" output="true"
         hint="Runs when an REST method is marked with rest:authenticate='true'.">
         <cfargument name="event" type="MachII.framework.Event" required="true" />
-        
+
         <cfset var restUri = arguments.event.getArg("restUri") />
-                
+
         <!--- Authenticate the request via HTTP basic authentication --->
         <cfif variables.authentication.authenticate(getHTTPRequestData().headers)>
             <cfthrow type="MachII.dashboard.endpoints.notAuthorized"

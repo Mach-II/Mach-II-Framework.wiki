@@ -1,4 +1,4 @@
-# Building a Custom Cache Strategy
+<!-- # Building a Custom Cache Strategy -->
 
 ### Table of Contents
 1.  [Overview](#Overview)

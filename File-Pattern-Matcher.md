@@ -1,4 +1,4 @@
-# File Pattern Matcher
+<!-- # File Pattern Matcher -->
 
 **Available in Mach-II 1.9+**
 

@@ -1,4 +1,4 @@
-# Is the value of the extend attribute case-sensitive when extending the framework?
+<!-- # Is the value of the extend attribute case-sensitive when extending the framework? -->
 
 Yes, however this is not a Mach-II specific problem per se. ColdFusion case-sensitivity depends on what platform you are using, file names are case-sensitive on \*nix platforms while case-insensitive on Windows platforms. This can cause migration issues if you move your application from a Windows platform to a \*nix platform and you are not careful about the case when specifying a framework component in the extend attribute of the cfcomponent tag. This also applies when specifying the dot delimited path to a component you are trying to invoke.
 

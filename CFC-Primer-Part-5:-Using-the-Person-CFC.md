@@ -1,4 +1,4 @@
-# ColdFusion Components (CFCs): A Primer - Part 5 - Using the Person CFC and Summary
+<!-- # ColdFusion Components (CFCs): A Primer - Part 5 - Using the Person CFC and Summary -->
 
 By Matt Woodward (matt at mach-ii.com)
 
@@ -15,7 +15,7 @@ By Matt Woodward (matt at mach-ii.com)
 
 Let's assume we have a CFML template and we want to create an instance of the Person CFC, set the `firstName`, `lastName`, and `birthdate` attributes, and then display these value of these attributes on the screen.
 
-First, we instantiate the CFC by using the `createObject()` function in CFML. There are numerous ways to instantiate CFCs, but the most frequently used method for instantiating CFCs in OO applications is `createObject()`. 
+First, we instantiate the CFC by using the `createObject()` function in CFML. There are numerous ways to instantiate CFCs, but the most frequently used method for instantiating CFCs in OO applications is `createObject()`.
 
 The `createObject()` function takes two arguments: first, the object type, which in this case will be "component" since a CFC is being created; and second, the type of CFC to be instantiated, which in this case is "Person". Note that the ".cfc" extension is not added to the end of the CFC type argument to the `createObject()` function.
 
@@ -53,7 +53,7 @@ In the two examples above, individual setter methods were called to set the valu
 
 Another method illustrated was to pass all the values to the `init()` method in the order in which the arguments are declared within the `init()` method. In some cases it may be inconvenient or impossible to pass data to the constructor or other methods in this way. For example, some arguments may be required and other arguments may be optional, and it may not be possible to use them as ordered arguments.
 
-Fortunately, other ways exist for passing data to methods. One method is to pass arguments to the constructor as explicit name-value pairs. This method is useful for passing certain arguments to the constructor but omitting others, and this eliminates the reliance upon the order in which the arguments are declared within the `init()` method. For example, let's create a Person object for the singer Madonna, who has only a first name and a birthdate. 
+Fortunately, other ways exist for passing data to methods. One method is to pass arguments to the constructor as explicit name-value pairs. This method is useful for passing certain arguments to the constructor but omitting others, and this eliminates the reliance upon the order in which the arguments are declared within the `init()` method. For example, let's create a Person object for the singer Madonna, who has only a first name and a birthdate.
 
 In this case, `init("Madonna", "8/16/1958")` cannot be called because this would set Madonna's last name to "8/16/1958" since in this case we are passing the arguments to the `init()` method in order. This would not throw an error because the `setLastName()` method would accept this date string as a string, but the state of the data within the object would not be correct.
 

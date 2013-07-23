@@ -1,4 +1,4 @@
-# Introduction to Logging
+<!-- # Introduction to Logging -->
 
 ### Table of Contents
 
@@ -96,10 +96,10 @@ The Notes section of the comments in the `MachII.logging.loggers.MachIILog.Logge
             <parameter name="MachIILog">
                 <struct>
                     <key name="type" value="MachII.logging.loggers.MachIILog.Logger" />
-                        
+
                     <!-- Optional and defaults to true -->
                     <key name="loggingEnabled" value="true|false" />
-                    
+
                     <!-- - OR - (supported in Mach-II 1.8+) -->
                     <key name="loggingEnabled">
                         <struct>
@@ -109,29 +109,29 @@ The Notes section of the comments in the `MachII.logging.loggers.MachIILog.Logge
                             <key name="prod,prodFailOver" value="true"/>
                         </struct>
                     </key>
-                    
+
                     <!-- Optional and defaults to 'fatal' -->
                     <key name="loggingLevel" value="all|trace|debug|info|warn|error|fatal|off" />
-                    
+
                     <!-- Optional and defaults to the default display template if not defined -->
                     <key name="displayOutputTemplateFile" value="/path/to/customOutputTemplate.cfm" />
-                    
-                    <!-- 
+
+                    <!--
                     Optional and defaults to 'false';
-                    Shows output only if CF's debug mode is enabled 
+                    Shows output only if CF's debug mode is enabled
                     -->
                     <key name="debugModeOnly" value="false" />
-                    
-                    <!-- 
+
+                    <!--
                     Optional and defaults to 'suppressDebug'
                     Name of event arg that suppresses debug output
-                    (useful when a request returns xml, json or images) 
+                    (useful when a request returns xml, json or images)
                     -->
                     <key name="suppressDebugArg" value="suppressDebug" />
-                    
+
                     <!-- Optional -->
                     <key name="filter" value="list,of,filter,criteria" />
-                    
+
                     <!-- - OR - --->
                     <key name="filter">
                         <array>
@@ -141,14 +141,14 @@ The Notes section of the comments in the `MachII.logging.loggers.MachIILog.Logge
                             <element value="criteria" />
                         </array>
                     </key>
-                    
+
                     <!--
                         Optional and defaults to not being used
                         Can provide a list of absolute IPs such as "127.0.0.1,127.0.0.2,127.0.0.3,127.0.0.5"
                         or may use range notation, "127.0.0.[1-3,5]"
                     -->
                     <key name="debugIPs" value="list,of,ip,addresses" />
-                    
+
                     <!-- - OR - -->
                     <key name="debugIPs">
                         <array>
@@ -187,10 +187,10 @@ The CF Logger will write the output to a .log file found in the logs directory o
             <parameter name="MachIILog">
                 <struct>
                     <key name="type" value="MachII.logging.loggers.CFLog.Logger" />
-                    
+
                     <!-- Optional and defaults to true -->
                     <key name="loggingEnabled" value="true|false" />
-                    
+
                     <!-- - OR -  (supported in Mach-II 1.8+) -->
                     <key name="loggingEnabled">
                         <struct>
@@ -200,22 +200,22 @@ The CF Logger will write the output to a .log file found in the logs directory o
                             <key name="prod,prodFailOver" value="true"/>
                         </struct>
                     </key>
-                    
+
                     <!-- Optional and defaults to 'fatal' -->
                     <key name="loggingLevel" value="all|trace|debug|info|warn|error|fatal|off" />
-            
+
                     <!-- Optional and defaults to the application.log if not defined -->
                     <key name="logFile" value="nameOfCFLogFile" />
-                    
-                    <!-- 
+
+                    <!--
                     Optional and defaults to 'false'
-                    logs messages only if CF's debug mode is enabled 
+                    logs messages only if CF's debug mode is enabled
                     -->
                     <key name="debugModeOnly" value="false" />
-                    
+
                     <!-- Optional -->
                     <key name="filter" value="list,of,filter,criteria" />
-                    
+
                     <!-- - OR - -->
                     <key name="filter">
                         <array>
@@ -252,10 +252,10 @@ The Email Logger will send the output to one or more email addresses specified. 
             <parameter name="EmailLog">
                 <struct>
                     <key name="type" value="MachII.logging.loggers.EmailLog.Logger" />
-                    
+
                     <!-- Optional and defaults to true -->
                     <key name="loggingEnabled" value="true|false" />
-                    
+
                     <!-- - OR -  (supported in Mach-II 1.8+) -->
                     <key name="loggingEnabled">
                         <struct>
@@ -265,59 +265,59 @@ The Email Logger will send the output to one or more email addresses specified. 
                             <key name="prod,prodFailOver" value="true"/>
                         </struct>
                     </key>
-                    
+
                     <!-- Optional and defaults to 'debug' -->
                     <key name="loggingLevel" value="all|trace|debug|info|warn|error|fatal|off" />
-                    
+
                     <!-- Optional - defaults to 'fatal' -->
                     <key name="loggingLevelEmailTrigger" value="all|trace|debug|info|warn|error|fatal|off" />
-                    
+
                     <!-- Optional and defaults to the default display template if not defined -->
                     <key name="emailTemplateFile" value="/path/to/customEmailTemplate.cfm" />
-                    
+
                     <!-- Required - list of email addresses to send the log report to -->
                     <key name="to" value="list,of,email,addresses" />
 
                     <!-- Required - email address to send the log report from -->
                     <key name="from" value="logreports@example.com" />
-                    
-                    <!-- 
+
+                    <!--
                     Optional - the name of the subject of the log report email
-                    defaults to 'Application Log' 
+                    defaults to 'Application Log'
                     -->
                     <key name="subject" value="Application Log" />
-                    
-                    <!-- 
-                    Optional - list of mail server names or IPs defaults to mail 
-                    server specified in the CFML admin 
+
+                    <!--
+                    Optional - list of mail server names or IPs defaults to mail
+                    server specified in the CFML admin
                     -->
                     <key name="servers" value="mail.example.com" />
-                    
+
                     <!-- Optional - mail type for the cfmail (default: text/html) -->
                     <key name="mailType" value="text/html" />
-                    
+
                     <!-- Optional - username to use for all servers -->
                     <key name="username" value="" />
-                    
+
                     <!-- Optional - password to use for all servers -->
                     <key name="password" value="" />
-                    
+
                     <!-- Optional - charset to use and defaults to 'utf-8' -->
                     <key name="charset" value="utf-8" />
-                    
+
                     <!-- Optional - enable/disable spool enable for mail and defaults to 'true' -->
                     <key name="spoolenable" value="true" />
-                    
+
                     <!-- Optional - value to wait for mail server and defaults to 60 -->
                     <key name="timeout" value="60" />
-                    
-                    <!-- Optional - Take the text of the first message that caused 
+
+                    <!-- Optional - Take the text of the first message that caused
                         the trigger and append it to the subject -->
                     <key name="appendMessageToSubject" value="false" />
-                    
+
                     <!-- Optional -->
                     <key name="filter" value="list,of,filter,criteria" />
-                    
+
                     <!-- - OR - -->
                     <key name="filter">
                         <array>
@@ -327,7 +327,7 @@ The Email Logger will send the output to one or more email addresses specified. 
                             <element value="criteria" />
                         </array>
                     </key>
-                    
+
                 </struct>
             </parameter>
         </parameters>
@@ -374,10 +374,10 @@ Configuration options available for this logger:
             <parameter name="MachIILog">
                 <struct>
                     <key name="type" value="MachII.logging.loggers.Log4j.Logger" />
-                    
+
                     <!-- Optional and defaults to true -->
                     <key name="loggingEnabled" value="true|false" />
-                    
+
                     <!-- - OR -  (supported in Mach-II 1.8+) -->
                     <key name="loggingEnabled">
                         <struct>
@@ -387,22 +387,22 @@ Configuration options available for this logger:
                             <key name="prod,prodFailOver" value="true"/>
                         </struct>
                     </key>
-                    
+
                     <!-- Optional and defaults to 'fatal' -->
                     <key name="loggingLevel" value="all|trace|debug|info|warn|error|fatal|off" />
-                    
+
                     <!-- Optional, if supplied must be either of type .properties or .xml -->
                     <key name="configFile" value="/path/to/config/file" />
-                    
-                    <!-- 
+
+                    <!--
                     Optional and defaults to 'false'
-                    logs messages only if CF's debug mode is enabled 
+                    logs messages only if CF's debug mode is enabled
                     -->
                     <key name="debugModeOnly" value="false" />
-                    
+
                     <!-- Optional -->
                     <key name="filter" value="list,of,filter,criteria" />
-                    
+
                     <!-- - OR - -->
                     <key name="filter">
                         <array>
@@ -447,8 +447,8 @@ Example of a simple log4j configuration:
 If you wish to get more detail than the provided log output, you can simply add your own custom messages within your code. For example, in a listener that processes a login attempt, you could add the following to write some more detail:
 
 ```cfm
-    <cfset getLog().info("User #arguments.event.getArg('userName')# 
-        login attempt on #DateFormat(Now(),'m/d/yyyy')# at #TimeFormat(Now(),'h:mm tt')#") 
+    <cfset getLog().info("User #arguments.event.getArg('userName')#
+        login attempt on #DateFormat(Now(),'m/d/yyyy')# at #TimeFormat(Now(),'h:mm tt')#")
         />
 ```
 
@@ -460,11 +460,11 @@ Sometimes it is necessary to perform some complex logic in order to construct a 
 
 ```cfm
     <cfif operationFailed AND getLog().isInfoEnabled()>
-    
+
         <!--- Make calls that take a while in order to construct the logging message --->
         <cfset someValue = variables.someService.callThatTakesAWhileToComplete(arguments.event.getArg('userName') />
-        
-        <cfset getLog().info("Tried to complete an operation which failed and logged as 
+
+        <cfset getLog().info("Tried to complete an operation which failed and logged as
             id '#someValue#' on #DateFormat(Now(),'m/d/yyyy')# at #TimeFormat(Now(),'h:mm tt')#") />
     </cfif>
 ```
@@ -565,7 +565,7 @@ Here is a sample setup of how to do this (with some optional keys omitted). The 
                     <key name="subject" value="Mach II Log" />
                 </struct>
             </parameter>
-            
+
             <parameter name="MachIICFLog">
                 <struct>
                     <key name="type" value="MachII.logging.loggers.CFLog.Logger" />
@@ -583,7 +583,7 @@ Here is a sample setup of how to do this (with some optional keys omitted). The 
         </parameters>
     </property>
 ```
-    
+
 ## <a id="AdditionalResources"></a>Additional Resources
 
 -   [How do I use the MachII.util.UtilityConnector to leverage caching and logging within ColdSpring or other bean factories?] [idwiki_FAQUsingUtilityConnector]

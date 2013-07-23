@@ -1,4 +1,4 @@
-# How do I use the `MachII.util.UtilityConnector` to leverage caching and logging within ColdSpring or other bean factories?
+<!-- # How do I use the `MachII.util.UtilityConnector` to leverage caching and logging within ColdSpring or other bean factories? -->
 
 
 ### Table of Contents
@@ -61,7 +61,7 @@ Define `LogFactory` bean definition:
 This option allows you dynamically set the channel name into the log.
 
 ```xml
-    <bean id="someBean" type="dot.path.to.SomeBean">        
+    <bean id="someBean" type="dot.path.to.SomeBean">
         <property name="log"><ref bean="logFactory"/></property>
     </bean>
 ```
@@ -72,11 +72,11 @@ In your `dot.path.to.SomeBean`, you need to get a log from the LogFactory and se
     <cffunction name="setLog" access="public" returntype="void" output="false"
         hint="Uses the log factory to create a log.">
         <cfargument name="logFactory" type="MachII.logging.LogFactory" required="true" />
-        
+
         <!--- Get the channel name dynamically by using the CFC metadata --->
         <cfset variables.log = arguments.logFactory.getLog(getMetadata(this).name) />
     </cffunction>
-    
+
     <cffunction name="getLog" access="public" returntype="MachII.logging.Log" output="false"
         hint="Gets the log.">
         <cfreturn variables.log />
@@ -109,13 +109,13 @@ In your `dot.path.to.SomeBean` add a getter/setter for the log:
 
         <cfset variables.log = arguments.log />
     </cffunction>
-    
+
     <cffunction name="getLog" access="public" returntype="MachII.logging.Log" output="false"
         hint="Gets the log.">
         <cfreturn variables.log />
     </cffunction>
 ```
-    
+
 ### <a id="Usingalog"></a>Using a log
 
 Now you can call `getLog()` to get the now configured log and begin logging:
@@ -174,12 +174,12 @@ In your `dot.path.to.SomeBean` add a getter/setter for the cache strategy:
     <cffunction name="setCache" access="public" returntype="void" output="false"
         hint="Set a cache.">
         <cfargument name="cache" type="MachII.caching.strategies.AbstractCacheStrategy" required="true" />
-        
+
         <cfset variables.cache = arguments.cache />
     </cffunction>
-    
-    <cffunction name="getCache" access="public" 
-        returntype="MachII.caching.strategies.AbstractCacheStrategy" 
+
+    <cffunction name="getCache" access="public"
+        returntype="MachII.caching.strategies.AbstractCacheStrategy"
         output="false"
         hint="Gets the cache.">
         <cfreturn variables.cache />
@@ -193,7 +193,7 @@ Now you can use the cache strategy within your ColdSpring managed bean. See the 
 ## <a id="AdditionalMethods"></a>Additional Methods
 
 | **Method Name** | **Return Type** | **Description** |
-| --------------- | --------------- | --------------- 
+| --------------- | --------------- | ---------------
 |getEnvironmentName()|string|Gets the name of the environment the application is deployed as.|
 |inEnvironmentName(name)|boolean|Checks if the passed name is the environment the application is deployed as.|
 |getEnvironmentGroup()|string|Get the name of the environment group the application is deployed as.|

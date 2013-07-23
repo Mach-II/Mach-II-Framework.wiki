@@ -1,4 +1,4 @@
-# How do I configure the ColdFusion 8 Debugger to work with Mach-II?
+<!-- # How do I configure the ColdFusion 8 Debugger to work with Mach-II? -->
 
 You have to setup your `MachII` folder in the ColdFusion 8 debugger. Consider this application directory setup:
 

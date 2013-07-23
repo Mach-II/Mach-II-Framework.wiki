@@ -1,5 +1,4 @@
-Mach-II Public Call Notes - 6/29/2011
-=====================================
+<!-- # Mach-II Public Call Notes - 6/29/2011 -->
 
 ### Table of Contents
 

@@ -1,4 +1,4 @@
-# Removing Event-Handlers for Security Reasons
+<!-- # Removing Event-Handlers for Security Reasons -->
 
 ### Table of Contents
 
@@ -65,7 +65,7 @@ Another work horse in this example is the [Simple Pattern Matcher][SimplePattern
         extends="MachII.framework.Plugin"
         output="false"
         hint="Performs application wide tasks.">
-            
+
         <!---
         PROPERTIES
         --->

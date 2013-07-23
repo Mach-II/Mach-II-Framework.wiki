@@ -1,4 +1,4 @@
-# In Depth Guide to Modules
+<!-- # In Depth Guide to Modules -->
 
 ### Table of Contents
 
@@ -30,12 +30,12 @@ Below is a really simple Mach-II XML config file for a module.
 
 ```xml
     <mach-ii version="1.8">
-    
+
         <!-- INCLUDES -->
         < includes>
             < include file="/myApp/modules/sampleMod/config/sampleMod-coldSpringProperty.xml" />
         </includes>
-        
+
         <!-- PROPERTIES -->
         <properties>
             <property name="applicationRoot" value="/myApp/modules/sampleMod/" />
@@ -46,36 +46,36 @@ Below is a really simple Mach-II XML config file for a module.
         <listeners>
             <listener name="simpleListener" type="myApp.modules.sampleMod.model.simpleListener" />
         </listeners>
-       
+
         <!-- EVENT-FILTERS -->
-    
+
         <!-- EVENT-HANDLERS -->
         <event-handlers>
-        
+
             <event-handler event="sampleModHome" access="public">
                 <notify listener="simpleListener" method="getRandomNumber" resultArg="randomNumber" />
                 <notify listener="simpleListener" method="getHTTPString" resultArg="httpAddress" />
                 <view-page name="sampleModHome" />
             </event-handler>
-          
+
             <event-handler event="sampleProtectedEvent" access="public">
                 <filter name="adminsOnlyFilter" />
                 <view-page name="sampleProtectedView" />
             </event-handler>
-            
+
         </event-handlers>
-       
+
         <!-- SUBROUTINES -->
-       
+
         <!-- PAGE-VIEWS -->
         <page-views>
             <!-- View Loaders -->
-            <!-- This loads all pages which match /views/**/*.cfm, 
+            <!-- This loads all pages which match /views/**/*.cfm,
                 so a page-view called aboutUs.index would translate to /views/aboutUs/index.cfm -->
             <view-loader type="MachII.framework.viewLoaders.PatternViewLoader" />
             <!-- Define all other page-views here -->
         </page-views>
-       
+
         <!-- PLUGINS -->
     </mach-ii>
 ```
@@ -162,7 +162,7 @@ In order to use ColdSpring in a module, you need to create a ColdSpring property
         </includes>
 
         ...listeners, events, plugins, etc...
-        
+
     </mach-ii>
 ```
 
@@ -200,7 +200,7 @@ This example assumes that you have a userService that is defined in your base Co
 
 ```xml
     <beans>
-        <bean id="userService" 
+        <bean id="userService"
             class="path.to.userService">
             <constructor-arg name="dsn">
                 <value>${dsn}</value>
@@ -215,7 +215,7 @@ In your module's ColdSpring XML file, you can then utilize the userService like 
 
 ```xml
     <beans>
-        <bean id="reportingService" 
+        <bean id="reportingService"
             class="path.to.reportingService">
             <property name="userService">
                 <ref bean="userService"/>

@@ -1,4 +1,4 @@
-# Mach-II Primer : 3 : Flip This Code
+<!-- # Mach-II Primer : 3 : Flip This Code -->
 
 ### Table of Contents
 
@@ -71,11 +71,11 @@ Open up /classic/contacts.cfm and look at the code.
         <head>
             <title>Classic CF Demo - Contact List</title>
         </head>
-   
+
         <body>
-   
+
             <cfinclude template="includes/header.cfm">
-   
+
             <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
                 <tr>
                     <td valign="top" bgcolor="Silver" width="100">
@@ -84,7 +84,7 @@ Open up /classic/contacts.cfm and look at the code.
                     <td valign="top">
                         <h2>Contact List</h2>
                         <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
-            
+
                         <cfquery name="qContacts" datasource="#request.DSN#">
                             SELECT
                                 CONTACT_ID,
@@ -95,13 +95,13 @@ Open up /classic/contacts.cfm and look at the code.
                             ORDER BY
                                 CONTACT_LAST_NAME, CONTACT_FIRST_NAME
                         </cfquery>
-                        
+
                         <ul>
                             <cfoutput query="qContacts">
                             <li>
                                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
                                 <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
-                                    #qContacts.CONTACT_LAST_NAME#, 
+                                    #qContacts.CONTACT_LAST_NAME#,
                                     #qContacts.CONTACT_FIRST_NAME#
                                 </a>
                             </li>
@@ -110,9 +110,9 @@ Open up /classic/contacts.cfm and look at the code.
                     </td>
                 </tr>
             </table>
-   
+
             <cfinclude template="includes/footer.cfm">
-            
+
         </body>
     </html>
 ```
@@ -189,7 +189,7 @@ home
         <view-page name="template" />
         <view-page name="footer" />
     </event-handler>
-    
+
     <event-handler event="showCompanies" access="public">
         <view-page name="header" />
         <view-page name="lhsMenu" contentArg="sidebar" />
@@ -197,7 +197,7 @@ home
         <view-page name="template" />
         <view-page name="footer" />
     </event-handler>
-    
+
     <event-handler event="showContacts" access="public">
         <view-page name="header" />
         <view-page name="lhsMenu" contentArg="sidebar" />
@@ -266,11 +266,11 @@ procedural application:
         <head>
             <title>Classic CF Demo - Contact List</title>
         </head>
-        
+
         <body>
-        
+
             <cfinclude template="includes/header.cfm">
-   
+
             <table width="770" cellspacing="0" cellpadding="4" align="center" border="0">
                 <tr>
                     <td valign="top" bgcolor="Silver" width="100">
@@ -279,7 +279,7 @@ procedural application:
                     <td valign="top">
                         <h2>Contact List</h2>
                         <p><a href="contact_form.cfm?CONTACT_ID=0">Add a Contact</a></p>
-            
+
                         <cfquery name="qContacts" datasource="#request.DSN#">
                             SELECT
                                 CONTACT_ID,
@@ -290,13 +290,13 @@ procedural application:
                             ORDER BY
                                 CONTACT_LAST_NAME, CONTACT_FIRST_NAME
                         </cfquery>
-                        
+
                         <ul>
                             <cfoutput query="qContacts">
                             <li>
                                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
                                 <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
-                                    #qContacts.CONTACT_LAST_NAME#, 
+                                    #qContacts.CONTACT_LAST_NAME#,
                                     #qContacts.CONTACT_FIRST_NAME#
                                 </a>
                             </li>
@@ -305,9 +305,9 @@ procedural application:
                     </td>
                 </tr>
             </table>
-   
+
             <cfinclude template="includes/footer.cfm">
-            
+
         </body>
     </html>
 ```
@@ -333,13 +333,13 @@ All we need is the actual page content.
         ORDER BY
             CONTACT_LAST_NAME, CONTACT_FIRST_NAME
     </cfquery>
-    
+
     <ul>
         <cfoutput query="qContacts">
             <li>
                 [ <a href="contact_form.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">Edit</a> ]
                 <a href="contact_detail.cfm?CONTACT_ID=#qContacts.CONTACT_ID#">
-                    #qContacts.CONTACT_LAST_NAME#, 
+                    #qContacts.CONTACT_LAST_NAME#,
                     #qContacts.CONTACT_FIRST_NAME#
                 </a>
             </li>

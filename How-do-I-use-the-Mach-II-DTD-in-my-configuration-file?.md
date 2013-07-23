@@ -1,4 +1,4 @@
-# How do I use the Mach-II DTD in my configuration file?
+<!-- # How do I use the Mach-II DTD in my configuration file? -->
 
 ### Table of Contents
 

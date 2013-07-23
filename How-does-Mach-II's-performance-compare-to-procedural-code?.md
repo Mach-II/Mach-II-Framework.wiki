@@ -1,4 +1,4 @@
-# How does Mach-II's performance compare to procedural code?
+<!-- # How does Mach-II's performance compare to procedural code? -->
 
 One of the frequent questions that we receive and that comes up often on the Mach-II mailing list concerns performance. The first thing to note about performance is that performance is a very nebulous issue to try and nail down, and performance means different things to different people, so we'll try to address performance as best we can in this FAQ.
 

@@ -1,4 +1,4 @@
-# What does the `access` modifier do in an event-handler?
+<!-- # What does the `access` modifier do in an event-handler? -->
 
 The `access` modifier in an event-handler determines whether or not a
 browser can access that event-handler directly by requesting that event

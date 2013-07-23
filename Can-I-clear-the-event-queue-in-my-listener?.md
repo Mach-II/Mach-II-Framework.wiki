@@ -1,4 +1,4 @@
-# Can I clear the event queue inside my listener?
+<!-- # Can I clear the event queue inside my listener? -->
 
 No, you cannot clear the event queue inside a listener. This is by
 design as a listener should not be able to stop the processing of the

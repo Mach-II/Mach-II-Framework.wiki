@@ -1,4 +1,4 @@
-# Mach-II Primer : 5 : Mediating events with Listeners
+<!-- # Mach-II Primer : 5 : Mediating events with Listeners -->
 
 ### Table of Contents
 
@@ -83,25 +83,25 @@ Here is ContactListener.cfc which contains two methods:
 
 ```cfm
     <!--- /m2/model/contacts/03/ContactListener.cfc --->
-    <cfcomponent name="ContactListener" displayname="ContactListener" 
-        output="false" 
-        extends="MachII.framework.Listener" 
+    <cfcomponent name="ContactListener" displayname="ContactListener"
+        output="false"
+        extends="MachII.framework.Listener"
         hint="ContactListener for CF Contact Manager Demo">
 
-        <cffunction name="configure" access="public" 
-            output="false" returntype="void" 
+        <cffunction name="configure" access="public"
+            output="false" returntype="void"
             hint="Configures this listener as part of the Mach-II framework">
             <!--- do nothing for now --->
         </cffunction>
-   
-        <cffunction name="getContactList" access="public" 
-            output="false" 
-            returntype="query" 
+
+        <cffunction name="getContactList" access="public"
+            output="false"
+            returntype="query"
             hint="returns a query recordset from the ContactGateway">
-   
+
             <cfset var contactGateway = createObject("
-                component", 
-                "ContactGateway").init( DSN = request.DSN ) 
+                component",
+                "ContactGateway").init( DSN = request.DSN )
                 />
             <cfreturn contactGateway.getAllContacts() />
         </cffunction>
@@ -125,8 +125,8 @@ One very important thing to note is that any Listener you create has to
 extend the base Mach-II Listener.
 
 ```cfm
-    <cfcomponent name="ContactListener" displayname="ContactListener" 
-        output="false" extends="MachII.framework.Listener" 
+    <cfcomponent name="ContactListener" displayname="ContactListener"
+        output="false" extends="MachII.framework.Listener"
         hint="ContactListener for CF Contact Manager Demo">
 ```
 
@@ -161,15 +161,15 @@ process or object in the event.
 ```xml
     <event-handler event="showContacts" access="public">
         <event-arg name="pageTitle" value="Contact List" />
-        
+
         <!-- Use 'notify' to connect the Model to the View through the event object -->
         <notify listener="ContactListener" method="getContactList" resultArg="qContacts" />
-        
+
         <view-page name="header" />
         <view-page name="lhsMenu" contentArg="sidebar" />
         <view-page name="contactList" contentArg="mainContent" />
         <view-page name="template" />
-        <view-page name="footer" />      
+        <view-page name="footer" />
     </event-handler>
 ```
 
@@ -188,7 +188,7 @@ Finally, update contacts.cfm to reference the event argument "qContacts".
             <li>
                 [ <a href="contact_form.cfm?CONTACT_ID=#contactList.CONTACT_ID#">Edit</a> ]
                 <a href="contact_detail.cfm?CONTACT_ID=#contactList.CONTACT_ID#">
-                    #contactList.CONTACT_LAST_NAME#, 
+                    #contactList.CONTACT_LAST_NAME#,
                     #contactList.CONTACT_FIRST_NAME#
                 </a>
             </li>

@@ -1,4 +1,4 @@
-# I am getting errors when I upgraded my install of Mach-II. What are the common problems?
+<!-- # I am getting errors when I upgraded my install of Mach-II. What are the common problems? -->
 
 ## Common Errors
 

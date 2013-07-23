@@ -1,4 +1,4 @@
-# Mach-II 1.6: Changes During Beta Release
+<!-- # Mach-II 1.6: Changes During Beta Release -->
 
 ### Table of Contents
 

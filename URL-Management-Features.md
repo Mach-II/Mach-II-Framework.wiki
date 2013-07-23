@@ -1,4 +1,4 @@
-# URL Management Features
+<!-- # URL Management Features -->
 
 ### Table of Contents
 
@@ -47,7 +47,7 @@ For example, if you were in your base application:
 ```cfm
     <!--- Default Query String URL --->
     index.cfm?event=displayMusician&firstName=Bob&lastName=Dylan
-    
+
     <!--- Example SES (Friendly) URL --->
     index.cfm/event/displayMusician/firstName/Bob/lastName/Dylan/
 ```
@@ -75,7 +75,7 @@ This method is similar to `BuildUrl()` however it allows you to set the module n
 
 ```cfm
     <!--- Passing a pipe (|) delimited list for the urlParameter argument --->
-    #BuildUrlToModule("bands", "displayMusician", 
+    #BuildUrlToModule("bands", "displayMusician",
         "firstName=#event.getArg("firstName")#|lastName=#event.getArg("lastName")#")#
 
     <!--- Passing a struct for the urlParameter argument --->
@@ -89,7 +89,7 @@ This method is similar to `BuildUrl()` however it allows you to set the module n
     index.cfm?event=bands:displayMusician&firstName=Bob&lastName=Dylan
 
     <!--- Example SES (Friendly) URL --->
-    index.cfm/event/bands:displayMusician/firstName/Bob/lastName/Dylan/ 
+    index.cfm/event/bands:displayMusician/firstName/Bob/lastName/Dylan/
 ```
 
 ### <a id="MethodArguments1"></a>Method Arguments
@@ -128,14 +128,14 @@ Simply change (or add the property entirely) of the following properties:
 ```xml
     <property name="urlParseSES" value="true" />
     <property name="urlDelimiters" value="/|/|/" />
-    <property name="urlBase" value="/index.cfm" /> 
+    <property name="urlBase" value="/index.cfm" />
 ```
 
 Setting the properties to above example values will give you SES (Friendly) URLs like:
 
 ```cfm
-    /index.cfm/event/displayMusician/firstName/Bob/lastName/Dylan/ 
-    /index.cfm/event/bands:displayMusician/firstName/Bob/lastName/Dylan/ 
+    /index.cfm/event/displayMusician/firstName/Bob/lastName/Dylan/
+    /index.cfm/event/bands:displayMusician/firstName/Bob/lastName/Dylan/
 ```
 
 ### <a id="AdditionalInformationandConsiderations2"></a>Additional Information and Considerations

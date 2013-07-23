@@ -1,4 +1,4 @@
-# Using Mach-II Exception Handling
+<!-- # Using Mach-II Exception Handling -->
 
 ### Table of Contents
 
@@ -35,9 +35,9 @@ Example from a `mach-ii.xml` file:
 ```cfm
     <mach-ii>
         <properties>
-            <!-- 
-            If an exception is caught by the framework, 
-            package the exception and announce the 'exception' event. 
+            <!--
+            If an exception is caught by the framework,
+            package the exception and announce the 'exception' event.
             -->
             <property name="exceptionEvent" value="exception" />
             ... additional properties ...
@@ -92,7 +92,7 @@ Once an un-handled exception occurs, you can get the generated `Exception` objec
 You can use the `handleException` plugin point to catch a missing event handler and route it to a generic event handler. A common example is routing a specific event handler (which does not exist in the configuration xml) like `admin.568.update` to `admin.update`. The plugin point could use the data point of `568` to set an event arg named `admin=568` so the generic event named `admin.update` can perform the specified operation. In the `handleException` plugin point you would call:
 
 ```xml
-    eventContext.getNextEvent().getArg("missingEvent") 
+    eventContext.getNextEvent().getArg("missingEvent")
 ```
 
 You use `getNextEvent()` because the `handleException()` plugin point is called before the next event begins processing.
@@ -100,7 +100,7 @@ You use `getNextEvent()` because the `handleException()` plugin point is called 
 Once the exception event starts processing, you can get at the original event data by calling:
 
 ```xml
-    event.getArg("missingEvent") 
+    event.getArg("missingEvent")
 ```
 
 The `missingEvent` was added in Mach-II 1.6 and is not available in previous releases.
@@ -112,28 +112,28 @@ If a user mistypes a URL or otherwise requests an event that is not defined, you
 ```cfm
     <cffunction name="handleException" access="public" returntype="void" output="true">
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
-        
-        <cfset var event = "" /> 
-        <cfset var missingEvent = "" /> 
-        
-        <cfif arguments.eventContext.hasCurrentEvent()> 
-            <cfset event = arguments.eventContext.getCurrentEvent() /> 
-        <cfelse> 
-            <cfset event = arguments.eventContext.getNextEvent() /> 
-        </cfif> 
-        
-        <!--- 
-        If it is due to the a missing event args and you'll want the 
-        missing event as well, you need to do: 
-        ---> 
-        <cfif arguments.exception.getType() EQ "MachII.framework.EventHandlerNotDefined"> 
-            <cfset missingEvent = event.getArg("missingEvent") /> 
+
+        <cfset var event = "" />
+        <cfset var missingEvent = "" />
+
+        <cfif arguments.eventContext.hasCurrentEvent()>
+            <cfset event = arguments.eventContext.getCurrentEvent() />
+        <cfelse>
+            <cfset event = arguments.eventContext.getNextEvent() />
         </cfif>
-        
+
         <!---
-        ... handle the missing event with a nice "Not Found" or "We Can't Find What 
+        If it is due to the a missing event args and you'll want the
+        missing event as well, you need to do:
+        --->
+        <cfif arguments.exception.getType() EQ "MachII.framework.EventHandlerNotDefined">
+            <cfset missingEvent = event.getArg("missingEvent") />
+        </cfif>
+
+        <!---
+        ... handle the missing event with a nice "Not Found" or "We Can't Find What
             You're Looking For" page if you can't decipher from the missing event what they were looking for
-            handle real exceptions by logging the exception, emailing the developers, 
+            handle real exceptions by logging the exception, emailing the developers,
             and presenting a nice view to the user...
         --->
     </cffunction>
@@ -151,17 +151,17 @@ This can easily be accomplished by using a Mach-II event-filter and some additio
     <event-handler event="exception" access="private">
         <filter name="exception"/>
     </event-handler>
-    
+
     <event-handler event="exception.development.default" access="private">
         <view-page name="exception.development.default" contentArg="layout.content"/>
         <execute subroutine="doMainLayout"/>
     </event-handler>
-    
+
     <event-handler event="exception.production.default" access="private">
         <view-page name="exception.production.default" contentArg="layout.content"/>
         <execute subroutine="doMainLayout"/>
     </event-handler>
-    
+
     <event-handler event="exception.production.noEventHandler" access="private">
         <view-page name="exception.production.noEventHandler" contentArg="layout.content"/>
         <execute subroutine="doMainLayout"/>
@@ -192,24 +192,24 @@ The `enableProductionExceptionHandling` parameter either takes boolean (true/fal
 ```cfm
     <cfcomponent
         displayname="exceptionFilter"
-        extends="MachII.framework.EventFilter"  
+        extends="MachII.framework.EventFilter"
         output="false"
         hint="Performs exception filter actions.">
-    
+
         <!---
         PROPERTIES
         --->
         <cfset variables.enableProductionExceptionHandling = true />
-    
+
         <!---
         INITIALIZATION / CONFIGURATION
         --->
         <cffunction name="configure" access="public" returntype="void" output="false"
             hint="Configures the filter.">
             <!--- Decide if production exception handling should be enable based on environment --->
-            <cfset setEnableProductionExceptionHandling(resolveValueByEnvironment(getParameter("enableProductionExceptionHandling"), true)) />        
+            <cfset setEnableProductionExceptionHandling(resolveValueByEnvironment(getParameter("enableProductionExceptionHandling"), true)) />
         </cffunction>
-    
+
         <!---
         PUBLIC FUNCTIONS
         --->
@@ -218,7 +218,7 @@ The `enableProductionExceptionHandling` parameter either takes boolean (true/fal
             <cfargument name="event" type="MachII.framework.Event" required="true" />
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="true" />
             <cfargument name="paramArgs" type="struct" required="false" default="#StructNew()#" />
-    
+
             <cfset var exception = arguments.event.getArg("exception") />
             <cfset var caughtException = exception.getCaughtException() />
             <cfset var requestName = arguments.event.getRequestName() />
@@ -243,12 +243,12 @@ The `enableProductionExceptionHandling` parameter either takes boolean (true/fal
                 <cfset arguments.eventContext.addHTTPHeaderByStatus("500", "Error") />
                 <cfset exitEvent = "exception.development.default" />
             </cfif>
-        
+
             <cfset announceEvent(exitEvent, arguments.event.getArgs()) />
-        
+
             <cfreturn true />
         </cffunction>
-    
+
         <!---
         ACCESSORS
         --->
@@ -256,7 +256,7 @@ The `enableProductionExceptionHandling` parameter either takes boolean (true/fal
             <cfargument name="enableProductionExceptionHandling" type="boolean" required="true" />
             <cfset variables.enableProductionExceptionHandling = arguments.enableProductionExceptionHandling />
         </cffunction>
-        
+
         <cffunction name="isEnableProductionExceptionHandling" access="private" returntype="boolean" output="false">
             <cfreturn variables.enableProductionExceptionHandling />
         </cffunction>
@@ -281,7 +281,7 @@ You can use an event-mapping to map an exception from your default exception eve
         <event-mapping event="exception" mapping="doSomethingImportant.exception" />
         <notify listener="something" method="doVeryImportant" />
     </event-handler>
-    
+
     <event-handler event="doSomethingImportant.exception" access="private">
         <!-- Logic to handle this special exception -->
     </event-handler>

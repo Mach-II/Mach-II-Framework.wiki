@@ -1,4 +1,4 @@
-# How-To: Create a Custom Logger - Part 2
+<!-- # How-To: Create a Custom Logger - Part 2 -->
 
 **Part Two: Building a Logger**
 

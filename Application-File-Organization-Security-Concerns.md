@@ -1,4 +1,4 @@
-# Application File Organization Security Concerns
+<!-- # Application File Organization Security Concerns -->
 
 ### Table of Contents
 
@@ -74,7 +74,7 @@ Combining the two, you could use the following:
 
 ```
     NameVirtualHost *:80
-    
+
     <VirtualHost *:80>
         ServerAdmin email@example.com
         DocumentRoot "/path/to/your/webroot"
@@ -157,7 +157,7 @@ You could also add the following code to your `Application.cfc`:
             <cfreturn true />
         <cfelse>
             <cfreturn false />
-        </cfif> 
+        </cfif>
     </cffunction>
 ```
 

@@ -1,4 +1,4 @@
-# Permissions Filter
+<!-- # Permissions Filter -->
 
 A basic permissions filter in included with the Mach-II framework, which allows access to an event based upon a user's defined privileges or permissions. Let's see how this can be used as-is, then customize it a bit for greater flexibility.
 
@@ -73,10 +73,10 @@ And we create the necessary methods in the filter to handle these:
     <cffunction name="validatePermissionsAll" access="public" returntype="boolean">
         <cfargument name="requiredPermissionsAll" type="string" required="true" />
         <cfargument name="userPermissions" type="string" required="true" />
-        
+
         <cfset var isValidated = true />
         <cfset var permission = 0 />
-        
+
         <cfloop index="permission" list="#requiredPermissionsAll#" delimiters=",">
             <cfif ListFindNoCase(arguments.userPermissions,permission) EQ 0>
                 <cfset isValidated = false />
@@ -90,10 +90,10 @@ And we create the necessary methods in the filter to handle these:
     <cffunction name="validatePermissionsAny" access="public" returntype="boolean">
         <cfargument name="requiredPermissionsAny" type="string" required="true" />
         <cfargument name="userPermissions" type="string" required="true" />
-        
+
         <cfset var isValidated = false />
         <cfset var permission = 0 />
-        
+
         <cfloop index="permission" list="#requiredPermissionsAny#" delimiters=",">
             <cfif ListFindNoCase(arguments.userPermissions,permission) NEQ 0>
                 <cfset isValidated = true />

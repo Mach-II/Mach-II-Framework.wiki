@@ -1,4 +1,4 @@
-# Mach-II Primer : 7 : Processing Data with Beans and DAOs using Event Filters
+<!-- # Mach-II Primer : 7 : Processing Data with Beans and DAOs using Event Filters -->
 
 ### Table of Contents
 
@@ -24,7 +24,7 @@ View Item Details or Edit Item.
 
 Clicking on "Add a Company", we get a new Company form.
 
-Here's the procedural version of this page: 
+Here's the procedural version of this page:
 
 > /mach-ii-primer/classic/company_form.cfm
 
@@ -74,27 +74,27 @@ Here's the procedural version of this page:
                     {
                         err += "Please enter a Company Name.\n";
                     }
-                    
+
                     if (f.COMPANY_ADDRESS_ONE.value == "")
                     {
                         err += "Please enter an Address.\n";
                     }
-                    
+
                     if (f.COMPANY_CITY.value == "")
                     {
                         err += "Please enter the City.\n";
                     }
-                    
+
                     if (f.COMPANY_STATE.value == "")
                     {
                         err += "Please enter the State.\n";
                     }
-                    
+
                     if (f.COMPANY_ZIP.value == "")
                     {
                         err += "Please enter the Zip Code.\n";
                     }
-                    
+
                     if (f.COMPANY_PHONE_MAIN.value == "")
                     {
                         err += "Please enter the Main Phone Number.\n";
@@ -111,9 +111,9 @@ Here's the procedural version of this page:
                     </script>
 
                     <cfoutput>
-                    <form name="companyData" 
-                        action="company_form_process.cfm" 
-                        method="post" 
+                    <form name="companyData"
+                        action="company_form_process.cfm"
+                        method="post"
                         onSubmit="return validateCompany()">
 
                     <input type="hidden" name="COMPANY_ID" value="#qCompanies.COMPANY_ID#" />
@@ -172,10 +172,10 @@ CompanyDAO.
 ```
 
 ```cfm
-    <cffunction name="getCompanyDetail" 
-        access="public" 
-        output="false" 
-        returntype="Company" 
+    <cffunction name="getCompanyDetail"
+        access="public"
+        output="false"
+        returntype="Company"
         hint="returns a populated Company Bean.">
 
         <cfargument name="event" type="MachII.framework.Event" required="true" />
@@ -292,7 +292,7 @@ The event-handler for `showCompanyForm`
     <event-handler event="showCompanyForm" access="public">
 
     <event-arg name="pageTitle" value="Manage Company" />
-    
+
         <!-- Optional external JS file -->
         <event-arg name="jsFile" value="/mach-ii-primer/m2/js/05/companies.js" />
 
@@ -333,9 +333,9 @@ basic HTML functionality.)
 In the procedural version, the form submits to a processing page.
 
 ```html
-    <form name="companyData" 
-        action="company_form_process.cfm" 
-        method="post" 
+    <form name="companyData"
+        action="company_form_process.cfm"
+        method="post"
         onSubmit="return validateCompany()">
 ```
 
@@ -410,9 +410,9 @@ the form.
 Now we're going to submit the form to an event instead of a page.
 
 ```html
-    <form name="companyData" 
-        action="index.cfm?event=processCompanyData" 
-        method="post" 
+    <form name="companyData"
+        action="index.cfm?event=processCompanyData"
+        method="post"
         onSubmit="return validateCompany()">
 ```
 
@@ -433,9 +433,9 @@ logic, then return true or false based on the results. Any filter that
 you create extends `MachII.framework.EventFilter`.
 
 ```cfm
-    <cfcomponent displayname="FilterCompanyAction" 
-            output="no" 
-            extends="MachII.framework.EventFilter" 
+    <cfcomponent displayname="FilterCompanyAction"
+            output="no"
+            extends="MachII.framework.EventFilter"
             hint="Processes Company data based on the Submit button clicked.">
 ```
 
@@ -478,16 +478,16 @@ current event-handler and goes to the next one. Usually you'll announce
 the next event before returning false. (`mach-ii-primer/m2/filters/05/FilterCompanyAction.cfc`)
 
 ```cfm
-    <cfcomponent displayname="FilterCompanyAction" 
-        output="no" 
-        extends="MachII.framework.EventFilter" 
+    <cfcomponent displayname="FilterCompanyAction"
+        output="no"
+        extends="MachII.framework.EventFilter"
         hint="Processes Company data based on the Submit button clicked.">
 
         <cffunction name="filterEvent" access="public" output="false" returntype="boolean">
             <cfargument name="event" type="MachII.framework.Event" required="yes" />
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="yes" />
             <cfargument name="paramArgs" type="struct" required="yes" />
-    
+
             <cfif event.getArg("addCompany") is not "">
                 <cfset announceEvent("processCompanyCreate", arguments.event.getArgs()) />
                 <cfreturn false />
@@ -528,7 +528,7 @@ So we start off at `showCompanyForm`.
     <event-handler event="showCompanyForm" access="public">
         <event-arg name="pageTitle" value="Manage Company" />
         <notify listener="CompanyListener" method="getCompanyDetail" resultArg="companyBean" />
-        
+
         <view-page name="header" />
         <view-page name="lhsMenu" contentArg="sidebar" />
         <view-page name="companyForm" contentArg="mainContent" />
@@ -563,12 +563,12 @@ The event `processCompanyCreate` notifies the Listener `CompanyListener` to call
 The method `createCompany` creates an instance of the `CompanyDAO`, then creates and populates an instance of the Company bean with the form data and finally passes the Company bean to the `create()` method of the DAO. (`mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: createCompany()`)
 
 ```cfm
-    <cffunction name="createCompany" 
-        access="public" 
-        output="false" 
-        returntype="boolean" 
+    <cffunction name="createCompany"
+        access="public"
+        output="false"
+        returntype="boolean"
         hint="Creates a new Company record.">
-        
+
         <cfargument name="event" type="MachII.framework.Event" required="true" />
 
         <cfset var companyDAO = createObject("component", "CompanyDAO").init( DSN = request.DSN ) />
@@ -590,16 +590,16 @@ The method `createCompany` creates an instance of the `CompanyDAO`, then creates
 > mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: create()
 
 ```cfm
-    <cffunction name="create" 
-        access="public" 
-        returntype="boolean" 
-        output="false" 
+    <cffunction name="create"
+        access="public"
+        returntype="boolean"
+        output="false"
         hint="Create a new Company record.">
-        
+
         <cfargument name="company" type="Company" required="true" hint="Company bean" />
-        
+
         <cfset var qAddCompany = "" />
-        
+
         <cftransaction>
             <cftry>
                 <cfquery name="qAddCompany" datasource="#variables.DSN#">
@@ -625,15 +625,15 @@ The method `createCompany` creates an instance of the `CompanyDAO`, then creates
                     <cfqueryparam value="#arguments.company.getPhoneMain()#" cfsqltype="cf_sql_varchar" />
                     )
                 </cfquery>
-                
+
                 <cfcatch type="database">
                     <cftransaction action="rollback" />
                     <cfreturn false />
                 </cfcatch>
-                
+
             </cftry>
         </cftransaction>
-        
+
         <cfreturn true />
     </cffunction>
 ```
@@ -654,15 +654,15 @@ to call the method `updateCompany`.
 
 The method updateCompany creates an instance of the `CompanyDAO`, then
 creates and populates an instance of the Company bean with the form data
-and finally passes the Company bean to the `update()` method of the DAO. 
+and finally passes the Company bean to the `update()` method of the DAO.
 
 > mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: updateCompany()
 
 ```cfm
-    <cffunction name="updateCompany" 
-        access="public" 
-        output="false" 
-        returntype="boolean" 
+    <cffunction name="updateCompany"
+        access="public"
+        output="false"
+        returntype="boolean"
         hint="Updates a Company record.">
 
         <cfargument name="event" type="MachII.framework.Event" required="true" />
@@ -687,14 +687,14 @@ and finally passes the Company bean to the `update()` method of the DAO.
 > mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: update()
 
 ```cfm
-    <cffunction name="update" 
-        access="public" 
-        returntype="boolean" 
-        output="false" 
+    <cffunction name="update"
+        access="public"
+        returntype="boolean"
+        output="false"
         hint="Updates a Company record.">
-        
+
         <cfargument name="company" type="Company" required="true" hint="Company bean" />
-        
+
         <cfset var qEditCompany = "" />
         <cftransaction>
             <cftry>
@@ -712,7 +712,7 @@ and finally passes the Company bean to the `update()` method of the DAO.
                     WHERE
                     COMPANY_ID = <cfqueryparam value="#arguments.company.getCompanyID()#" cfsqltype="cf_sql_integer" />
                 </cfquery>
-                
+
                 <cfcatch type="database">
                     <cftransaction action="rollback" />
                     <cfreturn false />
@@ -745,17 +745,17 @@ method of the DAO.
 > mach-ii-primer/m2/model/companies/05/CompanyListener.cfc - New function: deleteCompany()
 
 ```cfm
-    <cffunction name="deleteCompany" 
-        access="public" 
-        output="false" 
-        returntype="boolean" 
+    <cffunction name="deleteCompany"
+        access="public"
+        output="false"
+        returntype="boolean"
         hint="Updates a Company record.">
 
         <cfargument name="event" type="MachII.framework.Event" required="true" />
 
         <cfset var companyDAO = createObject("component", "CompanyDAO").init( DSN = request.DSN ) />
         <cfset var company = createObject("component", "Company").init(
-            CompanyID = arguments.event.getArg("COMPANY_ID") 
+            CompanyID = arguments.event.getArg("COMPANY_ID")
         ) />
 
         <cfreturn companyDAO.delete( company ) />
@@ -764,16 +764,16 @@ method of the DAO.
 >    mach-ii-primer/m2/model/companies/05/CompanyDAO.cfc - New function: delete()
 
 ```cfm
-    <cffunction name="delete" 
-        access="public" 
-        returntype="boolean" 
-        output="false" 
+    <cffunction name="delete"
+        access="public"
+        returntype="boolean"
+        output="false"
         hint="Updates a Company record.">
-        
+
         <cfargument name="company" type="Company" required="true" hint="Company bean" />
-        
+
         <cfset var qDelCompany = "" />
-        
+
         <cftransaction>
             <cftry>
                 <cfquery name="qDelCompany" datasource="#variables.DSN#">
@@ -781,9 +781,9 @@ method of the DAO.
                     FROM
                     CF_COMPANIES
                     WHERE
-                    COMPANY_ID = <cfqueryparam 
-                                    value="#arguments.company.getCompanyID()#" 
-                                    cfsqltype="cf_sql_integer" 
+                    COMPANY_ID = <cfqueryparam
+                                    value="#arguments.company.getCompanyID()#"
+                                    cfsqltype="cf_sql_integer"
                                     />
                 </cfquery>
                 <cfcatch type="database">
@@ -812,7 +812,7 @@ You can see these changes in action by using the version 5 files.
 2.  Rename mach-ii.05.xml to mach-ii.xml
 3.  Reload the application and click the Companies link in the left-hand
     navigation.
-    
+
 ## <a id="OtherChapters"></a>Other Chapters
 
 The Mach-II Primer has now caught up with the Object Oriented

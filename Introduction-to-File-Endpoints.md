@@ -1,4 +1,4 @@
-# Introduction to File Endpoints
+<!-- # Introduction to File Endpoints -->
 
 ### Table of Contents
 
@@ -94,11 +94,11 @@ The file endpoint is setup by adding it to your Mach-II configuration file just 
                         <element value="/css/basic.cfm" />
                         <element value="/css/dialog.cfm" />
                         <element value="/css/combined.cfm" />
-                        <!-- Alternatively for all .cfm files in this 
+                        <!-- Alternatively for all .cfm files in this
                             directory which is based off the basePath parameter -->
                         <element value="/css/*.cfm" />
-                        <!-- 
-                        Alternatively for all .cfm files in this directory which is 
+                        <!--
+                        Alternatively for all .cfm files in this directory which is
                         based off the basePath parameter and below
                         -->
                         <element value="/css/**/*.cfm" />
@@ -143,9 +143,9 @@ One of the features of the File endpoint is a feature that allows you to referen
 When the browser needs the CSS file, it actually is calling a File endpoint for the dashboard. Mach-II processes the "mock" CSS file that is really a `.cfm` file and pipes the results back to the browser as the correct MIME type for CSS (`text/css`). This is done by using the `pipe` directive (`:css`) in the URI of the CSS file:
 
 ```html
-    <view:style endpoint="dashboard.serveAsset" 
-        p:file="/css/basic.cfm:css" 
-        media="screen,projection" 
+    <view:style endpoint="dashboard.serveAsset"
+        p:file="/css/basic.cfm:css"
+        media="screen,projection"
         outputType="inline" />
 ```
 
@@ -172,14 +172,14 @@ In our example, we're going to check to make sure that user is logged in. This e
             hint="Runs between preProcess and handleRequest (only if implemented).">
             <cfargument name="event" type="MachII.framework.Event" required="true" />
 
-            <!--- 
-            If the user is not logged in, then throw an exception which will cause the 
-            default onException endpoint process to occur and short-circuit the request 
+            <!---
+            If the user is not logged in, then throw an exception which will cause the
+            default onException endpoint process to occur and short-circuit the request
             --->
             <cfif NOT StructKeyExists(session, "loggedIn") AND session.loggedIn EQ false>
                 <!---
-                You don't have to send 401 HTTP header as the onException point will 
-                trap this exception and handle it 
+                You don't have to send 401 HTTP header as the onException point will
+                trap this exception and handle it
                 --->
                 <cfthrow type="MachII.endpoints.file.notAuthorized" message="The user is not logged in." />
             </cfif>
@@ -214,9 +214,9 @@ It is extremely easy to use the file endpoint to generate and server custom file
                 </parameter>
                 <parameter name="cfmFiles">
                     <array>
-                        <!-- 
-                        Alternatively for all .cfm files in this directory which 
-                        is based off the basePath parameter 
+                        <!--
+                        Alternatively for all .cfm files in this directory which
+                        is based off the basePath parameter
                         -->
                         <element value="/css/*.cfm" />
                     </array>
@@ -252,13 +252,13 @@ Just like any other Mach-II process, all endpoints have access to the event obje
             <!--- Only get the brand info if the request file is a .cfm file otherwise it's could be a jpg, gif, pdf, etc. --->
             <cfif arguments.event.getArg("fileExtension") EQ "cfm">
                 <!---
-                Code to get brand info. This blackbox in this example, but in this case we'll use a 
-                fictitious BrandManager that is injected. This is a struct. 
+                Code to get brand info. This blackbox in this example, but in this case we'll use a
+                fictitious BrandManager that is injected. This is a struct.
                 --->
                 <cfset event.setArg("brandInfoStruct", getBrandManager().getBrand( arguments.event.getArg("brandId", 0)) />
             </cfif>
         </cffunction>
-        
+
     </cfcomponent>
 ```
 
@@ -270,12 +270,12 @@ Since we want to have a dynamic .css file, we're going to create a .cfm file so 
 
 ```css
     // Grab the logo path from our brand info struct
-    div#logo { background: url('img/#event.getArg("brandInfoStruct").logoPath#'); } 
+    div#logo { background: url('img/#event.getArg("brandInfoStruct").logoPath#'); }
 
     // We could even reference BuildEndpointUrl to a png file
-    div#background { 
-        background: url('#BuildEndpointUrl(event.getArg("brandInfoStruct").backgroundPath)#'); 
-        } 
+    div#background {
+        background: url('#BuildEndpointUrl(event.getArg("brandInfoStruct").backgroundPath)#');
+        }
 ```
 
 #### <a id="UsingDynamiccssFile"></a>Using Dynamic ".css" File
@@ -284,9 +284,9 @@ It is as simple as using the view tag library and the `style` custom tag. Notice
 
 ```cfm
     <cfimport prefix="view" taglib="/MachII/customtags/view" />
-    <view:style endpoint="serveBrandAsset" 
-        p:file="/css/Stylesheet.cfm:css" 
-        p:brandId="2697" 
+    <view:style endpoint="serveBrandAsset"
+        p:file="/css/Stylesheet.cfm:css"
+        p:brandId="2697"
         media="screen,projection" outputType="inline" />
 ```
 

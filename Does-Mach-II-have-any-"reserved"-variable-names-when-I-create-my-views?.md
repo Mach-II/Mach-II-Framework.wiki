@@ -1,4 +1,4 @@
-# Does Mach-II have any "reserved" variable names when I create my views?
+<!-- # Does Mach-II have any "reserved" variable names when I create my views? -->
 
 Yes. When Mach-II displays your views, it does it in the `ViewContext.displayView()` method. Specific variables already exist in the method when your view file is included. This can cause inconsistent behavior in your views if variable name conflicts occur or if you do not scope your variables (i.e. prefix them with the scope name like `request` or `variables`).
 

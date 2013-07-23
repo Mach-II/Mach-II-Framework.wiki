@@ -1,4 +1,4 @@
-# Mach-II Multiple Configuration Files with \<includes\> and \<modules\>
+<!-- # Mach-II Multiple Configuration Files with \<includes\> and \<modules\> -->
 
 > Original Specs by Kurt Wiersma (kurt@…)
 
@@ -121,13 +121,13 @@ The second new feature that will be implemented is support for modules. To maint
 ```xml
     <mach-ii version="1.5">
         <includes>
-            <!-- 
-            This include contains all the event-handlers and 
-            page-views for our products section of the website 
+            <!--
+            This include contains all the event-handlers and
+            page-views for our products section of the website
             -->
             <include file="config/mach-ii_products.xml" />
         </includes>
-    
+
         <modules>
             <module name="blog" file="modules/machblog/config/mach-ii.xml.cfm">
                 <mach-ii version="1.5">
@@ -142,7 +142,7 @@ The second new feature that will be implemented is support for modules. To maint
             </module>
             <module name="blogAddon" extends="blog" />
         </modules>
-        
+
         <properties>
             . . .
         </properties>
@@ -205,7 +205,7 @@ The 'useParent' value works in a similar way, but instead of including an event 
         <event-handler event="my-event" access="public" >
             <announce event="common-event" />
         </event-handler>
-    </event-handlers>     
+    </event-handlers>
 ```
 
 This is a very straight-forward declaration of 'my-event' announcing the module's 'common-event' event causing 'module-view' do be displayed. However, by adding the following to the base configuration:
@@ -215,7 +215,7 @@ This is a very straight-forward declaration of 'my-event' announcing the module'
         <event-handler event="common-event" access="public" />
             <view-page name="base-view" />
         </event-handler>
-    </event-handlers>     
+    </event-handlers>
 
     <module name="module1" file="/modules/module1/config/mach-ii.xml">
         <mach-ii>
@@ -234,7 +234,7 @@ It is also worth noting that includes files may also be used as a convenience wh
     <module name="module1" file="/modules/module1/config/mach-ii.xml">
         <include file="common-events.xml" />
     </module>
-    
+
     <module name="module2" file="/modules/module1/config/mach-ii.xml">
         <include file="common-events.xml" />
     </module>

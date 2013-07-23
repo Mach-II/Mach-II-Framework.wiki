@@ -1,4 +1,4 @@
-# Mach-II Bling - Logos for Websites and More
+<!-- # Mach-II Bling - Logos for Websites and More -->
 
 ### Table of Contents
 

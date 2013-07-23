@@ -1,4 +1,4 @@
-# View Loaders
+<!-- # View Loaders -->
 
 ### Table of Contents
 
@@ -30,10 +30,10 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
 
 ```xml
     <page-views>
-        <!-- This would load all views with the pattern of "/views/**/*.cfm" 
+        <!-- This would load all views with the pattern of "/views/**/*.cfm"
             which is the most basic and common pattern -->
         <view-loader type="MachII.framework.viewLoaders.PatternViewLoader" />
-        
+
         <!-- Normal static page-view nodes are allowed -->
         <page-view name="someView" page="/views/someView.cfm"/>
     </page-views>
@@ -47,17 +47,17 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
             <parameters>
                 <!-- An ANT-style patterns using wildcards to find views to load -->
                 <parameter name="pattern" value="/views/**/*.cfm" />
-                
-                <!-- A string to prefix the <page-view> name with (matches only 
-                    starts after first pattern character is detected). 
+
+                <!-- A string to prefix the <page-view> name with (matches only
+                    starts after first pattern character is detected).
                     Optional, showing default value if attribute is omitted -->
                 <parameter name="prefix" value="" />
-                
+
                 <!-- Character to use when building the <page-view> names.
                     Optional, showing default value if attribute is omitted -->
                 <parameter name="nameDelimiter" value="." />
-                
-                <!-- A list or array of ANT-style patterns or static paths to 
+
+                <!-- A list or array of ANT-style patterns or static paths to
                     exclude from the pattern search routine.
                     Optional, takes a list or an array -->
                 <parameter name="exclude" value="/views/includes/**,/views/otherDir/**" />
@@ -68,7 +68,7 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
                         <element value="/views/otherDir/**"/>
                     </array>
                 </parameter>
-                
+
                 <!-- Boolean indicator to throw an exception if no matches are found
                 Optional, takes a boolean and defaults to "true" -->
                 <parameter name="throwIfNoMatches" value="true"/>
@@ -115,16 +115,16 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
             </td>
             <td>
                 <em>Matches (corresponding &lt;page-view&gt; name):</em> <br>
-                /views/products/index.cfm = products.index <br> 
+                /views/products/index.cfm = products.index <br>
                 /views/products/SE10/index.cfm = products.SE10.index <br>
                 /views/products/SE10/details.cfm = products.SE10.details <br>
-                /views/products/ST80/index.cfm = products.SE80.index 
+                /views/products/ST80/index.cfm = products.SE80.index
                 <br>/views/products/ST80/details.cfm = products.SE80.details <br>
                 <br>
                 <em>Does Not Match:</em> <br>
                 /views/index.cfm <br>
                 /views/aboutUs/index.cfm <br>
-                /views/aboutUs/managementTeam.cfm 
+                /views/aboutUs/managementTeam.cfm
             </td>
         </tr>
         <tr>
@@ -142,23 +142,23 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
                 /views/products/SE10/details.cfm = products.SE10.details <br>
                 /views/products/ST80/index.cfm = products.SE80.index <br>
                 /views/products/ST80/details.cfm = products.SE80.details <br>
-                <br> 
+                <br>
                 <em>Does Not Match:</em> <br>
                 /views/index.htm <br>
-                /views/readme.txt 
+                /views/readme.txt
             </td>
         </tr>
         <tr>
-            <td> 
-                /views/index??.cfm <br> 
+            <td>
+                /views/index??.cfm <br>
                 homePages
             </td>
-            <td> 
+            <td>
                 <em>Matches (corresponding &lt;page-view&gt; name):</em><br>
                 /views/index01.cfm = homePages_index01 <br>
                 /views/index02.cfm = homePages_index02 <br>
                 /views/indexAA.cfm = homePages_indexAA <br>
-                <br> 
+                <br>
                 <em>Does Not Match:</em> <br>
                 /views/index01.htm <br>
                 /views/index1.cfm <br>
@@ -166,7 +166,7 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
                 /views/indexOther.cfm <br>
                 /views/anotherDir/index01.cfm <br>
                 <br>
-                (Remember that ? matches a single character, so the above example matches only files that start with "index", followed by two wildcard characters and then ".cfm".) 
+                (Remember that ? matches a single character, so the above example matches only files that start with "index", followed by two wildcard characters and then ".cfm".)
             </td>
         </tr>
     </tbody>

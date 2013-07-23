@@ -1,4 +1,4 @@
-# Dashboard
+<!-- # Dashboard -->
 
 ### Table of Contents
 
@@ -148,7 +148,7 @@ This property allows you to disable the login page. By default, this is set to t
                 </properties>
             </mach-ii>
         </module>
-    </modules> 
+    </modules>
 ```
 
 However, this could potentially be a large security whole in your application if your application is deployed to production in this manner. If you are using Mach-II 1.8, you enable the login page by environment group or explicit environment name. The following example disables the login page for all environments that belong to the "local" and "development" environment groups and an explicit environment name "fooBar". If your application is deployed to an environment that does not match any of the environment listed, the login page will be \*enabled\* by default as this provides the most secure option.
@@ -168,7 +168,7 @@ However, this could potentially be a large security whole in your application if
                 </properties>
             </mach-ii>
         </module>
-    </modules> 
+    </modules>
 ```
 
 Note that environment groups use the "group:" syntax in the key name. This can contain a list of environment groups. Also, explicit environments can be defined as a list as well. Environment value resolution is always performed by explicit environment name, then environment group and finally the default value (in this case "true") if no environment resolution can be found. Environment value resolution is only available in Mach-II 1.8+.

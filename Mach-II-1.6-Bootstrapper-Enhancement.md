@@ -1,4 +1,4 @@
-﻿# Mach-II 1.6 Spec - Application.cfc Bootstrapper Enhancements and `onSessionStart` / `onSessionEnd` Integration
+﻿<!-- # Mach-II 1.6 Spec - Application.cfc Bootstrapper Enhancements and `onSessionStart` / `onSessionEnd` Integration -->
 
 ### Table of Contents
 

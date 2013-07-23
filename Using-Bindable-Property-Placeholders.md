@@ -1,4 +1,4 @@
-# Using Bindable Property Placeholders
+<!-- # Using Bindable Property Placeholders -->
 
 ### Table of Contents
 
@@ -64,12 +64,12 @@ module's xml.
 
     <event-filters>
         <event-filter name="RequiredRoles" type="RequiredRolesFilter">
-            <!-- 
+            <!--
             for module driven applications, the applicationText and module parameters
-            must also be supplied 
+            must also be supplied
             -->
             <parameters>
-                <parameter name="application" value="${applicationTitle}" /> 
+                <parameter name="application" value="${applicationTitle}" />
                 <parameter name="module" value="${moduleName}" />
             </parameters>
         </event-filter>
@@ -86,10 +86,10 @@ this:
     INITIALIZATION / CONFIGURATION
     --->
     <cffunction name="configure" access="public" returntype="void" output="false" hint="Sets up the filter">
-        
+
         <!--- Set up the userfacade property --->
         <cfset variables.UserFacade = getProperty("UserFacade") />
-        
+
         <!--- assign application with multiple modules parameters (if supplied) --->
         <cfset variables.application = getParameter( "application" ) />
         <cfset variables.module = getParameter( "module" ) />

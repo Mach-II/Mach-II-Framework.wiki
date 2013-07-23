@@ -1,4 +1,4 @@
-# How do I find out what version of Mach-II am I running?
+<!-- # How do I find out what version of Mach-II am I running? -->
 
 ### Table of Contents
 

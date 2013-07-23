@@ -1,4 +1,4 @@
-# M2SFP 1.8 - Call-Method Command
+<!-- # M2SFP 1.8 - Call-Method Command -->
 
 By Kurt Wiersma (kurt@…)
 
@@ -46,8 +46,8 @@ the system. Currently this event would be configured like this:
 
 ```xml
     <event-handler event="public.availablePlayers" access="public">
-        <event-arg name="subhead" value="Available Players" />          
-        <notify listener="playerListener" method="getPlayers" resultArg="players" /> 
+        <event-arg name="subhead" value="Available Players" />
+        <notify listener="playerListener" method="getPlayers" resultArg="players" />
         <view-page name="players.search" contentArg="content" />
         <view-page name="players.available" contentArg="content" append="true" />
         <execute subroutine="public.layout" />
@@ -86,11 +86,11 @@ examples are equivalent.
 
 ```xml
     <call-method bean="fantasyteamService" method="getFantasyTeam"
-        args="fantasyteam_id=${event.id},bar='foobar'" 
+        args="fantasyteam_id=${event.id},bar='foobar'"
         resultArg="fantasyTeam" />
 
     <call-method bean="fantasyteamService" method="getFantasyTeam"
-        args="${event.id},'foobar'" 
+        args="${event.id},'foobar'"
         resultArg="fantasyTeam" />
 ```
 
@@ -120,7 +120,7 @@ PlayerService via the call-method command. This could be done using the
 following syntax.
 
 ```xml
-    <call-method bean="playerService" method="getPlayers" 
+    <call-method bean="playerService" method="getPlayers"
         args="${event.getArgs()}" resultArg="players" />
 ```
 
@@ -128,7 +128,7 @@ In some cases we may also need to pass in the event arguments as an
 argument collection to the method in the service layer.
 
 ```xml
-    <call-method bean="playerService" method="getPlayers" 
+    <call-method bean="playerService" method="getPlayers"
         args="argumentCollection=${event.getArgs()}" resultArg="players" />
 ```
 
@@ -142,7 +142,7 @@ Using `arguments` attribute:
 
 ```xml
     <call-method bean="fantasyteamService" method="getFantasyTeam"
-        args="teamId=${event.fantasyTeam.teamId},teamName=${event.fantasyTeam.teamName}" 
+        args="teamId=${event.fantasyTeam.teamId},teamName=${event.fantasyTeam.teamName}"
         resultArg="fantasyTeam" />
 ```
 

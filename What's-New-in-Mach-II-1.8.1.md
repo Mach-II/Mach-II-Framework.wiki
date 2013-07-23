@@ -1,4 +1,4 @@
-# What's New in Mach-II 1.8.1 - A Maintenance Release for "Simplicity"
+<!-- # What's New in Mach-II 1.8.1 - A Maintenance Release for "Simplicity" -->
 
 **A Quickstart for Current Mach-II Developers**
 
@@ -102,10 +102,10 @@ First and foremost, thank you for using Mach-II! We continue to strive to make M
 
 If you'd like to help further, there are many ways to do so:
 
--   Write an FAQ or other documentation on the wiki 
+-   Write an FAQ or other documentation on the wiki
 -   Report a bug
 -   Request a new feature
--   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!) 
+-   Add your site/company to the "Who's Using Mach-II" page on [mach-ii.com](http://www.mach-ii.com) (coming soon!)
 -   Contact us to set up an interview or case study that we can publish on [mach-ii.com](http://www.mach-ii.com)
 -   Tell your friends and colleagues about Mach-II
 

@@ -1,4 +1,6 @@
-﻿## Installation
+﻿<!-- # Documentation -->
+
+## Installation
 
 * [How do I install Mach-II?](How-Do-I-Install-Mach-II%3F)
 

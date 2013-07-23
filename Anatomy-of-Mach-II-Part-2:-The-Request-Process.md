@@ -1,4 +1,4 @@
-﻿# Anatomy of Mach-II - Part 2 - The Request Process
+﻿<!-- # Anatomy of Mach-II - Part 2 - The Request Process -->
 
 
 ### Table of Contents

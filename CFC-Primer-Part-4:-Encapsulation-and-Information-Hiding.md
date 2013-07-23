@@ -1,4 +1,4 @@
-# ColdFusion Components (CFCs): A Primer - Part 4 - Encapsulation and Information Hiding
+<!-- # ColdFusion Components (CFCs): A Primer - Part 4 - Encapsulation and Information Hiding -->
 
 By Matt Woodward (matt at mach-ii.com)
 
@@ -71,7 +71,7 @@ the Person CFC), but this example works well for illustrative purposes.
         <cfargument name="userType" type="string" required="true" />
 
         <cfif arguments.userType is not "manager">
-            <cfthrow type="securityError" message="Security Violation" 
+            <cfthrow type="securityError" message="Security Violation"
                 detail="You do not have permission to access the salary." />
         <cfelse>
             <cfreturn variables.salary />

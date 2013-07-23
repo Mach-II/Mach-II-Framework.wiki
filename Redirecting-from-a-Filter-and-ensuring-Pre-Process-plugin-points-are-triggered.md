@@ -1,4 +1,4 @@
-# Redirecting from a Filter and ensuring Pre-Process plugin points are triggered
+<!-- # Redirecting from a Filter and ensuring Pre-Process plugin points are triggered -->
 
 The central method of any Mach-II event-filter component, is the `filterEvent()` method. This method, which is automatically called by Mach-II whenever the filter is called, is automatically passed three arguments by the framework:
 

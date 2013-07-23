@@ -1,4 +1,4 @@
-# Why is my property, listener, filter or plugin being cached by CF9 wrongly?
+<!-- # Why is my property, listener, filter or plugin being cached by CF9 wrongly? -->
 
 With some of the caching changes made in CF9 you can see some 'bleed' over from other apps on your server if you use generic names for your mappings. For example, here is a snippet from a mach-ii.xml file:
 
@@ -36,7 +36,7 @@ Once you have accomplished this go back into your mach-ii config file and add '[
 ```xml
     <properties>
         ...
-        
+
         <!-- Application properties formerly placed in the Application.cfc -->
         <!-- Self awareness properties i.e. upload folder, location on the server etc. -->
         <property name="applicationProperty" type="MyApplication.properties.applicationProperty" />
@@ -49,5 +49,5 @@ Once you have accomplished this go back into your mach-ii config file and add '[
         <listener name="actionLogListener" type="MyApplication.model.actionLog.actionLogListener" />
         <listener name="newsListener" type="MyApplication.model.news.newsListener" />
         ...
-    </listeners> 
+    </listeners>
 ```

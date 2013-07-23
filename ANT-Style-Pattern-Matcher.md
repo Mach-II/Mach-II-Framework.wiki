@@ -1,4 +1,4 @@
-# ANT Style Pattern Matcher
+<!-- # ANT Style Pattern Matcher -->
 
 **Available in Mach-II 1.8+**
 
@@ -102,7 +102,7 @@ It should be noted that this utility can be used for things other than file path
 The utility uses three different wildcards.
 
 | **Wilcard** | **Description** |
-| ----------- | --------------- | 
+| ----------- | --------------- |
 |`*`|Matches zero or more characters.|
 |`?`|Matches exactly one character.|
 |`**`|Matches zero or more directories.|
@@ -118,7 +118,7 @@ This is how you would create an instance of the utility (1.8):
 ```cfm
     <!--- Using the default path separator --->
     <cfset matcher = CreateObject("component", "MachII.util.AntPathMatcher").init() />
-    
+
     <!--- Setting with a path separator of '.' --->
     <cfset matcher = CreateObject("component", "MachII.util.AntPathMatcher").init(".") />
 ```

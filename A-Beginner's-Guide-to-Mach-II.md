@@ -25,7 +25,6 @@
     -  [Attachments](#Attachments)
 8.  [Anatomy of Mach-II Series](#AnatomyofMachIISeries)
 
-
 [idwiki_attachments]: #Attachments
 [idwiki_AnatomyOfMachIIPart1]: Anatomy-of-Mach-II-Part-1%3A-The-Application-Startup-Process
 [idwiki_AnatomyOfMachIIPart2]: Anatomy-of-Mach-II-Part-2%3A-The-Request-Process

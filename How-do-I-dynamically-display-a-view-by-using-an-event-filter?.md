@@ -1,4 +1,4 @@
-# How do I dynamically display a view by using an event-filter?
+<!-- # How do I dynamically display a view by using an event-filter? -->
 
 To dynamically display a view page, the best choice is to create a filter. In our example, lets call our event-filter `DisplayViewByLanguage`. In your Mach-I config file instead of calling `<view-page name="page" />` you will need to call the filter and pass it any parameters that you may need. For the sake of our example, we need to conditionally display a view based on the language of the user has requested.
 
@@ -29,9 +29,9 @@ Now assuming that I have my current active language stored in a `session.lang` v
         <cfelse>
             <cfset viewName = arguments.paramArgs["en"] />
         </cfif>
-        
+
         <cfset arguments.eventContext.displayView(arguments.event, viewName) />
-        
+
         <cfreturn true />
     </cffunction>
 ```

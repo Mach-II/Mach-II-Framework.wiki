@@ -1,4 +1,4 @@
-## .. or Beans, Beans, the Musical Fruit
+<!-- ## .. or Beans, Beans, the Musical Fruit -->
 
 ### Table of Contents
 
@@ -164,7 +164,7 @@ you a lot of typing).
         <cffunction name="getStreet" access="public" returntype="string" output="false">
             <cfreturn variables.instance.street />
         </cffunction>
-        
+
         <cffunction name="setStreet" access="public" returntype="void" output="false">
             <cfargument name="street" type="string" required="true" />
             <cfset variables.instance.street = arguments.street />
@@ -173,7 +173,7 @@ you a lot of typing).
         <cffunction name="getCity" access="public" returntype="string" output="false">
             <cfreturn variables.instance.city />
         </cffunction>
-        
+
         <cffunction name="setCity" access="public" returntype="void" output="false">
             <cfargument name="city" type="string" required="true" />
             <cfset variables.instance.city = arguments.city />
@@ -182,7 +182,7 @@ you a lot of typing).
         <cffunction name="getState" access="public" returntype="string" output="false">
             <cfreturn variables.instance.state />
         </cffunction>
-        
+
         <cffunction name="setState" access="public" returntype="void" output="false">
             <cfargument name="state" type="string" required="true" />
             <cfset variables.instance.state = arguments.state />
@@ -191,7 +191,7 @@ you a lot of typing).
         <cffunction name="getPostalCode" access="public" returntype="string" output="false">
             <cfreturn variables.instance.postalCode />
         </cffunction>
-        
+
         <cffunction name="setPostalCode" access="public" returntype="void" output="false">
             <cfargument name="postalCode" type="string" required="true" />
             <cfset variables.instance.postalCode = arguments.postalCode />
@@ -255,7 +255,7 @@ With the release of version 1.8 you can now add inner beans to your `event-bean`
             <cfargument name="address" type="Address" required="true" />
             <cfset variables.instance.address = arguments.address />
         </cffunction>
-        
+
         <cffunction name="getAddress" access="public" returnType="Address" output="false">
             <cfreturn variables.instance.address />
         </cffunction>
@@ -268,13 +268,13 @@ With the release of version 1.8 you can now add inner beans to your `event-bean`
             <cfargument name="street" type="string" required="true" />
             <cfset variables.instance.street = arguments.street />
         </cffunction>
-        
+
         <cffunction name="getStreet" access="public" returnType="string" output="false">
             <cfreturn variables.instance.street />
         </cffunction>
     </cfcomponent>
 ```
-    
+
 As you can see we have an `address` bean that holds information relevant to an address, such as `city` and `postal code`; we also have the `user` bean that holds a reference to an `address` bean. To wire this up in the Mach-II configuration file, we would use `event-bean` and `inner-bean`:
 
 ```xml
@@ -300,7 +300,7 @@ In version 1.8 the `inner-bean` tag can be used recursively. What this means is 
         </inner-bean>
     </event-bean>
 ```
-    
+
 Notice how the prefix needs to grow with the depth of the `inner-bean` declaration. The corresponding HTML form that would send in the TLD information would look like this:
 
 ```html
@@ -335,7 +335,7 @@ The second field tag in the above example shows how you can use Mach II EL to co
 Adobe CF 9 includes support Hibernate which is a java based object-relational mapping framework. ORM libraries are design to allow you to map your beans an their relationships to other beans to a set of database tables and fields. When using the ORM support in CF 9 you need to ensure you are taking into account that by default all the properties in your CFC will be set to a Java null by default. This is done so that you can indicate to Hibernate that you want the database field to contain a null if the property isn't set to something else. CF doesn't always handle nulls the best so it is recommended that you use the cfproperty default attributes like the example below so that you have an actual value returned when accessing your properties.
 
 ```cfm
-    <cfcomponent output="false" displayname="user" persistent="true" table="users" 
+    <cfcomponent output="false" displayname="user" persistent="true" table="users"
         entityname="appbooster.model.user.user">
             <cfproperty name="id" type="numeric" generator="identity" unSavedValue="0" />
             <cfproperty name="firstname" type="string" default="" />

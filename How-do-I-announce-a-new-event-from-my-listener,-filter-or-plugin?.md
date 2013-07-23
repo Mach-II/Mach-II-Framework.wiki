@@ -1,4 +1,4 @@
-# How do I announce a new event from my listener, filter or plugin?
+<!-- # How do I announce a new event from my listener, filter or plugin? -->
 
 All user-defined listeners, filters and plugins extend a specific base component. The base components for Listeners, Filters and Plugins in turn extend the `MachII.framework.BaseComponent`. The BaseComponent provides basic Mach-II functionality such as `AnnounceEvent()`, `setParameter()`, `getParameter()` and `setProperty`, `getProperty()` to name a few.
 

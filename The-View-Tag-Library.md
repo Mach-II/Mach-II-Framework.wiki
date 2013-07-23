@@ -1,4 +1,4 @@
-# M2SFP 1.8 - View Tag Library
+<!-- # M2SFP 1.8 - View Tag Library -->
 
 ### Table of Contents
 

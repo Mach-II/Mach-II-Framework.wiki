@@ -1,6 +1,6 @@
-# How do I contact Team Mach-II and how can I help further the framework?
+<!-- # How do I contact Team Mach-II and how can I help further the framework? -->
 
-The best way of contacting Team Mach-II or helping the Mach-II project is info@…. 
+The best way of contacting Team Mach-II or helping the Mach-II project is info@….
 
 All bugs reports can be logged here as [new issue](https://github.com/Mach-II/Mach-II-Framework/issues).
 

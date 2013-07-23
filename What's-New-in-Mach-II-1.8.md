@@ -1,4 +1,4 @@
-﻿# What's New in Mach-II "Simplicity" (1.8)
+﻿<!-- # What's New in Mach-II "Simplicity" (1.8) -->
 
 **A Quickstart for Current Mach-II Developers**
 

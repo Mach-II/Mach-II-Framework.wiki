@@ -1,4 +1,4 @@
-# Using the HtmlHelperProperty
+<!-- # Using the HtmlHelperProperty -->
 
 ### Table of Contents
 

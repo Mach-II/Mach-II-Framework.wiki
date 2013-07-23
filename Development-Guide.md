@@ -1,4 +1,4 @@
-# Development Guide
+<!-- # Development Guide -->
 
 >   THIS DOCUMENT IS OUTDATED AND INCOMPLETE!
 >   <br />
@@ -19,7 +19,7 @@ developers build applications that are more easily maintained over the
 life of the application.
 
 This document is an updated and expanded version of the Macromedia
-Mach-II Development Guide originally written by Sean Corfield. 
+Mach-II Development Guide originally written by Sean Corfield.
 Sean was gracious enough to allow us to take the version he did for
 Macromedia and update it.
 
@@ -565,10 +565,10 @@ The following is an example of a minimal Listener CFC that uses the `EventInvoke
             returntype="[SomeType?](/machii/wiki/SomeType)">
 
             <!--- take the Mach-II event object in as an argument so we have
-                access to URL and form data ---> 
+                access to URL and form data --->
             <cfargument name="event" type="MachII.framework.Event" required="true" />
-                <!--- perform additional tasks here as needed, then return result ---> 
-                
+                <!--- perform additional tasks here as needed, then return result --->
+
             <cfreturn instanceOfSomeType />
         </cffunction>
     </cfcomponent>
@@ -817,19 +817,19 @@ reference the session scope.
 
 ```cfm
     <cfcomponent displayname=”CartListener”  extends="MachII.framework.Listener">
-    
+
         <cffunction name="addItem" ..>
                 <cfargument name="item" ../>
                 <cfset getCart().addItem(arguments.item) />
         </cffunction>
-    
+
         <cffunction name="getCart" returntype="Cart" access="private">
             <cfif not structKeyExists(session,"cart")>
                 <cfset session.cart = createObject("component","Cart").init() />
             </cfif>
             <cfreturn session.cart />
         </cffunction>
-        
+
     </cfcomponent>
 ```
 
@@ -1147,7 +1147,7 @@ For example, a paged record set view might have previous / next page
 links like this:
 
 ```html
-    <a href="index.cfm?event=#event.getArg('XEPrevious')#">Previous</a> 
+    <a href="index.cfm?event=#event.getArg('XEPrevious')#">Previous</a>
     |
     <a href="index.cfm?event=#event.getArg('XENext')#">Next</a>
 ```
@@ -1305,7 +1305,7 @@ Custom tags imported as tag libraries may also be used to control the overall re
 ```cfm
     <!--- set up page settings etc --->
     <cfimport taglib="/customtags/view/" prefix="view" />
-    
+
     <view:renderpage>
         <cfoutput>#event.getArg("content")#</cfoutput>
     </view:renderpage>
@@ -1603,7 +1603,7 @@ continuationEvent:
 
 ```cfm
     <cfset arguments.eventContext.announceEvent(
-        arguments.event.getArg("continuationEvent"), 
+        arguments.event.getArg("continuationEvent"),
         arguments.event.getArgs()
         ) />
 ```
@@ -1723,7 +1723,7 @@ A minimal event filter CFC looks like this:
 
 ```cfm
     <cfcomponent extends="MachII.framework.EventFilter">
-    
+
         <cffunction name="configure" returntype="void" access="public" output="false">
             <!--- perform any initialization --->
         </cffunction>
@@ -1732,11 +1732,11 @@ A minimal event filter CFC looks like this:
             <cfargument name="event" type="MachII.framework.Event" required="yes" />
             <cfargument name="eventContext" type="MachII.framework.EventContext" required="yes" />
             <cfargument name="paramArgs" type="struct" required="yes" />
-        
+
             <!--- return false if you need to abort the current event --->
             <cfreturn true /> <!--- indicates success --->
         </cffunction>
-    
+
     </cfcomponent>
 ```
 
@@ -1895,7 +1895,7 @@ arguments as the current event plus the following additional arguments:
 For more complex web form handling, a bean should be created to
 encapsulate the web form data, and the `<event-bean>` command can be
 used to create the bean object from the event arguments. In addition,
-the bean may provide a `validate()` method that returns a boolean. 
+the bean may provide a `validate()` method that returns a boolean.
 
 The `ValidateFormObject` filter takes two required and one optional parameter:
 
@@ -1934,14 +1934,14 @@ parameters each time, or the default values may be overridden:
 ```xml
     <event-handler event="someEvent">
         <event-bean name="bar" type="my.model.bar" />
-        
+
         <!--- this filter uses the default parameters --->
         <filter name="barValidator" />
     </event-handler>
 
     <event-handler event="someOtherEvent">
         <event-bean name="foo" type="my.model.foo" />
-        
+
         <!--- this filter overrides the default parameters --->
         <filter name="fooValidator">
             <parameter name="invalidEvent" value="warnAboutBadFoo" />
@@ -2105,7 +2105,7 @@ first event in each request:
 ```cfm
     <cffunction name="preProcess" returntype="void">
         <cfargument name="eventContext" type="MachII.framework.EventContext" />
-  
+
         <!--- peek at the first event in the queue: --->
         <cfset var firstEvent = arguments.eventContext.getNextEvent() />
 

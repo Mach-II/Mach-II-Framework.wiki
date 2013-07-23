@@ -1,4 +1,4 @@
-# M2SFP 1.8 - Redirect Enhancements
+<!-- # M2SFP 1.8 - Redirect Enhancements -->
 
 ### Table of Contents
 

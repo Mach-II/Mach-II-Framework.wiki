@@ -1,4 +1,4 @@
-# What is the Mach-II Framework's Mission?
+<!-- # What is the Mach-II Framework's Mission? -->
 
 Mach-II's place in the framework landscape is as an application development framework as opposed to an Object-Relational Mapping (ORM) framework like Reactor, or an Inversion of Control (IoC) framework such as [ColdSpring](http://www.coldspringframework.org). The mission of Mach-II is to do MVC and do that well without sacrificing extensibility. Mach-II is highly extensible through its filter and plugin architecture. This design allows you to leverage third-party functionality or other frameworks easily. For example, Mach-II ships with a `ColdspringProperty` CFC that enables seamless integration between the two frameworks.
 

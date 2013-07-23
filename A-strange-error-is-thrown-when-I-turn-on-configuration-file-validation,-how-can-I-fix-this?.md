@@ -1,10 +1,10 @@
-# A strange error is thrown when I turn on configuration file validation, how can I fix this?
+<!--  # A strange error is thrown when I turn on configuration file validation, how can I fix this? -->
 
 When I turn on the new configuration file validation feature in Mach-II, ColdFusion MX7+ throws an error similar to this one:
 
 ```
-    Error validating XML file: 
-    C:\wwwroot\myApp\config\mach-ii.xml: 
+    Error validating XML file:
+    C:\wwwroot\myApp\config\mach-ii.xml:
     Line 12, Column 24: cvc-elt.1 - Cannot find the declaration of element 'mach-ii'.
 ```
 

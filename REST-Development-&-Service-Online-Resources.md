@@ -1,4 +1,4 @@
-# REST Development & Service Online Resources
+<!-- # REST Development & Service Online Resources -->
 
 Here are some of our favorite links to learn about REST as an architecture. There are many more, so feel free to add your favorites!
 
@@ -50,7 +50,7 @@ Here are some of our favorite links to learn about REST as an architecture. Ther
 
 ## Building a RESTful Service Presentation Resources
 
-<!-- Ressource "restful_service_demo_app.zip" not found, ThoFrey, 2013-03.12: 
+<!-- Ressource "restful_service_demo_app.zip" not found, ThoFrey, 2013-03.12:
 -   [Complete Demo App (Tomcat, CF9, Mach-II 1.9)](http://www.mach-ii.com/resources/restful_service_demo_app.zip)
 -->
 -   [CFMeetup Online User Group Presentation Recording (stream)](http://experts.na3.acrobat.com/p99836802/)

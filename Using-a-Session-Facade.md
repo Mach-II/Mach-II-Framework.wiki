@@ -1,4 +1,4 @@
-# Using a Session Facade
+<!-- # Using a Session Facade -->
 
 By Eric Cobb (ecobb@…)
 
@@ -14,7 +14,7 @@ By Eric Cobb (ecobb@…)
 8.  [What’s the point?](#Whatsthepoint)
 9.  [How do you use a Session Facade in Mach-II with ColdSpring?](#HowdoyouuseaSessionFacadeinMachIIwithColdSpring)
 
-[idwiki_NewPropertyDatatypes]: Mach-II-1.5-Feature%3A-New-Property-Datatypes 
+[idwiki_NewPropertyDatatypes]: Mach-II-1.5-Feature%3A-New-Property-Datatypes
 [idwiki_IntroIntoListener]: Introduction-to-Listeners
 [idwiki_IntroIntoFilters]: Introduction-to-Event-Filters
 [idwiki_IntroIntoPlugins]: Introduction-to-Plugins
@@ -42,12 +42,12 @@ So, our Concrete Session Facade (`SessionFacade.cfc`) that manages user informat
             <cfreturn this/>
         </cffunction>
 
-        <cffunction name="getUserID" access="public" returntype="numeric" output="false" 
+        <cffunction name="getUserID" access="public" returntype="numeric" output="false"
             displayname="getUserID" hint="I get User ID from the Session">
                 <cfreturn SESSION.UserID />
         </cffunction>
 
-        <cffunction name="setUserID" access="public" returntype="void" output="false" 
+        <cffunction name="setUserID" access="public" returntype="void" output="false"
             displayname="setUserID" hint="I set User ID in the Session">
             <cfargument name="UserID" type="numeric" required="true" />
 
@@ -64,7 +64,7 @@ So, our Concrete Session Facade (`SessionFacade.cfc`) that manages user informat
         <cffunction name="setUserFirstName" access="public" returntype="void" output="false"
             displayname="setUserFirstName" hint="I set User FirstName in the Session">
             <cfargument name="FirstName" type="string" required="true" />
-            
+
             <cflock scope="Session" timeout="10">
                 <cfset SESSION.FirstName = arguments.FirstName />
             </cflock>
@@ -81,7 +81,7 @@ As I said before, some people prefer to work with generic getter and setter meth
             <cfreturn this/>
         </cffunction>
 
-        <cffunction name="setVar" access="public" returntype="void" output="false" 
+        <cffunction name="setVar" access="public" returntype="void" output="false"
             hint="I set a value into the session">
             <cfargument name="key" type="string" required="true" hint="I am the key to store as"/>
             <cfargument name="value" type="any" required="true" hint="I am the value to store"/>
@@ -89,9 +89,9 @@ As I said before, some people prefer to work with generic getter and setter meth
             <cfset session[arguments.key] = arguments.value />
         </cffunction>
 
-        <cffunction name="getVar" access="public" returntype="any" output="false" 
+        <cffunction name="getVar" access="public" returntype="any" output="false"
             hint="I retrieve a value from the session">
-            <cfargument name="key" type="string" required="true" 
+            <cfargument name="key" type="string" required="true"
                 hint="I am the key whose value will be retrieved"/>
 
             <cfreturn session[arguments.key] />

@@ -1,4 +1,4 @@
-# Simple Pattern Matcher
+<!-- # Simple Pattern Matcher -->
 
 **Available in Mach-II 1.8+**
 

@@ -1,4 +1,4 @@
-# M2SFP 1.8 - Search Engine Safe and URL Improvements
+<!-- # M2SFP 1.8 - Search Engine Safe and URL Improvements -->
 
 By Kurt Wiersma (kurt@…)
 

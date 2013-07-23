@@ -1,4 +1,4 @@
-# Quick Start Guide Series: Introduction to Mach-II
+<!-- # Quick Start Guide Series: Introduction to Mach-II -->
 
 ### Table of Contents
 
@@ -137,7 +137,7 @@ Let's take a look at each of these files and directories briefly.
     define events, views, listeners, and several other things in this
     file. Think of this as the roadmap that tells your application where
     to go and what to do.
-    
+
 -   **filters**
 
     This is where you'll put filters, which are CFCs that you can use
@@ -145,7 +145,7 @@ Let's take a look at each of these files and directories briefly.
     the event proceeding. For example, you might use a filter on
     particular events to make sure someone is logged in. We won't be
     covering filters in this quick start guide.
-    
+
 -   **model**
 
     This is where you'll put the CFCs that form the business logic
@@ -154,15 +154,15 @@ Let's take a look at each of these files and directories briefly.
     applications, this model directory works just fine. For larger
     applications you may find yourself organizing things a bit
     differently.
-    
+
 -   **plugins**
 
     Plugins can be thought of as cousins to the filters we described
     above. Whereas filters are used to filter specific events, plugins
     contain code that is executed prior to every event in your
     application. We won't be covering plugins in this quick start guide.
-    
--   **views** 
+
+-   **views**
 
     This is where you'll put all the view pages for your
     application, which are the CFML pages that are actually presented to
@@ -170,7 +170,7 @@ Let's take a look at each of these files and directories briefly.
     your views directory already: exception.cfm. This view is called
     when an exception is thrown by your application, and we'll see how
     in a moment.
-    
+
 -   **Application.cfm**
 
     This file is more or less a traditional Application.cfm file, but
@@ -181,7 +181,7 @@ Let's take a look at each of these files and directories briefly.
     applications all you'll see in Application.cfm is the
     `<cfapplication>` tag containing the application name and the other
     typical application settings such as session management, etc.
-    
+
 -   **index.cfm**
 
     As we'll see in a moment, index.cfm is the file through which all
@@ -189,7 +189,7 @@ Let's take a look at each of these files and directories briefly.
     relatively simple file that mainly serves as the entry point for
     your application and includes the necessary Mach-II code from the
     framework itself.
-    
+
     We won't worry about all the details in this quick
     start guide, but one line in this file we’ll make you aware of right
     away is lines 3 and 4: `<cfset MACHII_CONFIG_MODE = 1 />` These

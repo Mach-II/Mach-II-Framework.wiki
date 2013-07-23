@@ -1,4 +1,4 @@
-# How do I use relative paths for module and include XML configuration files?
+<!--  # How do I use relative paths for module and include XML configuration files? -->
 
 Everybody knows the `../` (move up a directory) and `./` (same directory - relative to the current directory) syntax from HTML and \*nix. Our relative path notation for Mach-II uses the same syntax. Please be aware that all relative paths are relative from the configuration file that defines the path to the other configuration file - not relative to your webroot or the root of your application. For example, if you have a configuration file named `mach-ii.xml` in a directory named `/appRoot/config/` and you want to include another config file that is located in the same directory as your `mach-ii.xml` file, it would look like this:
 

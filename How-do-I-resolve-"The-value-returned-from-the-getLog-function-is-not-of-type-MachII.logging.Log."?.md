@@ -1,4 +1,4 @@
-#  How do I resolve "The value returned from the getLog function is not of type MachII.logging.Log."?
+<!-- #  How do I resolve "The value returned from the getLog function is not of type MachII.logging.Log."? -->
 
 When calling an event, I get this exception from my CFML engine:
 

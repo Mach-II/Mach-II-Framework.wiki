@@ -1,4 +1,4 @@
-# Using TransferObjects as Event Beans
+<!-- # Using TransferObjects as Event Beans -->
 
 by Mike Rogers (r.m.rogers@…)
 
@@ -35,7 +35,7 @@ Given these assumptions, we need to find a way to put an empty TransferObject in
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true"
             hint="I am the current event context object created by the Mach II framework." />
         <cfargument name="paramArgs" type="struct" required="false" default="#structNew()#"
-            hint="I am the structure containing the parameters in mach-ii.xml." />       
+            hint="I am the structure containing the parameters in mach-ii.xml." />
 
         <cfset var facadeType = paramArgs.model />
         <cfset var facadeMethod = paramArgs.facadeMethod />
@@ -60,13 +60,13 @@ And here is the configuration for an `event-handler`:
     <event-handler event="login.action" access="public">
         <event-mapping event="pass" mapping="main.redirect"/>
         <event-mapping event="fail" mapping="home.redirect"/>
-        
+
         <filter name="createEventBeanFilter">
             <parameter name="model" value="project.model.ExampleModel"/>
             <parameter name="facadeMethod" value="getEmptyTransferObject"/>
             <parameter name="beanName" value="user"/>
         </filter>
-        
+
         <event-bean name="user" type="project.model.ExampleModel" reinit="false"
             fields="email,password"/>
         <notify listener="userListener" method="login"/>
@@ -109,7 +109,7 @@ Now for the `filterEvent` method:
         <cfargument name="eventContext" type="MachII.framework.EventContext" required="true"
             hint="I am the current event context object created by the Mach II framework." />
         <cfargument name="paramArgs" type="struct" required="false" default="#structNew()#"
-            hint="I am the structure containing the parameters specified in mach-ii.xml." />     
+            hint="I am the structure containing the parameters specified in mach-ii.xml." />
 
         <cfset var bean = paramArgs.bean />
         <cfset var beanName = paramArgs.name />
@@ -141,12 +141,12 @@ Now, the `event-handler`:
     <event-handler event="login.action" access="public">
         <event-mapping event="pass" mapping="main.redirect"/>
         <event-mapping event="fail" mapping="home.redirect"/>
-        
+
         <filter name="createColdSpringEventBeanFilter">
             <parameter name="bean" value="emptyUserObject"/>
             <parameter name="name" value="user"/>
         </filter>
-        
+
         <event-bean name="user" type="project.model.ExampleModel" reinit="false"
             fields="email,password"/>
         <notify listener="userListener" method="login"/>
@@ -184,7 +184,7 @@ Now let's look at the (very simple) `event-listener` entry using the new `call-m
     <event-handler event="login.action" access="public">
         <event-mapping event="pass" mapping="main.redirect"/>
         <event-mapping event="fail" mapping="home.redirect"/>
-        
+
         <call-method bean="userModel" method="getEmptyUser" resultArg="user"/>
         <event-bean name="user" type="project.model.ExampleModel" reinit="false"
             fields="email,password"/>

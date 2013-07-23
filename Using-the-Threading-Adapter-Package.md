@@ -1,4 +1,4 @@
-# Using the Threading Adapter Package
+<!-- # Using the Threading Adapter Package -->
 
 ### Table of Contents
 

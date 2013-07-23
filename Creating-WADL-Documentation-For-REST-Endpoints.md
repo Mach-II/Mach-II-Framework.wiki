@@ -1,4 +1,4 @@
-# Creating WADL Documentation For REST Endpoints
+<!-- # Creating WADL Documentation For REST Endpoints -->
 
 ### Table of Contents
 
@@ -58,7 +58,7 @@ Here is an example:
         output="false"
         hint="RESTful endpoint for the Content Service.">
 
-        <cfproperty name="rest:representation:json:contentItem" 
+        <cfproperty name="rest:representation:json:contentItem"
             value="http://www.example.com/entities/contentItem">
 
         <cffunction name="getContentItem" access="public" returntype="String" output="false"
@@ -80,6 +80,6 @@ Here is an example:
                 hint="The locale of the item being requested"
                 />
         </cffunction>
-        
+
     </cfcomponent>
 ```

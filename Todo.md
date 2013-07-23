@@ -1,6 +1,6 @@
-# Todo
+<!-- # Todo -->
 
-> Help us out by editing the entries. Some entries are just stubs and others have sections that need to be added. 
+> Help us out by editing the entries. Some entries are just stubs and others have sections that need to be added.
 
 ### Table of Contents
 

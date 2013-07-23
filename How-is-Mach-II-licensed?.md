@@ -1,4 +1,4 @@
-# How is Mach-II Licensed?
+<!-- # How is Mach-II Licensed? -->
 
 ### Table of Contents
 
@@ -42,23 +42,23 @@ Given the plans we have for upcoming versions of Mach-II, we feel that this lice
     conditions of the GNU General Public License cover the whole
     combination.
 
-    As a special exception, the copyright holders of this library give you 
-    permission to link this library with independent modules to produce an 
-    executable, regardless of the license terms of these independent 
-    modules, and to copy and distribute the resultant executable under 
-    the terms of your choice, provided that you also meet, for each linked 
+    As a special exception, the copyright holders of this library give you
+    permission to link this library with independent modules to produce an
+    executable, regardless of the license terms of these independent
+    modules, and to copy and distribute the resultant executable under
+    the terms of your choice, provided that you also meet, for each linked
     independent module, the terms and conditions of the license of that
-    module.  An independent module is a module which is not derived from 
-    or based on this library and communicates with Mach-II solely through 
-    the public interfaces* (see definition below). If you modify this library, 
-    but you may extend this exception to your version of the library, 
-    but you are not obligated to do so. If you do not wish to do so, 
+    module.  An independent module is a module which is not derived from
+    or based on this library and communicates with Mach-II solely through
+    the public interfaces* (see definition below). If you modify this library,
+    but you may extend this exception to your version of the library,
+    but you are not obligated to do so. If you do not wish to do so,
     delete this exception statement from your version.
 
 
-    * An independent module is a module which not derived from or based on 
-    this library with the exception of independent module components that 
-    extend certain Mach-II public interfaces (see README for list of public 
+    * An independent module is a module which not derived from or based on
+    this library with the exception of independent module components that
+    extend certain Mach-II public interfaces (see README for list of public
     interfaces).
 ```
 
@@ -109,16 +109,16 @@ Mach-II 1.5.0, 1.6.0 and 1.6.1 were released under the Apache 2.0 license. You c
 ```
     Copyright 2008 GreatBizTools, LLC
 
-    Licensed under the Apache License, Version 2.0 (the "License"); 
-    you may not use this file except in compliance with the License. 
-    You may obtain a copy of the License at 
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
 
-        http://www.apache.org/licenses/LICENSE-2.0 
+        http://www.apache.org/licenses/LICENSE-2.0
 
-    Unless required by applicable law or agreed to in writing, software 
-    distributed under the License is distributed on an "AS IS" BASIS, 
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
-    See the License for the specific language governing permissions and 
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
     limitations under the License.
 
     Documentation and logos are not licensed under the Apache 2.0 documentation:

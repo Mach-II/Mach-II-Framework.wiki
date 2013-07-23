@@ -1,4 +1,4 @@
-﻿# Anatomy of Mach-II - Part 1 - The Application Startup Process
+﻿<!-- # Anatomy of Mach-II - Part 1 - The Application Startup Process -->
 
 
 ### Table of Contents

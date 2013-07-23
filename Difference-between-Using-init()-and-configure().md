@@ -1,4 +1,4 @@
-# Difference between Using init() and configure()
+<!-- # Difference between Using init() and configure() -->
 
 ### Table of Contents
 
@@ -32,9 +32,9 @@ The superclasses (above) for each of these controller layer components already d
 Even though controller layer objects should not implement and override their parent's `init()` method, there still may be the need for configuration setup or logic in the component. As its name would suggest, the `configure()` method serves this role and is automatically called on application start-up to load an instance of the component into application memory. This way, the object will be available wherever it is needed throughout the Mach-II application. To be clear, the `configure()` method is required in each of the controller layer components outlined above, and can be used to perform any necessary setup for the component. It is worth nothing, however, that even though the `configure()` method is required, it will sometimes not need to perform any logic whatsoever (as illustrated below).
 
 ```cfm
-    <cffunction name="configure" access="public" returntype="void" output="true" 
+    <cffunction name="configure" access="public" returntype="void" output="true"
         displayname="Listener Constructor">
-        
+
         <!--- I initialize this Listener object as part of the framework startup. --->
     </cffunction>
 ```

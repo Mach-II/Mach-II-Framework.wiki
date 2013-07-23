@@ -1,4 +1,4 @@
-# How should I access the Event object in my views?
+<!-- # How should I access the Event object in my views? -->
 
 The event object in Mach-II exists under `request.event.*` and `arguments.event.*`. It is best practice to access the event object by referencing `event.*`. The reference to the event object is unqualified, which means you are not directly referencing either the request or arguments scope. Using `event.*` allows you to re-use as much code as possible - even if you change frameworks.
 

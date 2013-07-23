@@ -1,4 +1,4 @@
-# Mach-II 1.5-Feature: New Property Datatypes
+<!-- # Mach-II 1.5-Feature: New Property Datatypes -->
 
 ### Table of Contents
 

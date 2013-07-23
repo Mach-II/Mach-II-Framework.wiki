@@ -1,4 +1,4 @@
-# ColdFusion Components (CFCs): A Primer - Part 1 - Definition and History
+<!-- # ColdFusion Components (CFCs): A Primer - Part 1 - Definition and History -->
 
 By Matt Woodward (matt at mach-ii.com)
 

@@ -1,4 +1,4 @@
-# How Do I Submit a Bug or Defect Report?
+<!-- # How Do I Submit a Bug or Defect Report? -->
 
 [idext_google_group]: http://groups.google.com/group/mach-ii-for-coldfusion/
 

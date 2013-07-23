@@ -155,4 +155,3 @@ you will receive an error similar such as:
     your CFML server service.
 3.  If your problems persist, please check out the
     [Mach-II for CFML Google Group][idext_groups_google_mach_ii_for_coldfusion]
-    

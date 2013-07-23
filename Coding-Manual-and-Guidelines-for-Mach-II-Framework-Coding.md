@@ -1,4 +1,4 @@
-# Coding Manual and Guidelines for Mach-II Framework Coding
+<!-- # Coding Manual and Guidelines for Mach-II Framework Coding -->
 
 > By Peter J. Farrell (peter@…)
 
@@ -43,12 +43,12 @@ Below is a sample:
 
         You should have received a copy of the GNU General Public License
         along with this program.  If not, see <http://www.gnu.org/licenses/>.
-        
+
         Linking this library statically or dynamically with other modules is
         making a combined work based on this library.  Thus, the terms and
         conditions of the GNU General Public License cover the whole
         combination.
-    
+
         As a special exception, the copyright holders of this library give you
         permission to link this library with independent modules to produce an
         executable, regardless of the license terms of these independent
@@ -133,12 +133,12 @@ Below is a sample:
 
         You should have received a copy of the GNU General Public License
         along with this program.  If not, see <http://www.gnu.org/licenses/>.
-        
+
         Linking this library statically or dynamically with other modules is
         making a combined work based on this library.  Thus, the terms and
         conditions of the GNU General Public License cover the whole
         combination.
-    
+
         As a special exception, the copyright holders of this library give you
         permission to link this library with independent modules to produce an
         executable, regardless of the license terms of these independent
@@ -159,29 +159,29 @@ Below is a sample:
 
     Notes:
     --->
-    <cfcomponent 
-        displayname="AppManager" 
+    <cfcomponent
+        displayname="AppManager"
         output="false"
         hint="The main framework manager.">
-        
+
         <!---
         PROPERTIES
         --->
         <cfset variables.appLoader = "" />
         <cfset variables.parentAppManager = "" />
 
-        
+
         <!---
         INITIALIZATION / CONFIGURATION
         --->
         <cffunction name="init" access="public" returntype="AppManager" output="false"
-            hint="Used by the framework for initialization. Do not override.">       
+            hint="Used by the framework for initialization. Do not override.">
             <cfreturn this />
         </cffunction>
 
         <cffunction name="configure" access="public" returntype="void"
             hint="Calls configure() on each of the manager instances.">
-            
+
             <!--- In order in which the managers are called is important
                 DO NOT CHANGE ORDER OF METHOD CALLS --->
             <cfset getPropertyManager().configure() />
@@ -194,26 +194,26 @@ Below is a sample:
             <cfset getSubroutineManager().configure() />
             <cfset getEventManager().configure() />
             <cfset getViewManager().configure() />
-            
+
             <!--- Module Manager is a singleton only call if this is the parent AppManager --->
             <cfif NOT IsObject(getParent())>
                 <cfset getModuleManager().configure() />
             </cfif>
-            
+
             <!--- Flip loading to false --->
             <cfset setLoading(false) />
         </cffunction>
 
         <!---
         PUBLIC FUNCTIONS
-        ---> 
+        --->
         <cffunction name="getRequestHandler" access="public" returntype="MachII.framework.RequestHandler" output="false"
             hint="Returns a new or cached instance of a RequestHandler.">
             <cfargument name="createNew" type="boolean" required="false" default="false"
                 hint="Pass true to return a new instance of a RequestHandler." />
             <cfreturn getRequestManager().getRequestHandler(arguments.createNew) />
         </cffunction>
-        
+
         <!---
         PUBLIC FUNCTIONS - UTILS
         --->
@@ -225,7 +225,7 @@ Below is a sample:
         <!---
         PROTECTED FUNCTIONS
         --->
-        
+
         <!---
         ACCESSORS
         --->
@@ -247,7 +247,7 @@ Below is a sample:
                 <cfreturn variables.environment />
             </cfif>
         </cffunction>
-        
+
         <cffunction name="setModuleName" access="public" returntype="void" output="false"
             hint="Sets the module name for this instance of the AppManager.">
             <cfargument name="moduleName" type="string" required="true" />
@@ -257,7 +257,7 @@ Below is a sample:
             hint="Gets the module name for this instance of the AppManager.">
             <cfreturn variables.moduleName />
         </cffunction>
-        
+
     </cfcomponent>
 ```
 

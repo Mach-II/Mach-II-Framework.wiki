@@ -1,4 +1,4 @@
-# Using Caching Outside Of Mach-II
+<!-- # Using Caching Outside Of Mach-II -->
 
 ### Table of Contents
 
@@ -35,7 +35,7 @@ Here is a ColdSpring configuration file i.e. services.xml:
                 </map>
             </constructor-arg>
         </bean>
-    </beans> 
+    </beans>
 ```
 
 ColdSpring will automatically call out `init` method for us. So you might be noticing the `init-method` attribute of the `bean` node. This is telling ColdSpring to call a method named `configure` after calling `init` and running any setter injection (which there is none in this case). We have to do this because Mach-II usually takes care of calling both `init` and `configure` for us automatically at the right moments.
@@ -49,13 +49,13 @@ Here is my `index.cfm` loading up ColdSpring and using my configured time span c
 
     <!--- Each cache element needs a key so I'm creating one here manually --->
     <cfset testKey = "productID=1" />
-    
-    <!--- Grab the time span cache, put a cache element data under our test key 
+
+    <!--- Grab the time span cache, put a cache element data under our test key
             and get the data from the cache --->
     <cfset CfCache = factory.getBean("CfCacheOutSide") />
     <cfset CfCache.put(testkey, "my test value for cache") />
     <cfset CfCache.keyExists(testkey) />
-    
+
     <!--- Let's dump the data we got back from the cache --->
     <cfdump var="#CfCache.get(testkey)#" />
 ```
@@ -69,19 +69,19 @@ This is just an example file. Ultimately we would want to put the cache strategy
     <cfset parameters = StructNew() />
     <cfset parameters.timespan = "0,1,0,0" />
     <cfset parameters.scope = "application" />
-    
+
     <!--- Create an instance of the time span cache and pass in the parameters --->
     <cfset CfCache = CreateObject("component", "MachII.caching.strategies.TimeSpanCache").init(parameters) />
-        <!--- Mach-II automatically calls the configure method for us at the right time, 
+        <!--- Mach-II automatically calls the configure method for us at the right time,
                 but since we're without Mach-II MVC right now, we have to do it manually --->
     <cfset CfCache.configure() />
-    
+
     <!--- Each cache element needs a key so I'm creating one here manually --->
     <cfset testKey = "productID=1" />
-    
+
     <cfset CfCache.put(testkey, "my test value for cache") />
     <cfset CfCache.keyExists(testkey) />
-    
+
     <!--- Let's dump the data we got back from the cache --->
     <cfdump var="#CfCache.get(testkey)#" />
 ```

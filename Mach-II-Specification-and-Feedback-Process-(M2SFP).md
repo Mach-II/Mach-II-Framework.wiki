@@ -1,4 +1,4 @@
-# Mach-II Specification and Feedback Process (M2SFP)
+<!-- # Mach-II Specification and Feedback Process (M2SFP) -->
 
 By Peter J. Farrell (peter@…)
 
@@ -13,8 +13,8 @@ By Peter J. Farrell (peter@…)
     -   [Feedback](#Feedback)
     -   [Mach-II Users Google Group](#Mach-IIUsersGoogleGroup)
 
->   In the spirit of open source, the community shall have a framework 
->   that is born from their collective knowledge - and that framework of the 
+>   In the spirit of open source, the community shall have a framework
+>   that is born from their collective knowledge - and that framework of the
 >   people, by the people, for the people, shall not perish from the earth...
 >   <br />
 >   Team Mach-II

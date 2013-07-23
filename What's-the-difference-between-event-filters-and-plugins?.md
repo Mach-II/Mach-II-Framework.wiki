@@ -1,4 +1,4 @@
-# What's the difference between event-filters and plugins?
+<!-- # What's the difference between event-filters and plugins? -->
 
 ### Table of Contents
 
@@ -94,7 +94,7 @@ Filters, on the other hand, are not called automatically by Mach-II on every req
 ```xml
     <event-handler event="myEvent" access="public">
         <filter name="myFilter" />
-        
+
         <!-- additional processing -->
         <notify listener="myListener" method="myMethod" resultArg="myVar"/>
         <view-page name="myPage"/>
@@ -110,7 +110,7 @@ While filters and plugins can both define and use configure-time parameters, sin
         <filter name="myFilter">
             <parameter name="myRunTimeParamName" value="myValue" />
         </filter>
-        
+
         <!-- additional processing -->
         <notify listener="myListener" method="myMethod" resultArg="myVar"/>
         <view-page name="myPage"/>

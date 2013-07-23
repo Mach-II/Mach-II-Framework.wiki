@@ -1,4 +1,4 @@
-# What are the recommended conventions for naming configuration files and structuring my application?
+<!-- # What are the recommended conventions for naming configuration files and structuring my application? -->
 
 We recommend that you use the following file naming conventions and directory structure for XML configuration files:
 

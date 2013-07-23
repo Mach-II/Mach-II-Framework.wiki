@@ -1,4 +1,4 @@
-﻿# What's New in Mach-II 1.6
+﻿<!-- # What's New in Mach-II 1.6 -->
 
 **A Quickstart for Current Mach-II Developers**
 

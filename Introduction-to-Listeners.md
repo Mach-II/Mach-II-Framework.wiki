@@ -1,4 +1,6 @@
-﻿### Table of Contents
+﻿-<!-- # Introduction to Listeners -->
+
+### Table of Contents
 
 1.  [Introduction][introduction]
 2.  [What are Listeners?][whatarelisteners]

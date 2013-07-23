@@ -1,10 +1,10 @@
-# Why am I getting " Entity has incorrect type for being called as a function"?
+<!-- # Why am I getting " Entity has incorrect type for being called as a function"? -->
 
 I'm trying to use a framework feature and I'm getting this exception from my CFML engine (where `XYZ` changes depending on your situation):
 
 ```cfm
     Entity has incorrect type for being called as a function.
-    The symbol you provided XYZ is not the name of a function. 
+    The symbol you provided XYZ is not the name of a function.
 ```
 
 This is caused by a variable or var'ed variable conflict that matches the name of the method you want call. You can reproduce this exception with the follow code on a scribble page:

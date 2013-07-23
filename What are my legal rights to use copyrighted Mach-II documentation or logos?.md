@@ -1,4 +1,4 @@
-# What are my legal rights to use copyrighted Mach-II documentation or logos?
+<!-- # What are my legal rights to use copyrighted Mach-II documentation or logos? -->
 
 All documentation posted in the Mach-II Wiki or the Mach-II logos are copyrighted by GreatBizTools, LLC (GBT), which is the organization that owns the copyright to the Mach-II Framework. All documentation and logos (including but not limited to the "implicit M" logo) are the exclusive property of GBT and is protected by federal and international copyright laws.
 

@@ -1,4 +1,4 @@
-# I'm upgrading from an earlier version of Mach-II to a newer version. Am I going to have any problems?
+<!-- # I'm upgrading from an earlier version of Mach-II to a newer version. Am I going to have any problems? -->
 
 ### Table of Contents
 

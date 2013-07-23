@@ -1,4 +1,4 @@
-# Quick Start Guide Series: The Mach-II Event-Object and Listeners
+<!-- # Quick Start Guide Series: The Mach-II Event-Object and Listeners -->
 
 ### Table of Contents
 
@@ -167,7 +167,7 @@ application. The outer-most tag of your CFC will look like this (go
 ahead and type this in now):
 
 ```cfm
-    <cfcomponent name="LoginListener" displayname="LoginListener" output="false" 
+    <cfcomponent name="LoginListener" displayname="LoginListener" output="false"
         extends="MachII.framework.Listener"
         hint="LoginListener for Hello Mach-II sample application">
     </cfcomponent>
@@ -201,7 +201,7 @@ Let's get down to it and add the `validateLogin` function to our `LoginListener`
             // need to var scope ALL VARIABLES for thread safety!!!
             var success = false;
 
-            // check hard-coded user name and password; 
+            // check hard-coded user name and password;
             // in real life we'd be hitting a database, LDAP, or something similar
             if (arguments.event.getArg("username") EQ "matt"
             AND arguments.event.getArg("password") EQ "machii") {
@@ -291,7 +291,7 @@ views directory.
             <cfif event.isArgDefined("message")>
                 <p><cfoutput>#event.getArg("message")#</cfoutput></p>
             </cfif>
-            
+
             <form action="index.cfm?event=processLoginAttempt" method="post">
                 <table border="0" width="500" cellpadding="2" cellspacing="1" bgcolor="#999999">
                     <tr bgcolor="#dedede">

@@ -1,4 +1,4 @@
-# Our Contributors
+<!-- # Our Contributors -->
 
 ### Table of Contents
 

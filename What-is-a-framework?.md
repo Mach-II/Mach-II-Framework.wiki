@@ -1,4 +1,4 @@
-# FAQ: What is a framework?
+<!-- # FAQ: What is a framework? -->
 
 > "A defined support structure in which another software project can be organized and developed. A framework may include support programs, code libraries, a scripting language, or other software to help develop and glue together the different components of a software project."
 

@@ -1,4 +1,4 @@
-# M2SFP 1.8 - Toolkit Enhancements
+<!-- # M2SFP 1.8 - Toolkit Enhancements -->
 
 ### Table of Contents
 

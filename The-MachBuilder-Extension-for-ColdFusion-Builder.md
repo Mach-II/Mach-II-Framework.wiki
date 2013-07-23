@@ -1,4 +1,4 @@
-# The MachBuilder Extension for ColdFusion Builder
+<!-- # The MachBuilder Extension for ColdFusion Builder -->
 
 ### Table of Contents
 

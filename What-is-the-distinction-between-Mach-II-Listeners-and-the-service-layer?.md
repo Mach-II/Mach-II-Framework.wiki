@@ -1,4 +1,4 @@
-# What is the distinction between Mach-II listeners and the service layer?
+<!-- # What is the distinction between Mach-II listeners and the service layer? -->
 
 ### Table of Contents
 

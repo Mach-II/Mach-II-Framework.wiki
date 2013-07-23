@@ -1,4 +1,4 @@
-# Introduction to Caching
+<!-- # Introduction to Caching -->
 
 ### Table of Contents
 
@@ -33,10 +33,10 @@ Mach-II includes a caching package sub-system that allows you to cache data retr
 
 The developer can control the state of cache and clear it when data in the cache has become stale. For example, if a user updates a list of parts and this list is cached by Mach-II, the developer can clear the parts cache on demand, which causes the parts cache to be re-populated the next time the parts list is requested.
 
-Three caching strategies are included with the Mach-II framework: 
+Three caching strategies are included with the Mach-II framework:
 
 - Time Span
-- Native CFML Time Span and 
+- Native CFML Time Span and
 - Least Recently Used (LRU)
 
 Developers have the ability to write their own and have it extend the `AbstractCacheStrategy` component.
@@ -78,10 +78,10 @@ The `<cache>` command only caches data that is located in the event that:
 The `<cache>` command **does not** cache data that:
 
 -   was set to the event or existed in the event before the \<cache\> block was executed
--   does not exist in the event object such as in an external scope like the `request` scope 
+-   does not exist in the event object such as in an external scope like the `request` scope
     (this affects users of the [deprecated `resultKey` and `contentKey` features][idwiki_deprecated_contentkey])
 
-    
+
 ## <a id="CachingRelatedCommands"></a>Caching Related Commands
 
 Mach-II ships with commands available for your use in the Mach-II XML configuration file. Below is information on the command attributes with examples on how to use them.
@@ -189,7 +189,7 @@ The default cache strategy is the Time Span strategy. This allows the developer 
 ```xml
     <property name="Caching" type="MachII.caching.CachingProperty">
         <parameters>
-            <!-- Naming a default cache name is not required, but required if you do not want 
+            <!-- Naming a default cache name is not required, but required if you do not want
             to specify the 'name' attribute in the cache command -->
             <parameter name="defaultCacheName" value="default" />
             <parameter name="default">
@@ -235,9 +235,9 @@ This allows the developer to define an amount of time that the data in question 
 ```xml
     <property name="Caching" type="MachII.caching.CachingProperty">
         <parameters>
-            <!-- 
+            <!--
             Naming a default cache name is not required, but required if you do not want
-            to specify the 'name' attribute in the cache command 
+            to specify the 'name' attribute in the cache command
             -->
             <parameter name="defaultCacheName" value="default" />
             <parameter name="default">
@@ -283,7 +283,7 @@ The Notes section of the comments in the `MachII.caching.strategies.LRUCache` sh
     <property name="Caching" type="MachII.caching.CachingProperty">
         <parameters>
             <!--
-            Naming a default cache name is not required, but required if you do not want 
+            Naming a default cache name is not required, but required if you do not want
             to specify the 'name' attribute in the cache command
             -->
             <parameter name="defaultCacheName" value="default" />
@@ -325,9 +325,9 @@ It is possible to use more than one caching strategy. One example is to use the 
 ```xml
     <property name="Caching" type="MachII.caching.CachingProperty">
         <parameters>
-            <!-- 
+            <!--
             Naming a default cache name is not required, but required if you do not want
-            to specify the 'name' attribute in the cache command 
+            to specify the 'name' attribute in the cache command
             -->
             <parameter name="defaultCacheName" value="static_content" />
             <parameter name="static_content">
@@ -349,7 +349,7 @@ It is possible to use more than one caching strategy. One example is to use the 
         </parameters>
     </property>
 ```
-    
+
 And here are two event-handlers showing how to reference these. Note that the first one does not specify a cacheName, therefore it will use the default specified above - "static_Content". The second event-handler will cache the user's account page and create a separate cache based on the userId
 
 ```xml
@@ -394,7 +394,7 @@ Begining with Mach-II Simplicity (1.8), you can use type shortcuts like this:
         </struct>
     </parameter>
 ```
-    
+
 The follow shortcuts are available as of Mach-II Simplicity (1.8) and will be expanded when additional cache strategies are added:
 
 
@@ -505,7 +505,7 @@ As described above, the Caching Property offers 3 scopes in which to store the c
         </struct>
     </parameter>
 ```
-    
+
 ## <a id="GeneralUsageNotes"></a>General Usage Notes
 
 Caching data can yield unexpected results if not used correctly. Here are some general notes to keep in mind.

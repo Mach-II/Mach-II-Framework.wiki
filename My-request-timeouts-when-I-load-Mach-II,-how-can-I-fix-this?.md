@@ -1,4 +1,4 @@
-# My request timeouts when I load Mach-II, how can I fix this?
+<!-- # My request timeouts when I load Mach-II, how can I fix this? -->
 
 ### Table of Contents
 
@@ -21,7 +21,7 @@ Add this code before including the mach-ii.cfm bootstrapper:
     <cfif NOT StructKeyExists(application, MACHII_APP_KEY)>
         <cfsetting requesttimeout="120" />
     </cfif>
-    
+
     <cfinclude template="/MachII/mach-ii.cfm" />
 ```
 

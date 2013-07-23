@@ -1,4 +1,4 @@
-# What's New in Mach-II "Integrity" (1.9)
+<!-- # What's New in Mach-II "Integrity" (1.9) -->
 
 **A Quickstart for Current Mach-II Developers**
 

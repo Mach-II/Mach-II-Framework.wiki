@@ -1,4 +1,4 @@
-# Using Event Mappings in Mach-II
+<!-- # Using Event Mappings in Mach-II -->
 
 ### Table of Contents
 
@@ -48,11 +48,11 @@ As a point of contrast, let's see how the same code might look if the developer 
 ```xml
     <!-- with event mappings -->
     <event-handler event="processLoginAttempt" access="public">
-    
+
         <event-mapping event="pass" mapping="showWelcomeScreen" />
         <event-mapping event="fail" mapping="showLoginForm" />
         <notify listener="SecurityListener" method="attemptLogin" />
-        
+
         <execute subroutine="buildLayout" />
     </event-handler>
 ```

@@ -1,4 +1,4 @@
-# What conventions do most Mach-II developers use for naming event-handlers?
+<!-- # What conventions do most Mach-II developers use for naming event-handlers? -->
 
 Mach-II allows for great flexibility in naming event handlers. There are
 few limits on how you can name events other than using alphanumeric

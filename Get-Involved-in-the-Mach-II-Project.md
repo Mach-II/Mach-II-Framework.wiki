@@ -1,4 +1,4 @@
-# Get Involved in the Mach-II Project
+<!-- # Get Involved in the Mach-II Project -->
 
 ### Table of Contents
 

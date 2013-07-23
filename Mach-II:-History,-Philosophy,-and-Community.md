@@ -1,4 +1,4 @@
-# Mach-II: History, Philosophy, and Community
+<!-- # Mach-II: History, Philosophy, and Community -->
 
 By Matt Woodward (matt@…)
 

@@ -1,4 +1,4 @@
-# In what order are plugins called by the framework?
+<!-- # In what order are plugins called by the framework? -->
 
 Mach-II calls the plugins in the order they are defined in the configuration file.
 

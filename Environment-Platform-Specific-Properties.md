@@ -1,4 +1,4 @@
-# Environment Platform Specific Properties
+<!-- # Environment Platform Specific Properties -->
 
 ### Table of Contents
 
@@ -102,26 +102,26 @@ configured via an XML file for easier configuration.
             hint="Sets up the configuration settings.">
             <cfset loadEnvironment() />
         </cffunction>
-    
+
         <!---
         PROTECTED FUNCTIONS
         --->
         <cffunction name="loadEnvironment" returntype="void" output="false"
             hint="Loads environment specific properties in the property manager.">
 
-            <!--- 
-            Asking for the server name of the CGI is bad however the 
-            workarounds are no better 
+            <!---
+            Asking for the server name of the CGI is bad however the
+            workarounds are no better
             --->
             <cfset var domain = cgi.SERVER_NAME />
-            
+
             <!--- DEVELOPMENT / STAGING --->
             <cfif ListFindNoCase("myApp,myAppDev.example.com", domain)>
                 <cfset setProperty("dsn", "myApp_dev") />
                 <cfset setProperty("svrDevMode", true) />
                 <cfset setProperty("svrCachingEnabled", false) />
                 <cfset setProperty("svrLoggingEnabled", true) />
-            
+
             <!--- PRODUCTION (is the default for safety) --->
             <cfelse>
                 <cfset setProperty("dsn", "myApp_prod") />
@@ -222,22 +222,22 @@ the environment names in your base application.
 ```xml
     <property name="environment" type="MachII.properties.EnvironmentProperty">
         <parameters>
-        
+
             <!-- Optional: Name of default environment to use if no server matches -->
             <parameter name="defaultEnvironmentName" value="production" />
-            
+
             <!-- Optional: Name of property to place in name of the resolved server -->
             <parameter name="serverPropertyName" value="serverName" />
 
             <!-- Optional (in Mach-II 1.9.5+): Name of the key containing the server name -->
             <parameter name="serverKeyName" value="cgi.SERVER_NAME" />
-                    
+
             <!-- Name of environment (can be any name as 'dev-main' is an example) -->
             <parameter name="dev-main">
                 <struct>
                     <!-- Name of generic environment group to assign this environment to -->
                     <key name="environmentGroup" value="development" />
-                    
+
                     <!-- List or array of developer servers -->
                     <key name="servers" value="dev01.example.com,dev02.example.com" />
                     - or -
@@ -247,21 +247,21 @@ the environment names in your base application.
                             <element value="dev02.example.com" />
                         </array>
                     </key>
-                    
+
                     <!-- Struct of development properties to set -->
                     <key name="properties">
                         <struct>
                             <key name="" value="" />
-                        </struct>             
+                        </struct>
                     </key>
                 </struct>
             </parameter>
-            
+
             <parameter name="production-main">
                 <struct>
                     <!-- Name of generic environment group to assign this environment to -->
                     <key name="environmentGroup" value="production" />
-                    
+
                     <!-- List or array of developer servers -->
                     <key name="servers" value="prod01.example.com,prod02.example.com" />
                     - or -
@@ -271,16 +271,16 @@ the environment names in your base application.
                             <element value="prod02.example.com" />
                         </array>
                     </key>
-                    
+
                     <!-- Struct of development properties to set -->
                     <key name="properties">
                         <struct>
                             <key name="" value="" />
-                        </struct>             
+                        </struct>
                     </key>
                 </struct>
             </parameter>
-            
+
         </parameters>
     </property>
 ```
@@ -521,10 +521,10 @@ something like this:
         <struct>
             <!-- list of servers in the mySuperCoolProductionServers group -->
             <key name="servers" value="prod1.sample.com,prod2.sample.com" />
-            
+
             <!-- value of environmentGroup is one of a specific list of values; if no match 'production' is used -->
             <key name="environmentGroup" value="production" />
-            
+
             <!-- property values that apply to this group -->
             <key name="properties">
                 <struct>

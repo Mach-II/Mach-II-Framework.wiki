@@ -1,4 +1,4 @@
-# ColdFusion Components (CFCs): A Primer - Part 2 -Structure of CFCs
+<!-- # ColdFusion Components (CFCs): A Primer - Part 2 -Structure of CFCs -->
 
 By Matt Woodward (matt at mach-ii.com)
 
@@ -67,7 +67,7 @@ Note the attributes inside the `<cffunction>` tag:
 |hint           | Used for documentation purposes  | A great way to document an application |
 
 
-Now let's define what makes up the Person object. In this example, firstName, lastName, and birthdate will be used as pieces of data associated with a person. 
+Now let's define what makes up the Person object. In this example, firstName, lastName, and birthdate will be used as pieces of data associated with a person.
 
 When a new Person CFC is created (or "instantiated"), you may or may not want to set values for firstName, lastName, and birthdate. The init() method allows for the CFC to be created without passing values for the CFC's arguments because all the arguments are set as optional as opposed to required. A constructor that takes no arguments, or in which all the arguments are optional, is known as a "no-arg constructor," because no arguments are required in order to create an instance of the CFC and call its constructor. Because the arguments are present, however, you may pass the arguments in when calling the constructor to set the values of the data within the CFC.
 
@@ -137,7 +137,7 @@ Finally, since this is a constructor, it returns the object itself. To return th
 
 ## <a id="GettersAndSetters"></a>Getters and Setters
 
-The custom setter methods within the constructor `setFirstName()`, `setLastName()`, and `setBirthdate()` are created within the CFC in additional `<cffunction>` blocks. 
+The custom setter methods within the constructor `setFirstName()`, `setLastName()`, and `setBirthdate()` are created within the CFC in additional `<cffunction>` blocks.
 
 Getter and setter methods are common within "bean"-type objects, which are also known as "value objects." These types of objects are typically used to represent single entities (the "nouns") within OO applications. Including getters and setters in the Person CFC allows other components within the application to access data within the Person CFC. Other components cannot access or modify data in the Person CFC without its knowledge.
 

@@ -1,4 +1,4 @@
-# Dictionary of Object-Oriented Definitions and Mach-II Terms
+<!-- # Dictionary of Object-Oriented Definitions and Mach-II Terms -->
 
 Maintained by Team Mach-II (info@…)
 
