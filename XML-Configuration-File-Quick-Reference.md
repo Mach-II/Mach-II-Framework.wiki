@@ -1,4 +1,4 @@
-# XML Configuration File Quick Reference
+<!-- # XML Configuration File Quick Reference -->
 
 ### Table of Contents
 
