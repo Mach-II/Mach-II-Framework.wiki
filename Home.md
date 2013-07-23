@@ -20,7 +20,6 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
 
 * [Sample Applications Home](wiki/Mach-II-Sample-Applications)
 
-
 ### Project and Paid Training / Commercial Support
 
 Information about the Mach-II Project and how it works.
