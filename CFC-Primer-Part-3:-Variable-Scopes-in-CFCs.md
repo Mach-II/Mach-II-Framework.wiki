@@ -16,7 +16,7 @@ Since CFCs are modular software components that are accessed by other
 components within an application, it is very important to consider the
 scope within which data are placed when developing CFCs. The main scopes
 used (or not used in the case of a particular scope!) within a CFC are
-the `this` scope, the `variables scope`, and `var`-scoped variables.
+the `this` scope, the `variables` scope, and `var`-scoped variables.
 
 ## <a id="TheThisScope"></a>The `this` Scope
 
