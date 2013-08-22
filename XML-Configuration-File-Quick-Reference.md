@@ -84,7 +84,7 @@ developers, as well as a reference for existing developers.
 This document was written against Mach-II 1.6. Tags and attributes that
 apply to higher versions are noted.
 
-## <a id="TheImportanceofBeingValid-UsetheDTD-Use"></a>The Importance of Being Valid - Use the DTD
+## <a id="TheImportanceofBeingValid-UsetheDTD"></a>The Importance of Being Valid - Use the DTD
 
 Mach-II comes bundled with a DTD file so you can validate your XML
 configuration files against the official known schema. This is extremely
