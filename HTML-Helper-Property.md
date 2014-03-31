@@ -2,7 +2,7 @@
 
 ### Table of Contents
 
-1.  [Quick Reference](#QuickReference)
+1.  [Quick Reference](#quick-reference)
 2.  [Overview](#Overview)
 3.  [How the Helper Can Help You Make Your Applications Run Faster](#HowtheHelperCanHelpYouMakeYourApplicationsRunFaster)
 4.  [Configuration](#Configuration)
