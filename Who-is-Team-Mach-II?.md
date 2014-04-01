@@ -10,7 +10,7 @@
 
 Feel free to contact us with questions of any sort, and if you're interested in helping with the Mach-II project in any way (development, documentation, sample applications) we'll be happy to discuss how we might be able to get you involved. Contact us now!
 
-## <a id="MattWoodward"></a>Matt Woodward
+## <a name="MattWoodward"></a>Matt Woodward
 
 **Release Coordinator**
 
