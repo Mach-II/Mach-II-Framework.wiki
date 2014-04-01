@@ -20,7 +20,7 @@ Matt Woodward is a Principal IT Specialist for the Office of the Sergeant at Arm
 
 Matt has been working with ColdFusion since 1996 and is the Release Coordinator for the Mach-II framework.
 
-## <a id="PeterJ_Farrell"></a>Peter J. Farrell
+## <a name="PeterJ_Farrell"></a>Peter J. Farrell
 
 **Lead Developer**
 
@@ -34,7 +34,7 @@ Peter is the Chief Information Officer for GreatBizTools, a human resources cons
 
 For gifts of thanks, check out [Peter's Amazon wish list](http://www.amazon.com/gp/registry/wishlist/2NDKJIPDUYE9W).
 
-## <a id="KurtWiersma"></a>Kurt Wiersma
+## <a name="KurtWiersma"></a>Kurt Wiersma
 
 **Resident Geek**
 
@@ -42,12 +42,12 @@ For gifts of thanks, check out [Peter's Amazon wish list](http://www.amazon.com/
 
 Kurt Wiersma is an Advanced Certified ColdFusion developer and has been working with ColdFusion since version 4.5. By day Kurt works for the American Academy of Neurology and by night he consults on web applications for small to medium size businesses. In his spare tech time, he is a member of the ColdSpring, Mach-II, and CFHibernate open source projects. He recently started a open source project called Appbooster, which aims to show best practices for using several different frameworks with ColdFusion.
 
-## <a id="PositionOpen"></a>Position Open
+## <a name="PositionOpen"></a>Position Open
 
 **Community Manager**
 
 
-## <a id="KyleHayes"></a>Kyle Hayes
+## <a name="KyleHayes"></a>Kyle Hayes
 
 **Designer / Corporate Evangelist**
 
