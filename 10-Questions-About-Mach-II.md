@@ -41,7 +41,7 @@
 [idext_apache_org_licenses_LICENSE_2_0]: http://www.apache.org/licenses/LICENSE-2.0.html
 [idext_maps_grida_no]: http://maps.grida.no/
 
-## <a id="essencse"></a>What is the essence of Mach-II in a sentence or two?
+## <a name="essencse"></a>What is the essence of Mach-II in a sentence or two?
 
 Mach-II is an event-driven, object-oriented, implicit invocation, MVC
 framework for CFML that is focused on handling the basic plumbing of CFML
@@ -52,7 +52,7 @@ CFML developers a high-performance, extensible, proven framework they can
 use build highly flexible, highly maintainable applications.
 
 
-## <a id="morefeatures"></a>Tell us more about the main features!
+## <a name="morefeatures"></a>Tell us more about the main features!
 
 The main feature and characteristic of Mach-II is that it's an
 object-oriented (OO), event-driven framework. The event object is at the
@@ -129,7 +129,7 @@ grow the framework over the years, and also allows developers to easily
 grow their Mach-II applications.
 
 
-## <a id="howcomto"></a>How did Mach-II come about and what was the reason for creating it?
+## <a name="howcomto"></a>How did Mach-II come about and what was the reason for creating it?
 
 Mach-II was originally developed by Ben Edwards and Hal Helms in 2003,
 and is the original OO framework for CFML. Mach-II was originally called
@@ -167,7 +167,7 @@ documentation. For example, we added Brian FitzGerald as the Wiki
 Manager recently. We'll have even more to say about this soon.
 
 
-## <a id="devseekoutmachii"></a>When should a developer seek out Mach-II?<br />What has it got going for it?
+## <a name="devseekoutmachii"></a>When should a developer seek out Mach-II?<br />What has it got going for it?
 
 Probably the biggest thing Mach-II has going for it is how much is eases
 the pain of maintenance. If we as developers do our jobs well, the
@@ -206,7 +206,7 @@ how to expand their applications over time, Mach-II is designed to
 address these concerns.
 
 
-## <a id="prerequisites"></a>What are the pre-requisites for using Mach-II?<br /> Is there any prior knowledge that would help new users?<br />Does it use any other frameworks that could simplify or complicate things?
+## <a name="prerequisites"></a>What are the pre-requisites for using Mach-II?<br /> Is there any prior knowledge that would help new users?<br />Does it use any other frameworks that could simplify or complicate things?
 
 Developers coming to Mach-II should have a decent understanding of OO
 principles, because developing a Mach-II application more or less
@@ -242,7 +242,7 @@ things like caching and logging can be added without getting into the
 guts of the framework itself.
 
 
-## <a id="machiiapartothers"></a>What sets Mach-II apart from other frameworks?
+## <a name="machiiapartothers"></a>What sets Mach-II apart from other frameworks?
 
 We think Mach-II's long history is a big thing that sets Mach-II apart
 from other frameworks. Mach-II is the original OO framework for CFML and
@@ -268,7 +268,7 @@ users building large applications have told us time and again that
 modules are their favorite architectural feature of Mach-II.
 
 
-## <a id="machiiinthewild"></a>Are there any great examples of Mach-II "in the wild"?
+## <a name="machiiinthewild"></a>Are there any great examples of Mach-II "in the wild"?
 
 Plenty! Mach-II has been around for a long time now and has very wide
 adoption. To give some examples, parts of adobe.com are built in
@@ -351,7 +351,7 @@ framework during the development cycle and allowed us to catch any
 defects or edge cases early.
 
 
-## <a id="licensing"></a>What about licensing, community, support and documentation?
+## <a name="licensing"></a>What about licensing, community, support and documentation?
 
 Mach-II is completely open source and free to use, and is [released under the Apache 2.0 license][idext_apache_org_licenses_LICENSE_2_0], which means CFML developers can use Mach-II on all types of projects, both
 commercial/closed source as well as open source. Open source licensing
@@ -377,7 +377,7 @@ with great success. The group and on-site training we offer is another
 aspect of this, because we want our users to be successful with Mach-II
 over the long term.
 
-## <a id="machiifuture"></a>What's coming up in the future for Mach-II?
+## <a name="machiifuture"></a>What's coming up in the future for Mach-II?
 
 We're going to continue getting people information on new features as
 early as we can, which we feel is vital to the transparency and openness
@@ -408,7 +408,7 @@ features planned. We'll make our initial specifications on these new
 features available as soon as we work out some of the details, and then
 the all-important feedback loop with our users can begin.
 
-## <a id="moreinfo"></a>Where can people find more information about Mach-II?
+## <a name="moreinfo"></a>Where can people find more information about Mach-II?
 
 The official web site is at [http://www.mach-ii.com][idext_machii_com], where people will find great articles, tutorials, sample applications, and numerous other resources. People can also join the Mach-II Google Group. It's a low-traffic, high-quality group where people can feel free to ask any and all questions about Mach-II.
 
