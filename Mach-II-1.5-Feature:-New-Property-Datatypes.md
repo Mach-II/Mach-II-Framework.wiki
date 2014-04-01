@@ -13,7 +13,7 @@
 5.  [In Closing](#InClosing)
 
 
-## <a id="TheProblem"></a>The Problem
+## <a name="TheProblem"></a>The Problem
 
 Properties in Mach-II applications are a convenient way to make
 variables available throughout an entire Mach-II application. Properties
@@ -56,7 +56,7 @@ data types as properties:
     multiple places to keep track of properties, and the difference in
     treatment based on data type is unnecessarily inconsistent.
 
-## <a id="ExploringTheSolution"></a>Exploring the Solutions
+## <a name="ExploringTheSolution"></a>Exploring the Solutions
 
 Several solutions to this issue have been discussed and briefly
 explored.
@@ -133,9 +133,9 @@ new object type to Mach-II will require an update to the Mach-II plugin
 for ColdSpring so that ColdSpring can manage dependencies in the new
 object type in addition to the Mach-II object types it already handles.)
 
-## <a id="TheSolutionStructsAndArrays"></a>The Solution in Mach-II: Structs and Arrays as Properties + `New MachII.framework.Property` CFC
+## <a name="TheSolutionStructsAndArrays"></a>The Solution in Mach-II: Structs and Arrays as Properties + `New MachII.framework.Property` CFC
 
-### <a id="StructsAndArraysAsProperties"></a>Structs and Arrays as Properties
+### <a name="StructsAndArraysAsProperties"></a>Structs and Arrays as Properties
 
 As described above the addition of structs and arrays to the allowable
 data types for properties is of limited benefit, but it is also
@@ -215,7 +215,7 @@ CFCs cannot be used as elements in arrays and structs. Due to the
 complexity, we'll be limiting them to simple data types (or nested
 structs/arrays) if you choose to implement a property this way.
 
-### <a id="MachIIFrameworkProperties"></a>`MachII.framework.Property` CFC
+### <a name="MachIIFrameworkProperties"></a>`MachII.framework.Property` CFC
 
 As described above, the new `Property.cfc` framework object is a
 first-class framework object along with Listeners, Plugins, and Filters,
@@ -278,7 +278,7 @@ filters and listeners which of course would be available to the
 
 > All configuration logic should take place in a `configure()` method. Do not override the `init()` method that is inherited from the `MachII.framework.Property` (which inherits from the `MachII.framework.BaseComponent`).**
 
-### <a id="PropertyTypeShortcuts"></a>Property Type Shortcuts
+### <a name="PropertyTypeShortcuts"></a>Property Type Shortcuts
 
 As of Mach-II 1.9, you can use a shortcut for the property type when
 referencing Mach-II property CFCs that are shipped with the core
@@ -296,7 +296,7 @@ framework.
 |  `LoggingProperty`              | `MachII.logging.LoggingProperty` |
 |  `GlobalizationLoaderProperty`  | `MachII.globalization.GlobalizationLoaderProperty` |
 
-### <a id="AnonymousPropertyNames"></a>Anonymous Property Names
+### <a name="AnonymousPropertyNames"></a>Anonymous Property Names
 
 As of Mach-II 1.9, you can omit the property name for property CFCs.
 This allow for anonymous property CFCs so you do not have to arbitrarily
@@ -325,7 +325,7 @@ This feature is mainly useful for multiple properties like `UrlRoutes`
 which provide configuration information to Mach-II but are not directly
 referenced in your application.**
 
-## <a id="LoadOrderDependency"></a>Load Order Dependency
+## <a name="LoadOrderDependency"></a>Load Order Dependency
 
 Some properties may be dependent on others, because of this be aware of
 the order in which they are specified in the configuration file. As of
@@ -336,7 +336,7 @@ Mach-ii 1.9, the framework enforces a load order for the
 configuration file (but only of course if they are defined in your
 configuration.)
 
-## <a id="InClosing"></a>In Closing
+## <a name="InClosing"></a>In Closing
 
 The addition of these new property data types does not change the
 backwards compatibility of the framework nor does it force developers to

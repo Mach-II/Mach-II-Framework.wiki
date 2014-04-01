@@ -6,7 +6,7 @@
 2.  [The problem with \<cfflush\> in CFML frameworks](#TheproblemwithcfflushinCFMLframeworks)
 3.  [Possible solutions in lieu using \<cfflush\>](#Possiblesolutionsinlieuusingcfflush)
 
-## <a id="TypicalSituation"></a>Typical Situation
+## <a name="TypicalSituation"></a>Typical Situation
 
 A question Mach-II users sometimes ask is whether or not it is possible to perform a `<cfflush />` inside a view. When attempted, the following error will likely be encountered:
 
@@ -15,7 +15,7 @@ A question Mach-II users sometimes ask is whether or not it is possible to perfo
     cfthread or between a CFML custom tag start and end tag.
 ```
 
-## <a id="TheproblemwithcfflushinCFMLframeworks"></a>The problem with \<cfflush\> in CFML frameworks
+## <a name="TheproblemwithcfflushinCFMLframeworks"></a>The problem with \<cfflush\> in CFML frameworks
 
 `<cfflush>` is a tag used to push data from the server to the client at any point during a request. On it's first use in a request, `<cfflush>` also pushes the html header information out to the client and anything that is currently in the output buffer (e.g. HTML, XML, etc.).
 
@@ -27,7 +27,7 @@ Furthermore, other tags will error out if a `<cfflush />` is placed within their
 
 The bottom line is that, unfortunately, \<cfflush\> doesn't "mix well" in certain situations.
 
-## <a id="Possiblesolutionsinlieuusingcfflush"></a>Possible solutions in lieu using \<cfflush\>
+## <a name="Possiblesolutionsinlieuusingcfflush"></a>Possible solutions in lieu using \<cfflush\>
 
 Usually, `<cfflush />` is used to improve end performance of a page when delivered to a client such as a browser by "flushing" chunks of the end output buffer as the page is processing. However, there are numerous places in which performance of the application can be improved:
 

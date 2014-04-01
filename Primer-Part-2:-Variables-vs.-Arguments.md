@@ -10,7 +10,7 @@ CFML error. When trying to output an argument from the event object that
 doesn't exist, the default returned value is an empty string.
 Understanding how, where an#### Table of Contents
 
-## <a id="PopulatingtheeventobjectthroughXML"></a>Populating the event object through XML
+## <a name="PopulatingtheeventobjectthroughXML"></a>Populating the event object through XML
 
 >This section uses the version 0 files including mach-ii.xml (a.k.a. mach-ii.00.xml).
 
@@ -195,7 +195,7 @@ of defining event arguments becomes much more important when we use the
 XML pass arguments to functions in order to process or return data.
 We'll revisit this again in the step covering Listeners.
 
-## <a id="OtherChapters"></a>Other Chapters
+## <a name="OtherChapters"></a>Other Chapters
 
 -   [Mach-II Primer Series Navigation][MPS0]
 -   [Part 1 - Files versus Events][MPS1]

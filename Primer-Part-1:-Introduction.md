@@ -7,7 +7,7 @@
 3.  [How do I get started?](#HowdoIgetstarted)
 4.  [Other Chapters](#OtherChapters)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 Using a traditionally developed application, I will go step-by-step
 through the process of converting it into an Object-Oriented Mach-II
 application.
@@ -42,7 +42,7 @@ user interface into small, manageable and reusable pieces. Those pieces
 can then be tied together using a collection of process definitions,
 stored in a central location.
 
-## <a id="WhatisMachII"></a>What is Mach-II?
+## <a name="WhatisMachII"></a>What is Mach-II?
 
 Mach-II is a programming framework for CFML that integrates the
 following:
@@ -83,7 +83,7 @@ A design pattern is a defined solution to a recurring issue. The [MVC pattern](W
 
 These concepts will be defined as they are used.
 
-## <a id="HowdoIgetstarted"></a>How do I get started?
+## <a name="HowdoIgetstarted"></a>How do I get started?
 
 Install the Mach-II framework. The FAQ shows you [how to install the framework](How-Do-I-Install-Mach-II%3F) onto your CFML server.
 
@@ -106,7 +106,7 @@ than the procedural version has. In the end I hope you'll not only have
 a better understanding of how Mach-II applications are built, but how
 frameworks in general can greatly benefit your development efforts.
 
-## <a id="OtherChapters"></a>Other Chapters
+## <a name="OtherChapters"></a>Other Chapters
 
 -   [Mach-II Primer Series Navigation][MPS0]
 -   [Part 1 - Files versus Events][MPS1]

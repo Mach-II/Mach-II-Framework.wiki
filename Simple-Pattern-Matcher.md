@@ -14,11 +14,11 @@
 [idwiki_ANTPatternMatcher]: ANT-Style-Pattern-Matcher
 [idwiki_RemovingEventHandlersForSecurity]: Removing-Event-Handlers-for-Security-Reasons
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 The `MachII.util.SimplePatternMatcher` (1.8) or `MachII.util.matching.SimplePatternMatcher` (1.9+) is a new utility introduced in Mach-II 1.8 that makes matches by allowing you to use a simple `*` wildcard. This allows you to check a string against a pattern using the `*` wildcard.
 
-### <a id="ExamplePatterns"></a>Example Patterns
+### <a name="ExamplePatterns"></a>Example Patterns
 
 
 | **Pattern ** | **Text to Match** | ** Does Pattern Match?** |
@@ -38,9 +38,9 @@ The `MachII.util.SimplePatternMatcher` (1.8) or `MachII.util.matching.SimplePatt
 
 For complex pattern matching when a path separator is being used such as a file path (`/` or `\`) or url (`/`) use the [ANT Style Pattern Matcher][idwiki_ANTPatternMatcher].
 
-## <a id="PublicMethods"></a>Public Methods
+## <a name="PublicMethods"></a>Public Methods
 
-### <a id="Theinitmethod"></a>The `init` method
+### <a name="Theinitmethod"></a>The `init` method
 
 This method initializes the simple pattern matcher and takes no arguments..
 
@@ -58,7 +58,7 @@ This is how you would create an instance of the utility (1.9+):
     <cfset matcher = CreateObject("component", "MachII.util.matching.SimplePatternMatcher").init() />
 ```
 
-### <a id="TheisPatternmethod"></a>The `isPattern` method
+### <a name="TheisPatternmethod"></a>The `isPattern` method
 
 This method checks if the passed path has a pattern in it by checking to see if the pattern has any `*`'s in it and returns a boolean result.
 
@@ -78,7 +78,7 @@ Example output:
     Is 'test...' a pattern: false
 ```
 
-### <a id="Thematchmethod"></a>The `match` method
+### <a name="Thematchmethod"></a>The `match` method
 
 Performs a match of simple a pattern or array of patterns against the text. It can perform a match against a single pattern or an array of patterns.
 

@@ -10,7 +10,7 @@ By Matt Woodward (matt at mach-ii.com)
 4.  [The `var` Scope](#TheVarScope)
 5.  [Next parts of this primer](#NextPartsOfThisPrimer)
 
-## <a id="VariableScopesInCFCs"></a>Variable Scopes in CFCs
+## <a name="VariableScopesInCFCs"></a>Variable Scopes in CFCs
 
 Since CFCs are modular software components that are accessed by other
 components within an application, it is very important to consider the
@@ -18,7 +18,7 @@ scope within which data are placed when developing CFCs. The main scopes
 used (or not used in the case of a particular scope!) within a CFC are
 the `this` scope, the `variables` scope, and `var`-scoped variables.
 
-## <a id="TheThisScope"></a>The `this` Scope
+## <a name="TheThisScope"></a>The `this` Scope
 
 The `this` scope is a global scope within the CFC. Any `this`-scoped
 variables are accessible directly both inside and outside the CFC. For
@@ -76,7 +76,7 @@ that the `this` scope never be used. Many large-scale object-oriented
 CFML applications have been built since the addition of CFCs to CFML
 without ever using the `this` scope.
 
-## <a id="TheVariablesScope"></a>The `variables` Scope
+## <a name="TheVariablesScope"></a>The `variables` Scope
 
 Unlike the `this` scope, the `variables` scope is private to the CFC.
 For example, `<cfset bob.firstName = "Bill" />` cannot be called to set
@@ -101,7 +101,7 @@ data in the `variables` scope must be accessed using methods that are
 exposed publicly and that allow getting or setting data in the
 `variables` scope.
 
-## <a id="TheVarScope"></a>The `var` Scope
+## <a name="TheVarScope"></a>The `var` Scope
 
 `Var`-scoped variables are declared within `<cffunction>` tags, and they
 must be declared immediately following the `<cfargument>` tags. Unlike
@@ -178,7 +178,7 @@ the `<cfargument>` tags (trying to do so will throw a compiler error),
 developers need to do some planning before adding new variables to
 functions.
 
-## <a id="NextPartsOfThisPrimer"></a>Next parts of this primer
+## <a name="NextPartsOfThisPrimer"></a>Next parts of this primer
 - [Overview Primer][0]
 - [Part 1: Definition and History][1]
 - [Part 2: Structure of CFCs][2]

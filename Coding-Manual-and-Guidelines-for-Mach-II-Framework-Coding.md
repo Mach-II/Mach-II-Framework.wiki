@@ -16,11 +16,11 @@
     -  [Method Calls](#MethodCalls)
 8.  [Making Commits](#MakingCommits)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 This manual and guidelines document was developed to continue the effort to maintain the consistency of code formatting, style and syntax that the framework uses. Team Mach-II believes that following these guidelines will help Mach-II Framework developers to write more maintainable code and continue the consistent coding style set forth by previous versions.
 
-## <a id="Copyright"></a>Copyright
+## <a name="Copyright"></a>Copyright
 
 -   All text and source code files must have a file header comment section that includes our license and copyright notices. All Mach-II code is released under the GPL3 License with Classpath Exception. All files must have the license notice in the file header comments for it to be included under the Apache 2.0 license. If you are a creator of a new file which will be committed to our repository for the first time, you should fill out the appropriate contributor name and email address; otherwise leave the attribute section as it was defined by the original contributor. We use this information for tracking the original contributor for legal reasons (i.e. copyright disputes, patent grants, etc.).
 
@@ -71,7 +71,7 @@ Below is a sample:
 
 -   All contributed code, file, graphics, etc. become the property of the Mach-II project under the terms of contributors license. See [how to become a contributor](/machii/wiki/FAQBecomingAContributor) for more information.
 
-## <a id="General"></a>General
+## <a name="General"></a>General
 -   All code must be able to run on Adobe `ColdFusion 7+` and `Open BlueDragon` . Do not use newer functions or tags that are not available on those CFML engines (with the exception of the threading adapter that abstracts the different threading implementations).
 -   We use close all tags with trailing slashes `/` (XML style) with the exception of `<cfelse>`.
 
@@ -90,12 +90,12 @@ Below is a sample:
         </cfif>
     ```
 
-## <a id="Commenting"></a>Commenting
+## <a name="Commenting"></a>Commenting
 
 -   All methods should have a `hint` except for getters/setters. If the setter / getter does something like data validation, it is a good idea to document this additional behavior in the `hint` of the method.
 -   All code comments should explain the intent of the code and should not describe what the code does. Comments like `loop over this` are less helpful than `search this to see if we need to do that`.
 
-## <a id="Variables"></a>Variables
+## <a name="Variables"></a>Variables
 
 -   All variables must be prefixed by the correct scope.
 -   Use variable names that describe the purpose of the variable. Do not use nonsensical variable names like `x` or `tmp` or abbreviate parts of the variable name.
@@ -108,7 +108,7 @@ Below is a sample:
     <cfset var someElement = arguments.thisStruct.someElement />
     ```
 
-## <a id="CodeFormatting"></a>Code Formatting
+## <a name="CodeFormatting"></a>Code Formatting
 
 -   All CFCs should follow a similar format with the following sections in the order of properties, initialization / configuration, public functions, public functions - utils, protected functions and accessors (see example below).
 -   All var'ed variables should have one line of space between the top of `<cffunction>` tag and the first var'ed variable and one line of space between the last var'ed variable and the first line of logic.
@@ -261,18 +261,18 @@ Below is a sample:
     </cfcomponent>
 ```
 
-## <a id="CodingPreferences"></a>Coding Preferences
+## <a name="CodingPreferences"></a>Coding Preferences
 
 Most of the coding preferences have been setup to keep the code base similar as it matures or have been setup to allow for maximum cross CFML engine compatibility for our target engines and versions.
 
-### <a id="Conditions"></a>Conditions
+### <a name="Conditions"></a>Conditions
 
 -   Favor using short circuit conditions when multiple conditionals are in an `if` or `elseif` statement. This allows the condition to fast-fail which ultimately improve performance as all CFML engine will skip over the code block upon discovering the first condition that fails and will not evaluate any other conditions.
 -   When evaluating a boolean, there is no need to test the condition using `myBoolean EQ false` or `myBoolean EQ true`. All conditionals use boolean logic:
     -   Use `<cfif myBoolean>` when checking if true
     -   Use `<cfif NOT myBoolean` when checking if false
 
-### <a id="Loops"></a>Loops
+### <a name="Loops"></a>Loops
 
 **Arrays**
 
@@ -293,12 +293,12 @@ Most of the coding preferences have been setup to keep the code base similar as 
     -   `key`
     -   Variable names like `i` or `k` can easily be confused with array index names so favor not to use this names.
 
-### <a id="MethodCalls"></a>Method Calls
+### <a name="MethodCalls"></a>Method Calls
 
 -   Favor using `StructKeyExists()` over `IsDefined()` when possible
 -   Favor using direct struct declaration (e.g. `myStruct.key = "something"` or `myStruct[keyName] = "something"`) over `StructInsert()`. Use `StructInsert()` only when you want to throw an exception when a key is already defined. This behavior is better than having to test for a key name first with `StructKeyExists()`.
 
-## <a id="MakingCommits"></a>Making Commits
+## <a name="MakingCommits"></a>Making Commits
 
 -   Do not commit code that will break the build. Instead make a person branch in the `branches` folder of the version you are working in.
 -   All commits must have a full length and descriptive commit note. Our repository will reject any commits that do not have any commit notes.

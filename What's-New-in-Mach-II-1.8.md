@@ -29,13 +29,13 @@
 7.  [What You Can Do To Help](#WhatYouCanDoToHelp)
 8.  [The Road Ahead](#TheRoadAhead)
 
-## <a id="TheEthosofMachII_1_8"></a>The Ethos of Mach-II 1.8
+## <a name="TheEthosofMachII_1_8"></a>The Ethos of Mach-II 1.8
 
 
 > Things should be made as simple as possible, but not simpler. (Albert Einstein, 1879–1955)
 
 
-## <a id="MachII_1_8_Goals"></a>Mach-II 1.8 Goals
+## <a name="MachII_1_8_Goals"></a>Mach-II 1.8 Goals
 
 In addition to the introduction of new features that Mach-II developers have requested, we had several other goals during the development of Mach-II 1.8.
 
@@ -44,7 +44,7 @@ In addition to the introduction of new features that Mach-II developers have req
 -   Refine and expand features introduced is previous versions of the framework.
 -   Set the stage for future version of Mach-II (1.9 and 2.0). We made several behind-the-scenes changes that will enable functionality we have planned for Mach-II 1.9, which we are currently targeting for late Q2 / early Q3 2010.
 
-## <a id="MachII_1_8_FeatureOverview"></a>Mach-II 1.8 Feature Overview
+## <a name="MachII_1_8_FeatureOverview"></a>Mach-II 1.8 Feature Overview
 
 Although in terms of version numbering Mach-II 1.8 is only a "2 point release" over Mach-II 1.6, numerous new features are introduced in Mach-II 1.8. In addition to bug fixes and general performance improvements, the new features in Mach-II 1.8 are as follows:
 
@@ -60,19 +60,19 @@ Although in terms of version numbering Mach-II 1.8 is only a "2 point release" o
 -   Toolkit Enhancements (`Assert`, `ANTPathMatcher`, `SimpleMatcher`)
 -   Vastly improved whitespace suppression reduces whitespace produced in output by framework files
 
-## <a id="MachII_1_8_FeaturesinDepth"></a>Mach-II 1.8 Features in Depth
+## <a name="MachII_1_8_FeaturesinDepth"></a>Mach-II 1.8 Features in Depth
 
-### <a id="FormTagLibrarywithDataBinding"></a>Form Tag Library with Data Binding
+### <a name="FormTagLibrarywithDataBinding"></a>Form Tag Library with Data Binding
 
 The Mach-II form tag library is a comprehensive set of data binding aware custom CFML tags that produce HTML form elements. Each tag supports all corresponding HTML form element attributes in a familiar and intuitive to use manner. The generated output of each tag is HTML 4.01/XHTML 1.0 compliant.
 
 The big difference between other form tag libraries and the Mach-II form tag library is that our library is integrated with Mach-II. This gives our library access to Mach-II related functionality. As you will see in the following examples, the form tag library makes developing views with forms easier to develop, maintain and ultimately read when editing code. In the future, this library will integrate with our planned validation framework (which will be Mach-II MVC independent) and will provide seamless integration between client and server side validation. [View the full spec](The-Form-Tag-Library).
 
-### <a id="Enhancedevent_beanCommand"></a>Enhanced `event-bean` Command
+### <a name="Enhancedevent_beanCommand"></a>Enhanced `event-bean` Command
 
 We have enhanced the `event-bean` command with nested `inner-bean` and `field` tags. This allows you to populate nested beans (beans of composition) and directly integrates with the form tag library. Check out [Event-Beans](Introduction-to-Beans#wiki-MachIIBeanSupport) for more information. The `event-bean` enhancement was developed from a concept submitted by a community member through our call for features program. This just proves that at Mach-II - we're community driven.
 
-### <a id="ViewTagLibrary"></a>View Tag Library
+### <a name="ViewTagLibrary"></a>View Tag Library
 
 The Mach-II view tag library is a comprehensive set of CFML tags that reduce writing mundane or complex code within your views.
 
@@ -89,17 +89,17 @@ We have integrated the usage of the !HTMLHelperProperty methods into convenient 
 Other compelling tags are the `flip` tag. [View the full spec](The-View-Tag-Library).
 
 
-### <a id="EnvironmentProperty"></a>Environment Property
+### <a name="EnvironmentProperty"></a>Environment Property
 
 The Environment Property is a pre-built Mach-II property which helps you easily define and manage environment specific properties within your .xml configuration file. While `property` offers the ability to configure as many environments as you wish, many developers only utilize development and production environments. If you do not need to use a particular environment, simply do not define it in your configuration file. The environment property allows for an unlimited number of environments to be setup. Each environment can be named anything except for a short list of reserved names as they conflict with other parameter names used by environment property. [View the full spec](Environment-Platform-Specific-Properties).
 
-### <a id="HTMLHelperProperty"></a>HTML Helper Property
+### <a name="HTMLHelperProperty"></a>HTML Helper Property
 
 The HTML Helper Property is a pre-built Mach-II property which helps you cut down on redundant HTML tasks like including JavaScript and CSS files within your views. As Web developers, we are readily aware that each request in our application has a number of responsibilities. In a Mach-II application, for example, each request may need to process a login filter, notify a listener to retrieve a required data set, and execute a subroutine to build a composite view. In addition to these necessary tasks, most requests have more redundant responsibilities such as including necessary JavaScript files, CSS files, adding meta information, links such as RSS or icons and specifying the doctype for a request.
 
 These redundant tasks collectively fall outside the scope of custom CFML application development, and instead are necessary parts of constructing a relatively basic HTML request. The Mach-II HtmlHelperProperty provides an easy way to alleviate the headache often associated with these types of tasks by managing them in an organized way. [View the full spec](HTML-Helper-Property).
 
-### <a id="View_Loaders"></a>View-Loaders
+### <a name="View_Loaders"></a>View-Loaders
 
 One of the Mach-II XML configuration file sections that can become rather unruly is the \<page-views\> section. A smart developer will use some sort of convention when structuring views and page-view names. However, this becomes rather tedious over time as the size of the application grows because you have to manually add each \<page-view\> in XML. It can be prone to error because it's easy to forget to add a new \<page-view\>. View loaders are a CFC that would allow a developer to load views based on convention such as using an ANT-style path matching pattern.
 
@@ -107,19 +107,19 @@ Using the pattern view loader, each directory and file name would be translated 
 
 The addition of view loaders would allow developers to auto-register page-views by convention thus reducing a normally tedious task of registering views. Also, developers could define multiple view-loaders in the page-views section or create their own loader by extending a particular Mach-II CFC. [View the full spec](View-Loaders).
 
-### <a id="Call_MethodCommand"></a>Call-Method Command
+### <a name="Call_MethodCommand"></a>Call-Method Command
 
 Often when writing Mach II applications the developer is required to create a method in a listener that simply calls a method in the application's service layer with out any additional logic. This requires the developer to write extra listener methods that don't really serve any purpose. Mach II should make this easier by providing a command that can be used in the Mach II configuration file to allow the framework to call a method in the service layer and optionally put the result in an event argument. Simple argument passing should be allowed via the use of the new expression syntax for access elements in the event or properties objects. [View the full spec](M2SFP-1.8-Call-Method-Command).
 
-### <a id="EnhancedRedirectFunctionality"></a>Enhanced Redirect Functionality
+### <a name="EnhancedRedirectFunctionality"></a>Enhanced Redirect Functionality
 
 Enhanced redirect functionality will allow redirects to be issued from within Mach-II filters, plugins, and listeners with the new redirectEvent() and redirectEventInModule() methods. These redirects will still support complex argument persistence and will allow flow information to be abstracted from listeners through the built-in support of event-mappings. [View the full spec](Redirect-Enhancements).
 
-### <a id="IndividualObjectReload"></a>Individual Object Reload
+### <a name="IndividualObjectReload"></a>Individual Object Reload
 
 The new Mach-II dashboard allows developers to cut down on development time by reloading individual objects when necessary rather than reloading an entire application. This is all controlled from a convenient user interface.
 
-### <a id="ToolkitEnhancements"></a>Toolkit Enhancements
+### <a name="ToolkitEnhancements"></a>Toolkit Enhancements
 
 [View full spec](Toolkit-Enhancements).
 
@@ -139,15 +139,15 @@ The `MachII.util.AntPathMatcher` is a new utility that was introduced back in Ma
 
 One of the more common uses for the utility is to see if a file path matches a certain pattern. This is useful for loading files on convention. For example, we use the utility for the new pattern [view-loader](View-Loaders) in Mach-II 1.8 which loads all views that match a certain pattern. By default, the pattern used for the view-loader is `/views/**/*.cfm` which will match all `.cfm` files (the `*.cfm` part of the pattern) in the `/views` directory (the `/views/` part of the pattern) and any directory below that (the `**/` part of the pattern and without this part the matched paths would be to `.cfm` files that are in the `/views/` directory only).
 
-### <a id="ImprovementstoBuildUrlandtheadditionOfSESURLRoutes"></a>Improvements to ` BuildUrl` and the addition of SES URL Routes
+### <a name="ImprovementstoBuildUrlandtheadditionOfSESURLRoutes"></a>Improvements to ` BuildUrl` and the addition of SES URL Routes
 
 Several members of the Mach II community have requested enhancements to the `buildURL` functionality that was introduced in Mach II 1.5 as part of our support for search engine friendly URLs. In addition to these enhancements the Team Mach II added a new feature to make it easier to setup special search engine friendly URL schemes known as "routes". [View full spec](Search-Engine-Safe-and-URL-Improvements).
 
-### <a id="ImprovedWhitespaceSuppression"></a>Improved Whitespace Suppression
+### <a name="ImprovedWhitespaceSuppression"></a>Improved Whitespace Suppression
 
 We've vastly reduced the amount of whitespace that the core framework files produce. We've virtually eliminated the majority of the whitespace produced.
 
-### <a id="MiscellaneousAdditionOrChanges"></a>Miscellaneous Addition or Changes
+### <a name="MiscellaneousAdditionOrChanges"></a>Miscellaneous Addition or Changes
 
 -   Vastly improved whitespace suppression reduces whitespace produced in output by framework files
 -   [CopyToScope() helper method in views](Using-copyToScope-Helper-Method-in-Views)
@@ -162,7 +162,7 @@ We've vastly reduced the amount of whitespace that the core framework files prod
 -   Many small performance improvements such as removed repeated method calls to resources and conditionals that evaluated the same in loop iterations and changed some Java objects to be more "static" in nature instead of being instantiated in each method body repeatedly.
 -   Remove generation of cfcs for method injection for ColdSpring "depends" integration. Test case showed 9,500% performance improvement. See ticket (trac-wiki) #456 "enhancement: Remove generation of cfcs for method injection for ColdSpring `depends` ... (closed: fixed)") for more information.
 
-### <a id="FixedDefectsFromPreviousVersions"></a>Fixed Defects from Previous Versions
+### <a name="FixedDefectsFromPreviousVersions"></a>Fixed Defects from Previous Versions
 
 **Publish command does not bubble exceptions properly**
 
@@ -220,7 +220,7 @@ We now assert the target contentArg/Key is a simple value and throw a friendly e
 
 Fixed so all args are ordered alpha-numeric which provides consistent URLs for search engines. This is especially important for SES URLs. For more information see ticket (trac-wiki) #264 "defect: BuildUrl() and related methods orders args randomly (closed: fixed)").
 
-## <a id="MachII_SimplicityOnGoogleAppEngine"></a>Mach-II Simplicity on Google App Engine
+## <a name="MachII_SimplicityOnGoogleAppEngine"></a>Mach-II Simplicity on Google App Engine
 
 At this time, Mach-II Simplicity runs on Google App Engine (GAE) using [Open BlueDragon](http://www.openbluedragon.org) GAE edition. Support for this version of Mach-II is not officially supported because OpenBD is still in beta and we are working with the OpenBD team to resolve any issues with the GAE edition.
 
@@ -228,19 +228,19 @@ The first production site running OpenBD GAE and Mach-II Simplicity is:
 
 [http://www.legatowheels.com](http://www.legatowheels.com)
 
-### <a id="KnownIssues"></a>Known Issues
+### <a name="KnownIssues"></a>Known Issues
 
 **cfdirectory with action="list" gives incorrect results**
 
 This defect on !OpenBD GAE affects the new `PatternViewLoader`. This issue can be tracked by following [OpenBD issue 170](http://code.google.com/p/openbluedragon/issues/detail?id=170). A temporary "hack" fix for the `PatternViewLoader` is available from Team Mach-II until this issue is resolved in !OpenBD GAE edition. This has been fixed in the nightly builds or official releases after December 9th, 2009.
 
-### <a id="DifferencesInBehavior"></a>Differences in Behavior
+### <a name="DifferencesInBehavior"></a>Differences in Behavior
 
 **Auto-dimensions in the `HtmlHelperProperty` is not supported**
 
 The auto-dimensions for images in the `HtmlHelperProperty` is not supported because the Java `java.awt.*` package is a restricted package on Google App Engine. Any image without width or height attributes that normally would get auto-dimensions is just ignored and no width or height is appended to the HTML `img` tag.
 
-## <a id="SpecialThanks"></a>Special Thanks
+## <a name="SpecialThanks"></a>Special Thanks
 
 Team Mach-II would like to send a special thanks to the following individuals that helped us produce Mach-II Simplicity by providing feedback, testing nightly / release candidate builds, test cases / application or finding defects (in no particular order):
 
@@ -269,7 +269,7 @@ We hope that the above list shows how great of a community we have for Mach-II a
 
 This list is by no means a complete list of people Team Mach-II would like to thank. If you participated by filing a defect, patch, enhancement and have been inadvertently left of this list, we're so sorry we forgot you. You're efforts have not been forgotten and please consider yourself thanked!
 
-## <a id="WhatYouCanDoToHelp"></a>What You Can Do To Help
+## <a name="WhatYouCanDoToHelp"></a>What You Can Do To Help
 
 First and foremost, thank you for using Mach-II! We continue to strive to make Mach-II the best MVC framework for CFML development, and your use of and feedback about Mach-II is a vital part of our development process.
 
@@ -284,6 +284,6 @@ If you'd like to help further, there are many ways to do so:
 
 In terms of helping us, a little goes a long way. If everyone using Mach-II spent even 10 minutes helping out with documentation, that translates into a massive number of man hours contributed to the project.
 
-## <a id="TheRoadAhead"></a>The Road Ahead
+## <a name="TheRoadAhead"></a>The Road Ahead
 
 After we recover from the 1.8 release, we're going to dive right into Mach-II 1.9, which we're targeting for release in the late Q1 / early Q2 2010.

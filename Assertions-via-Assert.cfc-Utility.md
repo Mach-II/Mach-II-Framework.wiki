@@ -25,13 +25,13 @@
         -   [Example Syntax](#ExampleSyntax5)
         -   [Arguments](#Arguments5)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 This new utility CFC provides assertion methods to aid in the basic validation of arguments. An assertion in this case is an expectation or assumption that something must be true at run time for the code to continue to work. A typical location to do an assertion is to check configure-time parameters in a Mach-II filter at runtime in an effort to "assert" they are valid and to thrown an exception if an assertion fails. A major advantage of doing run-time checking of parameters that when an assertion fails does occur it is detected immediately rather than later through its often obscure side-effects. It is easy to pin-point the error without time consuming debugging because if an assertion fails the developer receives an exception message (and optional details) along with the location of the failed assertion.
 
 The `Assert.cfc` that comes bundled with Mach-II offers several different types of basic assertion methods that we will look at later. However, it should be noted that the assertion utility is not designed to be used for user input validation (such as form validation), but as an utility to aid developers in performing simple checking of incoming arguments or parameters.
 
-## <a id="BeforeandAfterExamples"></a>Before and After Examples
+## <a name="BeforeandAfterExamples"></a>Before and After Examples
 
 Here is an example of some basic validation of a configuration parameter used in the timespan cache strategy that is bundled with Mach-II.
 
@@ -64,7 +64,7 @@ Below is an example using an assertion that will throw an exception if the expre
 
 As you can see, the assert code is easier to read and has more compact code.
 
-## <a id="UsingAssertionsinMachIIExtendedComponents"></a>Using Assertions in Mach-II Extended Components
+## <a name="UsingAssertionsinMachIIExtendedComponents"></a>Using Assertions in Mach-II Extended Components
 
 Performing assertions on incoming parameters in Listeners, Filters, Plugins and Properties are important aspect of developing these components. The Mach-II Assert class is available in all Mach-II developer extended components and can be gotten by calling the following code in our example listener CFC:
 
@@ -72,15 +72,15 @@ Performing assertions on incoming parameters in Listeners, Filters, Plugins and 
     <cfset getAssert().hasText(getParameter('someParam'), "The 'someParam' parameter needs to have some text.") />
 ```
 
-## <a id="AssertionMethods"></a>Assertion Methods
+## <a name="AssertionMethods"></a>Assertion Methods
 
 The `MachII.utils.Assert` CFC comes bundled with six basic assertion methods. Let's take a deeper look at what can be done with these methods.
 
-### <a id="ThedoesNotContainMethod"></a>The `doesNotContain()` Method
+### <a name="ThedoesNotContainMethod"></a>The `doesNotContain()` Method
 
 The `doesNotContain` method asserts that the given text does not contain the given substring (case-senstive). It the substring is found, an exception is thrown.
 
-#### <a id="ExampleSyntax"></a>Example Syntax
+#### <a name="ExampleSyntax"></a>Example Syntax
 
 ```cfm
     <cfset assert = CreateObject("component", "MachII.util.Assert).init() />
@@ -91,7 +91,7 @@ The `doesNotContain` method asserts that the given text does not contain the giv
 
 The above code would **not** generate an exception at runtime because the text does not have the substring of `Jumps` (case-sensitive) in it and therefor no match is found.
 
-#### <a id="Arguments"></a>Arguments
+#### <a name="Arguments"></a>Arguments
 
 
 | **Argument Name** | **Required** | **Default** | **Description** |
@@ -101,11 +101,11 @@ The above code would **not** generate an exception at runtime because the text d
 |message|false|[Assertion failed] - this text argument must not contain the substring '#arguments.substring#'.|The message to throw if the assertion fails.|
 |detail|false|nothing|The detail (additional information) to throw if the assertion fails.|
 
-### <a id="ThehasLengthMethod"></a>The `hasLength()` Method
+### <a name="ThehasLengthMethod"></a>The `hasLength()` Method
 
 The `hasLength` method asserts that the given text is not empty (does not trim the incoming text). If the length of the text is 0, an exception is thrown.
 
-#### <a id="ExampleSyntax1"></a>Example Syntax
+#### <a name="ExampleSyntax1"></a>Example Syntax
 
 ```cfm
     <cfset assert = CreateObject("component", "MachII.util.Assert).init() />
@@ -115,7 +115,7 @@ The `hasLength` method asserts that the given text is not empty (does not trim t
 
 The above code **would** generate an exception at runtime because the `howSmartAmI` variable currently has a length of 0.
 
-#### <a id="Arguments1"></a>Arguments
+#### <a name="Arguments1"></a>Arguments
 
 | **Argument Name** | **Required** | **Default** | **Description** |
 | ----------------- | ------------ | ----------- | --------------- |
@@ -123,11 +123,11 @@ The above code **would** generate an exception at runtime because the `howSmartA
 |message|false|[Assertion failed] - this text argument must have length; it cannot be empty.|The message to throw if the assertion fails.|
 |detail|false|nothing|The detail (additional information) to throw if the assertion fails.|
 
-### <a id="ThehasTextMethod"></a>The `hasText()` Method
+### <a name="ThehasTextMethod"></a>The `hasText()` Method
 
 The `hasText` method assert that the given string has valid text content; it must not be a zero length string and must contain at least one non-whitespace character.
 
-#### <a id="ExampleSyntax2"></a>Example Syntax
+#### <a name="ExampleSyntax2"></a>Example Syntax
 
 ```cfm
     <cfset assert = CreateObject("component", "MachII.util.Assert).init() />
@@ -137,7 +137,7 @@ The `hasText` method assert that the given string has valid text content; it mus
 
 The above code would **not*throw an exception because the text variables has at least one non-whitespace character in it.***
 
-#### <a id="Arguments2"></a>Arguments
+#### <a name="Arguments2"></a>Arguments
 
 | **Argument Name** | **Required** | **Default** | **Description** |
 | ----------------- | ------------ | ----------- | --------------- |
@@ -145,11 +145,11 @@ The above code would **not*throw an exception because the text variables has at 
 |message|false|[Assertion failed] - this text argument must contain valid text content.|The message to throw if the assertion fails.|
 |detail|false|nothing|The detail (additional information) to throw if the assertion fails.|
 
-### <a id=""></a>The `isNumber()` Method
+### <a name=""></a>The `isNumber()` Method
 
 The `isNumber` method assert that the given text is a number such as a whole number (ex. `10`) or a decimal (ex. `9000.25`). This will fail if there are commas in the string (such to denote the thousands place).
 
-#### <a id="TheisNumberMethod"></a>Example Syntax
+#### <a name="TheisNumberMethod"></a>Example Syntax
 
 ```cfm
     <cfset assert = CreateObject("component", "MachII.util.Assert).init() />
@@ -159,7 +159,7 @@ The `isNumber` method assert that the given text is a number such as a whole num
 
 The above assertion would thrown an exception because it is not a valid number (due to the comma).
 
-#### <a id="Arguments3"></a>Arguments
+#### <a name="Arguments3"></a>Arguments
 
 | **Argument Name** | **Required** | **Default** | **Description** |
 | ----------------- | ------------ | ----------- | --------------- |
@@ -167,11 +167,11 @@ The above assertion would thrown an exception because it is not a valid number (
 |message|false|[Assertion failed] - this text argument must be numeric.|The message to throw if the assertion fails.|
 |detail|false|nothing|The detail (additional information) to throw if the assertion fails.|
 
-### <a id="TheisTruMethod"></a>The `isTrue()` Method
+### <a name="TheisTruMethod"></a>The `isTrue()` Method
 
 The `isTrue` method asserts that the given expression is true.
 
-#### <a id="ExampleSyntax4"></a>Example Syntax
+#### <a name="ExampleSyntax4"></a>Example Syntax
 
 ```cfm
     <cfset assert = CreateObject("component", "MachII.util.Assert).init() />
@@ -182,7 +182,7 @@ The `isTrue` method asserts that the given expression is true.
 
 It is unknown whether the assert would pass or fail because the values are randomly generated, however if an exception was thrown we would be able to see what numbers were randomly generated.
 
-#### <a id="Arguments4"></a>Arguments
+#### <a name="Arguments4"></a>Arguments
 
 | **Argument Name** | **Required** | **Default** | **Description** |
 | ----------------- | ------------ | ----------- | --------------- |
@@ -190,11 +190,11 @@ It is unknown whether the assert would pass or fail because the values are rando
 |message|false|[Assertion failed] - this expression argument must be true.|The message to throw if the assertion fails.|
 |detail|false|nothing|The detail (additional information) to throw if the assertion fails.|
 
-### <a id="ThenotEmptyMethod"></a>The `notEmpty()` Method
+### <a name="ThenotEmptyMethod"></a>The `notEmpty()` Method
 
 The `notEmpty` method asserts that the passed query, struct or array is not empty.
 
-#### <a id="ExampleSyntax5"></a>Example Syntax
+#### <a name="ExampleSyntax5"></a>Example Syntax
 
 ```cfm
     <cfset assert = CreateObject("component", "MachII.util.Assert).init() />
@@ -204,7 +204,7 @@ The `notEmpty` method asserts that the passed query, struct or array is not empt
 
 The above code would generate an exception because the people variable is empty.
 
-#### <a id="Arguments5"></a>Arguments
+#### <a name="Arguments5"></a>Arguments
 
 | **Argument Name** | **Required** | **Default** | **Description** |
 | ----------------- | ------------ | ----------- | --------------- |

@@ -16,7 +16,7 @@
     -   [Common Exceptions When Application is Being Developed](#CommonExceptionsWhenApplicationisBeingDeveloped)
 6.  [Additional Notes and Considerations](#AdditionalNotesandConsiderations)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 Exception handling in Mach-II makes use of the same event model that normal event processing uses. Exceptions occurring in business logic should typically be caught and handled before reaching the framework level. However, the framework itself will throw some exceptions directly.
 
@@ -51,7 +51,7 @@ Example from a `mach-ii.xml` file:
     </mach-ii>
 ```
 
-## <a id="ExceptionProcessWalkthrough"></a>Exception Process Walkthrough
+## <a name="ExceptionProcessWalkthrough"></a>Exception Process Walkthrough
 
 Whether an exception is thrown by the framework itself or caught as a result of a business logic error, it will be handled in the same fashion. When an exception is caught by Mach-II, the following occurs:
 
@@ -65,7 +65,7 @@ Whether an exception is thrown by the framework itself or caught as a result of 
 8.  The exception event is announced.
 9.  The exception event is handled like any other event.
 
-## <a id="TheExceptionObject"></a>The `Exception` Object
+## <a name="TheExceptionObject"></a>The `Exception` Object
 
 The `Exception` object models an un-handled exception caught by the framework. The framework encapsulates the `cfcatch` and other data into a more manageable CFC so that developers can use it to build their own error handling system. The following information via getters is available in the `Exception` object:
 
@@ -85,9 +85,9 @@ Once an un-handled exception occurs, you can get the generated `Exception` objec
     event.getArg('exception')
 ```
 
-## <a id="LeveragingtheExceptionHandlingProcess"></a>Leveraging the Exception Handling Process
+## <a name="LeveragingtheExceptionHandlingProcess"></a>Leveraging the Exception Handling Process
 
-### <a id="handleExceptionPluginPoint"></a>`handleException` Plugin Point
+### <a name="handleExceptionPluginPoint"></a>`handleException` Plugin Point
 
 You can use the `handleException` plugin point to catch a missing event handler and route it to a generic event handler. A common example is routing a specific event handler (which does not exist in the configuration xml) like `admin.568.update` to `admin.update`. The plugin point could use the data point of `568` to set an event arg named `admin=568` so the generic event named `admin.update` can perform the specified operation. In the `handleException` plugin point you would call:
 
@@ -105,7 +105,7 @@ Once the exception event starts processing, you can get at the original event da
 
 The `missingEvent` was added in Mach-II 1.6 and is not available in previous releases.
 
-### <a id="HandlingUndefinedEventsinthehandleExceptionPluginPoint"></a>Handling Undefined Events in the `handleException` Plugin Point
+### <a name="HandlingUndefinedEventsinthehandleExceptionPluginPoint"></a>Handling Undefined Events in the `handleException` Plugin Point
 
 If a user mistypes a URL or otherwise requests an event that is not defined, you want to be able to handle this is a generic fashion. You can do this in the `handleException` plugin point. However, because this plugin point can be called before event processing begins you need to check for the existence of either the currentEvent *or* the nextEvent. A request for an event that cannot be found in the mach-ii.xml config will throw an error in the `preProcess` plugin point because the eventContext passed in as that argument won't be of type `MachII.framework.EventContext` (because the framework won't be able to match an event in the mach-ii.xml configuration to the invalid request from the user). You can check for either the current or nextEvent as follows:
 
@@ -139,7 +139,7 @@ If a user mistypes a URL or otherwise requests an event that is not defined, you
     </cffunction>
 ```
 
-### <a id="CustomizingtheexceptionEventHandler"></a>Customizing the `exception` Event-Handler
+### <a name="CustomizingtheexceptionEventHandler"></a>Customizing the `exception` Event-Handler
 
 Another common use of the exception handling is to show a nice error page to users when the application is deployed in a production environment and debugging/exception data to developers when the application is deployed in a development or staging environment. You can accomplish this by using an event-filter to announce the correct event based on where the application is deployed (simplest is sniffing the `cgi.server_name`) and then define `exception.production` and `exception.development` event handlers.
 
@@ -266,13 +266,13 @@ The `enableProductionExceptionHandling` parameter either takes boolean (true/fal
 
 As the code shows when the application is deployed in a `production` environment, the event-filter snoops the exception type to determine what exception event handler should be announced. Whereas when the application deployed in `development` environments, we announce a developer aimed event-handler.
 
-### <a id="SendingProperHTTPStatusCodes"></a>Sending Proper HTTP Status Codes
+### <a name="SendingProperHTTPStatusCodes"></a>Sending Proper HTTP Status Codes
 
 Since Mach-II is handling all of the requests through the `index.cfm` file (i.e. front controller handling), your web server will always send out an `200 OK` HTTP status code for all requests. This is not ideal when dealing with search engine spiders that may request out dated URLs (i.e. URLs with incorrect event handler names in them). Search engine spiders will repeatedly re-request old URLs that are processed by your exception handling process if a `200 OK` is always sent back because the spider thinks this is a valid URL target. Be sure to always send a `404 Not Found` back for event handlers that are not found or not publicly accessible (i.e. `<event-handler event="something" access="private">`). For exceptions that are not handled by your code (i.e. syntax error, DB error, lock timeouts, etc.), be sure to send back a `500 Error` status code so the spider will retry this URL again in the future. The above code demonstrates sending out proper HTTP status codes.
 
 Also note well, we are using the publicly available methods in the `EventContext` to send the proper statuscode codes back instead of using the `cfheader`. This is especially important if you are using Mach-II caching as the caching package does record headers created through these methods and replays them back when using cached data. The caching package does not replay headers created with `cfheader` because the `EventContext` methods act as wrappers for `cfheader` and they observe the headers that you want to send so they can be replayed in future requests if using cached data. This also applies to calls to `cfhtmlheadelement` be sure to use `addHtmlHeadElement()` method.
 
-### <a id="UsingEventMappingstoRouteExceptionstoSpecializedExceptionEventHandlers"></a>Using Event-Mappings to Route Exceptions to Specialized Exception Event Handlers
+### <a name="UsingEventMappingstoRouteExceptionstoSpecializedExceptionEventHandlers"></a>Using Event-Mappings to Route Exceptions to Specialized Exception Event Handlers
 
 You can use an event-mapping to map an exception from your default exception event handler to a specialized event handler. This is only useful in certain circumstances (it's not recommended to do this in all events), but is very useful in certain situations.
 
@@ -287,11 +287,11 @@ You can use an event-mapping to map an exception from your default exception eve
     </event-handler>
 ```
 
-## <a id="ListofCommonExceptionTypesThrownbyMachII"></a>List of Common Exception Types Thrown by Mach-II
+## <a name="ListofCommonExceptionTypesThrownbyMachII"></a>List of Common Exception Types Thrown by Mach-II
 
 There are several exception types that can be thrown by the framework itself. Below is a list of types and the situations in which they can be thrown:
 
-### <a id="CommonExceptionsWhenApplicationisDeployedtoProduction"></a>Common Exceptions When Application is Deployed to Production
+### <a name="CommonExceptionsWhenApplicationisDeployedtoProduction"></a>Common Exceptions When Application is Deployed to Production
 
 All of the below exceptions can occur when an user mistypes an URL or clicks on a link with an incorrect of out-dated event-handler in it. Technically none of the exceptions above are all the exceptional in nature because they all map to a `404 Not Found` HTTP status code. All of these exceptions should be covered by your exception handling so you can present a friendly exception page the user.
 
@@ -302,7 +302,7 @@ All of the below exceptions can occur when an user mistypes an URL or clicks on 
 |`MachII.framework.EventHandlerNotAccessible`|This exception occurs when a requested event-handler cannot be invoked directly from a URL (i.e. `<event-handler event="something" access="private">`). Such event-handlers are common for events that should only be programmatically announced from within the framework code (i.e. listener, plugin or filter), but not directly via an URL in the browser. The best security practice is use the same event-handler as `EventHandlerNotDefined` and treat direct requests to these event-handlers via a browser as `404 Not Found`. This way nobody can even guess if an event-handler with an access modifier of `private` event exists.|
 |`MachII.framework.UrlRouteNotDefined`|This exception occurs if an user tries to request an URL route that is not defined in your application.|
 
-### <a id="CommonExceptionsWhenApplicationisBeingDeveloped"></a>Common Exceptions When Application is Being Developed
+### <a name="CommonExceptionsWhenApplicationisBeingDeveloped"></a>Common Exceptions When Application is Being Developed
 
 All of the below exceptions can occur during the development of your application. Usually, these exceptions are normally discovered during the development of your application and are corrected before being deployed to production. These types of exceptions are truly exceptional in nature and should be logged/reported (via a Mach-II cflog logger and/or email logger) since these types of exceptions indicate a developer error and should be corrected in future versions of your application. The best practice is to treat this an un-handled exception and send a `500 Error` status code to the user with a friend error page.
 
@@ -316,7 +316,7 @@ All of the below exceptions can occur during the development of your application
 |`MachII.framework.invalidHTTPHeaderArguments`|This exception occurs if you pass an invalid combination of arguments to the [EventContext?](/machii/wiki/EventContext) method `addHTTPHeader`. Valid argument combinations are 'name,value' or 'statusCode'.|
 |`MachII.framework.eventMappingModuleNotDefined`|This exception occurs if you try to create an event-mapping to a module that does not exist in your application. Check to make sure that the module exists and that you spelled the module name correctly.|
 
-## <a id="AdditionalNotesandConsiderations"></a>Additional Notes and Considerations
+## <a name="AdditionalNotesandConsiderations"></a>Additional Notes and Considerations
 
 -   Exception handling cannot handle exceptions that occur during the loading of the framework. This is catch-22 situation because the exception handling requires the framework to be loaded before it can process exceptions. This means it is the responsibility of the developer to ensure their application loads which is a basic requirement for developing any application whether it is built on Mach-II or not. A simple `<cferror>` or using the `onError` method in your Application.cfc is the most common way to ensure nice and pretty exception pages are shown to users in the event of a catastrophic failure in your application.
 -   The `missingEvent` was added in Mach-II 1.6 and not available in previous releases.

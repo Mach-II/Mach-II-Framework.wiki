@@ -11,9 +11,9 @@ If you have made a change to a developer extended component and restarted Mach-I
 
 When this template caching is on, your CFML engine will cache templates until the server is restarted or you clear the template cache. One option is to turn off the template caching.
 
-## <a id="HowtoturnoffthetemplatecachinginmyCFMLengine"></a>How to turn off the template caching in my CFML engine?<
+## <a name="HowtoturnoffthetemplatecachinginmyCFMLengine"></a>How to turn off the template caching in my CFML engine?<
 
-### <a id="AdobeColdFusion8"></a>Adobe ColdFusion 8
+### <a name="AdobeColdFusion8"></a>Adobe ColdFusion 8
 
 1.  Login to the ColdFusion administrator
 2.  In the left hand navigation, click "Caching"
@@ -22,7 +22,7 @@ When this template caching is on, your CFML engine will cache templates until th
 5.  Click "Submit Changes" button
 6.  On the same page, click the "Clear Template Cache Now" button for good measure again
 
-### <a id="OpenDB"></a>OpenBD
+### <a name="OpenDB"></a>OpenBD
 
 1.  Login to the Open BlueDragon administrator
 2.  In the left hand navigation, click "Caching"
@@ -32,7 +32,7 @@ When this template caching is on, your CFML engine will cache templates until th
 5.  On the same page in the "Cache Status" section, **check** the flush check box under the "File" row
 6.  Click "Flushed Checked Caches" button
 
-### <a id="Railo"></a>Railo
+### <a name="Railo"></a>Railo
 
 1.  Login to the local context of your Railo administrator
 2.  In the left hand navigation, click _Performance/Caching_ or<br />

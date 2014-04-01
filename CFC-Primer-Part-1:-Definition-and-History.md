@@ -12,7 +12,7 @@ By Matt Woodward (matt at mach-ii.com)
 7.  [Next parts of this primer](#NextPartsOfThisPrimer)
 
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 ColdFusion Components (CFCs) serve as the basis for object-oriented
 programming (OOP) in CFML. Since Mach-II is an OO-based framework,
@@ -23,7 +23,7 @@ enabling modular application development. The primer also intends
 to introduce developers to the power of CFCs and why it is
 important to take advantage of CFCs in building applications.
 
-## <a id="CFCsDefinitionShortHistory"></a>CFCs: Definition and Brief History
+## <a name="CFCsDefinitionShortHistory"></a>CFCs: Definition and Brief History
 
 CFCs were introduced in ColdFusion MX 6, which was the first
 release of ColdFusion on the Java-based platform. CFCs are CFML's
@@ -44,7 +44,7 @@ development in CFML, the precursors of CFCs, and the significance
 of CFCs in giving CFML developers the power to create modular
 applications.
 
-## <a id="cfinclude"></a> The cfinclude Tag
+## <a name="cfinclude"></a> The cfinclude Tag
 
 `<cfinclude>` allows developers to write bits of code in CFML
 templates that can be included anywhere within an application.
@@ -60,7 +60,7 @@ reusable in a very basic sense, it does not allow for the
 development of modular, tiered applications in which presentation
 logic and business logic are truly separated.
 
-## <a id="CustomTags"></a>Custom Tags
+## <a name="CustomTags"></a>Custom Tags
 
 Custom tags allow developers to customize CFML code that can be
 called in similar fashion to built-in CFML tags (e.g.
@@ -74,7 +74,7 @@ construct. Custom tags added considerable modular development
 capabilities to CFML, but it is still rather difficult to develop
 fully modular applications by using only custom tags.
 
-## <a id="UserDefinedFunctions"></a>User-Defined Functions (UDFs)
+## <a name="UserDefinedFunctions"></a>User-Defined Functions (UDFs)
 
 User-defined functions (UDFs), which were introduced in ColdFusion
 5, allow CFML developers to write customized functionality that is
@@ -93,7 +93,7 @@ UDFs. The addition of `<cffunction>`, `<cfargument>`, and `<cfreturn>`
 to ColdFusion 6 greatly expanded the power and utility of UDFs, and
 these tags also serve as the basic building blocks of CFCs.
 
-## <a id="CFCs"></a>CFCs
+## <a name="CFCs"></a>CFCs
 
 CFCs, introduced in ColdFusion 6 and greatly enhanced in ColdFusion
 6.1, allow CFML developers to create self-contained modular
@@ -116,7 +116,7 @@ CFCs within an application, which makes applications much more
 flexible and easier to maintain.
 
 
-## <a id="NextPartsOfThisPrimer"></a>Next parts of this primer
+## <a name="NextPartsOfThisPrimer"></a>Next parts of this primer
 - [Overview Primer][0]
 - [Part 1: Definition and History][1]
 - [Part 2: Structure of CFCs][2]

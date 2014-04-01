@@ -40,7 +40,7 @@
 [idwiki_NewPropertyDatatypes]: Mach-II-1.5-Feature%3A-New-Property-Datatypes
 [idext_coldspringframework_org]: http://www.coldspringframework.org
 
-## <a id="WhatisColdSpring"></a>What is ColdSpring
+## <a name="WhatisColdSpring"></a>What is ColdSpring
 
 ColdSpring is dependency injection CFML framework based on the Spring
 framework for Java. In short, it makes your development life a lot
@@ -100,7 +100,7 @@ ColdSpring at
 This wiki entry details how to setup ColdSpring integration with
 Mach-II.**
 
-## <a id="WhatisaMachIIProperty"></a>What is a Mach-II Property
+## <a name="WhatisaMachIIProperty"></a>What is a Mach-II Property
 
 A [property](/machii/wiki/NewPropertyDatatypes) in Mach-II is a resource
 defined in the `mach-ii.xml` configuration file which is made available
@@ -146,7 +146,7 @@ Then, you would simply edit the configuration of the
 look at all the details of configuring the ColdspringProperty later in
 this document.
 
-## <a id="WhatistheColdspringProperty"></a>What is the ColdspringProperty
+## <a name="WhatistheColdspringProperty"></a>What is the ColdspringProperty
 
 Aside from being an awesome way to tie Mach-II and ColdSpring together,
 there is really nothing magical about the `ColdspringProperty`. It is a
@@ -161,7 +161,7 @@ file at your leisure.
 Let's now take a close look at the different options available to you
 when configuring the `ColdspringProperty`.
 
-## <a id="ColdspringPropertyUsageandConfiguration"></a>ColdspringProperty Usage and Configuration
+## <a name="ColdspringPropertyUsageandConfiguration"></a>ColdspringProperty Usage and Configuration
 
 ```xml
     <property name="coldSpringProperty" type="MachII.properties.ColdspringProperty">
@@ -222,15 +222,15 @@ when configuring the `ColdspringProperty`.
     </property>
 ```
 
-## <a id="ParameterDescriptions"></a>Parameter Descriptions
+## <a name="ParameterDescriptions"></a>Parameter Descriptions
 
-### <a id="beanFactoryPropertyName"></a>`beanFactoryPropertyName`
+### <a name="beanFactoryPropertyName"></a>`beanFactoryPropertyName`
 
 The `beanFactoryPropertyName` parameter value is the name of the Mach-II
 property name that will hold a reference to the ColdSpring !beanFactory.
 This parameter defaults to `coldspring.beanfactory.root` if not defined.
 
-### <a id="configFile"></a>`configFile`
+### <a name="configFile"></a>`configFile`
 
 The `configFile` parameter value holds the path of the ColdSpring
 configuration file. The path can be an relative, CFML mapped or absolute
@@ -238,7 +238,7 @@ path. If you are using a relative or mapped path, be sure to set the
 `configFilePathIsRelative` parameter to TRUE or the ColdSpring will not
 find your configuration file.
 
-### <a id="configFilePathIsRelative"></a>`configGilePathIsRelative`
+### <a name="configFilePathIsRelative"></a>`configGilePathIsRelative`
 
 The `configGilePathIsRelative` parameter value defines if the configure
 file is a relative (including CFML mapped) or absolute path. If you are
@@ -249,7 +249,7 @@ find your configuration file.
 -   TRUE (for relative or mapped configuration file paths)
 -   FALSE (for absolute configuration file paths)
 
-### <a id="resolveMachIIDependencies"></a>`resolveMachIIDependencies`
+### <a name="resolveMachIIDependencies"></a>`resolveMachIIDependencies`
 
 The `resolveMachIIDependencies` parameter value indicates if the
 property to "automagically" wire Mach-II
@@ -259,14 +259,14 @@ if not defined.
 -   TRUE (resolves all Mach-II dependencies)
 -   FALSE (does not resolve Mach-II dependencies)
 
-### <a id="parentBeanFactoryScope"></a>`parentBeanFactoryScope`
+### <a name="parentBeanFactoryScope"></a>`parentBeanFactoryScope`
 
 The `parentBeanFactoryScope` parameter values defines which scope to
 pull in a parent bean factory. This parameter defaults to 'false' if not
 defined and indicates that a parent bean factory does not need to be
 referenced.
 
-### <a id="parentBeanFactoryKey"></a>`parentBeanFactoryKey`
+### <a name="parentBeanFactoryKey"></a>`parentBeanFactoryKey`
 
 The `parentBeanFactoryKey` parameter values defines a key to pull in a
 parent bean factory from the scope specified in the
@@ -274,7 +274,7 @@ parent bean factory from the scope specified in the
 not defined and indicates that a parent bean factory does not need to be
 referenced.
 
-### <a id="placeFactoryInApplicationScope"></a>`placeFactoryInApplicationScope`
+### <a name="placeFactoryInApplicationScope"></a>`placeFactoryInApplicationScope`
 
 The `placeFactoryInApplicationScope` parameter indicates whether or not
 to place the bean factory in the application scope. This parameter is
@@ -287,7 +287,7 @@ application scope. This parameter defaults to 'false' if not defined and
 indicates that this bean factory should not be placed in the application
 scope.
 
-### <a id="placeFactoryInServerScope"></a>`placeFactoryInServerScope`
+### <a name="placeFactoryInServerScope"></a>`placeFactoryInServerScope`
 
 The `placeFactoryInServerScope` parameter indicates whether or not to
 place the bean factory in the server scope. This parameter is used to
@@ -299,7 +299,7 @@ eliminate namespace conflicts in the server scope. This parameter
 defaults to 'false' if not defined and indicates that this bean factory
 should not be placed in the server scope.
 
-### <a id="autowireAttributeName"></a>`autowireAttributeName`
+### <a name="autowireAttributeName"></a>`autowireAttributeName`
 
 The `autowireAttributeName` parameters indicates the name of the
 attribute to introspect for in cfcomponent tags when using the dynamic
@@ -327,7 +327,7 @@ This will dynamically inject a `getSomeService()` and `setSomeService()`
 method into this listener. ColdSpring will then use the bean name and
 use setter injection to inject the bean into the listener.
 
-### <a id="generateRemoteProxies"></a>`generateRemoteProxies`
+### <a name="generateRemoteProxies"></a>`generateRemoteProxies`
 
 Automatically generates or regenerates remote proxies of the type
 `coldspring.aop.framework.RemoteFactoryBean` that are created by
@@ -338,7 +338,7 @@ remote proxies is to delete the remote proxies on disk or use the API.
 Set this parameter to true to have this done for you automatically. This
 parameter was added in Mach-II 1.6.
 
-### <a id=cfcGenerationLocation""></a>`cfcGenerationLocation`
+### <a name=cfcGenerationLocation""></a>`cfcGenerationLocation`
 
 **This parameter was removed in Mach-II Simplicity 1.8 as this
 implementation was replaced with a faster option.**
@@ -350,7 +350,7 @@ current location of the `ColdspringProperty.cfc`.
 
 *DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT.*
 
-### <a id="dotPathToCfcGenerationLocation"></a>`dotPathToCfcGenerationLocation`
+### <a name="dotPathToCfcGenerationLocation"></a>`dotPathToCfcGenerationLocation`
 
 **This parameter was removed in Mach-II Simplicity 1.8 as this
 implementation was replaced with a faster option.**
@@ -361,7 +361,7 @@ generation feature.
 
 *DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT.*
 
-### <a id="beansToMachIIProperties"></a>`beansToMachIIProperties`
+### <a name="beansToMachIIProperties"></a>`beansToMachIIProperties`
 
 The `beansToMachIIProperties` parameter holds a struct of bean names and
 corresponding Mach-II property names. This parameter will inject the
@@ -389,7 +389,7 @@ model objects into the Mach-II property manager.
     </property>
 ```
 
-## <a id="ParentChildBeanFactoriesConfigurationforUsewithModules"></a>Parent/Child Bean Factories Configuration for Use with Modules
+## <a name="ParentChildBeanFactoriesConfigurationforUsewithModules"></a>Parent/Child Bean Factories Configuration for Use with Modules
 
 **Base Mach-II Config File (i.e. Parent Factory):**
 
@@ -434,7 +434,7 @@ application scope. Since the parent and module use the same
 occur - so the Property appends the module name to the end. This factory
 would be located in `application.serviceFactory_account` variable.
 
-## <a id="UsingMachIIPropertieswithinColdSpring"></a>Using Mach-II Properties within ColdSpring
+## <a name="UsingMachIIPropertieswithinColdSpring"></a>Using Mach-II Properties within ColdSpring
 
 By default, the `ColdSpringProperty` passes ColdSpring a structure
 called `defaultProperties`. This is the term used by ColdSpring, but the
@@ -471,7 +471,7 @@ properties, update your Coldspring config with:
     </bean>
 ```
 
-## <a id="UsingAutowirebyDependsAttribute"></a>Using Autowire by Depends Attribute
+## <a name="UsingAutowirebyDependsAttribute"></a>Using Autowire by Depends Attribute
 
 The autowire by dynamic method generation feature eliminates the
 necessity of creating get/set methods or constructor variables in all
@@ -510,7 +510,7 @@ getter/setter methods.
 **N.B. The `depends` attribute only works with components that extend a
 Mach-II component and will not work on non-Mach-II components.**
 
-### <a id="Settingupautowirebydynamicmethodgeneration"></a>Setting up autowire by dynamic method generation
+### <a name="Settingupautowirebydynamicmethodgeneration"></a>Setting up autowire by dynamic method generation
 
 The following example shows the parameter that must be included in the
 `ColdSpringProperty` declaration to set the attribute name so
@@ -540,7 +540,7 @@ Sample `ColdSpringProperty` definition:
     </property>
 ```
 
-### <a id="Examplebeforeandaftercode"></a>Example before and after code
+### <a name="Examplebeforeandaftercode"></a>Example before and after code
 
 Using autowire by dynamic method generation, it allows you to take your
 listener from this:
@@ -599,7 +599,7 @@ for use as `ColdspringPropery` will create and dynamically inject the
 method in memory into your listener. The `someService` injected
 component is also available in the `variables.someService` variable.
 
-#### <a id="AvailableMethodsWhenUsingDynamicMethodInjectionAutowiring"></a>Available Methods When Using Dynamic Method Injection Autowiring
+#### <a name="AvailableMethodsWhenUsingDynamicMethodInjectionAutowiring"></a>Available Methods When Using Dynamic Method Injection Autowiring
 
 For each autowired component, the `ColdspringProperty` will generate,
 inject and autowire in the following methods for each component in the
@@ -612,13 +612,13 @@ inject and autowire in the following methods for each component in the
 | variables.xyz               | The variables namespace used by the getter and setter that stores the autowired component in the target CFC. |
 
 
-## <a id="CommonErrorsUsingtheColdSpringProperty"></a>Common Errors Using the `ColdSpringProperty`
+## <a name="CommonErrorsUsingtheColdSpringProperty"></a>Common Errors Using the `ColdSpringProperty`
 
-### <a id="WrongPropertyUsed"></a>Wrong Property Used
+### <a name="WrongPropertyUsed"></a>Wrong Property Used
 
 > You must use the `MachII.properties.ColdspringProperty` component in order to enable the new dynamic method generation autowiring. This feature is not available in the older `ColdspringPlugin` or `ColdspringProperty` that is bundled in the ColdSpring core. Not using the property bundled in the Mach-II core is the most common error when trying to implement this feature in a Mach-II application.
 
-### <a id="Writepermissions"></a>Write permissions
+### <a name="Writepermissions"></a>Write permissions
 
 The `ColdspringProperty` needs write permissions to the
 `MachII.properties` directory if you are using the autowire by `depends`
@@ -639,7 +639,7 @@ will throw an error similar to this:
 Giving your CFML server write permissions to that directory will fix
 this issue.
 
-### <a id="MismatchedtemporaryCFCgenerationlocation"></a>Mismatched temporary CFC generation location
+### <a name="MismatchedtemporaryCFCgenerationlocation"></a>Mismatched temporary CFC generation location
 
 Some deployments of CFML engines seem to mess up the temporary CFC
 generation location. You might get an exception like this:
@@ -652,7 +652,7 @@ generation location. You might get an exception like this:
 
 Luckily the temporary CFC generation location is configurable.
 
-#### <a id="cfcGenerationLocation1"></a>`cfcGenerationLocation`
+#### <a name="cfcGenerationLocation1"></a>`cfcGenerationLocation`
 
 > This parameter was removed in Mach-II Simplicity 1.8 as this implementation was replaced with a faster option.
 
@@ -663,7 +663,7 @@ current location of `ColdspringProperty.cfc`.
 
 *DO NOT DEFINE THESE PARAMETERS UNLESS YOU WANT TO OVERRIDE THE DEFAULT*
 
-#### <a id="dotPathToCfcGenerationLocation1"></a>`dotPathToCfcGenerationLocation`
+#### <a name="dotPathToCfcGenerationLocation1"></a>`dotPathToCfcGenerationLocation`
 
 **This parameter was removed in Mach-II Simplicity 1.8 as this
 implementation was replaced with a faster option.**
@@ -677,7 +677,7 @@ generation feature.
 If you have a mapping to your application, you could create a `/temp`
 folder to generation a CFC in.
 
-### <a id="MigrationfromColdspringPropertyorColdspringPlugininColdSpringcore"></a>Migration from `ColdspringProperty` or `ColdspringPlugin` in ColdSpring core
+### <a name="MigrationfromColdspringPropertyorColdspringPlugininColdSpringcore"></a>Migration from `ColdspringProperty` or `ColdspringPlugin` in ColdSpring core
 
 There have been some reports from people who have migrated from an older
 version of the ColdSpring connector (files like
@@ -689,13 +689,13 @@ reloading their application. Some possible solutions are:
 -   Clear your CFML template cache (located in your CFML server
     administrator)
 
-### <a id="OldandincompatibleversionofColdSpring"></a>Old and incompatible version of ColdSpring
+### <a name="OldandincompatibleversionofColdSpring"></a>Old and incompatible version of ColdSpring
 
 Another common error is `ColdspringProperty` [throws an error saying the
 it cannot find a method named
 findImports()](The-bundled-ColdSpring-property-cannot-find-a-method-named-findImports%28%29).
 
-## <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
+## <a name="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
 -   The `ColdspringProperty` does not walk the inheritance tree. If your
     listener, plugin, filter or property extends something other than
@@ -708,7 +708,7 @@ findImports()](The-bundled-ColdSpring-property-cannot-find-a-method-named-findIm
 -   This new feature requires ColdSpring 1.2 Stable or higher (such as
     bleeding edge release from a source code repository).
 
-## <a id="ClosingThoughts"></a>Closing Thoughts
+## <a name="ClosingThoughts"></a>Closing Thoughts
 
 As a developer of Mach-II applications, you are certainly not required
 to use the ColdspringProperty. It is simply a convenient way to "wire

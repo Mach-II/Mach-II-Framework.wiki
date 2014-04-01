@@ -12,13 +12,13 @@ By Matt Woodward (matt at mach-ii.com)
 6.  [Putting It All Together](#PuttingItAllTogether)
 7.  [Next parts of this primer](#NextPartsOfThisPrimer)
 
-## <a id="TheStructureOfCFCs"></a>The Structure of CFCs
+## <a name="TheStructureOfCFCs"></a>The Structure of CFCs
 
 A very basic CFC may be nothing more than a collection of UDFs. In some cases it may even make sense to create UDF libraries wrapped inside a CFC. But the real power of CFCs comes to play when behavior and attributes are combined in a single package. This potent combination allows CFML developers to create objects that contain both data and behavior. CFCs make it possible to create more flexible and safer applications because data are not "roaming out in the wild" to be modified by any part of the application.
 
 The following discussion explains the structure of a basic CFC. Person.cfc will be used as an example. CFCs are plain text files (as are CFML templates), but instead of saving the file with a .cfm or .cfml extension, the file is saved with a .cfc extension. CFCs also have a more rigid syntactical structure than CFML templates.
 
-## <a id="TheCfcomponenttag"></a>The `<cfcomponent>` tag
+## <a name="TheCfcomponenttag"></a>The `<cfcomponent>` tag
 
 All CFCs start with the `<cfcomponent>` tag and some tag attributes, all of which are optional:
 
@@ -32,7 +32,7 @@ The output attribute of the `<cfcomponent>` tag simply dictates whether or not a
 
 The extends attribute of the `<cfcomponent>` dictates how one CFC extends, or inherits from, another CFC. It is beyond the scope of this primer to address inheritance, which is a very powerful feature of CFCs.
 
-## <a id="TheDefaultConstructor"></a>The Default Constructor
+## <a name="TheDefaultConstructor"></a>The Default Constructor
 
 In OO languages, a constructor is a method that is called (or "invoked" in OO terminology) when a specific instance, or unique copy, of an object is instantiated (created). CFCs do not use traditional constructors as found in other OO languages, but CFCs do contain a "default constructor" or "pseudo-constructor," which is code that is automatically executed whenever an instance of the CFC is created.
 
@@ -43,7 +43,7 @@ Let's assume it's necessary to set the variable foo to a value of "bar" every ti
 This is certainly handy, but it has become a "best practice" among CFML developers to handle constructors a bit differently by using the `<cffunction>`, `<cfargument>`, and `cfreturn>` tags.
 
 
-## <a id="TheCffunctionArgumentReturn"></a>The `<cffunction>`, `<cfargument>`, and `cfreturn>` tags
+## <a name="TheCffunctionArgumentReturn"></a>The `<cffunction>`, `<cfargument>`, and `cfreturn>` tags
 
 As indicated above, the `<cffunction>`, `<cfargument>`, and `cfreturn>` tags were introduced in ColdFusion 6. These three tags allow UDFs to be defined in a much more powerful way than was possible in ColdFusion 5.
 
@@ -135,7 +135,7 @@ Finally, since this is a constructor, it returns the object itself. To return th
     </cffunction>
 ```
 
-## <a id="GettersAndSetters"></a>Getters and Setters
+## <a name="GettersAndSetters"></a>Getters and Setters
 
 The custom setter methods within the constructor `setFirstName()`, `setLastName()`, and `setBirthdate()` are created within the CFC in additional `<cffunction>` blocks.
 
@@ -165,7 +165,7 @@ The `<cfargument>` tag has already been discussed. What may be new to you is the
 
 Next, look at the getFirstName method. Note that in the `<cffunction>` tag a return type of "string" is used because a value is being returned from this method (as opposed to the return type of "void" in the setFirstName method). This method is quite simple, but it protects data and allows developers to add functionality within the getter method if needed. Remember, without a getter and setter method wrapped around the data, developers have less control over who accesses the data in the CFC, how other individuals access it, and what these individuals can and cannot do with it.
 
-## <a id="PuttingItAllTogether"></a>Putting It All Together
+## <a name="PuttingItAllTogether"></a>Putting It All Together
 
 The complete Person CFC, including all the getter and setter methods, is provided in the following example:
 
@@ -226,7 +226,7 @@ The complete Person CFC, including all the getter and setter methods, is provide
     </cfcomponent>
 ```
 
-## <a id="NextPartsOfThisPrimer"></a>Next parts of this primer
+## <a name="NextPartsOfThisPrimer"></a>Next parts of this primer
 - [Overview Primer][0]
 - [Part 1: Definition and History][1]
 - [Part 2: Structure of CFCs][2]

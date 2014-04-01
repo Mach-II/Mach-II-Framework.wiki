@@ -16,7 +16,7 @@ Attendees: Peter Farrell, Matt Woodward, Kurt Wiersma, Mike Rogers
 5.  [Features for 2.0](#Featuresfor_2_0)
 6.  [Other Projects](#OtherProjects)
 
-## <a id="Mach_II_1_8Final_RemainingTickets"></a>Mach-II 1.8 Final - Remaining Tickets
+## <a name="Mach_II_1_8Final_RemainingTickets"></a>Mach-II 1.8 Final - Remaining Tickets
 
 Ticket (trac-wiki) #474 "enhancement: 'Overwrite' boolean attribute for call-method command (closed: fixed)") - add overwrite boolean for event-beans when call-method is used
 
@@ -44,11 +44,11 @@ Ticket (trac-wiki) #473 "enhancement: All form tags that generate names as well 
 -   Will fix for 1.8 final
 -   Peter accepted ticket
 
-## <a id="Mach_II_1_9_Integrity"></a>Mach-II 1.9 "Integrity"
+## <a name="Mach_II_1_9_Integrity"></a>Mach-II 1.9 "Integrity"
 
 Three main features: endpoints, validation, and packages
 
-### <a id="Endpoints"></a>Endpoints
+### <a name="Endpoints"></a>Endpoints
 
 -   Will release spec soon for public feedback
 -   At CFML engine level we don't have a nice servlet-type construct to respond directly to requests
@@ -94,7 +94,7 @@ Three main features: endpoints, validation, and packages
     -   eliminates the need for view handlers that have been discussed in the past
     -   could call an endpoint from within the context of a mach-ii request to get back endpoint results as part of a mach-ii request
 
-### <a id="Validation"></a>Validation
+### <a name="Validation"></a>Validation
 
 -   in some ways this ties into endpoints since validation can be too complex to easily handle 100% on the client side
 -   spec is well underway--should be released for public feedback before long
@@ -191,7 +191,7 @@ Three main features: endpoints, validation, and packages
     </validation>
 ```
 
-### <a id="packages"></a>Packages
+### <a name="packages"></a>Packages
 
 -   debating whether or not to include this in 1.9; might make more sense for 2.0
 -   spec is ready for feedback with a few updates--will release this soon
@@ -208,7 +208,7 @@ Three main features: endpoints, validation, and packages
     -   modules are more appropriate for full sub-applications
     -   need to build exchange/download server functionality that would live on mach-ii.com
 
-### <a id="Othergeneralfeaturespossiblyfor_1_9"></a>Other general features possibly for 1.9
+### <a name="Othergeneralfeaturespossiblyfor_1_9"></a>Other general features possibly for 1.9
 
 -   i18n better supported at the framework level in general
 -   better support for negotiation of SSL/non-SSL urls
@@ -217,13 +217,13 @@ Three main features: endpoints, validation, and packages
     -   one proposed solution is addition of secure="true" to the event-handler tag
     -   if an event is flagged as secure and that isn't in the url, it would automatically redirect to the secure URL
 
-## <a id="GeneralProjectDiscussions"></a>General Project Discussions
+## <a name="GeneralProjectDiscussions"></a>General Project Discussions
 
 -   move to a milestone-type release for 1.9 and 2.0 instead of typical alpha, beta, etc.
     -   focus on completing specific features and releasing them in milestones
 -   need to come up with a complete high-level feature list for 1.9 and 2.0 and decide on what goes in which release and what the milestones would be
 
-## <a id="Featuresfor_1_9_andApplicableMilestones"></a>Features for 1.9 and Applicable Milestones
+## <a name="Featuresfor_1_9_andApplicableMilestones"></a>Features for 1.9 and Applicable Milestones
 
 -   validation - m4
 -   ant-path matching for includes, but probably not packages - m1
@@ -236,18 +236,18 @@ Three main features: endpoints, validation, and packages
 -   if any bugs come up in 1.8 we'll do a 1.8.1 if necessary, but won't plan on this release
 -   with 1.9 the dashboard will be part of mainline framework development and won't be a separate project and download
 
-### <a id="Milestonesfor_1_9"></a>Milestones for 1.9
+### <a name="Milestonesfor_1_9"></a>Milestones for 1.9
 
 -   M1: ant path matching for includes, improvements to html helper property, "loading page" for bootstrapper
 -   M2: i18n support, ssl auto-negociation support
 -   M3: endpoints
 -   M4: validation
 
-## <a id="Featuresfor_2_0"></a>Features for 2.0
+## <a name="Featuresfor_2_0"></a>Features for 2.0
 
 Discussion ensued. Kurt will be leading research effort.
 
-## <a id="OtherProjects"></a>Other Projects
+## <a name="OtherProjects"></a>Other Projects
 
 -   Single bundled up download to get people going faster (lets people choose Railo or OpenBD to be included, or could use CF they installed).
 -   Package exchange on mach-ii.com

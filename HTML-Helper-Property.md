@@ -86,7 +86,7 @@
 [idext_google_ajax_librairies_api]: http://code.google.com/apis/ajaxlibs/
 [idext_quirksmode_org_css_condom]: http://www.quirksmode.org/css/condcom.html
 
-## <a id="QuickReference"></a>Quick Reference
+## <a name="QuickReference"></a>Quick Reference
 
 <table>
     <tr><td><a href="#addJavascriptandthescriptcustomtag">addJavascript(src:string/array/list [, outputType:string:"head", forIEVersion:string:""])</a></td></tr>
@@ -121,7 +121,7 @@
 </table>
 
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 As Web developers, we are readily aware that each request in our application has a number of responsibilities. In a Mach-II application, for example, each request may need to process a login filter, notify a listener to retrieve a required data set, and execute a subroutine to build a composite view. In addition to these necessary tasks, most requests have more redundant responsibilities such as including necessary javascript files, CSS files, adding meta information, links such as RSS or icons and specifying the `doctype` for a request.
 
@@ -142,7 +142,7 @@ The `HtmlHelperProperty` also takes care of appending asset timestamps to the en
 
 The `HtmlHelperProperty` is bundled with Mach-II 1.8 or higher.
 
-## <a id="HowtheHelperCanHelpYouMakeYourApplicationsRunFaster"></a>How the Helper Can Help You Make Your Applications Run Faster
+## <a name="HowtheHelperCanHelpYouMakeYourApplicationsRunFaster"></a>How the Helper Can Help You Make Your Applications Run Faster
 
 We've reviewed and research all of the [Yahoo! Best Practices][idext_yahoo_performance_rules]. Here are the items that apply to the HTML Helper:
 
@@ -155,7 +155,7 @@ We've reviewed and research all of the [Yahoo! Best Practices][idext_yahoo_perfo
 
 Most of the other items on the list are things either the developer has to do with their code / webserver or does not apply.
 
-## <a id="Configuration"></a>Configuration
+## <a name="Configuration"></a>Configuration
 
 In true Mach-II spirit, adding and using this helper property is extremely simple. In fact, including it only requires a few lines in your `mach-ii.xml` configuration file. Depending on how your application is setup, you can probably get away with very few lines for configuration.
 
@@ -194,11 +194,11 @@ In true Mach-II spirit, adding and using this helper property is extremely simpl
     </property>
 ```
 
-### <a id="metaTitleSuffix"></a>`metaTitleSuffix`
+### <a name="metaTitleSuffix"></a>`metaTitleSuffix`
 
 The `metaTitleSuffix` parameter is optional and if defined automatically appends the value of the parameter on the end of the passed value of the `addMeta()` method when calling with a type of `title`. For example, calling addMeta("title", "Home") could result in `<title>Home - Mach-II</title`'. This is especially useful to append a company or application name on to the end of every HTML title.
 
-### <a id="cacheAssetPaths"></a>`cacheAssetPaths`
+### <a name="cacheAssetPaths"></a>`cacheAssetPaths`
 
 The `cacheAssetPaths` parameter is optional and takes a boolean. It defaults to `false` if not defined. This parameter enables or disables caching of the asset paths (paths passed into `addJs` and `addCss` methods) and their respective timestamps. If the cache is enabled (`true`), the asset tag makes fewer file system calls to compute the timestamp for the specified asset. File system interaction can be expensive and therefore can have a negative impact on application performance.
 
@@ -227,33 +227,33 @@ The resolution order environments names and groups when using environments:
 -   by default value (if provided - not applicable for `HtmlHelperProperty`)
 -   thrown exception
 
-### <a id="webrootBasePath"></a>`webrootBasePath`
+### <a name="webrootBasePath"></a>`webrootBasePath`
 
 Defines the web root of your **application**. By default, the value of this parameter is the result of `ExpandPath('.')` which should be the location of your `Application.cfc`. If you define a custom path, the helper will automatically apply `ExpandPath` to the path. \` If your Mach-II application lives in a directory off the root of your web domain, the `webrootBasePath` should point to the **root*of your web domain not the root of your application. For example if your application lives at `http://www.example.com/coolApp`, your `webrootBasePath` should resolve to the directory where `example.com` exists. Your `jsBasePath`, `cssBasePath` and `imgBasePath` will be something like `/coolApp/js`, `/coolApp/css` and `/coolApp/img` respectively.***
 
-### <a id="jsBasePath"></a>`jsBasePath`
+### <a name="jsBasePath"></a>`jsBasePath`
 
 Defines the path to where your javascript assets are located. By default, this value of this parameter is the `webrootBasePath` + `/js`. If you define a custom path, this path is relative from the value of `webrootBasePath`. For example, if your javascript files are located in `http://www.example.com/assets/js`, then set the value of this parameter to `/assets/js`.
 
 This parameter is used for resolving paths that are passed to the `addJs()` method using the shorthand syntax and to compute the timestamp value of the file (by reading the data off the disk).
 
-### <a id="cssBasePath"></a>`cssBasePath`
+### <a name="cssBasePath"></a>`cssBasePath`
 
 Defines the path to where your cascading style sheet assets are located. By default, this value of this parameter is the `webrootBasePath` + `/css`. If you define a custom path, this path is relative from the value of `webrootBasePath`. For example, if your CSS files are located in `http://www.example.com/assets/css`, then set the value of this parameter to `/assets/css`.
 
 This parameter is used for resolving paths that are passed to the `addCss()` method using the shorthand syntax and to compute the timestamp value of the file (by reading the data off the disk).
 
-### <a id="imgBasePath"></a>`imgBasePath`
+### <a name="imgBasePath"></a>`imgBasePath`
 
 Defines the path to where your image assets are located. By default, this value of this parameter is the `webrootBasePath` + `/img`. If you define a custom path, this path is relative from the value of `webrootBasePath`. For example, if your image files are located in `http://www.example.com/assets/img`, then set the value of this parameter to `/assets/img`.
 
 This parameter is used for resolving paths that are passed to the `addImage()` method using the shorthand syntax and to compute the timestamp value of the file (by reading the data off the disk).
 
-### <a id="assetPackages"></a>`assetPackages`
+### <a name="assetPackages"></a>`assetPackages`
 
 See [addAssetPackage()][idwiki_HTMLHelperProperty_addAssetPackage] method for additional information on what an asset package is, how to configure them and how to leverage asset packages in your application.
 
-### <a id="ThoughtsonPathConfiguration"></a>Thoughts on Path Configuration
+### <a name="ThoughtsonPathConfiguration"></a>Thoughts on Path Configuration
 
 The `HtmlHelperProperty` cannot be configured to use assets (JS/CSS) that are mapping using virtual directories such as in IIS. This is because any CFML engine does not know the that virtual directories exist because those mappings are outside of the context of the CFML engine (i.e. wrong layer of application server architecture stack). All paths are computed from the root of your domain or the value that exists in the `webRootBasePath` if you provide an absolute path from the root or using the JS and CSS base paths if using a relative path.
 
@@ -261,7 +261,7 @@ Some people have asked for an enhancement to support virtual paths however the a
 
 This is why we recommend that an application should be able to be deployed as a whole instead deploying major part of it (without shared assets) and relying on virtual directories being available for it to function. You may ask the question of "well, I was using virtual directories to simply the duplication of code through shared assets and how do I solve that?" The simple answer is to use your version control system (such as `svn:external` in Subversion) to virtually include an entire or part of an external repository into your application's repository (you should be using version control anyways). This way you can version in separate directories different releases of a group of assets (think something like `/Prototype/1.5` and `/Prototype/1.6`) and that way your application will be able to get the version it needs. If you want to upgrade it, it should happen with the oversight of a developer doing it explicitly instead of an "auto-upgrade" occurs if you just dump new versions of Prototype in a virtual directory. Another option if you sharing assets such as major javascript frameworks (Prototype, Dojo, JQuery, etc) is to use [Google AJAX Libraries API][idext_google_ajax_librairies_api].
 
-## <a id="AssetTimestamps"></a>Asset Timestamps
+## <a name="AssetTimestamps"></a>Asset Timestamps
 
 The `HtmlHelperProperty` also takes care of appending asset timestamps to the end of all images (via `addImage`), JS (via `addJavascript`) and CSS (via `addStylesheet`) file paths by default. By setting a far future HTTP expiry date headers via your webserver for all image, CSS and JS files, this allows browser to cache the asset file for an "indefinite" period of time. There are several benefits to browser caching since the browser does not have to request the same files repeatedly:
 
@@ -280,7 +280,7 @@ It is the responsibility of the web server you use to set the far-future for ass
     </FilesMatch>
 ```
 
-### <a id="WarningsAboutAssetTimestamps"></a>Warnings About Asset Timestamps
+### <a name="WarningsAboutAssetTimestamps"></a>Warnings About Asset Timestamps
 
 All assets must have the same timestamp on all webservers if you are using this feature in a clustered environment. If they do not have the same timestamp, the timestamp appended to the end of the asset path will differ from server to server and therefore the cache will be ineffective because the full URLs for assets will differ. A few points of advice using asset timestamps on a clustered architecture:
 
@@ -290,11 +290,11 @@ All assets must have the same timestamp on all webservers if you are using this 
 
 Also, if you are using Mach-II Caching, any asset timestamps will be cached as well so be careful if you are using Mach-II caching in which there are assets that change frequently. This is usually not a common problem, however changes to assets will require you to flush Mach-II cached items if you want the timestamps (and therefore the newer versions) on the files to be re-downloaded by the browser.
 
-## <a id="UsingtheHelper"></a>Using the Helper
+## <a name="UsingtheHelper"></a>Using the Helper
 
 Since the `HtmlHelperProperty` is merely another Mach-II property, calling a method inside a Mach-II view is as easy as pie by getting the property from the Mach-II property manager and calling the desired method:
 
-### <a id="ViaMethods"></a>Via Methods
+### <a name="ViaMethods"></a>Via Methods
 
 **Source code:**
 
@@ -310,7 +310,7 @@ Since the `HtmlHelperProperty` is merely another Mach-II property, calling a met
 
 N.B. The `addDocType` method outputs the doctype and does not have any option to append the doctype to head since **the doctype resides above the HTML head section**.
 
-### <a id="ViaViewCustomTagLibrary"></a>Via View Custom Tag Library
+### <a name="ViaViewCustomTagLibrary"></a>Via View Custom Tag Library
 
 As with any custom tag library, you must import it at the top of **each page** that uses the tag library. This only has to be done once per page, but all example in this documentation will consistently show how to import the tag library.
 
@@ -327,13 +327,13 @@ As with any custom tag library, you must import it at the top of **each page** t
     <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 ```
 
-### <a id="addJavascriptandthescriptcustomtag"></a>addJavascript() and the `script` custom tag
+### <a name="addJavascriptandthescriptcustomtag"></a>addJavascript() and the `script` custom tag
 
 This method/tag takes a web-accessible path to a .js file and adds this file using valid HTML syntax to the head element at the end of the request. It would also check to see if that element was already added to head so duplicates are not added in case the .js file was added the head earlier in the request. The path argument would take a string (single path), list (multiple js files) or an array. The `outputType` argument would either output the values directly or if false it would use the Mach-II method `addHTMLHeadElement()` (which basically wraps `<cfhtmlhead>`) to output the values at the end of the request. By default, the output is appended to the HTML head area.
 
 Adding an entire library could be as easy as providing a list/array of full paths or names. By default if you do not pass a full path (i.e. `/js/prototype.js`), the helper will automatically look for the javascript file in the `jsBasePath` location as defined in the configuration of the helper. Also, it is not required to provided a file extension in which the helper will append `.js` to any javascript asset that does not have a file extension. Essentially, both the first and second lines of the example below will produce the same output.
 
-#### <a id="UsingtheaddJavascriptmethodcall"></a>Using the `addJavascript()` method call
+#### <a name="UsingtheaddJavascriptmethodcall"></a>Using the `addJavascript()` method call
 
 **Source Code:**
 
@@ -353,7 +353,7 @@ Adding an entire library could be as easy as providing a list/array of full path
     <script type="text/javascript" src="/js/lightwindow.js?1233063280"></script>
 ```
 
-#### <a id="Usingthescripttag"></a>Using the `script` tag
+#### <a name="Usingthescripttag"></a>Using the `script` tag
 
 The `script` tag can also be used to include external javascript files.
 
@@ -374,7 +374,7 @@ The `script` tag can also be used to include external javascript files.
     <script type="text/javascript" src="/js/lightwindow.js?1233063280"></script>
 ```
 
-#### <a id="AWordAboutDeeplynestedpaths"></a>A Word About Deeply nested paths
+#### <a name="AWordAboutDeeplynestedpaths"></a>A Word About Deeply nested paths
 
 Adding javascript assets that are nested in your `jsBasePath` directory is simple as well. Just provider the directory relative to the `jsBasePath`:
 
@@ -389,7 +389,7 @@ Adding javascript assets that are nested in your `jsBasePath` directory is simpl
     <script type="text/javascript" src="/js/nested/deep/generic.js?"></script>
 ```
 
-#### <a id="MethodArgumentsTagAttributes"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes"></a>Method Arguments & Tag Attributes
 
 Both the method arguments and tag attribute are shared and the same. The method call offers flexibility in non-view code while the tag based version is more convenient for views and non-technical people to use.
 
@@ -404,13 +404,13 @@ Both the method arguments and tag attribute are shared and the same. The method 
 |`outputType`|optional|`head`, `body` (1.9+ and OpenBD only) or `inline` (defaults to `head`)|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 |`forIEVersion`|optional|string|Optionally wraps the code output in an IE conditional. See above for configuration options.|
 
-### <a id="addJavascriptBodyandthescriptcustomtag"></a>addJavascriptBody() and the `script` custom tag
+### <a name="addJavascriptBodyandthescriptcustomtag"></a>addJavascriptBody() and the `script` custom tag
 
 *New in Mach-II 1.9*
 
 The `addJavascriptBody` method provides similar functionality as the `addJavascript` method but allows the addition of inline content rather than attaching an external javascript file. The inline code is wrapped with an HTML script tag and CDATA to XHTML standards.
 
-#### <a id="UsingtheaddJavascriptBodymethodcall"></a>Using the `addJavascriptBody()` method call
+#### <a name="UsingtheaddJavascriptBodymethodcall"></a>Using the `addJavascriptBody()` method call
 
 **Source Code:**
 
@@ -428,7 +428,7 @@ The `addJavascriptBody` method provides similar functionality as the `addJavascr
     </script>
 ```
 
-#### <a id="Usingthescripttag1"></a>Using the `script` tag
+#### <a name="Usingthescripttag1"></a>Using the `script` tag
 
 The `script` tag takes any nested javascript code and wraps the code with an HTML script tag and CDATA to XHTML standards. It then adds the code block to the HTML section via the `HtmlHelperProperty` or optionally outputs the code block inline.
 
@@ -460,7 +460,7 @@ The `script` tag takes any nested javascript code and wraps the code with an HTM
     </script>
 ```
 
-#### <a id="MethodArgumentsTagAttributes1"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes1"></a>Method Arguments & Tag Attributes
 
 Both the method arguments and tag attribute are shared and the same. The method call offers flexibility in non-view code while the tag based version is more convenient for views and non-technical people to use.
 
@@ -477,13 +477,13 @@ Both the method arguments and tag attribute are shared and the same. The method 
 
 See [support for IE conditionals][idwiki_HTMLHelperProperty_SupportforIEConditionals] in the `script` tag for usage.
 
-### <a id="addStylesheetandthestylecustomtag"></a>addStylesheet() and the `style` custom tag
+### <a name="addStylesheetandthestylecustomtag"></a>addStylesheet() and the `style` custom tag
 
 This method takes a web-accessible path to a .css file and adds this file using valid HTML syntax to the head element at the end of the request. It would check and eliminate duplicates in a similar fashion to how `addJavascript()` works. The `outputType` argument would either output the values directly or if false it would use the Mach-II method `addHTMLHeadElement()` (which basically wraps `<cfhtmlhead>`) to output the values at the end of the request. By default, the output is appended to the HTML head area.
 
 By default if you do not pass a full path (i.e. `/css/basic.js`), the helper will automatically look for the CSS file in the `cssBasePath` location as defined in the configuration of the helper. Also, it is not required to provided a file extension in which the helper will append `.css` to any CSS asset that does not have a file extension. Essentially, both the first and second lines of the example below will produce the same output.
 
-#### <a id="UsingtheaddStylesheetmethodcall"></a>Using the `addStylesheet()` method call
+#### <a name="UsingtheaddStylesheetmethodcall"></a>Using the `addStylesheet()` method call
 
 **Source Code:**
 
@@ -503,7 +503,7 @@ By default if you do not pass a full path (i.e. `/css/basic.js`), the helper wil
 
 The above examples in the source code section produces the same output. The difference is that one of the source code examples uses a full path and the other uses a shorthand path.
 
-#### <a id="Usingthestyletag"></a>Using the `style` tag
+#### <a name="Usingthestyletag"></a>Using the `style` tag
 
 The `script` tag takes any nested CSS code and wraps the code with an HTML style tag and CDATA the code to XTHML standards. If the `href` attribute is defined, it takes the data and create the appropriate HTML `link` tag code for the external stylesheet. Either way, the tag then adds the code block (HTML `style` or `link` to the HTML section using the Mach-II method `addHTMLHeadElement()` or optionally outputs the code block inline. If both ad-hoc nested CSS code and `href` attribute is defined, the tag creates the HTML `link` tag first before creating the `style` tag for the ad-hoc CSS.
 
@@ -525,7 +525,7 @@ The `script` tag takes any nested CSS code and wraps the code with an HTML style
     <link type="text/css" href="/css/lightbox.css?1194373101" rel="stylesheet" media="screen" />
 ```
 
-#### <a id="SupportforIEConditionals"></a>Support for IE Conditionals
+#### <a name="SupportforIEConditionals"></a>Support for IE Conditionals
 
 The `addStylesheet` method and `script` tag supports optionally wrapping the generated `style` tag with IE conditions. Only IE obeys these conditionals while non-IE browsers ignore the stylesheet because the conditional is inside an HTML comment (e.g. `<!-- comment -->`).
 
@@ -580,7 +580,7 @@ If you want to direct all versions of IE to load the stylesheet, use the `all` k
     <![endif]-->
 ```
 
-#### <a id="MethodArgumentsTagAttributes2"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes2"></a>Method Arguments & Tag Attributes
 
 ```cfm
     addStylesheet(href, [attributes, outputType, forIEVersion])
@@ -594,13 +594,13 @@ If you want to direct all versions of IE to load the stylesheet, use the `all` k
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 |`forIEVersion`|optional|string|Optionally wraps the code output in an IE conditional. See above for configuration options.|
 
-### <a id="addStylesheetBodyandthestylecustomtag"></a>addStylesheetBody() and the `style` custom tag
+### <a name="addStylesheetBodyandthestylecustomtag"></a>addStylesheetBody() and the `style` custom tag
 
 *New in Mach-II 1.9*
 
 The `addStylesheetBody` method provides similar functionality as the `addStylesheet` method but allows the addition of inline content rather than attaching an external stylesheet file. The inline code is wrapped with an HTML style tag and CDATA to XHTML standards.
 
-#### <a id="UsingtheaddStylesheetBodymethodcall"></a>Using the `addStylesheetBody()` method call
+#### <a name="UsingtheaddStylesheetBodymethodcall"></a>Using the `addStylesheetBody()` method call
 
 **Source Code:**
 
@@ -618,7 +618,7 @@ The `addStylesheetBody` method provides similar functionality as the `addStylesh
     </style>
 ```
 
-#### <a id="Usingthestyletag"></a>Using the `style` tag
+#### <a name="Usingthestyletag"></a>Using the `style` tag
 
 The `script` tag takes any nested CSS code and wraps the code with an HTML style tag and CDATA the code to XTHML standards. If the `href` attribute is defined, it takes the data and create the appropriate HTML `link` tag code for the external stylesheet. Either way, the tag then adds the code block (HTML `style` or `link` to the HTML section using the Mach-II method `addHTMLHeadElement()` or optionally outputs the code block inline. If both ad-hoc nested CSS code and `href` attribute is defined, the tag creates the HTML `link` tag first before creating the `style` tag for the ad-hoc CSS.
 
@@ -665,7 +665,7 @@ The `script` tag takes any nested CSS code and wraps the code with an HTML style
     </style>
 ```
 
-#### <a id="SupportforIEConditionals1"></a>Support for IE Conditionals
+#### <a name="SupportforIEConditionals1"></a>Support for IE Conditionals
 
 Prior to Mach-II 1.9 you needed to use the `style` tag for ad-hoc CSS code:
 
@@ -737,7 +737,7 @@ If you want to direct all versions of IE to load the ad-hoc, use the `all` keywo
 
 For more in-depth information, read Quirks Mode's [IE Condition Comments][idext_quirksmode_org_css_condom] article.
 
-#### <a id="MethodArgumentsTagAttributes"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes"></a>Method Arguments & Tag Attributes
 
 ```cfm
     addStylesheetBody(body, [attributes, outputType, forIEVersion])
@@ -751,7 +751,7 @@ For more in-depth information, read Quirks Mode's [IE Condition Comments][idext_
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 |`forIEVersion`|optional|string|Optionally wraps the code output in an IE conditional. See above for configuration options.|
 
-### <a id="addMetaandthemetacustomtag"></a>addMeta() and the `meta` custom tag
+### <a name="addMetaandthemetacustomtag"></a>addMeta() and the `meta` custom tag
 
 This method and tag adds an HTML meta tag into the HTML head section. So in your view you can call `getProperty("html").addMeta("keywords", "list,of,keywords"`) or `getProperty("html").addMeta("title", "Title of Page")`. This method or tag auto-selects if the HTML meta tag should use the `name` or `http-equiv` attribute depending on the value passed in `type` argument. The `outputType` argument would either output the values directly or if false it would use the Mach-II method `addHTMLHeadElement()` (which basically wraps `<cfhtmlhead>`) to output the values at the end of the request. By default, the output is appended to the HTML head area.
 
@@ -794,11 +794,11 @@ If you want to explicitly indicate if the value should be of type `name` or `htt
     <cfset getProperty("html").addMeta("http-equiv:X-UA-Compatible", "true") />
 ```
 
-#### <a id="Awordaboutthevalueoftitleforthetypeattribute"></a>A word about the value of `title` for the `type` attribute
+#### <a name="Awordaboutthevalueoftitleforthetypeattribute"></a>A word about the value of `title` for the `type` attribute
 
 The type of `title` produces a HTML title tag. This is one exception to the `addMeta()` method that will not generate a HTML meta tag. If the type is `title`, the `HtmlHelperProperty` will automatically append the value set in the `metaTitleSuffix` parameter (is defined) when the property was configured.
 
-#### <a id="UsingtheaddMetamethodcall"></a>Using the `addMeta()` method call
+#### <a name="UsingtheaddMetamethodcall"></a>Using the `addMeta()` method call
 
 Using the method:
 
@@ -822,7 +822,7 @@ Using the method:
     <meta http-equiv="refresh" content="1830" />
 ```
 
-#### <a id="Usingthemetatag"></a>Using the `meta` tag
+#### <a name="Usingthemetatag"></a>Using the `meta` tag
 
 Using the custom tag:
 
@@ -848,7 +848,7 @@ Using the custom tag:
     <meta http-equiv="refresh" content="1830" />
 ```
 
-#### <a id="MethodArgumentsTagAttributes4"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes4"></a>Method Arguments & Tag Attributes
 
 ```cfm
     addMeta(type, content, outputType)
@@ -861,11 +861,11 @@ Using the custom tag:
 |`content`|required|string|The content of the meta tag.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 
-### <a id="addLinkandthelinkcustomtag"></a>addLink() and the `link` custom tag
+### <a name="addLinkandthelinkcustomtag"></a>addLink() and the `link` custom tag
 
 This method and tag is used to output HTML links into the HTML head section such as rss feeds or icons links. This feature auto-selects the type, rel and title attributes depending on the value passed in the type argument of this method. We support type shortcuts for `icon`, `rss`, `atom`, `html` and `canonical`, otherwise a complete MIME type is required. By default, the `outputType` appends to the HTML head area.
 
-#### <a id="UsingtheaddLinkmethod"></a>Using the `addLink()` method
+#### <a name="UsingtheaddLinkmethod"></a>Using the `addLink()` method
 
 **Source Code Using Type Shortcuts:**
 
@@ -887,7 +887,7 @@ This method and tag is used to output HTML links into the HTML head section such
     <link rel="canonical" href="/index.cfm/home/" />
 ```
 
-#### <a id="Usingthelinkcustomtag"></a>Using the `link` custom tag
+#### <a name="Usingthelinkcustomtag"></a>Using the `link` custom tag
 
 **Source Code Using Type Shortcuts:**
 
@@ -913,11 +913,11 @@ N.B. The special usage of the `route` attribute to build a route style url simil
     <link rel="canonical" href="/index.cfm/home/" />
 ```
 
-#### <a id="Warnings"></a>Warnings
+#### <a name="Warnings"></a>Warnings
 
 As specified by the HTML specification by the W3C governing body, all HTML `<link>` tags must be the HTML head section. By default, the `addLink` method adds the output to head unless the `outputType` argument is changed to `inline`. The `inline` value of the `outputType` argument has limited usage and should only be used when inside an HTML head section directly.
 
-#### <a id="MethodArgumentsTagAttributes5"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes5"></a>Method Arguments & Tag Attributes
 
     addLink(type, href, attributes, outputType)
     <view:link type="" href="" outputType="" />
@@ -941,11 +941,11 @@ For the `link` custom tag, the following attributes are available to build urls 
 |`q`|optional|n/a|Name / value pair list or struct of query string parameters to append to the end of a route (only valid with `route`). Can contain EL syntax for values.|
 |`x`|optional|n/a|Name / value pair list or struct of additional non-standard attribute to insert into the rendered tag output|
 
-### <a id="addImageandtheimagetag"></a>addImage() and the `image` tag
+### <a name="addImageandtheimagetag"></a>addImage() and the `image` tag
 
 This method and tag can be used to generate an HTML `img` tag with an asset timestamp. The end result is no different from a hand-coded HTML `img` tag accept you get the added powerfulness of asset timestamps (read about asset timestamps above). Unlike the other methods in the helper or other custom tags, you cannot output the generated code produced by this method into the HTML head since that is not allowable by the W3C specification for HTML nor would it be useful.
 
-#### <a id="UsingtheaddImagemethod"></a>Using the `addImage()` method
+#### <a name="UsingtheaddImagemethod"></a>Using the `addImage()` method
 
 **Source Code:**
 
@@ -959,7 +959,7 @@ This method and tag can be used to generate an HTML `img` tag with an asset time
     <img src="/img/MichaelJackson.jpg?1234767140" width="150" height="120" alt="The King of Pop" />
 ```
 
-#### <a id="Usingtheimgcustomtag"></a>Using the `img` custom tag
+#### <a name="Usingtheimgcustomtag"></a>Using the `img` custom tag
 
 **Source Code:**
 
@@ -974,7 +974,7 @@ This method and tag can be used to generate an HTML `img` tag with an asset time
     <img src="/img/MichaelJackson.jpg?1234767140" width="150" height="120" alt="The King of Pop" />
 ```
 
-#### <a id="ImageAutoDimensionsMagic"></a>Image Auto-Dimensions "Magic"
+#### <a name="ImageAutoDimensionsMagic"></a>Image Auto-Dimensions "Magic"
 
 **N.B. This functionality was added after Mach-II 1.8 Beta 1 was released. Use the BER or a newer release if available.**
 
@@ -997,7 +997,7 @@ We're not done with the magic of the HTML helper yet. One of the largest annoyan
 
 Both the method and tag reads the height and width for the image automatically for us since we did not provide it.
 
-#### <a id="Warnings1"></a>Warnings
+#### <a name="Warnings1"></a>Warnings
 
 The auto-dimension "magic" makes use of the `java.awt.*` Java package to perform reading the image metadata. Many server environments these days do not support a display, a keyboard or a mouse as they are administered via SSH (console) over a network. These types of environments are called **headless** and can cause problems with Java packages like AWT because displaying/manipulating graphics assumes certain hardware like a video card / monitor. This can be solved by enabling headless mode which uses software to emulate missing hardware. If your server is not currently setup for headless mode, things like chchart or cfdocument probably will not work as they rely on the AWT package as well. The most common exception you can get is an exception type similar to this:
 
@@ -1015,7 +1015,7 @@ The good news that you can enable support by adding follow property to the `jvm.
 
 We cannot shows all the ways headless support can be enabled because it depends on your server setup. There is plenty of information via Google or feel free to contact the Mach-II Google Group for more help. We wanted to document it here in case people run into any problems.
 
-#### <a id="MethodArgumentsTagAttributes6"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes6"></a>Method Arguments & Tag Attributes
 
 ```cfm
     addImage(src, width, height, alt, attributes)
@@ -1042,11 +1042,11 @@ For the `img` custom tag, the following attributes are available to build urls t
 |`q`|optional|n/a|Name / value pair list or struct of query string parameters to append to the end of a route (only valid with `route`). Can contain EL syntax for values.|
 |`x`|optional|n/a|Name / value pair list or struct of additional non-standard attribute to insert into the rendered tag output|
 
-### <a id="addDocTypeanddoctypecustomtag"></a>addDocType() and `doctype` custom tag
+### <a name="addDocTypeanddoctypecustomtag"></a>addDocType() and `doctype` custom tag
 
 Let's be truthfully honest, you can never remember the complete doc types and there respective DTD locations can you? If you can remember all of them, we do not know why you are wasting your brain cells (provided you are not an employee of the W3C). As a nice convenience, just call `getProperty("html").addDocType()` in your layout to have (by default) an XHTML strict doctype outputted for you.
 
-#### <a id="UsingtheaddDocTypemethod"></a>Using the `addDocType()` method
+#### <a name="UsingtheaddDocTypemethod"></a>Using the `addDocType()` method
 
 **Source code (see note below on the usage of \#'s around the method call instead of a cfset):**
 
@@ -1062,7 +1062,7 @@ Let's be truthfully honest, you can never remember the complete doc types and th
 
 If you need to output a doctype other than XHTML-Strict, you can pass in the doctype you need to method as an argument. For example if you need HTML 4.0 strict, you would call `getProperty("html").addDocType("html-4.0-strict")`.
 
-#### <a id="Usingthedoctypecustomtag"></a>Using the `doctype` custom tag
+#### <a name="Usingthedoctypecustomtag"></a>Using the `doctype` custom tag
 
 **Source code (see note below on the usage of \#'s around the method call instead of a cfset):**
 
@@ -1079,7 +1079,7 @@ If you need to output a doctype other than XHTML-Strict, you can pass in the doc
 
 If you need to output a doctype other than XHTML-Strict, you can pass in the doctype you need to method as an argument. For example if you need HTML 4.0 strict, you would call `<view:doctype type="html-4.0-strict" />`.
 
-#### <a id="OutputTypeWarning"></a>Output Type Warning
+#### <a name="OutputTypeWarning"></a>Output Type Warning
 
 Doctypes reside above the HTML head section and cannot reside at any other location within the HTML document as specified by HTML specifications by the governing W3C body. Due to the HTML specification, the only option is to output the returned content directly by wrapping the method call in \#'s or to assign the returned content to a variable so you can use it later by outputting that variable.
 
@@ -1095,13 +1095,13 @@ Doctypes reside above the HTML head section and cannot reside at any other locat
 |`html-5.0`|`<!DOCTYPE HTML>`|1.8|
 |`xhtml+rdfa-1.0`|`<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML+RDFa 1.0//EN" "http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd">`|1.9|
 
-#### <a id="HTML5DocumentType"></a>HTML 5 Document Type
+#### <a name="HTML5DocumentType"></a>HTML 5 Document Type
 
 As of the time of release of Mach-II Simplicity (1.8), the HTML 5 specification as defined by the W3C was currently under proposal and therefore inherently and possibly unstable in nature. The doctype for HTML 5 is intentionally simplistic so to aid web developers to develop valid markup without the need for complicated doctype declarations.
 
 It is unknown on which user-agents (browsers) directly support the use of HTML 5. It appears based on research as of June, 2009 that IE, Firefox, Opera and Safari all look at HTML 5 doctype and switch the content into standards mode despite the fact that none of them currently support the HTML 5 specification. Use the HTML 5 doctype at your own risk and do your own testing / research until the specification goes stable. However, considering that the all the major browsers switch into standards mode, you could be using this doctype right now and have valid code for a long time.
 
-#### <a id="MethodArgumentsTagAttributes7"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes7"></a>Method Arguments & Tag Attributes
 
 ```cfm
     addDoctype(type)
@@ -1112,11 +1112,11 @@ It is unknown on which user-agents (browsers) directly support the use of HTML 5
 | -------- | ------------ | --------------------- | --------------- |
 |`type`|optional|string (default `xhtml-1.0-strict`)|The doc type to render (see table above for accepted values).|
 
-### <a id="addCharsetandcharsetcustomtag"></a>addCharset() and `charset` custom tag
+### <a name="addCharsetandcharsetcustomtag"></a>addCharset() and `charset` custom tag
 
 This method and tag adds a HTML meta tag with a `http-equiv` that will indicate the character set of the document. By default, it will set the charset as utf-8 unless you pass in another charset as the first argument.
 
-#### <a id="UsingtheaddCharsetmethod"></a>Using the `addCharset()` method
+#### <a name="UsingtheaddCharsetmethod"></a>Using the `addCharset()` method
 
 **Source code:**
 
@@ -1132,7 +1132,7 @@ This method and tag adds a HTML meta tag with a `http-equiv` that will indicate 
     <meta http-equiv="Content-Type" content="text/html; charset=US-ASCII" />
 ```
 
-#### <a id="Usingthecharsetcustomtag"></a>Using the `charset` custom tag
+#### <a name="Usingthecharsetcustomtag"></a>Using the `charset` custom tag
 
 **Source code:**
 
@@ -1149,7 +1149,7 @@ This method and tag adds a HTML meta tag with a `http-equiv` that will indicate 
     <meta http-equiv="Content-Type" content="text/html; charset=US-ASCII" />
 ```
 
-#### <a id="MethodArgumentsTagAttributes8"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes8"></a>Method Arguments & Tag Attributes
 
 ```cfm
     addCharset(type)
@@ -1161,7 +1161,7 @@ This method and tag adds a HTML meta tag with a `http-equiv` that will indicate 
 |`type`|optional|string (default `utf-8`)|Sets the document charset.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be returned (you must use \#'s around the method call to output returned content or assign the return content to a variable).|
 
-### <a id="addAssetPackageandtheassetcustomtag"></a>addAssetPackage() and the `asset` custom tag
+### <a name="addAssetPackageandtheassetcustomtag"></a>addAssetPackage() and the `asset` custom tag
 
 Asset packages are a group of assets (javascript and/or CSS files) that are to be processed as a group. An asset package is useful for javascript libraries that use multiple JS files and/or CSS files. By default, the `outputType` is appends to the HTML head area. Each package is given a name so it can be reference within your code:
 
@@ -1183,7 +1183,7 @@ Asset packages are a group of assets (javascript and/or CSS files) that are to b
 <link type="text/css" href="/css/lightbox.cfm?1194373101" rel="stylesheet" media="screen,projection" />
 ```
 
-#### <a id="ConfigurationExample"></a>Configuration Example
+#### <a name="ConfigurationExample"></a>Configuration Example
 
 ```xml
     <property name="html" type="MachII.properties.HtmlHelperProperty">
@@ -1242,7 +1242,7 @@ The array of elements for each asset package allows a path or a group of paths. 
 
 You can use shorthand syntax for defining asset paths, except you cannot leave off the file extension (unless you are using the verbose syntax for a package element) otherwise the helper will not know if the type of the asset.
 
-#### <a id="MethodArgumentsTagAttributes9"></a>Method Arguments & Tag Attributes
+#### <a name="MethodArgumentsTagAttributes9"></a>Method Arguments & Tag Attributes
 
 ```cfm
     addAssetPackage(package, outputType)
@@ -1254,7 +1254,7 @@ You can use shorthand syntax for defining asset paths, except you cannot leave o
 |`package`|required|string/array/list|A list or array of asset package names to add.|
 |`outputType`|optional|`head` (default), `body` (1.9+ and OpenBD only) or `inline`|Where to output the generated code to. `head` will output to the HTML head area and `inline` will return the code to be outputted.|
 
-## <a id="PublicUtilityMethods"></a>Public Utility Methods
+## <a name="PublicUtilityMethods"></a>Public Utility Methods
 
 There are a few public utility methods available:
 
@@ -1263,7 +1263,7 @@ There are a few public utility methods available:
 |`flushAssetPathCache`|*none*|
 |`clearAssetPathCacheByPath`|assetType:string, assetPath:string|
 
-### <a id="flushAssetPathCache"></a>`flushAssetPathCache`
+### <a name="flushAssetPathCache"></a>`flushAssetPathCache`
 
 This method flushes (clears) the entire asset path cache and is useful if you want to clear all the asset timestamps that have been cache without reloading your application. Does not clear a parent `HtmlHelperProperty` asset path cache. It returns void.
 
@@ -1271,11 +1271,11 @@ This method flushes (clears) the entire asset path cache and is useful if you wa
     <cfset getPropert("html").flushAssetPathCache() />
 ```
 
-#### <a id="Arguments"></a>Arguments
+#### <a name="Arguments"></a>Arguments
 
 *None*
 
-### <a id="clearAssetPathCacheByPath"></a>`clearAssetPathCacheByPath`
+### <a name="clearAssetPathCacheByPath"></a>`clearAssetPathCacheByPath`
 
 Clears an asset path cache element by type and path. Returns true if removed and false if not existing. Useful if you want to programmatically clear an asset timestamp by asset path.
 
@@ -1283,14 +1283,14 @@ Clears an asset path cache element by type and path. Returns true if removed and
     <cfset getPropert("html").clearAssetPathCacheByPath("js", "proprotype") />
 ```
 
-#### <a id="Arguments1"></a>Arguments
+#### <a name="Arguments1"></a>Arguments
 
 | **Name** | **Required** | **Datatype / Values** | **Description** |
 | -------- | ------------ | --------------------- | --------------- |
 |`assetType`|true|string|The type of asset (`img`, `js` and `css`).|
 |`assetPath`|true|string|The asset path which will be resolved to a full path as necessary.|
 
-## <a id="Tipsforupdatingcodetousehelper"></a>Tips for updating code to use helper
+## <a name="Tipsforupdatingcodetousehelper"></a>Tips for updating code to use helper
 
 **RegEx `<img>` to `<view:img>`**
 
@@ -1322,7 +1322,7 @@ Replacement RegEx String:
     <view:a event="$1"$2>$3</view:a>
 ```
 
-## <a id="UsingtheHtmlHelperLoaderProperty"></a>Using the `HtmlHelperLoaderProperty`
+## <a name="UsingtheHtmlHelperLoaderProperty"></a>Using the `HtmlHelperLoaderProperty`
 
 **Available in Mach-II 1.9.0+**
 
@@ -1357,9 +1357,9 @@ The `HtmlHelperLoaderProperty` is a special property used in conjunction with th
     </property>
 ```
 
-## <a id="CommonErrorsConfigurationIssues"></a>Common Errors / Configuration Issues
+## <a name="CommonErrorsConfigurationIssues"></a>Common Errors / Configuration Issues
 
-### <a id="Therearenowidthheightforimages"></a>There are no width / height for images
+### <a name="Therearenowidthheightforimages"></a>There are no width / height for images
 
 This most commonly occurs because your server is not setup to run in headless mode. This causes Mach-II to be un-able to instantiate `java.awt.Toolkit` class. Try adding the following to your `JAVA_OPTS` in your application server configuration:
 
@@ -1377,7 +1377,7 @@ Common error messages:
     Could not initialize class sun.awt.X11.XToolkit
 ```
 
-## <a id="PlannedFutureEnhancementsforMachIIIntegrity1_9"></a>Planned Future Enhancements for Mach-II Integrity (1.9)
+## <a name="PlannedFutureEnhancementsforMachIIIntegrity1_9"></a>Planned Future Enhancements for Mach-II Integrity (1.9)
 
 -   Adding JS/CSS to bottom of html body - ticket (trac-wiki) #230 "enhancement: Add option to add JS before HTML body in HtmlProperty (closed: fixed)")
 -   Configurable asset hosts - ticket (trac-wiki) #340 "enhancement: Add asset hosts for HtmlHelperProperty (closed: Moved to GitHub)")

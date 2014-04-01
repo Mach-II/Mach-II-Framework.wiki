@@ -12,7 +12,7 @@ they rip out what they don't want or need, keep what they can reuse and
 then begin new construction. Using Mach-II, we can flip old Coldfusion
 code into modern, object-oriented applications.
 
-## <a id="Preparation"></a>Preparation
+## <a name="Preparation"></a>Preparation
 
 If you haven't downloaded the project code yet, [click here](Mach-II-Primer-Series%3A-Navigation).
 
@@ -207,7 +207,7 @@ home
     </event-handler>
 ```
 
-## <a id="Letsseehowitlooks"></a>Let's see how it looks
+## <a name="Letsseehowitlooks"></a>Let's see how it looks
 
 Open the application under Mach-II
 
@@ -357,7 +357,7 @@ You can see these changes in action by using the version 2 files.
 2.  Rename mach-ii.02.xml to mach-ii.xml
 3.  Reload the page (event) in your browser
 
-## <a id="OtherChapters"></a>Other Chapters
+## <a name="OtherChapters"></a>Other Chapters
 
 We've moved code that manages layout and HTML content or the
 presentation layer into Mach-II components that are controlled by the

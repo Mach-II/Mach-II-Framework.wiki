@@ -18,7 +18,7 @@ has been moved in. Using Implicit Invocation Listeners, we'll remove
 object instantiation from the View and reference objects and methods
 from the Controller (mach-ii.xml).
 
-## <a id="JobDescriptions"></a>Job Descriptions
+## <a name="JobDescriptions"></a>Job Descriptions
 
 Last step we stuck contacts.cfm with the job of creating the ContactGateway.cfc object, but that's not in its job description.
 
@@ -44,7 +44,7 @@ The View's job is to display data and content, not to get data or
 connect to objects that get data. What we need here is some kind of
 mediator to connect the Model to the View.
 
-## <a id="TheMachIIListenerObject"></a>The Mach-II Listener Object
+## <a name="TheMachIIListenerObject"></a>The Mach-II Listener Object
 
 A Listener is an Object (CFC) that connects the Model to the Mach-II framework.
 
@@ -108,18 +108,18 @@ Here is ContactListener.cfc which contains two methods:
     </cfcomponent>
 ```
 
-### <a id="configure"></a>configure()
+### <a name="configure"></a>configure()
 
 This is the constructor method of the Listener (just like init() in a
 normal CFC). When Mach-II loads the configuration file (mach-ii.xml), it
 will find any Listener definitions and run their configure() method to
 initialize the Listener and load it into the framework.
 
-### <a id="getContactList"></a>getContactList()
+### <a name="getContactList"></a>getContactList()
 
 This instantiates (creates) the ContactGateway object, calls the getAllContacts() method and returns the recordset to the event object. Note that its returntype is the same as getAllContacts() since it is returning the query and not the Gateway object.
 
-## <a id="ExtendingComponents"></a>Extending Components
+## <a name="ExtendingComponents"></a>Extending Components
 
 One very important thing to note is that any Listener you create has to
 extend the base Mach-II Listener.
@@ -134,7 +134,7 @@ This means that ContactListener.cfc can directly call any method defined in it P
 
 In other words, when componentA.cfc extends componentB.cfc, componentA.cfc inherits all the methods (functions) in componentB.cfc.
 
-### <a id="DefiningAListener"></a>Defining a Listener
+### <a name="DefiningAListener"></a>Defining a Listener
 
 Listeners have thier own section of the mach-ii.xml file.
 
@@ -147,7 +147,7 @@ Listeners have thier own section of the mach-ii.xml file.
 
 Simple, huh?
 
-### <a id="NotifyingAnEventToUseAListener"></a>Notifying an Event to use a Listener
+### <a name="NotifyingAnEventToUseAListener"></a>Notifying an Event to use a Listener
 
 Now we need to update thGe event-handler for showContacts in mach-ii.xml.
 Using the \<notify\> tag, we can tell the event what method in which
@@ -196,7 +196,7 @@ Finally, update contacts.cfm to reference the event argument "qContacts".
     </ul>
 ```
 
-## <a id="TheReturnonInvestment"></a>The Return on Investment (ROI)
+## <a name="TheReturnonInvestment"></a>The Return on Investment (ROI)
 
 At this point, you're probably thinking "what good does all this do?
 I've got two more files than I started with and now I have to look in at
@@ -221,7 +221,7 @@ You can see these changes in action by using the version 3 files.
 2.  Rename mach-ii.03.xml to mach-ii.xml
 3.  Reload the page (event) in your browser
 
-## <a id="OtherChapters"></a>Other Chapters
+## <a name="OtherChapters"></a>Other Chapters
 
 Now that we can list multiple records with Mach-II, how do we manage
 just one? Using Beans and Data Access Objects (DAOs), we'll throw some

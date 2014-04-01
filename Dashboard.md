@@ -24,11 +24,11 @@
 [idwikiImage_Logging]: wiki-attachment/Dashboard/dashboard_logging.png "Image: Logging"
 [idwikiImage_Regex]: wiki-attachment/Dashboard/dashboard_regex.png "Image: RegEx"
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 The Mach-II Dashboard is a Mach-II module that is designed to assist developers create and manage the development of applications. The Dashboard version 1.0.1 requires Mach-II 1.6 series only and version 1.1.0 requires Mach-II 1.8 series only. As of Mach-II 1.9, the dashboard is part of the core download.
 
-### <a id="CurrentFunctionality"></a>Current Functionality
+### <a name="CurrentFunctionality"></a>Current Functionality
 
 -   Basic authentication (login page)
 -   Reload base application or individual modules
@@ -43,7 +43,7 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
 -   Development tools
     -   RegEx tester (1.1.0)
 
-### <a id="PlannedFunctionality"></a>Planned Functionality
+### <a name="PlannedFunctionality"></a>Planned Functionality
 
 -   Development tools
     -   Support for drag-n-drop developer created tools through override XML and includes
@@ -51,7 +51,7 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
 -   Cluster administration
 -   JS / UI improvements
 
-### <a id="Screenshots"></a>Screenshots
+### <a name="Screenshots"></a>Screenshots
 
 <table>
     <thead>
@@ -81,25 +81,25 @@ The Mach-II Dashboard is a Mach-II module that is designed to assist developers 
 <img width="75%" src="/machii/raw-attachment/wiki/Dashboard/dashboard_information.png">
 </a>
 
-## <a id="GettheCode"></a>Get the Code
+## <a name="GettheCode"></a>Get the Code
 
 The 1.0.1 version of the Dashboard is currently **stable** for **Mach-II 1.6 series only**. The 1.1.0 version of the Dashboard is currently **stable** for **Mach-II 1.8 series only**.
 
-#### <a id="LatestRelease"></a>Latest Release
+#### <a name="LatestRelease"></a>Latest Release
 
 -   [Mach-II Dashboard 1.0.1 Stable](http://mach-ii.com/code/MachIIDashboard_1-0-1.zip) for Mach-II 1.6.0 only (9/24/2010)
 -   [Mach-II Dashboard 1.1.0 Stable](http://mach-ii.com/code/MachIIDashboard_1-1-0.zip) for Mach-II 1.8.0/1.8.1 (9/24/2010)
 
-#### <a id="LatestDevelopmentVersion"></a>Latest Development Version
+#### <a name="LatestDevelopmentVersion"></a>Latest Development Version
 
 -   As of Mach-II 1.9, the dashboard is integrated as part of the core download. Use the latest BER / milestone to enjoy.
 
-#### <a id="Git"></a>Git
+#### <a name="Git"></a>Git
 
 -   Url: [https://github.com/Mach-II/Mach-II-Framework/tree/master/1-9-0/trunk/dashboard](https://github.com/Mach-II/Mach-II-Framework/tree/master/1-9-0/trunk/dashboard)
 -   No username / password required for anonymous read-only access
 
-## <a id="HowtoInstall"></a>How to Install
+## <a name="HowtoInstall"></a>How to Install
 
 *  Download the dashboard code from one of the resources above
 
@@ -130,11 +130,11 @@ The 1.0.1 version of the Dashboard is currently **stable** for **Mach-II 1.6 ser
 
 (You may have to modify this url if you use a different event parameter other than "event")
 
-### <a id="OptionalConfigurationProperties"></a> Optional Configuration Properties
+### <a name="OptionalConfigurationProperties"></a> Optional Configuration Properties
 
 There are a few optional configuration properties that can be added to change the behavior of the Dashboard at runtime.
 
-#### <a id="enableLoginProperty"></a>`enableLogin` Property
+#### <a name="enableLoginProperty"></a>`enableLogin` Property
 
 This property allows you to disable the login page. By default, this is set to true if you do not specify this property. You can disable the login page like this:
 
@@ -173,13 +173,13 @@ However, this could potentially be a large security whole in your application if
 
 Note that environment groups use the "group:" syntax in the key name. This can contain a list of environment groups. Also, explicit environments can be defined as a list as well. Environment value resolution is always performed by explicit environment name, then environment group and finally the default value (in this case "true") if no environment resolution can be found. Environment value resolution is only available in Mach-II 1.8+.
 
-## <a id="HistoryandDevelopmentConsiderations"></a>History and Development Considerations
+## <a name="HistoryandDevelopmentConsiderations"></a>History and Development Considerations
 
 The Mach-II Dashboard grew out of a simple module originally written by Peter Farrell that allowed you to reload Mach-II modules and ColdSpring bean factories. This was never released to the public, however that module was used as the basis for the Mach-II Dashboard. During the development of Mach-II 1.6, Team Mach-II realized that there was a need to programmatically control features such as the Mach-II caching and logging packages. Under continued development, the Mach-II Dashboard has already proved itself to be an invaluable tool for developing and managing Mach-II applications.
 
 The dashboard was design to run as an module (independent sub-application) from your base Mach-II application. Since the dashboard is not designed to be a high-traffic module, we decided to serve all images, CSS and javascript files by serving them through a Mach-II event-handler using `<cfcontent>`. This allows developers to easily deploy the dashboard without having to copy image, CSS and javascript assets to a web-accessible location in your web root.
 
-### <a id="ReleaseHistory"></a>Release History
+### <a name="ReleaseHistory"></a>Release History
 
 | **Version** | **Stable Release Date** | **Lead Developers** | **Framework Versions** |
 | ----------- | ----------------------- | ------------------- | -----------------------|
@@ -188,7 +188,7 @@ The dashboard was design to run as an module (independent sub-application) from 
 |1.0.1 Stable|9/24/2010|Peter Farrell, Kurt Wiersma, Derrick Jackson|1.6.0|
 |1.1.0 Stable|9/24/2010|Peter Farrell, Kurt Wiersma, Derrick Jackson|1.8.0/1.8.1|
 
-## <a id="AdditionalInformationandCommonErrors"></a>Additional Information and Common Errors
+## <a name="AdditionalInformationandCommonErrors"></a>Additional Information and Common Errors
 
 -   You must use the new `MachII.properties.ColdSpringProperty` included with Mach-II 1.6 for ColdSpring integration to work in the Dashboard otherwise the dashboard will report that there no ColdSpring available. This is because the `ColdSpringProperty` bundled with Mach-II includes functionality that is utilized by the dashboard.
 -   The config page show the status of Mach-II and ColdSpring configuration files. It does **not** report if a CFC file has changed; only if a configuration file has changed.

@@ -26,7 +26,7 @@
 
 > This M2SFP feature has been filed under ticket (trac-wiki) #30 "enhancement: Add redirectEvent for filters/plugins (closed: fixed)").
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 Serving as the Controller layer in MVC Web applications written in CFML, Mach-II plays the role of a "traffic cop" in managing application flow and resources. Specifically, related to application flow, Mach-II offers a number of possible built-in solutions. Currently, Mach-II developers manage the flow of their applications in many ways, including:
 
@@ -34,7 +34,7 @@ Serving as the Controller layer in MVC Web applications written in CFML, Mach-II
 2.  Issuing [redirect commands](XML-Configuration-File-Quick-Reference#wiki-redirect) in the mach-ii.xml configuration file
 3.  Manipulating the `EventContext object` from within Filters and Plugins
 
-## <a id="DefiningtheProblem"></a>Defining the Problem
+## <a name="DefiningtheProblem"></a>Defining the Problem
 
 While these Mach-II constructs offer the right solution in many cases by allowing the developer to manipulate the event queue, the only one which actually issues a new http request is the redirect command. This hard redirect functionality can be quite important in many cases when developing Web applications. One example would be preventing duplicate form submissions by the application in the event of an unanticipated user refresh.
 
@@ -61,7 +61,7 @@ One solution to limit the amount of redirect only event-handlers which need to b
 
 Most notably, the solution mentioned above eliminates one of the most powerful features of redirects in Mach-II: persisting complex arguments across redirects. Persisting complex arguments across redirects is currently available when using the redirect command within the mach-ii.xml config file, but not easily accomplished when using a redirect filter with `<cflocation>`.
 
-## <a id="Solution"></a>Solution
+## <a name="Solution"></a>Solution
 
 The proposed solution, slated for inclusion in Mach-II 1.8, falls in line with the theme of the release, which is "Simplicity." The solution would make a new method, `redirectEvent()` available to Mach-II developers within Plugins, Filters, and Listeners. This way, just as Mach-II developers have the ability to announce a new event by calling the `announceEvent()` and `announceEventInModule()` methods, they will also be able to perform a hard redirect (new http request) to a new event by calling `redirectEvent()` and `redirectEventInModule()`. This solution will eliminate the need for creating event-handlers whose only purpose is to redirect the user from one event-handler to another. Additionally, this solution will also allow the developer to handle data persistence across the redirect. The specifics of how Mach-II handles the data persistence will be provided via a series of arguments to the `redirectEvent()` and `redirectEventInModule()` methods
 
@@ -101,11 +101,11 @@ The method signature for the new redirectEventInModule method:
 |persistArgs|any|false<br />(default: "")|You can pass in either a struct of items or a list of event args to persist. If you pass in empty string all event args will be persisted.|
 |statusType|string (permanent, temporary, prg)|false|the HTTP status code to that is sent on the redirect (permanent = 301, temporary = 302 [default], prg [post-redirect-get] = 303)|
 
-### <a id="Warning_ImmediateEndingofRequests"></a>Warning - Immediate Ending of Requests
+### <a name="Warning_ImmediateEndingofRequests"></a>Warning - Immediate Ending of Requests
 
 > Redirects in Mach-II are no different than \<cflocation\>. When a redirect is encountered, the browser is immediately sent headers to request a new URL. Any events that are in the Mach-II event queue will not be processed because the CFML engine aborts the request after \<cflocation\>. This applies to the `redirectEvent()`, `redirectEventInModule()` and the `<redirect>` command.
 
-## <a id="AdditionalUsageExamples"></a>Additional Usage Examples
+## <a name="AdditionalUsageExamples"></a>Additional Usage Examples
 
 ```cfm
     // in a filter
@@ -124,7 +124,7 @@ The method signature for the new redirectEventInModule method:
     }
 ```
 
-## <a id="Redirecttoaroute"></a>Redirect to a route
+## <a name="Redirecttoaroute"></a>Redirect to a route
 
 If you are using routes for SES URL's, you can redirect to a route in the same way as event by using `redirectRoute()`.
 
@@ -169,17 +169,17 @@ If you prefer to defined the flow of your application in the configuration file,
 
 >   event args will not be persisted across redirects if MACHII\_CONFIG\_MODE is set to 1 in your Application.cfc
 
-## <a id="Comments"></a>Comments
+## <a name="Comments"></a>Comments
 
-#### <a id="CommentbykurtwiersmaonSun15Feb200910_37_42AMEST"></a>Comment by kurtwiersma on Sun 15 Feb 2009 10:37:42 AM EST
+#### <a name="CommentbykurtwiersmaonSun15Feb200910_37_42AMEST"></a>Comment by kurtwiersma on Sun 15 Feb 2009 10:37:42 AM EST
 
 In order to stay consistent with the redirect command in 1.8 when used from the Mach II xml file, the new redirect method should allow expressions in their args and persistArgs arguments.
 
-#### <a id="CommentbyanonymousonThu19Feb200905_42_12AMEST"></a>Comment by anonymous on Thu 19 Feb 2009 05:42:12 AM EST
+#### <a name="CommentbyanonymousonThu19Feb200905_42_12AMEST"></a>Comment by anonymous on Thu 19 Feb 2009 05:42:12 AM EST
 
 This is the best. I've wanted this since 1.0!
 
-#### <a id="CommentbyanonymousonMon23Feb200909_10_01PMEST"></a>Comment by anonymous on Mon 23 Feb 2009 09:10:01 PM EST
+#### <a name="CommentbyanonymousonMon23Feb200909_10_01PMEST"></a>Comment by anonymous on Mon 23 Feb 2009 09:10:01 PM EST
 
 To be honest, I personally try to keep all of my "flow" defined inside of my mach-ii.xml, so my listeners would never announce new flow events. I use event mappings to define this flow, and my listeners only ever announce generic "flag" type events like "success" or "fail".
 
@@ -193,11 +193,11 @@ Off the top of my head, the solution in my case would be an upgrade to the \<eve
 
 Now that would be cool. Any thoughts?
 
-#### <a id="CommentbyanonymousonMon23Feb200911_25_35PMEST"></a>Comment by anonymous on Mon 23 Feb 2009 11:25:35 PM EST
+#### <a name="CommentbyanonymousonMon23Feb200911_25_35PMEST"></a>Comment by anonymous on Mon 23 Feb 2009 11:25:35 PM EST
 
 I think this would also be something to consider adding. This way, for some developers, the flow of the application is still described within the xml. For other developers it also provides the ability choose to do their redirects from within their listeners.
 
-#### <a id="CommentbypeterfarrellonTue24Feb200909_41_37AMEST"></a>Comment by peterfarrell on Tue 24 Feb 2009 09:41:37 AM EST
+#### <a name="CommentbypeterfarrellonTue24Feb200909_41_37AMEST"></a>Comment by peterfarrell on Tue 24 Feb 2009 09:41:37 AM EST
 
 @anonymous on Mon 23 Feb 2009, Just like `announceEvent()` obeys event-mappings, the new `redirectEvent()` would obey event-mappings as well. Remember that `announceEvent()` can announce what I like to generic event names (such as pass or fail) that have been set via event-mappings or actually names of events that correspond to event-handlers defined in the XML. I think your argument falls on the assumption that event-mappings are not obeyed when a `redirectEvent()` method and that is a short coming of this document (which I will shortly fix) doesn't explicitly state that event-mappings would be obeyed.
 
@@ -229,7 +229,7 @@ In `TaskListener` (please excuse my abbreviated code):
     </cffunction>
 ```
 
-#### <a id="CommentbyanonymousonTue24Feb200902_51_57PMEST"></a>Comment by anonymous on Tue 24 Feb 2009 02:51:57 PM EST
+#### <a name="CommentbyanonymousonTue24Feb200902_51_57PMEST"></a>Comment by anonymous on Tue 24 Feb 2009 02:51:57 PM EST
 
 Hey Peter. Brian Hendel here, the anonymous on Mon 23 Feb 2009 09:10:01 PM EST. You're right that I didn't realize that the redirectEvent method would obey event-handlers, so that is good.
 
@@ -241,7 +241,7 @@ Just my 2c.
 
 -Brian
 
-#### <a id="CommentbypeterfarrellonWed25Feb200905_01_55AMEST"></a>Comment by peterfarrell on Wed 25 Feb 2009 05:01:55 AM EST
+#### <a name="CommentbypeterfarrellonWed25Feb200905_01_55AMEST"></a>Comment by peterfarrell on Wed 25 Feb 2009 05:01:55 AM EST
 
 Just to play devil's advocate - you could say that using event-mappings and announceEvent() within a listener is hiding the flow of your application as well. Maybe I'm missing something in your point right now.
 
@@ -249,7 +249,7 @@ Really, redirectEvent() is getting by state-less nature of the HTTP paradigm and
 
 Interesting idea about mixing in the redirect attributes into the event-mapping command however to me personally. It mixes what event-mapping is supposed to do with what redirect is supposed to do. Definitely something to thing about.
 
-#### <a id="CommentbyanonymousonWed25Feb200901_05_37PMEST"></a>Comment by anonymous on Wed 25 Feb 2009 01:05:37 PM EST
+#### <a name="CommentbyanonymousonWed25Feb200901_05_37PMEST"></a>Comment by anonymous on Wed 25 Feb 2009 01:05:37 PM EST
 
 Hey Peter. Brian here again.
 
@@ -265,13 +265,13 @@ Cheers!
 
 -Brian
 
-#### <a id="CommentbyanonymousonWed25Feb200901_06_31PMEST"></a>Comment by anonymous on Wed 25 Feb 2009 01:06:31 PM EST
+#### <a name="CommentbyanonymousonWed25Feb200901_06_31PMEST"></a>Comment by anonymous on Wed 25 Feb 2009 01:06:31 PM EST
 
 Weird that this site always shows my posts as Anon even though I have a value in the "Your email or username" field. Maybe I need to be logged in.
 
 -Brian
 
-#### <a id="CommentbybrianfitzgeraldonTue03Mar200905_07_00PMUTC"></a>Comment by brianfitzgerald on Tue 03 Mar 2009 05:07:00 PM UTC
+#### <a name="CommentbybrianfitzgeraldonTue03Mar200905_07_00PMUTC"></a>Comment by brianfitzgerald on Tue 03 Mar 2009 05:07:00 PM UTC
 
 Hey Brian, you say that you're ok with your listeners announcing flag type events (based on event-mappings) like "success" or "fail" right?
 

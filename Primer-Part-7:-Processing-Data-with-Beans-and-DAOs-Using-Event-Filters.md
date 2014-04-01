@@ -17,7 +17,7 @@ We've seen how to convert data list and data detail pages from
 procedural code to Mach-II events. Now we need to refactor how we build
 form and action pages.
 
-## <a id="CreateACompany"></a>Create a Company
+## <a name="CreateACompany"></a>Create a Company
 
 From a data list page, we generally have the options to Add a New Item,
 View Item Details or Edit Item.
@@ -159,7 +159,7 @@ All that's left are three major sections of code:
 2.  Javascript to validate the form's contents.
 3.  The form itself.
 
-## <a id="CreatingTheShowCompanyFormEvent"></a>Creating the showCompanyForm event
+## <a name="CreatingTheShowCompanyFormEvent"></a>Creating the showCompanyForm event
 
 First we need a query that returns a single company record. We already
 have this code in the `CompanyListener`, which uses the Company bean and
@@ -307,7 +307,7 @@ The event-handler for `showCompanyForm`
     </event-handler>
 ```
 
-## <a id="FilteringData"></a>Filtering data
+## <a name="FilteringData"></a>Filtering data
 
 The `showCompanyForm` event will be the starting point for Creating,
 Updating and Deleting Company records.
@@ -328,7 +328,7 @@ When you have multiple submit buttons in a form, whichever one you click
 will be the name/value pair that exists on the action page. (This is
 basic HTML functionality.)
 
-## <a id="ProceduralVersion"></a>Procedural version
+## <a name="ProceduralVersion"></a>Procedural version
 
 In the procedural version, the form submits to a processing page.
 
@@ -405,7 +405,7 @@ the form.
     <cflocation URL="companies.cfm" />
 ```
 
-## <a id="MachIIVersion"></a>Mach-II version
+## <a name="MachIIVersion"></a>Mach-II version
 
 Now we're going to submit the form to an event instead of a page.
 
@@ -424,9 +424,9 @@ Now we're going to submit the form to an event instead of a page.
     </event-handler>
 ```
 
-## <a id="WhatIsAMachIIEventFilter"></a>What is a Mach-II Event Filter?
+## <a name="WhatIsAMachIIEventFilter"></a>What is a Mach-II Event Filter?
 
-### <a id="Definition_EventFilter"></a>Definition
+### <a name="Definition_EventFilter"></a>Definition
 
 An event filter is an object (component/CFC) that allows you to run some
 logic, then return true or false based on the results. Any filter that
@@ -459,7 +459,7 @@ All Filters are created when the application loads for the first time.
 They are placed into the application scope, so be aware of your variable
 scopes.
 
-### <a id="Usage_EventFilter"></a>Usage
+### <a name="Usage_EventFilter"></a>Usage
 
 When a filter returns true, then Mach-II continues processing the
 event-handler. In the event-handler `processCompanyData`, if the filter
@@ -520,7 +520,7 @@ So far, we have replaced part of the functionality of the procedural
 file "company\_form\_process.cfm". Now we just need to handle the
 database interactions.
 
-### <a id="ChainingEvents_EventFilter"></a>Chaining Events
+### <a name="ChainingEvents_EventFilter"></a>Chaining Events
 
 So we start off at `showCompanyForm`.
 
@@ -813,7 +813,7 @@ You can see these changes in action by using the version 5 files.
 3.  Reload the application and click the Companies link in the left-hand
     navigation.
 
-## <a id="OtherChapters"></a>Other Chapters
+## <a name="OtherChapters"></a>Other Chapters
 
 The Mach-II Primer has now caught up with the Object Oriented
 `ColdFusion` Primer. I'm working on a post for that primer which will

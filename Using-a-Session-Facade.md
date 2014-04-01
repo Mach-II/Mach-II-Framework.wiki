@@ -19,17 +19,17 @@ By Eric Cobb (ecobb@…)
 [idwiki_IntroIntoFilters]: Introduction-to-Event-Filters
 [idwiki_IntroIntoPlugins]: Introduction-to-Plugins
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 A Session Facade is more of a programming concept than an actual Mach-II feature. While Mach-II makes working with a Session Facade extremely easy, you can actually use a Session Facade in any CFML application, with or without Mach-II.
 
 It should be noted that the Session Facade is just a concept, not an actual rule. By this I mean that there is no One True Way that you have to use a Session Facade. Some people use Session Facades to interact with only session variables. Others use a Session Facade to interact with multiple shared scopes in CF (session, cookie, etc...). How you use a Session Facade is ultimately up to you. You should find what works best for you and stick with it. For the sake of simplicity, I'm going to be referencing the session scope in this tutorial. But, I do want to point out that just because it's called a "Session" Facade, doesn't mean that it's limited to just the session scope.
 
-## <a id="WhatisaSessionFacade"></a>What is a Session Facade?
+## <a name="WhatisaSessionFacade"></a>What is a Session Facade?
 
 A Session Facade is nothing more than a CFC that your application interacts with to get information. In this tutorial our Session Facade is a CFC that handles all of our application's session information. It allows us to have a single point of reference for our session variables, which lets us abstract the session scope from the rest of our application. With a Session Facade, our application doesn't need to know anything about the session scope, it just calls and interacts with the Session Facade like any other object.
 
-## <a id="WhatisinaSessionFacade"></a>What is in a Session Facade?
+## <a name="WhatisinaSessionFacade"></a>What is in a Session Facade?
 
 Our Session Facade will consist of a series of get and set methods for our session variables. Some people like to use a generic object with a generic getter and setter that allows you to pass whatever you want into the Session Facade (we'll call this a Generic Session Facade). However, I prefer to actually create the individual getter and setter methods for each variable (we'll call this a Concrete Session Facade). This limits what information gets added to our session scope to only what is needed.
 
@@ -99,13 +99,13 @@ As I said before, some people prefer to work with generic getter and setter meth
     </cfcomponent>
 ```
 
-## <a id="ChoosingBetweenConcreteVersusGenericGettersSetters"></a>Choosing Between Concrete Versus Generic
+## <a name="ChoosingBetweenConcreteVersusGenericGettersSetters"></a>Choosing Between Concrete Versus Generic
 
 When it comes choosing between using a Concrete Session Facade and a Generic Session Facade there really is no "right" way, it's merely a matter of personal opinion. Some people like the Generic Facade because it's much less code to maintain, and you don't have to worry about continuously adding/removing methods as your application grows. However, you don't have as much control over what gets passed into your session. With a Concrete Facade you have much more control since you specify exactly what gets put into your session. But, as your application grows the number of methods in a Concrete Facade can quickly become larger and larger if you have a lot of variables to put in your session.
 
 Personally, I have used both Concrete and Generic Session Facades in my applications in the past, and will continue to do so depending on the needs of whatever application I happen to be working on. If I'm working on an application that will have a manageable number of variables, I'll use a Concrete Session Facade because I like that little extra layer of control. However, if I'm working on an application that will be managing dozens (or hundreds?) of variables, then I'll go the Generic Session Facade route because it will be much less of a hassle to maintain.
 
-## <a id="HowdoyouuseaSessionFacadeinMachIIwithoutColdSpring"></a>How do you use a Session Facade in Mach-II without ColdSpring?
+## <a name="HowdoyouuseaSessionFacadeinMachIIwithoutColdSpring"></a>How do you use a Session Facade in Mach-II without ColdSpring?
 
 We need to be able to access our Session Facade from anywhere in our application, just like we can with the session scope. The best way to do this is to set it up as a [Property][idwiki_NewPropertyDatatypes]. To quote the documentation: *"Properties in Mach-II applications are a convenient way to make variables available throughout an entire Mach-II application. Properties are declared in `mach-ii.xml` and after the application initializes, properties may be accessed via a simple `getProperty()` method call from anywhere within the application"*.
 
@@ -132,7 +132,7 @@ And that's it. That wasn't so bad, was it? Our last step is even easier. We just
     <property name="sessionProperty" type="properties.SessionProperty" />
 ```
 
-## <a id="UsingOurConcreteSessionFacade"></a>Using Our Concrete Session Facade
+## <a name="UsingOurConcreteSessionFacade"></a>Using Our Concrete Session Facade
 
 Now instead of calling `session.UserID` throughout our application, we can call `getProperty("sessionFacade").getUserID()`. Or, we can do something like:
 
@@ -141,7 +141,7 @@ Now instead of calling `session.UserID` throughout our application, we can call 
     <cfoutput>#REQUEST.sessionFacade.getUserID()#</cfoutput>
 ```
 
-## <a id="UsingOurGenericSessionFacade"></a>Using Our Generic Session Facade
+## <a name="UsingOurGenericSessionFacade"></a>Using Our Generic Session Facade
 
 With a Generic Session Facade, instead of calling `session.UserID` throughout our application, we can call `getProperty("sessionFacade").getVar("UserID")`. Or, we can do something like:
 
@@ -150,7 +150,7 @@ With a Generic Session Facade, instead of calling `session.UserID` throughout ou
     <cfoutput>#REQUEST.sessionFacade.getVar("UserID")#</cfoutput>
 ```
 
-## <a id="Whatsthepoint"></a>What’s the point?
+## <a name="Whatsthepoint"></a>What’s the point?
 
 I know what you're thinking. We just took a simple session variable call and made it a lot more complex than it needs to be. While this may seem true at first, it's important to remember that the Session Facade offers several benefits, with one of the main ones being maintainability. Since the Session Facade is the only thing that interacts directly with the session scope, it keeps references to the session scope from being scattered throughout our entire codebase. So, in the event we ever need to make any changes to the way we store our session data, or rename a session variable, we only have to change it in one place instead of throughout our application.
 
@@ -186,6 +186,6 @@ to this call:
 
 This will allow you to call `getVar("UserInfo.ID")`, and also allow your existing Session Facade calls that are not broken into separate structures to continue to work. There are other ways to accomplish the same thing (hey, it's your Facade, you can do anything you want), but this way lets you make the change inside of your `SessionFacade.cfc` without having to change the Session Facade calls throughout your entire application.
 
-## <a id="HowdoyouuseaSessionFacadeinMachIIwithColdSpring"></a>How do you use a Session Facade in Mach-II with ColdSpring?
+## <a name="HowdoyouuseaSessionFacadeinMachIIwithColdSpring"></a>How do you use a Session Facade in Mach-II with ColdSpring?
 
 > TODO - Needs sample code

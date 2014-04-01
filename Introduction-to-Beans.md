@@ -22,7 +22,7 @@
 [idwiki_IntroductionToBeans_Resources]:  Introduction-to-Beans#wiki-Resources
 [idwiki_machII18SpecificationFormTagLib]: The-Form-Tag-Library
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 Mach-II introduced built in support of beans in version 1.0.7. This
 article looks at what beans are and how they should be used. In
@@ -36,7 +36,7 @@ Java became popular when all things Java-related were given
 coffee-related names. The idea of beans comes from the Java world, as
 does the odd name.
 
-## <a id="BeanBestPractices"></a>Bean Best Practices
+## <a name="BeanBestPractices"></a>Bean Best Practices
 
 Beans are primarily carrier objects, used for passing encapsulated data
 between application layers (model-view-controller or architectural
@@ -131,7 +131,7 @@ brain cycles (similar to CPU cycles!) for more important work. See the
 end of this article for tools that can generate beans for you (saving
 you a lot of typing).
 
-### <a id="AFullBeanExample"></a>A full bean example:
+### <a name="AFullBeanExample"></a>A full bean example:
 
 ```cfm
     <cfcomponent displayName="Address" hint="An address bean.">
@@ -200,7 +200,7 @@ you a lot of typing).
     </cfcomponent>
 ```
 
-## <a id="MachIIBeanSupport"></a>Mach-II Bean Support
+## <a name="MachIIBeanSupport"></a>Mach-II Bean Support
 
 Mach-II framework similarly saves you time and effort by supporting bean
 creation and population. This is accomplished with a new XML tag,
@@ -244,7 +244,7 @@ Also, the `<event-bean>` tag can populate a bean using it's `init()` function. B
 
 Beans are a simple but powerful tool, but their power depends on the consistency with which they are used. This article shows the proper use of beans and explains how Mach-II makes the creation and use of beans easier still.
 
-## <a id="Newin18InnerBeans"></a>New in 1.8: Inner-Beans (Fruitier! More Musical!)
+## <a name="Newin18InnerBeans"></a>New in 1.8: Inner-Beans (Fruitier! More Musical!)
 
 With the release of version 1.8 you can now add inner beans to your `event-bean` declarations. Inner beans are simply beans-within-beans; for example, you could have a `user` bean that has an inner `address` bean associated with it:
 
@@ -289,7 +289,7 @@ As you can see we have an `address` bean that holds information relevant to an a
     <input type="text" name="address.street">
 ```
 
-### <a id="RecursiveInnerBeans"></a>Recursive Inner-Beans (or More (More (More (More Musical!))))
+### <a name="RecursiveInnerBeans"></a>Recursive Inner-Beans (or More (More (More (More Musical!))))
 
 In version 1.8 the `inner-bean` tag can be used recursively. What this means is that `inner-bean`s may themselves have `inner-beans`. To build on the earlier example, what if each `address` object had a `country` object that contained the country's name and top-level domain abbreviation (TLD)? The Mach-II configuration XML would look like this:
 
@@ -309,7 +309,7 @@ Notice how the prefix needs to grow with the depth of the `inner-bean` declarati
 
 This convention follows the convention used by the [Mach-II Form Tag Library][idwiki_machII18SpecificationFormTagLib]. Read more there to find out how Mach-II offers complete round trip data binding with the form tag library and the event-bean support.
 
-### <a id="TheAutopopulateAttribute"></a>The AutoPopulate Attribute
+### <a name="TheAutopopulateAttribute"></a>The AutoPopulate Attribute
 
 The `autopopulate` attribute helps to remove all the tedious `inner-bean` configuration from the XML file. If your `event` object has its form elements referenced correctly (by the aforementioned dot notation) then the `autopopulate` attribute will scan every submitted form element and attempt to put it into your object hierarchy correctly. If we were using the previous section's object configuration (`user`, `address`, and `country`) we would simply write the following in our Mach-II config file:
 
@@ -317,7 +317,7 @@ The `autopopulate` attribute helps to remove all the tedious `inner-bean` config
     <event-bean name="user" type="project.model.UserModel" autopopulate="true"/>
 ```
 
-### <a id="TheFieldTag"></a>The field tag
+### <a name="TheFieldTag"></a>The field tag
 
 You can also use the field tag to specify specific field you want to ignore or to provide a value for using Mach II's Expression Language (EL). You might want to ignore a field to prevent a user from adding some data to a bean via a form field or url var. You can do this by using the field tag below.
 
@@ -330,7 +330,7 @@ You can also use the field tag to specify specific field you want to ignore or t
 
 The second field tag in the above example shows how you can use Mach II EL to concatenate several form fields together in put that in the user bean. In addition to data from the event object you can also pull information from the the Mach II properties scope. You can also use the field tag inside an inner-bean tag.
 
-### <a id="CF9ORMNOtes"></a>CF 9 ORM Notes
+### <a name="CF9ORMNOtes"></a>CF 9 ORM Notes
 
 Adobe CF 9 includes support Hibernate which is a java based object-relational mapping framework. ORM libraries are design to allow you to map your beans an their relationships to other beans to a set of database tables and fields. When using the ORM support in CF 9 you need to ensure you are taking into account that by default all the properties in your CFC will be set to a Java null by default. This is done so that you can indicate to Hibernate that you want the database field to contain a null if the property isn't set to something else. CF doesn't always handle nulls the best so it is recommended that you use the cfproperty default attributes like the example below so that you have an actual value returned when accessing your properties.
 
@@ -344,7 +344,7 @@ Adobe CF 9 includes support Hibernate which is a java based object-relational ma
     </cfcomponent>
 ```
 
-## <a id="Resources"></a>Resources
+## <a name="Resources"></a>Resources
 
 There are several tools that can generate beans for you in variety of ways - such as introspecting a database table or by inputting a shorthand template of bean members. Here is short and not so comprehensive list of tools:
 

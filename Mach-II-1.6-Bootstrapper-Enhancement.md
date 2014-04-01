@@ -12,7 +12,7 @@
 
 By Peter J. Farrell (peter@…)
 
-## <a id="TheProblem"></a>The Problem
+## <a name="TheProblem"></a>The Problem
 
 Integrating third-party (such as MachBlog) that use sessions require you
 to copy and paste `onSessionStart` / `onSessionEnd` specific code into
@@ -32,7 +32,7 @@ These could easily be streamlined for standard Mach-II applications,
 allowing developers to override default options by overriding the method
 in their Application.cfc.
 
-## <a id="ExploringTheSolutions"></a>Exploring the Solutions
+## <a name="ExploringTheSolutions"></a>Exploring the Solutions
 
 In the mind of this developer, there are three solutions to this problem
 that all vary in their degree easiness integration. Since we are aiming
@@ -63,7 +63,7 @@ for easy integration, I hope you agree in my conclusions.
     the module config file in the base configuration file and potential
     override a few elements in the override XML.
 
-## <a id="TheSolution"></a>The Solution
+## <a name="TheSolution"></a>The Solution
 
 Implement the `onSessionStart` and `onSessionEnd` methods in the
 mach-ii.cfc bootstrapper for Application.cfc. If sessions are turned off
@@ -76,7 +76,7 @@ This requires the addition of two new plugin points - `onSessionStart`
 and `onSessionEnd`. This solution is backwards compatible and does not
 require a developer use this integration unless they wish.
 
-### <a id="ProposedXMLSyntax"></a>Proposed XML Syntax for `onSessionStart` and `onSessionEnd` Integration
+### <a name="ProposedXMLSyntax"></a>Proposed XML Syntax for `onSessionStart` and `onSessionEnd` Integration
 
 ```cfm
     <cfcomponent
@@ -117,7 +117,7 @@ require a developer use this integration unless they wish.
     </cfcomponent>
 ```
 
-## <a id="AdditionalInformation"></a>Additional Information and Considerations
+## <a name="AdditionalInformation"></a>Additional Information and Considerations
 
 1.  The `onSessionStart` and `onSessionEnd` plugin points will not have
     access to the event object as they are run before a Mach-II request
@@ -213,7 +213,7 @@ To this:
     </cfcomponent>
 ```
 
-## <a id="InClosing"></a>In Closing
+## <a name="InClosing"></a>In Closing
 
 The addition of `onSessionStart` / `onSessionEnd` integration would not
 change the backwards compatibility of the framework nor would it force

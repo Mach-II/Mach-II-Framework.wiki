@@ -34,7 +34,7 @@
 [idwiki_callmethod]: M2SFP-1.8-Call-Method-Command
 [idwiki_varScoping]: CFC-Primer-Part-3%3A-Variable-Scopes-in-CFCs#wiki-TheVarScope
 
-## <a id="introduction"></a>Introduction
+## <a name="introduction"></a>Introduction
 
 Mach-II is an object-oriented implementation of an implicit invocation
 architectural framework. You will need at least a basic understanding of
@@ -47,9 +47,9 @@ Architectures][idwiki_introImplicitInvocation].
 
 ***Okay, let's learn how to develop listeners.***
 
-## <a id="whatarelisteners"></a>What are Listeners?
+## <a name="whatarelisteners"></a>What are Listeners?
 
-### <a id="listenersinmachii"></a>Listeners in Mach-II
+### <a name="listenersinmachii"></a>Listeners in Mach-II
 
 A listener is a object that marshals data between the controller
 (Mach-II) and your model layer (core business logic/data persistence).
@@ -82,7 +82,7 @@ related logic. Be aware that reusing your model for Flex or Flash based
 UI becomes nearly impossible to accomplish since they will not make use
 of the Mach-II specific logic.
 
-### <a id="listenersIIA"></a>Listeners in an Implicit Invocation Architecture
+### <a name="listenersIIA"></a>Listeners in an Implicit Invocation Architecture
 
 In practice, software architectures are commonly treated as a collection
 of components and connectors. Components are the system's functional
@@ -129,7 +129,7 @@ of that event are passed the event by means of a dynamically-determined
 method call. In this way, functions are implicitly invoked. This process
 of notifying listeners of an event is called event announcement.
 
-## <a id="anatomyofalistener"></a>Anatomy of a Listener CFC
+## <a name="anatomyofalistener"></a>Anatomy of a Listener CFC
 
 From the perspective of the listener file, all it is is simply a cfc
 that extends `MachII.framework.Listener` which in turn extends the `MachII.framework.BaseComponent` where a
@@ -155,7 +155,7 @@ their own listeners:
 -   `configure()` – called after a component is initialized, override to specify configuration logic
 -   `getParameter(string paramName)` – used to access configuration parameters specified in the configuration XML
 
-### <a id="examplelistenerfile"></a>Example Listener File
+### <a name="examplelistenerfile"></a>Example Listener File
 
 ```cfm
     <cfcomponent
@@ -192,7 +192,7 @@ their own listeners:
     </cfcomponent>
 ```
 
-## <a id="registeringlistener"></a>Registering and Configuring a Listener
+## <a name="registeringlistener"></a>Registering and Configuring a Listener
 
 From the perspective of the config file, a listener is employed by
 Mach-II by defining it in the listeners section. Then in your
@@ -202,7 +202,7 @@ notify node will map directly to one of the functions inside that
 listener. Anything that gets returned by the function then gets placed
 inside of an event-arg that gets named by its `resultArg` attribute.
 
-### <a id="examplelistenerxml"></a>Example Listener XML Code
+### <a name="examplelistenerxml"></a>Example Listener XML Code
 
 ```xml
     <listeners>
@@ -217,11 +217,11 @@ inside of an event-arg that gets named by its `resultArg` attribute.
     </event-handlers>
 ```
 
-## <a id="usinglistener"></a>Using a Listener
+## <a name="usinglistener"></a>Using a Listener
 
 TODO: show using a listener via the notify and publish commands
 
-## <a id="whatshouldgoinalistener"></a>What Should (and should not) go in a Listener
+## <a name="whatshouldgoinalistener"></a>What Should (and should not) go in a Listener
 
 The code you put in a specific listener function should focus on
 manipulating the current Mach-II event and data within the event, and
@@ -252,7 +252,7 @@ Things that should not go in your listener:
 If all a listener function is doing is making a one-line call to a function in your service layer, you can skip writing this method in your listener entirely by using the [call-method command][idwiki_callmethod], introduced in Mach-II 1.8.
 
 
-## <a id="importancevarscoping"></a>The Importance of var Scoping
+## <a name="importancevarscoping"></a>The Importance of var Scoping
 
 Var-scoped variables are declared within `<cffunction>` tags, and they
 must be declared immediately following the `<cfargument>` tags. Unlike
@@ -276,7 +276,7 @@ For more information, read the section on [var scoping in the CFCs: A
 Primer series][idwiki_varScoping].
 
 
-## <a id="additionalconsiderations"></a>Additional Information and Considerations
+## <a name="additionalconsiderations"></a>Additional Information and Considerations
 
 -   All listeners must extend the `MachII.framework.Listener` base
     component which is included with the core framework files.

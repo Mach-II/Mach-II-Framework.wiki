@@ -22,7 +22,7 @@ ColdFusion's initial appeal was to "webmasters" who wanted to make their sites m
 
 In this paper, I will discuss some of the issues involved in a software architecture and go into some detail on one particularly flexible software architecture, labeled *event-based, implicit invocation*.
 
-## <a id="SoftwareArchitectures"></a>Software Architectures
+## <a name="SoftwareArchitectures"></a>Software Architectures
 
 In "An Introduction to Software Architecture"[FootNote(Available at: [http://www.cs.cmu.edu/afs/cs/project/able/ftp/intro\_softarch/intro\_softarch.pdf][idext_cs_cmu_edu_into_softarch], David Garlan and Mary Shaw of Carnegie Mellon University describe software architectures as going beyond algorithms and data structures that make up an application. Software architecture addresses "Structural issues [that] include gross organization and global control structure; protocols for communication, synchronization, and data access; assignment of functionality to design elements; physical distribution; composition of design elements; scaling and performance; and selection among design alternatives."
 
@@ -42,7 +42,7 @@ Two metrics important for consideration in defining the publicly exposed interfa
 
 Coupling is the degree of interdependence between components. The less a component relies on other components (the looser its coupling), the more independent and reusable it is. Maximized cohesion (simple components) and minimized coupling (fewer connectors) are hallmarks of a flexible, maintainable architecture.
 
-## <a id="EventbasedImplicitInvocation"></a>Event-based, Implicit Invocation
+## <a name="EventbasedImplicitInvocation"></a>Event-based, Implicit Invocation
 
 Event-based, implicit invocation is an example of a well-crafted architectural style with high cohesion and loose coupling. As such, it is one of the more broadly accepted architectural styles in software engineering. Examples of implicit invocation systems abound, including virtually all modern operating systems, integrated development environments, and database management systems.
 
@@ -60,7 +60,7 @@ Implicit invocation architectures differ from *explicit invocation* systems in t
 
 Loosely coupled components work together, but do not rely on each other to do their own job. The interaction policy is separate from the interacting components, providing flexibility. Components can be introduced into a system simply by registering them for events of the system, aiding greatly in reusability. Introduction of new components does not require change in other component interfaces, providing scalability as new features are added. Overall, implicit invocation eases system evolution.
 
-## <a id="ArchitectureandDesignPatterns"></a>Architecture and Design Patterns
+## <a name="ArchitectureandDesignPatterns"></a>Architecture and Design Patterns
 
 Software design begins with selection of an architectural style that will provide the proper framework to meet a system's non-functional requirements. Non-functional requirements are criteria the system has to meet that are separate from the requisite functions the system must perform. For example, a system might have for functional requirements the ability to log in a user, for that user to add items to a shopping cart or to checkout their cart. Examples of nonfunctional requirements that implicit invocation addresses include reusability, flexibility, and scalability.
 
@@ -68,13 +68,13 @@ Architectural styles are not the same as design patterns. While architectures de
 
 We said earlier that implicit invocation comes into play when replacing and adding other components. Under implicit invocation the controller notifies model and view components of updates to the system not by explicit method calls, but through the creation of events. Elements of the model, the view, and the controller can all create events that the controller uses to notify listeners - all without the listening components needing to be aware of each other.
 
-## <a id="Conclusion"></a>Conclusion
+## <a name="Conclusion"></a>Conclusion
 
 Event-based, implicit invocation architectures provide benefits of reusability, robustness and - especially - maintainability to software code. By combining high cohesion of software components with loose coupling of these components by means of dynamic notification through the use of events, applications that rely on implicit invocation can adapt flexibly to the changing requirements and new uses to which so much corporate software is subject.
 
 While implicit invocation has found wide use in other areas of software engineering, it has not been used to any great degree with web applications. But this has changed with an event-based, implicit invocation architecture named "Mach-II". Using ColdFusion components (CFCs) to implement a true MVC, event-based architecture. Mach-II provides a framework that can combine ColdFusion components, Java classes, web services, and Flash clients to create an application that is at once robust and easy to maintain.
 
-## <a id="AboutThisAuthor"></a>About This Author
+## <a name="AboutThisAuthor"></a>About This Author
 
 Ben Edwards is a software developer, entrepreneur, consultant, author, and trainer. He's an original co-founder of the Mach-II project and responsible for Mach-II's foundational architecture and source code. Ben holds a degree in Computer Science from the Georgia Institute of Technology (Georgia Tech) with specialties in Software Engineering and Educational Technology.
 
@@ -82,5 +82,5 @@ Special thanks to Hal Helms for his contributions to this article.
 
 * * *
 
-<a id="idfootnote_1"></a>**FootNote**
+<a name="idfootnote_1"></a>**FootNote**
 >  While all good software engineering practice calls for separation of display and logic, not all such systems conform to a true Model-View-Controller design. The key to MVC is the controller. Used properly, the controller decouples the model from the view in a way that increases flexibility and reuse. View and model components are independent of each other and can literally be swapped out without affecting each other.)?.

@@ -14,13 +14,13 @@
     -  [The `matchStart` method](#ThematchStartmethod)
     -  [The `extractPathWithinPattern` method](#TheextractPathWithinPatternmethod)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 The `MachII.util.AntPathMatcher` (1.8) or `MachII.util.matching.AntPathMatcher` (1.9+) is a new utility that was introduced back in Mach-II 1.8 that makes matches against a path with a pattern using ANT-style wildcards. These wildcards look like regular expressions however it they really denote directives. This utility is the major algorithm that drives the view-loader functionality (load views by conventions) that was introduced in Mach-II 1.8.
 
 One of the more common uses for the utility is see if a file path matches a certain pattern. This is useful for loading files on convention. For example, we use the utility for the new pattern [view-loader](View-Loaders) in Mach-II 1.8 which loads all views that match a certain pattern. By default, the pattern used for the view-loader is `/views/**/*.cfm` which will match all `.cfm` files (the `*.cfm` part of the pattern) in the `/views` directory (the `/views/` part of the pattern) and any directory below that (the `**/` part of the pattern and without this part the matched paths would be to `.cfm` files that are in the `/views/` directory only).
 
-### <a id="ExamplePatterns"></a>Example Patterns
+### <a name="ExamplePatterns"></a>Example Patterns
 
 <table>
     <thead>
@@ -97,7 +97,7 @@ One of the more common uses for the utility is see if a file path matches a cert
 
 It should be noted that this utility can be used for things other than file paths. Any path that uses path separator (such as `.` dots in CFC paths) can be used. The utility uses `/` as the path separator when matching patterns against a path, but this be changed by passing in an argument to the `init` method of the utility. For example, you could use the utility to match URLs against a pattern.
 
-### <a id="Wildcards"></a>Wildcards
+### <a name="Wildcards"></a>Wildcards
 
 The utility uses three different wildcards.
 
@@ -107,9 +107,9 @@ The utility uses three different wildcards.
 |`?`|Matches exactly one character.|
 |`**`|Matches zero or more directories.|
 
-## <a id="PublicMethods"></a>Public Methods
+## <a name="PublicMethods"></a>Public Methods
 
-### <a id=""></a>The `init` method
+### <a name=""></a>The `init` method
 
 This method initializes the path pattern matcher and optionally allows you to provide a different path separator (which defaults to `/` if not passed).
 
@@ -130,7 +130,7 @@ This is how you would create an instance of the utility (1.9+):
     <cfset matcher = CreateObject("component", "MachII.util.matcher.SimplePatternMatcher").init() />
 ```
 
-### <a id="TheisPatternmethod"></a>The `isPattern` method
+### <a name="TheisPatternmethod"></a>The `isPattern` method
 
 This method checks if the passed path has a pattern in it by checking to see if the pattern has any `*`'s or `?`'s in it and returns a boolean result.
 
@@ -150,7 +150,7 @@ Example output:
     Is '/views/*.cfm' a pattern: true
 ```
 
-### <a id="Thematchmethod"></a>The `match` method
+### <a name="Thematchmethod"></a>The `match` method
 
 This method matches the passed path against the pattern according to the matching strategy.
 
@@ -170,7 +170,7 @@ Example output:
     Does this match: false
 ```
 
-### <a id="ThematchStartmethod"></a>The `matchStart` method
+### <a name="ThematchStartmethod"></a>The `matchStart` method
 
 This method matches the given path against the corresponding part of the given pattern according to the matching strategy and determines whether the pattern at least matches as far as the given base path goes, assuming that a full path may then match as well.
 
@@ -190,7 +190,7 @@ Example output:
     Does this match: false
 ```
 
-### <a id="TheextractPathWithinPatternmethod"></a>The `extractPathWithinPattern` method
+### <a name="TheextractPathWithinPatternmethod"></a>The `extractPathWithinPattern` method
 
 This method uses a given a pattern and a full path, determine the pattern-mapped part (starting with the element the first wildcard is located in).
 

@@ -10,11 +10,11 @@
 4.  [copyToScope Syntax](#copyToScopeSyntax)
 5.  [Common Errors](#CommonErrors)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 When working on a view, it is extremely common to declare some variables at the top of the page. These variables are normally a combination of event-args, properties, and other locally declared variables. It is because of this common practice that the `copyToScope` helper method was introduced, in order to provide an easy way of copying multiple variables from different scopes into one specific scope for the use within the page.
 
-## <a id="HowcopyToScopeWorks"></a>How copyToScope Works
+## <a name="HowcopyToScopeWorks"></a>How copyToScope Works
 
 Before:
 ```cfm
@@ -47,7 +47,7 @@ In the example above, all the variables will be added it to the default `variabl
 
 Notice that the user object will now be placed in `variables.u`.
 
-## <a id="GettingDeeplyNestedData"></a>Getting Deeply Nested Data
+## <a name="GettingDeeplyNestedData"></a>Getting Deeply Nested Data
 
 The `copyToScope` method relies on the Mach-II Expression Evaluation (EE) engine behind the scenes. This means you are not just limited to accessing data that is one level deep in the event object (ex. `event.user`). For example, say you need the `userId` that can be gotten from the `user` object via a getter. You can do it like this:
 
@@ -69,7 +69,7 @@ If you need to access to data that does not follow the convention of `get*()` be
 
 By default `copyToScope` uses the string value after the last dot as the key name, we probably do not want the key name in the variables scope as `isSmart` so explicitly assigned the value returned by the `isSmart()` method to a key of `smart`.
 
-## <a id="copyToScopeSyntax"></a>copyToScope Syntax
+## <a name="copyToScopeSyntax"></a>copyToScope Syntax
 
 | **Attribute** | **Required** | **Datatype** | **Default** | **Description** |
 |---------------|--------------|--------------|-------------|-----------------|
@@ -84,6 +84,6 @@ Including variables into a different scope is as simple as specifying the desire
 
 This will include the variables into the `request` scope instead of the default `variables` scope. Be sure to pass in a reference to scope and not the name of the scope as a string.
 
-## <a id="CommonErrors"></a>Common Errors
+## <a name="CommonErrors"></a>Common Errors
 
 -   An error like `The event argument 'name' from the expression 'event.name' does not exist in the current event` can occur when you try to copy an undefined variable (`${event.name}` in this case) in your `evaluationString`. Be sure that your `evaluationString` includes defined variables or that the variable included has a default value `${event.name:''}`.

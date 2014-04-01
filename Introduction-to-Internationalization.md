@@ -12,7 +12,7 @@
 4.  [Persisting Changes to Current Locale](#PersistingChangestoCurrentLocale)
 5.  [But Wait, There's More!](#ButWaitTheresMore)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 Internationalization (or "i18n", since it starts with an 'i', ends with an 'n' and has 18 letters) is an important part of any framework. By allowing users to freely create multilingual and cross-cultural content, we're helping them to reach out to audiences that might otherwise be alienated or confused by the traditional single-locale website.
 
@@ -24,11 +24,11 @@ Large parts of the design of internationalization for Mach-II were borrowed from
 
 Now, let's look at some features.
 
-## <a id="Configuration"></a>Configuration
+## <a name="Configuration"></a>Configuration
 
 There are two aspects to configuration: resource bundles and the GlobalizationConfigProperty. We'll cover the latter first.
 
-### <a id="GlobalizationConfigProperty"></a>GlobalizationConfigProperty
+### <a name="GlobalizationConfigProperty"></a>GlobalizationConfigProperty
 
 The GlobalizationConfigProperty is a built-in property that communicates to the framework all of the i18n configuration for your application. Using this property you will set up resource bundles, debugging information, and various other data such that the GlobalizationManager will have an idea of how you're using i18n in your application. Here is an example configuration of the GlobalizationConfigManager:
 
@@ -51,11 +51,11 @@ Currently (as of 1.9 M1) only the 'bundles' configuration item is supported.
 |---------------|--------------|-------------|-----------------|
 |bundles|yes|none|An array specifying the resource bundles to<br /> be used with this instance of GlobalizationManager|
 
-### <a id="ResourceBundles"></a>Resource Bundles
+### <a name="ResourceBundles"></a>Resource Bundles
 
 A resource bundle is an abstract concept of a package of localization files. For example, you could have `content_en_US.properties` and `content_en_GB.properties` files to differentiate between American English and British English. In this case, these two files would be a Resource Bundle called "content". You might also hear "content" be referred to as a 'basename' or a 'family' name.
 
-#### <a id="ResourceBundlesandNaming"></a>Resource Bundles and Naming
+#### <a name="ResourceBundlesandNaming"></a>Resource Bundles and Naming
 
 Resource bundles are comprised of several files ending in .properties, of the format:
 
@@ -67,7 +67,7 @@ where 'language' is all lower-case (examples: en, es, de) and REGION is all uppe
 
 Resource bundles should be named intelligently with defaults in mind. For example, if you plan on delivering content localized for American English, British English, and German, you must name your .properties files such that if a user from an unsupported locale uses your application they are given the correct default. Using the given example (and choosing to default to American English) you would name your .properties files resources.properties (for American English), resources_en_GB.properties, and resources_de.properties. Note that there's no REGION in the German file: we want to support all German language speakers in one file regardless of region.
 
-#### <a id="propertiesFiles"></a>.properties Files
+#### <a name="propertiesFiles"></a>.properties Files
 
 Much like in Java, the .properties files used in Mach-II's i18n are formatted as *key = value*. For example, in your greetings_en_US.properties you might have:
 
@@ -89,7 +89,7 @@ Properties files can also have arguments:
 
 The arguments are numbered starting with '0'. If there were more arguments in that given key/value pair they would've been numbered {2}, {3}, and so on.
 
-## <a id="UsingtheViewTag"></a>Using the View Tag
+## <a name="UsingtheViewTag"></a>Using the View Tag
 
 Now that we have our GlobalizationManager configured and all our Resource Bundles in place, let's look at how we actually display messages. It's very simple:
 
@@ -127,7 +127,7 @@ The following table represents the various attributes that can be applied to a `
 |display|optional|`true` if `var` isn't used; `false` otherwise|Whether to display the rendered message|
 |text|optional|""|The text that will be displayed if the `key` attribute doesn't exist in the resource bundle|
 
-## <a id="PersistingChangestoCurrentLocale"></a>Persisting Changes to Current Locale
+## <a name="PersistingChangestoCurrentLocale"></a>Persisting Changes to Current Locale
 
 Sometimes you'll have a situation where you'll want the user to be able to change locales without messing with their system settings. Usually this will be accomplished by passing in a GET or POST parameter indicating the new locale. By default, this parameter is `_locale`, but it can be changed via the `localeUrlParam` parameter in your `i18n` property declaration.
 
@@ -154,7 +154,7 @@ Here is an example `i18n` property declaration including these two parameters:
     </property>
 ```
 
-## <a id="ButWaitTheresMore"></a>But Wait, There's More!
+## <a name="ButWaitTheresMore"></a>But Wait, There's More!
 
 That is all the functionality that exists for i18n in Mach-II 1.9 M1. However, for 1.9 M2 there will be more functionality, including formatting tags for dates, times, numbers, and currency; there will be a debug feature; and even a way for users to set their own locales.
 

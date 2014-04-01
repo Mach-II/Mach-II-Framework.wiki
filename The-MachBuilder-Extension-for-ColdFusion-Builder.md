@@ -6,7 +6,7 @@
 2.  [Configure and create a new Mach-II application skeleton](#ConfiguereandCreate)
 3.  [Display Mach-II Dashboard](#DisplayMachIIDashboard)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 MachBuilder is an extension for ColdFusion Builder 2 or later. The extension ships with ColdFusion Builder 2 and can be found in the "extensions" folder inside in the ColdFusion Builder 2 install directory. You can also get it as part of the core Mach-II 1.9 download.
 
@@ -14,7 +14,7 @@ It resides in the [tooling directory](https://github.com/Mach-II/Mach-II-Framewo
 
 MachBuilder currently has two major features:
 
-## <a id="ConfiguereandCreate"></a>Configure and create a new Mach-II application skeleton
+## <a name="ConfiguereandCreate"></a>Configure and create a new Mach-II application skeleton
 
 This option is available to you when you right-click on a project folder or a folder within a project. Selecting this option brings up a simple form that provides you some configuration options for a new Mach-II app skeleton. This includes:
 
@@ -30,7 +30,7 @@ Note that the Mach-II Dashboard is included by default in any skeleton generated
 
 All of the files end up in the folder which you right-clicked on to fire off the extension. You'll want to make sure that you're running the extension in the correct folder. If you want the Mach-II application skeleton files to be put into your webroot, then right-click on your webroot folder. If you want the application to live inside a folder in your webroot, right-click on that specific folder.
 
-## <a id="DisplayMachIIDashboard"></a>Display Mach-II Dashboard
+## <a name="DisplayMachIIDashboard"></a>Display Mach-II Dashboard
 
 This options is only available when you click on files in a project. Selecting this menu option will launch the Mach-II Dashboard for the currently selected server in a view inside of ColdFusion Builder. That view stays open, like all ColdFusion Builder extensions that create views, until you either close it or quit out of ColdFusion Builder.
 

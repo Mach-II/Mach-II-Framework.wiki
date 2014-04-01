@@ -11,19 +11,19 @@
 
 **NOTE: This feature is still in active development and annotation definitions are subject to change**
 
-## <a id="WhatIsWADL"></a>What is WADL?
+## <a name="WhatIsWADL"></a>What is WADL?
 
 > TODO
 
-## <a id="WhiIsItUseful"></a>Why is it useful?
+## <a name="WhiIsItUseful"></a>Why is it useful?
 
 > TODO
 
-## <a id="Annotations"></a>Annotations
+## <a name="Annotations"></a>Annotations
 
 WADL documentation can be auto generated for REST Endpoints without any additional effort. However there are some additional annotations that can be used to improve the generated documentation
 
-### <a id="ComponentAnnotations"></a>Component Annotations
+### <a name="ComponentAnnotations"></a>Component Annotations
 
 All component level annotations are done via `cfproperty` tags.
 
@@ -31,7 +31,7 @@ All component level annotations are done via `cfproperty` tags.
 | -------------- | --------------- |
 |rest:representation:\<format\>:\<id\>|Creates a reference to a global representation. Format can be any mime type file extension (eg: json, html, xml). ID is the name referenced in the request or response|
 
-### <a id="MethodAnnotations"></a>Method Annotations
+### <a name="MethodAnnotations"></a>Method Annotations
 
 All method level annotations are done as attributes via `cffunctions` tags.
 
@@ -40,7 +40,7 @@ All method level annotations are done as attributes via `cffunctions` tags.
 |rest:response:\<format\>|Specifies the possible response codes and representations for the specified format. This must be supplied in the format: \<status\>=XXX|element=representation:\<id\>|
 |rest:queryType|Specifies the type of request media type. Defaults to `multipart/form-data` for PUT / POST methods and `application/x-www-form-urlencoded` for all other method types.|
 
-### <a id="ArgumentAnnotations"></a>Argument Annotations
+### <a name="ArgumentAnnotations"></a>Argument Annotations
 
 All argument level annotations are done as attributes via `cfarguments` tags.
 

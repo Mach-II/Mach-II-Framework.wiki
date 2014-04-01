@@ -13,19 +13,19 @@
         -   [CacheStats.cfc](#CacheStats_cfc)
         -   [CacheStrategyManager.cfc](#CacheStrategyManager_cfc)
 
-## <a id="AReferenceforCurrentMachIIDevelopers"></a>A Reference for Current Mach-II Developers
+## <a name="AReferenceforCurrentMachIIDevelopers"></a>A Reference for Current Mach-II Developers
 
 ***This is a working document and may not reflect the latest commits to the repository.***
 
-## <a id="WhoShouldUseThisDocument"></a>Who Should Use This Document
+## <a name="WhoShouldUseThisDocument"></a>Who Should Use This Document
 
 During the beta release of Mach-II 1.6, several minor changes were made to the framework in order to streamline the framework's syntax or to fix functional or design defects. This document is aimed towards those currently using Mach-II 1.6 so they can update applications that utilize the beta version of the framework.
 
-## <a id="ChangeOverview"></a>Change Overview
+## <a name="ChangeOverview"></a>Change Overview
 
-### <a id="XMLSyntaxChangesorAdditions"></a>XML Syntax Changes or Additions
+### <a name="XMLSyntaxChangesorAdditions"></a>XML Syntax Changes or Additions
 
-#### <a id="CacheCommand"></a>Cache Command
+#### <a name="CacheCommand"></a>Cache Command
 
 The `cache` command had two changes to the syntax:
 
@@ -44,7 +44,7 @@ New Syntax - 1.6 RC and higher
     <cache id="uniqueName" strategyName="generalPage" aliases="list,of,aliases" />
 ```
 
-#### <a id="CacheClearCommand"></a>Cache-Clear Command
+#### <a name="CacheClearCommand"></a>Cache-Clear Command
 
 The `cache-clear` command had three changes to the syntax:
 
@@ -88,15 +88,15 @@ Gets an arg named `someOtherThing` from the Event object and evaluates the expre
 
 In the background, the ExpressionEvaluator gets the current Event object and gets the arg performs the evaluation (e.g. `event.getArg('someOtherThing') GT 10`).
 
-#### <a id="RedirectCommand"></a>Redirect Command
+#### <a name="RedirectCommand"></a>Redirect Command
 
 The `redirect` command had two changes to syntax:
 
 -   The `persistArgIgnore` attribute was added which takes a list of event-args to ignore when persisting args across a redirect. This attribute is ignored when `persistArgs` is defined. This is useful when you the list of args to persist is longer than the total of number of args you do not want to persist.
 
-### <a id="APIChangesorAdditions"></a>API Changes or Additions
+### <a name="APIChangesorAdditions"></a>API Changes or Additions
 
-#### <a id="CacheStats_cfc"></a>CacheStats.cfc
+#### <a name="CacheStats_cfc"></a>CacheStats.cfc
 
 The CacheStats.cfc added a new method called `getHitRatio` that gets the hit ratio of the cache strategy the stats belong to. The hit ratio is calculated by taking the total accesses (hits + misses) divided by hits. This produces a decimal product which when multiplied by 100 results in the percent that indicates the hit ratio.
 
@@ -104,6 +104,6 @@ The CacheStats.cfc added a new method called `getHitRatio` that gets the hit rat
     getAppManager().getCacheManager().getCacheStrategyManager().getCacheStrategyByName("strategyName").getCacheStats().getHitRatio()
 ```
 
-#### <a id="CacheStrategyManager_cfc"></a>CacheStrategyManager.cfc
+#### <a name="CacheStrategyManager_cfc"></a>CacheStrategyManager.cfc
 
 The `getCacheStrategyByName` method added the `checkParent` argument in order to bring the API of this manager inline with the remaining methods of this manager.

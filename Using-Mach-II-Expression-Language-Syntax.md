@@ -7,7 +7,7 @@
 3.  [Known Limitations](#KnownLimitations)
 4.  [Further Examples](#FurtherExamples)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 The Mach-II Expression Language is based off OGNL for Java and is
 currently more basic than the full OGNL expressions. It is a simplified
@@ -35,7 +35,7 @@ variable and should not be thought of as Mach-II's version of the CFML
 is thought of as not good practice and should be avoided. It is a
 simplified expression language which is shorthand for accessing data.
 
-## <a id="ELExpressionSyntax"></a>EL Expression Syntax
+## <a name="ELExpressionSyntax"></a>EL Expression Syntax
 
 As of Mach-II version 1.9, the general M2EL syntax can be defined as:
 
@@ -134,7 +134,7 @@ example:
     ${event.birthMonth}/${event.birthday}/${event.birthyear}
 ```
 
-## <a id="KnownLimitations"></a>Known Limitations
+## <a name="KnownLimitations"></a>Known Limitations
 
 -   Although referencing a structure's keys is supported using dot
     notation, referencing an array's members is not currently supported.
@@ -149,6 +149,6 @@ example:
     variable and expression support in the XML is thought of as not good
     practice and should be avoided.
 
-## <a id="FurtherExamples"></a>Further Examples
+## <a name="FurtherExamples"></a>Further Examples
 
 -   The [copyToScope()](Using-copyToScope-Helper-Method-in-Views) method available in all views uses the M2EL syntax

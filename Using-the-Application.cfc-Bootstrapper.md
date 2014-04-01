@@ -28,13 +28,13 @@
 [idwiki_FAQApplicationSpecificMappingWorkaround]: Application-Specific-Mapping-Workaround
 [idwiki_FAQConfigMode]: What-does-the-MACH_CONFIG_MODE-variable-in-the-index.cfm-file-or-my-Application.cfc-do%3F
 
-## <a id="Whatisabootstrapper"></a>What is a bootstrapper?
+## <a name="Whatisabootstrapper"></a>What is a bootstrapper?
 
 By definition,a bootstrapper is a small and low level process that has a focused and singular task of loading a larger and usually more complex application. Typically we know the term of *bootstrapping* as *booting*. This occurs when you turn on a computer, a bootstrapper program is loaded and executed from ROM on power-up. In Mach-II, we use a bootstrapper that is invoked by your CFML engine to load and configure a Mach-II application for use. The lowest level in the terms of a CFML application would be the Application.cfc which is the hub of every client request to a CFML application. This the point in where you utilize the Mach-II bootstrapper.
 
 Some the features in the Mach-II bootstrapper were added as enhancements in Mach-II 1.6. These enhancement were developed under the Mach-II specification and feedback process ([M2SFP][idwiki_M2SFP]). For information on the evolution of these enhancements, please read the original [Application.cfc Enhancements and onSessionStart/End Integration specification][idwiki_MachII1_6BootstrapperEnhancements].
 
-## <a id="WhichbootstrapperShouldIuse"></a>Which bootstrapper (e.g. Application.cfm/cfc) should I use?
+## <a name="WhichbootstrapperShouldIuse"></a>Which bootstrapper (e.g. Application.cfm/cfc) should I use?
 
 Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for use with Application.cfc (recommended) and a `/MachII/mach-ii.cfm` for use with Application.cfm (deprecated).
 
@@ -76,13 +76,13 @@ Mach-II ships with two bootstrappers. The `MachII.mach-ii` bootstrapper is for u
 </table>
 
 
-## <a id="Themach_ii_cfcbootstrapper"></a>The mach-ii.cfc bootstrapper
+## <a name="Themach_ii_cfcbootstrapper"></a>The mach-ii.cfc bootstrapper
 
 As mentioned previously, the Mach-II bootstrapper is utilized at the Application.cfc level of your application. Using the bootstrapper is simple -- just add `extends="MachII.mach-ii"` to the `cfcomponent` tag of your Application.cfc.
 
 As you can see, your Application.cfc file must extend a the MachII.mach-ii CFC in the core of the framework. This will not work if you cannot put Mach-II in your web root or cannot use server-wide mappings. Application specific mappings will not work as because your Application.cfc extends MachII.mach-ii before your application specific mappings have been processed and set. This is a ColdFusion engine problem and not a Mach-II framework defect. See *[I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?][idwiki_FAQApplicationSpecificMappingWorkaround]* for a workaround.
 
-### <a id="MachII1_6orhigher"></a>Mach-II 1.6 or higher
+### <a name="MachII1_6orhigher"></a>Mach-II 1.6 or higher
 
 ```cfm
     <cfcomponent name="Application.cfc" extends="MachII.mach-ii" output="false">
@@ -123,7 +123,7 @@ As you can see, your Application.cfc file must extend a the MachII.mach-ii CFC i
 
 By default, the `mach-ii` bootstrapper for Application.cfc provides a few methods such as `onApplicationStart`, `onRequestStart`, `onSessionStart` and `onSessionEnd`. Unless more complex and customized functionality are required, you Application.cfc only needs to define a few application specific properties such as the application name and session/client management in additional to a few configuration properties for the bootstrapper to load your Mach-II application. We'll jump into the details later on, but the simplest of applications usually have a simple Application.cfc.
 
-### <a id="MachII1_5orlower"></a>Mach-II 1.5 or lower
+### <a name="MachII1_5orlower"></a>Mach-II 1.5 or lower
 
 ```cfm
     <cfcomponent name="Application.cfc" extends="MachII.mach-ii" output="false">
@@ -166,9 +166,9 @@ By default, the `mach-ii` bootstrapper for Application.cfc provides a few method
     </cfcomponent>
 ```
 
-## <a id="TheBootstrapperDeconstructed"></a>The Bootstrapper Deconstructed
+## <a name="TheBootstrapperDeconstructed"></a>The Bootstrapper Deconstructed
 
-### <a id="Overview"></a>Overview
+### <a name="Overview"></a>Overview
 
 The first thing you need to do to get Mach-II loaded is that your Application.cfc needs to extend the mach-ii.cfc file. Remember that file names and CFC dot paths are case sensitive on \*nix based servers so be careful when naming your Application.cfc (the 'A' must be uppercase) which extends 'MachII.mach-ii'. Example Application.cfc:
 
@@ -207,7 +207,7 @@ You will need to set the "recommended" Mach-II specific properties next - we'll 
 
 We assume you already know about application properties that are specific to using Application.cfc. However, lets dive in deeper to the required and optional Mach-II properties.
 
-### <a id="MachIIProperties"></a>Mach-II Properties
+### <a name="MachIIProperties"></a>Mach-II Properties
 
 There are three recommended Mach-II properties and three optional ones that the Mach-II bootstrapper uses to load your Mach-II application.
 
@@ -289,33 +289,33 @@ There are three recommended Mach-II properties and three optional ones that the 
     </tbody>
 </table>
 
-### <a id="InheritedApplicationEventMethods"></a>Inherited Application Event Methods
+### <a name="InheritedApplicationEventMethods"></a>Inherited Application Event Methods
 
 In our example Application.cfc above, you might have noticed that the `onApplicationStart` and `onRequestStart` methods are missing and wondering how a Mach-II application could load itself and respond to client request without them. If you were to look at the mach-ii.cfc that you extended your Application.cfc, you will see that your Application.cfc inherited several methods including `onApplicationStart`, `onRequestStart`, `onSessionStart` and `onSessionEnd`. Most application do not require any additional configuration logic these methods and can use the inherited methods by default. Most of these methods are available in Mach-II 1.6 and some in Mach-II 1.8.
 
-#### <a id="onApplicationStart1_6"></a>`onApplicationStart()` (1.6+)
+#### <a name="onApplicationStart1_6"></a>`onApplicationStart()` (1.6+)
 
 Most Mach-II application will not need to override this inherited method. This method you will load the framework, using the `loadFramework` method within mach-ii.cfc. If you need to override the `onApplicationStart` method you need to call `super.onApplicationStart()` at the end of your `onApplicationStart` so the framework will load.
 
-#### <a id="onApplicationEnd1_8"></a>`onApplicationEnd()` (1.8+)
+#### <a name="onApplicationEnd1_8"></a>`onApplicationEnd()` (1.8+)
 
 Most Mach-II application will not need to override this inherited method. If you need to override the `onApplicationEnd` method you need to call `super.onApplicationEnd()` at the end of your `onApplicationEnd` so the framework will cause any `deconfigure` methods to be called if the application timeout is exceeded.
 
-#### <a id="onRequestStart1_6"></a>`onRequestStart()` (1.6+)
+#### <a name="onRequestStart1_6"></a>`onRequestStart()` (1.6+)
 
 The `onRequestStart` application event will fire at the beginning each request. Any requests that matches `index.cfm` will be handled by the framework when it calls `handleRequest`. If you override this method in your Application.cfc, you will need to either call `super.onRequestStart(arguments.targetPage)` or call manually decide if the target page is a .cfm file in which Mach-II should handle and call `handleRequest()` manually.
 
 >If you override this inherited method, you will need to set the `output` attribute value of your `onRequestStart` method to `true` otherwise the output the request will be a blank page.
 
-#### <a id="onSessionStart"></a>`onSessionStart()` (1.6+)
+#### <a name="onSessionStart"></a>`onSessionStart()` (1.6+)
 
 Starting with Mach-II 1.6, `onSessionStart` is inherited by your Application.cfc from the bootstrapper. This method automatically calls all Mach-II plugins that define the `onSessionStart` plugin point. These plugin points reduce the need to have ad-hoc on session start logic in your Application.cfc and allows all "application like events" to be in the Mach-II architecture. If you need to override this method, you must call `super.onSessionStart()` at the end of your own `onSessionStart` method so Mach-II can execute all `onSessionStart` plugin points.
 
-#### <a id="onSessionEnd1_6"></a>`onSessionEnd()` (1.6+)
+#### <a name="onSessionEnd1_6"></a>`onSessionEnd()` (1.6+)
 
 Starting with Mach-II 1.6, `onSessionEnd` is inherited by your Application.cfc from the bootstrapper. This method automatically calls all Mach-II plugins that define the `onSessionEnd` plugin point. These plugin points reduce the need to have ad-hoc on session end logic in your Application.cfc and allows all "application like events" to be in the Mach-II architecture. If you need to override this method, you must call `super.onSessionEnd(arguments.sessionScope, arguments.applicationScope)` at the end of your own `onSessionEnd` method so Mach-II can execute all `onSessionEnd` plugin points.
 
-## <a id="AvailableBootstrapperMethods"></a>Available Bootstrapper Methods
+## <a name="AvailableBootstrapperMethods"></a>Available Bootstrapper Methods
 
 | **Method Name** | **Syntax** | **Purpose** |
 | --------------- | ---------- | ----------- |
@@ -325,22 +325,22 @@ Starting with Mach-II 1.6, `onSessionEnd` is inherited by your Application.cfc f
 |getProperty|getProperty("nameOfProperty", "optionalDefaultIfPropertyIsNotDefined")|Gets a property from Mach-II. Can only be called after the `onApplicationStart()` application event has **completed**.|
 |isPropertyDefined|isPropertyDefined("nameOfProperty")|Returns a boolean on whether or not the property exists. Can only be called after the `onApplicationStart()` application event has **completed**.|
 
-## <a id="CommonErrors"></a>Common Errors
+## <a name="CommonErrors"></a>Common Errors
 
-### <a id="IncorrectVersionofMachII"></a>Incorrect Version of Mach-II
+### <a name="IncorrectVersionofMachII"></a>Incorrect Version of Mach-II
 
 It is a common mistake to try using the new Application.cfc features (built-in `onApplicationStart`, `onRequestEnd`, etc. methods) with Mach-II 1.5. Doing this will not cause any errors but will result in a blank page being served for the request. If you are using Mach-II 1.5, you will need to define your own `onApplicationStart` method that calls the inherited `loadFramework` method and your own `onRequestStart` method that calls the inherited `handleRequest` method. We recommend that you upgrade to the latest release of Mach-II instead of using the old 1.5 version.
 
 Another error is when you have a mapping to an older version of Mach-II and you try to override a method in the bootstrapper. A possible error could be `The onApplicationStart method was not found` or `The onRequestStart method was not found`. Be sure to check that your `Application.cfc` is extending the correct bootstrapper CFC and that your CFML engine is not accidentally resolving to the wrong boostrapper.
 
-### <a id="BlankPageorEmptyPageOutputtedonEachRequest"></a>Blank Page or Empty Page Outputted on Each Request
+### <a name="BlankPageorEmptyPageOutputtedonEachRequest"></a>Blank Page or Empty Page Outputted on Each Request
 
 If you override the inherited `onRequestStart` method, you will need to set the `output` attribute value of your `onRequestStart` method to `true` otherwise the output the request will be a blank page.
 
-### <a id="UsingMachIIwithotherFrameworks"></a>Using Mach-II with other Frameworks
+### <a name="UsingMachIIwithotherFrameworks"></a>Using Mach-II with other Frameworks
 
 If you use multiple frameworks in your project with Mach-II and all use same application name, you may get `ApplicationScope` error when you use Application.cfc as your mach-ii bootstrapper. Lets say /wwwroot is root folder without mach-ii. /wwwroot/user is folder which uses Mach-ii and Application.cfc as bootstrapper. Both have their application file with same application name. Both have same session time out (20 min) and same application time out (1 day). Now user comes to /wwwroot/index.cfm. so application and session time out set respectively. User waits for session time out, once session time outs, user goes to /wwwroot/user/index.cfm which will skip onApplicationStart and runs onSessionStart in Mach-ii.cfc. As there is no appkey in `ApplicationScope` for this application, it will throw error. Override onSesionStart in your mach-ii Application.cfc.
 
-## <a id="AdditionalInformation"></a>Additional Information
+## <a name="AdditionalInformation"></a>Additional Information
 
 -   [I cannot use server-wide mappings or place Mach-II in my webroot, how can I extend MachII.mach-ii in my Application.cfc?][idwiki_FAQApplicationSpecificMappingWorkaround]

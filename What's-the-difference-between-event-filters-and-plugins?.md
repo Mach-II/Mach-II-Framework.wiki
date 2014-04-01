@@ -8,7 +8,7 @@
     - [Defining run-time parameters for filters only](#Definingrun_timeparametersforfiltersonly)
 4.  [Conclusion](#Conclusion)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 Filters and Plugins are two common components of MachII applications. Because of their somewhat similar nature, newcomers sometimes get mixed up with regard to the purpose that each one serves. First of all, both Filters and Plugins are nothing more than standard CFC's, the first difference between them being that filters extend `MachII.framework.EventFilter` and plugins extend `MachII.framework.Plugin`.
 
@@ -24,7 +24,7 @@ A plugin is a developer-defined CFC that extends the Mach-II framework. The plug
 
 The major difference in functionality between the two is that filters are called on a per-event basis as determined by the developer, whereas plugins are called on every single request. Thus, if you're looking to implement a piece of logic that will run of every request, it belongs in a plugin. If the logic you're looking to implement should only be triggered on specific events, a filter is likely the best candidate. To elaborate, let's start by looking at how each is defined in the mach-ii.xml configuration file.
 
-## <a id="Definingfiltersandplugins"></a>Defining filters and plugins
+## <a name="Definingfiltersandplugins"></a>Defining filters and plugins
 
 Mach-II configuration file fragment:
 
@@ -42,7 +42,7 @@ Mach-II configuration file fragment:
 
 As you can see, it is very simple to register your filters and plugins in the mach-ii.xml configuration file. The name attribute of both the `<event-filter>` and `<plugin>` nodes allows you to associate a handle with the filter or plugin for use elsewhere in the mach-ii.xml configuration file, while the type attribute should have a value of a dot delimited path to the filter or plugin CFC (i.e. `filters.LoginFilter`).
 
-## <a id="Definingconfigure_timeparametersforfiltersandplugins"></a>Defining configure-time parameters for filters and plugins
+## <a name="Definingconfigure_timeparametersforfiltersandplugins"></a>Defining configure-time parameters for filters and plugins
 
 Although not always required, both filters and plugins can declare configuration-time parameters. These additional parameters are then made available for use in the filter or plugin CFC. They can be used to change the behavior of the filter or plugin. This allows the filter or plugin to act differently based on the context of the application, but also be reused in many applications with same source code. As you can see below, the combination of `<parameters>` and `<parameter>` nodes are used to define these parameters.
 
@@ -101,7 +101,7 @@ Filters, on the other hand, are not called automatically by Mach-II on every req
     </event-handler>
 ```
 
-### <a id="Definingrun_timeparametersforfiltersonly"></a>Defining run-time parameters for filters only
+### <a name="Definingrun_timeparametersforfiltersonly"></a>Defining run-time parameters for filters only
 
 While filters and plugins can both define and use configure-time parameters, since plugins are called automatically by Mach-II, defining run-time parameters are not an option. Filters, however, do offer run-time parameter declarations, which are defined by the `<parameter>` tag and nested within the `<filter>` node. Note that `<parameter>` are **not** wrapped in a `<parameters>` tag. Instead the `<parameter>` tags are nested within the `<filter>` tag directly.
 
@@ -117,7 +117,7 @@ While filters and plugins can both define and use configure-time parameters, sin
     </event-handler>
 ```
 
-## <a id="Conclusion"></a>Conclusion
+## <a name="Conclusion"></a>Conclusion
 
 Filters and Plugins both offer the powerful ability to intercept the processing of requests. Filters are triggered by the developer on an individual event basis, while plugins are called automatically by Mach-II at nine different plugin points on each request. For more information on each, please refer to the [Introduction to Filters](Introduction-to-Event-Filters) and [Introduction to Plugins](Introduction-to-Plugins) documents.
 

@@ -24,7 +24,7 @@ A Mach-II module is an application which runs inside of a parent Mach-II applica
 
 Mach-II modules are a powerful way of organizing and architecting large-scale applications. Mach-II's implementation of modules is quite mature and separates it from many other ColdFusion frameworks currently available.
 
-## <a id="MachIIandModuleConfigFiles"></a>Mach-II and Module Config Files
+## <a name="MachIIandModuleConfigFiles"></a>Mach-II and Module Config Files
 
 Below is a really simple Mach-II XML config file for a module.
 
@@ -143,7 +143,7 @@ The name that you give the module here (in the name="" attribute) is important. 
 
 If you fail to prepend the module name (or identifier) to the event name, Mach-II looks for an event with the given event name in the the main application. You'll most likely end up with a "missingEvent" exception as a result.
 
-## <a id="MachIIModulesandColdSpring"></a>Mach-II Modules and ColdSpring
+## <a name="MachIIModulesandColdSpring"></a>Mach-II Modules and ColdSpring
 
 The key to using ColdSpring in Mach-II modules is the ColdSpring property that comes bundled with Mach-II 1.6 and later. You need to be using the ColdSpring property and not the old ColdSpring plug-in which was available prior to Mach-II 1.6. If you need to learn how to get the ColdSpring property working in your Mach-II application, please [review the documentation][idwiki_UsingColdSpringWithMach-II].
 
@@ -232,7 +232,7 @@ You do need to be careful when using ColdSpring and Mach-II modules that there a
 
 Finally, you can use ColdSpring in your module, but not worry about utilizing beans defined in the parent/base application at all. A particular module may have no good need to use the parent bean factory. In that case, just omit the parentBeanFactoryScope and parentBeanFactoryKey parameters from your module's ColdSpring property XML file.
 
-## <a id="MachIIModulesandViews"></a>Mach-II Modules and Views
+## <a name="MachIIModulesandViews"></a>Mach-II Modules and Views
 
 **Using `BuildURL()` and `BuildURLToModule()`**
 
@@ -277,7 +277,7 @@ When it comes to generating form action attributes, the <form> tag library works
     <form:form actionEvent="createEntry" actionModule="blog">
 ```
 
-## <a id="AFewGoodPracticesWhenBuildingApplicationswithManyModules"></a>A Few Good Practices When Building Applications with Many Modules
+## <a name="AFewGoodPracticesWhenBuildingApplicationswithManyModules"></a>A Few Good Practices When Building Applications with Many Modules
 
 -   **Use BuildURL and the View Tag Library generously.** [BuildURL][idwiki_URLManagementFeatures] and the [View Tag Library][idwiki_MachII18SpecificationViewTagLib] encapsulate the creation of URLs/links in your views so that when you change servers or need to roll out a new version of a module in a different directory, you do very little (to no) work to make the URLs/links all update correctly. You can even use them to create links in your inline JavaScript.
 -   **Avoid redundancies in your ColdSpring configuration files.** If you're going to share functionality across modules and you manage your object dependencies with ColdSpring, you're going to run in to instances where you define a bean multiple times in multiple ColdSpring configuration files. If you have a userService, for example, you're probably going to refer to this userService throughout the modules in your application. It's easy to define that userService in each of the ColdSpring configuration files in each of the modules that uses the userService. This is redundant and wasteful. Instead, simply define the userService bean in the ColdSpring configuration file at the *top* level of the application, and then if you inherit beans defined in the parent (top level) app as discussed above, you have access to that userService in your module. However, if your module needs a specific version of the service (eg; it needs to keep an old version for compatibility with something else), you can define it in the child ColdSpring config file as needed.

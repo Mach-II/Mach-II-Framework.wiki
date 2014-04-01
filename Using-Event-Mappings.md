@@ -9,11 +9,11 @@
 5.  [Common Questions](#CommonQuestions)
 6.  [In Closing](#InClosing)
 
-## <a id="Whatareeventmappings"></a>What are event mappings?
+## <a name="Whatareeventmappings"></a>What are event mappings?
 
 Mach-II offers an event-mapping xml command available for use within your mach-ii configuration file. The purpose of the event mapping command is to allow the developer to create generic event names, thereby allowing the abstraction of literal event names from application listeners. This approach offers at least two key advantages outlined below.
 
-## <a id="ApplicationFlowVisibility"></a>Application Flow Visibility
+## <a name="ApplicationFlowVisibility"></a>Application Flow Visibility
 
 First, let's take a look at some sample code that does not take advantage of event-mappings:
 
@@ -79,15 +79,15 @@ Let's now take a look at how including event-mappings has improved the code in o
 
 In this example, the developer has not hardcoded any event names within the listener file, and instead has clearly defined them in the .xml configuration file.
 
-## <a id="Portability"></a>Portability
+## <a name="Portability"></a>Portability
 
 Another key advantage to using event-mappings is the issue of portability. If the developer hardcodes literal event names within his/her listeners, he will have trouble reusing those listeners without modification in another application. This is due to the fact that each application has its own needs, and therefore has its own unique set of event-handlers. For this reason, using generic event-mappings, such as "pass" or "fail" within the listener is often a better solution as it can allow the listener to be reused in another application without modification.
 
-## <a id="Readability"></a>Readability
+## <a name="Readability"></a>Readability
 
 The biggest advantage of using event-mappings is that the flow of your application can be completely seen from your XML configuration files without having to open up listeners or filters to find out the next event name. Other than providing a way to "generic-ify" your listener's event announcing to make them more reusable, readability is the primary reason event-mappings should be used.
 
-## <a id="CommonQuestions"></a>Common Questions
+## <a name="CommonQuestions"></a>Common Questions
 
 **Can I use event-mappings in conjunction with the `redirectEvent()` method ?**
 
@@ -133,6 +133,6 @@ It's common practice to define all of your event-mappings at the top or near the
 
 Yes, all API methods and commands in Mach-II will look for event-mappings first. It does not matter if they are used in XML or in you CFML code in filters or listeners.
 
-## <a id="InClosing"></a>In Closing
+## <a name="InClosing"></a>In Closing
 
 Team Mach-II recommends that hard coding of event names should be **avoided** in listeners and filters. This can be accomplished by using event-mappings within the Mach-II XML config file and announcing "generic" events inside your listeners and filters.

@@ -7,7 +7,7 @@ By Matt Woodward (matt at mach-ii.com)
 1.  [Encapsulation and Information Hiding](#EncapsulationAndInformationHIding)
 2.  [Next parts of this primer](#NextPartsOfThisPrimer)
 
-## <a id="encapsulation"></a>Encapsulation and Information Hiding
+## <a name="encapsulation"></a>Encapsulation and Information Hiding
 
 Encapsulation and information hiding are two very important concepts of
 object-oriented programming. Both of these are available to CFML
@@ -89,7 +89,7 @@ be more easily maintained because a change to one piece of the
 application has little or no impact on any other part of the
 application.
 
-## <a id="NextPartsOfThisPrimer"></a>Next parts of this primer
+## <a name="NextPartsOfThisPrimer"></a>Next parts of this primer
 - [Overview Primer][0]
 - [Part 1: Definition and History][1]
 - [Part 2: Structure of CFCs][2]

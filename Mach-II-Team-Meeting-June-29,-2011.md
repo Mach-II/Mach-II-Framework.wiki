@@ -8,12 +8,12 @@
 
 Attendees: Peter Farrell, Kurt Wiersma, Jason York, Mike Rogers, Matt Woodward
 
-## <a id="General"></a>General
+## <a name="General"></a>General
 
 -   Would like to have semi-regular public calls to grow the community, inspire more
 -   Will potentially try Ecko-It in the future (audio wiki) -record the calls and upload to Ecko-It for tagging, notes, discussion, etc. tied to the audio
 
-## <a id="Mach_II1_9M3Final"></a>Mach-II 1.9 M3/Final
+## <a name="Mach_II1_9M3Final"></a>Mach-II 1.9 M3/Final
 
 -   Mike Rogers had a baby (congrats!) so we’re regrouping on the workload on the globalization/internationalization pieces, which is the bulk of what’s left for 1.9 M3
 -   Ticket (trac-wiki) #678 "enhancement: Locale negotiation via new globalization config parameters (closed: fixed)") - locale negotiation
@@ -48,7 +48,7 @@ Attendees: Peter Farrell, Kurt Wiersma, Jason York, Mike Rogers, Matt Woodward
 
 **targeting 1.9 M3 by end of July**
 
-## <a id="Enlist"></a>Enlist
+## <a name="Enlist"></a>Enlist
 
 -   couple of blockers in new version of OpenBD for GAE are about fixed
 -   probably 80% done with the vertical areas of functionality, just need to tie them together better, do some UI work once the OpenBD functionality is done

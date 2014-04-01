@@ -23,7 +23,7 @@
 [idext_mach_ii_com]: http://www.mach-ii.com
 [idwikiImage_HelloMachIIDirectoryStructure_gif]: wiki-attachment/Quick-Start-Guide-Introduction/HelloMachIIDirectoryStructure.gif "Image: Directory Structure"
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 Welcome to Mach-II! The purpose of this Quick Start Guide is to help
 CFML developers who are new to Mach-II get started as quickly and easily
@@ -48,7 +48,7 @@ guide will also give you a good foundation for more advanced Mach-II
 documentation and concepts. Before you know it, you'll be a Mach-II rock
 star or as we call it - a MachStar!
 
-## <a id="WhatIsMachII"></a>What is Mach-II?
+## <a name="WhatIsMachII"></a>What is Mach-II?
 
 To discount a couple of points of confusion right away, in our case
 Mach-II does not refer to a razor or breaking the sound barrier (as an
@@ -87,7 +87,7 @@ well as how easily you can change and add to these applications because
 of the best development practices supported by Mach-II. So without
 further ado, let's install Mach-II!
 
-## <a id="Installing"></a>Installing
+## <a name="Installing"></a>Installing
 
 The installation process for Mach-II is so utterly simple “installation”
 might even be considered a misnomer. In order to install Mach-II simply
@@ -116,7 +116,7 @@ another CFML application, so it will operate and behave just like any
 other CFML application. Please read the [upgrading notes][idwiki_UpgradingNotice] if you are
 upgrading your installation of Mach-II.
 
-## <a id="TheMachIIApplicationSkeleton"></a>The Mach-II Application Skeleton
+## <a name="TheMachIIApplicationSkeleton"></a>The Mach-II Application Skeleton
 
 Typically you'll start each of your Mach-II applications from a set of
 files forming an application template typically referred to as the
@@ -212,9 +212,9 @@ in and have you build your first Mach-II application. Yes, that's right,
 you’re going to do it right here, right now, and in mere moments you'll
 see just how simple this can be.
 
-## <a id="HelloMachII"></a>Hello Mach-II
+## <a name="HelloMachII"></a>Hello Mach-II
 
-### <a id="ComeOnYouKnewThisWasComing"></a>Come on, you knew this was coming.
+### <a name="ComeOnYouKnewThisWasComing"></a>Come on, you knew this was coming.
 
 Now that Mach-II is successfully in your webroot or a mapped equivalent
 let's make sure everything's working as it should. In the grand
@@ -231,7 +231,7 @@ order to truly understand a technology. Don't worry, it's simple, it's
 painless, and it actually is a great way to walk you through what's
 involved with building a real Mach-II application.
 
-### <a id="NameYourApplication"></a>Step 1: Name Your Application
+### <a name="NameYourApplication"></a>Step 1: Name Your Application
 
 First, open up your text editor of choice and navigate to your
 HelloMachII directory (as a reminder, this is the directory to which you
@@ -245,7 +245,7 @@ should contain only this line:
     <cfapplication name="HelloMachII" sessionmanagement="yes" />
 ```
 
-### <a id="SetTheApplicationRootAndDefaultEvent"></a>Step 2: Set the Application Root and Default Event Name
+### <a name="SetTheApplicationRootAndDefaultEvent"></a>Step 2: Set the Application Root and Default Event Name
 
 We'll get into this in more detail later, but the basic gist of how
 Mach-II works is that events are announced and subsequently "stuff
@@ -297,7 +297,7 @@ By using a default event you ensure that if someone goes to the root of
 your application and doesn't pass a page name and event name in the URL,
 the application will still respond.
 
-### <a id="CreateTheDefaultEvent"></a>Step 3: Create the Default Event
+### <a name="CreateTheDefaultEvent"></a>Step 3: Create the Default Event
 
 Another topic we'll discuss in greater detail very shortly is how
 Mach-II separates the business logic of your applications from the
@@ -351,7 +351,7 @@ this:
     </event-handler>
 ```
 
-### <a id="DefineAndCreateTheViews"></a>Step 4: Define and Create the View
+### <a name="DefineAndCreateTheViews"></a>Step 4: Define and Create the View
 
 How does Mach-II know which page is called hello? How does Mach-II
 display views? I'm glad you asked these questions! Views are defined in
@@ -405,7 +405,7 @@ page in your editor and enter or copy and paste the following:
 
 You probably already know what's next ...
 
-### <a id="SayHelloMachII"></a>Step 5: Say Hello, Mach-II!
+### <a name="SayHelloMachII"></a>Step 5: Say Hello, Mach-II!
 
 Before we call the event and see our view in action (patience, young
 Mach-II learner), let's review what you did to get to this point:
@@ -453,7 +453,7 @@ created your first Mach-II application. Don't worry if you don't
 understand much about how this all works at this point. Believe it or
 not you probably understand more than you think you do.
 
-## <a id="WhatDidIJustDo"></a>What Did I Just Do?
+## <a name="WhatDidIJustDo"></a>What Did I Just Do?
 
 What you just accomplished is taking your first step into the wonderful
 world of CFML application development with the Mach-II framework. Even

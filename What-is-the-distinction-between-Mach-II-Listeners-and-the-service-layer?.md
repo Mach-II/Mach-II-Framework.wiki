@@ -11,7 +11,7 @@
 4.  [Conclusion](#Conclusion)
 5.  [Notes](#Notes)
 
-## <a id="MVCOverview"></a>MVC Overview
+## <a name="MVCOverview"></a>MVC Overview
 
 Since Mach-II is an application framework which strongly supports the MVC design pattern and architectural style, Mach-II applications are separated into three distinct layers: Model, View and Controller. This "separation of concerns" is a large part of what allows the flexibility and long term maintainability of Mach-II applications. To fully describe the role of listeners and services, we should preface the discussion with a brief overview of the responsibility of each of the three layers in an MVC system:
 
@@ -21,11 +21,11 @@ Since Mach-II is an application framework which strongly supports the MVC design
 
 -   Controller: The controller layer is responsible for application flow. It determines the flow of the request, such as which methods are called and which views are displayed. In Mach-II applications, the controller layer is made up of the Mach-II framework itself as well as Mach-II extended developer components such as Filters, Plugins, Listeners, and Properties.
 
-## <a id="Listeners"></a>Listeners
+## <a name="Listeners"></a>Listeners
 
 Mach-II listeners are a part of the controller layer. As such, they are involved in application flow as they listen for events and take necessary actions as a result of the announcement of those events. This behavior often includes talking to other objects in order to ensure that the needs of the request are met as specified by the application. Specifically, Mach-II listeners serve as the "connecting tissue" between the controller layer and the model layer. Listeners accomplish this by interacting with service layer of the application's model. To illustrate, how this relationship typically works is the Mach-II config file will specify which method in a listener is called (via a notify or publish command), and that method in the listener will in turn call the necessary method in model's API (service layer), which will in turn may communicate with DAO's, Gateways, and other objects to fulfill the needs of the request. This architecture promotes a highly flexible and maintainable application as changes only impact a very specific part of the system and should not "bleed through" to other layers.
 
-### <a id="a_xmlconfig"></a>xml config
+### <a name="a_xmlconfig"></a>xml config
 
 ```xml
     <event-handler event="showUserForm" access="public">
@@ -34,7 +34,7 @@ Mach-II listeners are a part of the controller layer. As such, they are involved
     </event-handler>
 ```
 
-### <a id="userlistener"></a>user listener
+### <a name="userlistener"></a>user listener
 
 Note that the getUserById method in the listener is clearly framework aware as it is accepting a Mach-II event object as it's only argument.
 
@@ -46,11 +46,11 @@ Note that the getUserById method in the listener is clearly framework aware as i
     </cffunction>
 ```
 
-## <a id="ServiceLayer"></a>Service Layer
+## <a name="ServiceLayer"></a>Service Layer
 
 Unlike your Mach-II listeners, the service layer of your application is a part of the application Model, and thus should be completely unaware of the Mach-II framework. This allows the model to be completely reusable in the event that the view or controller layer of the application needed to change for any reason. This way, any external system could call the methods in the service layer (the model's API), and the model could respond without caring whether the calls were coming from a Mach-II application, a Flex application, a Web service request, or anything else.
 
-### <a id="userservice"></a>user service
+### <a name="userservice"></a>user service
 
 Notice that the user service method below is not aware of the Mach-II framework, as it simply accepts a numeric ID in order to grab the correct user.
 
@@ -61,13 +61,13 @@ Notice that the user service method below is not aware of the Mach-II framework,
     </cffunction>
 ```
 
-## <a id="Conclusion"></a>Conclusion
+## <a name="Conclusion"></a>Conclusion
 
 Both listeners and services are both objects which play the role of mediators communicating with various parts of the system. However, the listener is undeniably a part of the controller layer and is framework aware, whereas the service layer is part of the model layer, specifically serving as the API to the model, and is completely framework agnostic.
 
 The bottom line is that a Listener is where the Mach-II framework interacts with your object model, while Service objects manage how objects in your object model interact with each other.
 
-## <a id="Notes"></a>Notes
+## <a name="Notes"></a>Notes
 
 -   For a more detailed discussion of Mach-II Listeners, please see our [Introduction to Listeners](Introduction-to-Listeners)
 -   For more information about other developer defined controller objects, please refer to introductions for [Filters](Introduction-to-Event-Filters), [Plugins](Introduction-to-Plugins), and [Properties](Mach-II-1.5-Feature%3A-New-Property-Datatypes)

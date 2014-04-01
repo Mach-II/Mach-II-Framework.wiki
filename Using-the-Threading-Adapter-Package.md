@@ -9,7 +9,7 @@
 5.  [Using a Threading Adapter](#UsingaThreadingAdapter)
     -  [Struct Returned by Join() Method](#StructReturnedbyJoinMethod)
 
-## <a id="MachIIandMultiThreading"></a>Mach-II and Multi-Threading
+## <a name="MachIIandMultiThreading"></a>Mach-II and Multi-Threading
 
 Multi-threading is useful is specific circumstances and Mach-II utilizes it for a couple features introduced in version 1.6. However, threading implementations have slight variations between the various CFML servers. This is problematic when trying to implement features that can be multi-threaded and requires the ability to be deployed on a wide array of CFML servers include server versions that do not offer multi-threading capabilities.
 
@@ -20,11 +20,11 @@ Features added in Mach-II 1.6 that leverage the threading adapter package:
 -   Publish / Subscriber listener invoking (`<message>` command)
 -   Caching strategies - TimeSpan and LRU policies (used by `reap` methods)
 
-## <a id="SupportedCFMLServers"></a>Supported CFML Servers
+## <a name="SupportedCFMLServers"></a>Supported CFML Servers
 
 On versions of Mach-II before 1.9 M2, the Adobe ColdFusion 8 is the only provided adapter that works. We added concrete adapters for Railo and OpenBD  in Mach-II 1.9 M2.
 
-## <a id="ImplementationofThreadingAdapters"></a>Implementation of Threading Adapters
+## <a name="ImplementationofThreadingAdapters"></a>Implementation of Threading Adapters
 
 All threading adapters implement the same interface and all extend `MachII.util.threading.ThreadingAdapter` which is abstract. The implementations vary widely between CFML servers and the adapters provide a unified interface that abstracts the differences between the threading implementations.
 
@@ -38,7 +38,7 @@ Available Methods:
 
 Support for `sleep` and `terminate` actions have been suggested for inclusion on (trac-wiki) #93 "enhancement: Add Sleep and Terminate support to ThreadingAdapters (closed: Moved to GitHub)").
 
-## <a id="ObtainingaThreadingAdapter"></a>Obtaining a Threading Adapter
+## <a name="ObtainingaThreadingAdapter"></a>Obtaining a Threading Adapter
 
 The easiest way to obtain a threading adapter is instantiate a utility class `MachII.util.Utils` and call `createThreadingAdapter()`. This will return a threading adapter for CFML engine in which you application is deployed.
 
@@ -49,7 +49,7 @@ Returns a threading adapter:
         CreateObject("component", "MachII.util.Utils").init().creatThreadingAdapter() />
 ```
 
-## <a id="UsingaThreadingAdapter"></a>Using a Threading Adapter
+## <a name="UsingaThreadingAdapter"></a>Using a Threading Adapter
 
 You must check whether or not threading is available by calling the `allowThreading` method in the threading adapter.
 
@@ -126,7 +126,7 @@ You must check whether or not threading is available by calling the `allowThread
     </cfcomponent>
 ```
 
-### <a id="StructReturnedbyJoinMethod"></a>Struct Returned by Join() Method
+### <a name="StructReturnedbyJoinMethod"></a>Struct Returned by Join() Method
 
 The `join` method returns a struct of data that you can use to get returned data and check if any threads encountered any errors or exceptions. Exceptions that occur in a thread do **not** stop the execute of the parent page that executed the thread, so it is the responsibility of the parent thread to check on the status of a thread and determine what exception handling should be performed.
 

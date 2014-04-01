@@ -14,7 +14,7 @@
 [idwiki_QuickstartGuide]: Quick-Start-Guide-Series%3A-Introduction-to-Mach-II
 [idwikiCode_hello_mach_ii_zip]: wiki-attachment/code/hello_mach-ii.zip
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 In the Quick Start Guide Series [Introduction to Mach-II][idwiki_QuickstartGuide], you got your hands dirty with Mach-II and, whether you realize it or not, you also learned a great deal about how Mach-II works. In this guide we're going to extend that knowledge by introducing you to two of the most fundamental concepts in building more real-world Mach-II applications: the Event object and Listeners. The Event object is at the very heart of Mach-II, and as we saw in the Quick Start Guide everything in Mach-II revolves around announcing and handling events.
 
@@ -28,7 +28,7 @@ haven't created that application you can either refer back to the
 Introduction to Mach-II and work through that or download the
 `Hello World` application [source code][idwikiCode_hello_mach_ii_zip].
 
-## <a id="TheMachIIEventObject"></a>The Mach-II Event Object
+## <a name="TheMachIIEventObject"></a>The Mach-II Event Object
 
 As mentioned above, the Event object is at the heart of Mach-II. At their most basic level Mach-II applications are nothing more than a series of event announcements. These event announcements can be as simple as `sayHello` that simply renders a view and displays it to the user, or can be as complex as “solveTheWorldsProblems,” which may involve a huge amount of backend processing, massive payoffs, creative accounting, and out and out voodoo to get the job done.
 
@@ -38,7 +38,7 @@ The Event object in Mach-II is, not surprisingly, involved with every event in M
 
 What the Event object does for you is keep track of all the event details and package them up into one tidy little package. The "details" are things like form variables, URL variables, database queries, bits and pieces of composite views, you name it—if data is involved with or generated as the result of an event announcement, it will either exist in the Event object or you can easily put it there. This gives you a very easy way to manage even the most complex sequence of actions in a single object. Powerful stuff.
 
-## <a id="URLVariables"></a>URL Variables
+## <a name="URLVariables"></a>URL Variables
 
 "Sounds great in theory," you're probably saying at this point, "but how
 do I actually use this supposedly fantastic Event object?" Let's start
@@ -94,7 +94,7 @@ The Event object is then available throughout the course of the request, so it c
 
 The same scenario would apply if we built a form in which you entered your name into a form field and subsequently posted this form to a Mach-II event. Let's create another couple of events in our ever-growing application (they always grow so quickly ...) so you can see this in action.
 
-## <a id="FormVariables"></a>Form Variables
+## <a name="FormVariables"></a>Form Variables
 
 First, open up the `mach-ii.xml` file in the config directory and
 declare the necessary events and views. In the event-handlers section of
@@ -137,7 +137,7 @@ One small diversion here since I'm sure some of you are thinking, "But what if I
 
 Now that you're starting to understand the power of the Event object, let's move on to Listeners and see how you can use Listeners in combination with the Event object to achieve some extremely powerful results.
 
-## <a id="WhatIsAListener"></a>What's a Listener?
+## <a name="WhatIsAListener"></a>What's a Listener?
 
 The Listener object in Mach-II is one that you'll end up using a great deal as you begin to build more real world Mach-II applications. Unlike the Event object, which exists in the Mach-II framework code and that you more or less just use without giving it too much thought, Listeners are objects within your application that extend the Listener object from the Mach-II framework code. What this means is that the Listener objects you build will inherit all the functionality of the base Listener object provided in the Mach-II framework.
 
@@ -151,7 +151,7 @@ The `LoginListener`'s job is to respond to notifications from the application, b
 
 With the basics out of the way, let's look at the `LoginListener` in greater detail.
 
-## <a id="BuildingYourFirstListener_LoginListener"></a>Building Your First Listener: LoginListener
+## <a name="BuildingYourFirstListener_LoginListener"></a>Building Your First Listener: LoginListener
 
 As I mentioned above, the Listener objects that you build will extend
 the base Listener object from the Mach-II framework code. The reason for
@@ -274,7 +274,7 @@ Make sense? Good! To review quickly, here's what happens in the `validateLogin` 
 
 Now let's see how our Listener interacts with the application.
 
-## <a id="TheLoginFormAndLoginEvents"></a>The Login Form and Login Events
+## <a name="TheLoginFormAndLoginEvents"></a>The Login Form and Login Events
 
 With the `LoginListener` created and all the backend logic in place,
 next we have to build the front-end pieces so the users (yes, them
@@ -445,7 +445,7 @@ login page and the message if your login fails, and the main menu if it
 succeeds. If you've come this far, you've accomplished a great deal
 towards building your own Mach-II applications!
 
-## <a id="Summary"></a>Summary
+## <a name="Summary"></a>Summary
 
 Congratulations! You're now officially a Mach-II Event and Listener
 guru. The Event object and Listeners are at the core of every Mach-II

@@ -16,7 +16,7 @@
 [idext_java_Decimal_Pattern_Format]: http://docs.oracle.com/javase/tutorial/i18n/format/decimalFormat.html
 [idext_simpleDateFormat]: http://docs.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 Create globalized application easier and faster in your view layer with the introduction of the 7 custom tags in the "view" custom tag library that ships with Mach-II 1.9+.
 
@@ -26,16 +26,16 @@ You can use the Globalization custom tags by just importing the Mach-II view tag
     <cfimport prefix="view" taglib="/MachII/customtags/view/" />
 ```
 
-## <a id="TheTags"></a>The Tags
+## <a name="TheTags"></a>The Tags
 
-### <a id="CommonSharedAttributes"></a>Common/Shared Attributes in All Tags Below
+### <a name="CommonSharedAttributes"></a>Common/Shared Attributes in All Tags Below
 
 * `var` - optional - string -The variable to assign the output of the formatter to. Defaults to outputting to screen and not to a variable. Be sure to use a fully qualified variables (i.e. `variables.something`).
 * `display` - optional - boolean - Outputs to screen. Defaults to true.
 * `locale` - optional - string - The locale to use. Defaults to the current request locale.
 * `defaultValue` - optional - string - The value to use if the length of `value` equals 0.
 
-### <a id="FormatNumber"></a>Format Number
+### <a name="FormatNumber"></a>Format Number
 
 Formats a number using an optional pattern and rounding mode.
 
@@ -62,7 +62,7 @@ Also allows to nest the value between a start and closing tag:
 
 The optional `pattern` attribute takes a the pattern for formatting otherwise it will default the Java pattern for current locale. We use the [Java Decimal Pattern Format][idext_java_Decimal_Pattern_Format] for all patterns except we use `_` (underscored) instead of `#` (pound sign) because of the special meaning of pounds in CFML.
 
-### <a id="FormatCurrency"></a>Format Currency
+### <a name="FormatCurrency"></a>Format Currency
 
 Formats currency.
 
@@ -80,7 +80,7 @@ Also allows to nest the value between a start and closing tag:
 
 * `value` - required - The value to format.
 
-### <a id="FormatPercent"></a>Format Percent
+### <a name="FormatPercent"></a>Format Percent
 
 Formats a percentage.
 
@@ -98,7 +98,7 @@ Also allows to nest the value between a start and closing tag:
 
 * `value` - required - The value to format.
 
-### <a id="FormatDatetime"></a>Format Datetime
+### <a name="FormatDatetime"></a>Format Datetime
 
 Formats a date/time.
 
@@ -138,7 +138,7 @@ Or using arrays:
     <view:formatdatetime value="#variables.someDatetime" pattern="#['full', 'short']#" />
 ```
 
-### <a id="FormatDate"></a>Format Date
+### <a name="FormatDate"></a>Format Date
 
 Formats a date.
 
@@ -158,7 +158,7 @@ Also allows to nest the value between a start and closing tag:
 * `value` - required - date - The value to format.
 * `pattern` - optional - list of value or custom pattern - The pattern to use for the formatting. Defaults to the default pattern for the current locale. Custom formats follow the Java [SimpleDateFormat][idext_simpleDateFormat] class.
 
-### <a id="FormatTime"></a>Format Time
+### <a name="FormatTime"></a>Format Time
 
 Formats a time.
 

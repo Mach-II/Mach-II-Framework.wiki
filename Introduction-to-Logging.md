@@ -27,7 +27,7 @@
 [idwiki_FAQUsingUtilityConnector]: How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F
 [idwikiPicture_MachIILoggerOutputExample_png]: wiki-attachment/Introduction-to-Logging/MachIILoggerOutputExample.png  "Image: Example Mach-II Logger Output"
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 A logging package was introduced in Mach-II 1.6 to give developers a full blown logging package with extensibility to customize and comes bundled with a few loggers. One specific logger, `MachIILogger`, logs what happens for each request lifecycle and output a stack of debugging data to the developer. With all the different plugins, filters, subroutines, views, etc. that may be used in a typical event, it can be difficult and time consuming to follow what all happened when a user goes to the home page.
 
@@ -35,7 +35,7 @@ In earlier versions of Mach-II, the trace plugin existed to help developers debu
 
 This tutorial will show you how to use the Logging Property and how to alter the defaults to your liking. This tutorial assumes you already have a basic understanding of Mach-II (editing the config.xml, calling an event, etc.).
 
-## <a id="GettingStarted"></a>Getting Started
+## <a name="GettingStarted"></a>Getting Started
 
 The simplest way to add the Logging Property is to put the following line of xml within the `<properties>` section of your config.xml file:
 
@@ -49,21 +49,21 @@ Adding the above code and then reloading your Mach-II application (if your appli
 
 The output will show each filter, plugin, listener, view and even Mach-II core files that are accessed. Below that list you can also see the event name, module name, Mach-II version and a time stamp. This is the output you get using the default settings of the LoggingProperty.
 
-## <a id="LoggingArchitectureOverview"></a>Logging Architecture Overview
+## <a name="LoggingArchitectureOverview"></a>Logging Architecture Overview
 
 Logging is a cross-cutting concern in applications. A cross-cutting concern often means a "component" of a system that cannot easily be cleanly "decomposed" from the rest of the system. Since logging easily cuts through multiple layers of an applications, the Mach-II logging is application wide. This means that a base application and all Mach-II modules share the same logging registry. A logger registered in one module will be available in the base application and any other modules in your application.
 
 Before we get into the details, it would be a good idea to understand the logging terms we use and the fundamental architecture behind Mach-II logging.
 
-### <a id="LogMessages"></a>Log Messages
+### <a name="LogMessages"></a>Log Messages
 
 A log message is a string of data to indicate a specific action has occurred. Each message is logged at a specified logging level which indicates the severity of the message from being rather benign (debug information) to something exceptional (an unhandled exception occurred). The Mach-II framework logs messages for you as specific points in the request lifecycle which can help you debug an error in your application
 
-### <a id="LoggingChannels"></a>Logging Channels
+### <a name="LoggingChannels"></a>Logging Channels
 
 When you log a message, it is 'broadcasted' on channel. A channel is similar to channels on a television, channels allow you to log messages to specific places. Later on we'll find out that concrete logging implementations can be configured to listen for messages on all or just some channels. Typically, the logging channel is the dot path of the CFC that is logging the message. The channel is set into the log when you ask the `LogFactory` for a log. This allows you to just log a message without worrying about passing in the channel name each time you log a message.
 
-### <a id="LoggingLevels"></a>Logging Levels
+### <a name="LoggingLevels"></a>Logging Levels
 
 The logging level indicates the severity of the message. It would be unlikely that all messages deserve the same attention as other messages. For example, an unhandled exception should be logged at more severe logging level than message that indicates that a variable was set. (Definitions pulled from [Apache Commons Logging User Guide](http://commons.apache.org/logging/guide.html#Message%20Priorities/Levels))
 
@@ -76,17 +76,17 @@ The logging level indicates the severity of the message. It would be unlikely th
 |error|Other runtime errors or unexpected conditions. Expect these to be immediately visible on a status console.|
 |fatal|Severe errors that cause premature termination.|
 
-### <a id="Loggers"></a>Loggers
+### <a name="Loggers"></a>Loggers
 
 A logger is a CFC that listens for log messages. It is the responsibility of the logger to decide whether it is accepting messages at that particular logging level and channel. If you were able to set which logger you wanted to log a message to in your CFCs, it would strongly couple your logging implementation to your CFCs. By abstracting this type of configuration when you define a logger, it reduces the configuration out of your model. This lets you remain flexible when your logging requirements change.
 
-## <a id="BundledMachIILoggers"></a>Bundled Mach-II Loggers
+## <a name="BundledMachIILoggers"></a>Bundled Mach-II Loggers
 
 As we will see in the below examples, the `<property name="logging" type="MachII.logging.LoggingProperty"/>` value refers to the `LoggingProperty.cfc` found in the Mach-II core directory. It is a high-level wrapper for the actual Logger. Different Loggers can be used depending on where and how you would like to see the output. For example, if you would like to write the above output to a CFML log file instead of at the bottom of the view, you can do that with the `CFLogLogger`.
 
 The default logger used is the `MachIILogger`. It outputs the data at the bottom of your output as shown above. Each logger will generally have it's own set of parameters depending on its purpose.
 
-### <a id="MachIILogger"></a>MachII Logger
+### <a name="MachIILogger"></a>MachII Logger
 
 The Notes section of the comments in the `MachII.logging.loggers.MachIILog.Logger` shows all the configuration options available for this logger:
 
@@ -177,7 +177,7 @@ Each `<key>` tag above will translate to a structure item used by the Logger com
 |filter|Allows you to limit the output based on string matches. To apply more than one either use a comma delimited list or an array as shown above. Not defining this results in no filtering by channel|no|array or list|none|
 |debugIPs|Enables debug output for specified IP addresses and ranges (1.9+)|no|array or list|none|
 
-### <a id="CFLogger"></a>CF Logger
+### <a name="CFLogger"></a>CF Logger
 
 The CF Logger will write the output to a .log file found in the logs directory of your CFML engine installation. The Notes section of the comments in the `MachII.logging.loggers.CFLog.Logger` shows all the configuration options available for this logger:
 
@@ -242,7 +242,7 @@ All of these `<key>` parameters are the same as the MachII Logger (see above) ex
 |debugModeOnly|Allows you to control the logging output based on setting in your CFML server's Enable Request Debugging Output settings|no|boolean|false|
 |filter|Allows you to limit the output based on string matches. To apply more than one either use a comma delimited list or an array as shown above. Not defining this results in no filtering by channel|no|array or list|none|
 
-### <a id="EmailLogger"></a>Email Logger
+### <a name="EmailLogger"></a>Email Logger
 
 The Email Logger will send the output to one or more email addresses specified. The Notes section of the comments in the `MachII.logging.loggers.EmailLog.Logger` shows all the configuration options available for this logger:
 
@@ -356,13 +356,13 @@ Most of these `<key>` parameters are the same as the MachII Logger (see above). 
 |appendMessageToSubject|Take the text of the first message that caused the trigger and append it to the subject (1.9+)|no|boolean|`false`|
 |filter|Allows you to limit the output based on string matches. To apply more than one either use a comma delimited list or an array as shown above. Not defining this results in no filtering by channel|no|array or list|none|
 
-### <a id="Log4jLogger"></a>Log4j Logger
+### <a name="Log4jLogger"></a>Log4j Logger
 
 **Available in Mach-II 1.9+**
 
 The Log4j Logger will send the output to Log4j based on the configuration you supply.
 
-#### <a id="ImportantNote"></a>Important Note
+#### <a name="ImportantNote"></a>Important Note
 
 Log4j runs as a singleton for your entire Java classloader. **BE CAREFUL** with your log4j configuration files. It is possible to stomp settings for other objects using log4j by using this Mach-II logger. The settings specified for this logger are **ADDED** to the running configuration and effectively the last setting wins when there is a conflict.
 
@@ -442,7 +442,7 @@ Example of a simple log4j configuration:
     log4j.appender.myAppen.MaxBackupIndex=1
 ```
 
-## <a id="CustomMessages"></a>Custom Messages
+## <a name="CustomMessages"></a>Custom Messages
 
 If you wish to get more detail than the provided log output, you can simply add your own custom messages within your code. For example, in a listener that processes a login attempt, you could add the following to write some more detail:
 
@@ -454,7 +454,7 @@ If you wish to get more detail than the provided log output, you can simply add 
 
 When a message is logged, it will be broadcasted to all registered loggers. It is the duty of the logger to decide what it will do with the message based on logging level and/or channel filters. You cannot log to a specific logger.
 
-### <a id="ComplexCustomMessages"></a>Complex Custom Messages
+### <a name="ComplexCustomMessages"></a>Complex Custom Messages
 
 Sometimes it is necessary to perform some complex logic in order to construct a logging message. This can incur some performance overhead especially if the message is only logged when the application is in a specific state (e.g. debugging or development mode). The caching package offers several messages that check whether any of the registered loggers are listening for messages at the requested level.
 
@@ -471,7 +471,7 @@ Sometimes it is necessary to perform some complex logic in order to construct a 
 
 You can always call `isLOGGINGLEVELenabled()` to check whether any loggers are listening for messages at that level.
 
-### <a id="AdditionalInformationArgument"></a>Additional Information Argument
+### <a name="AdditionalInformationArgument"></a>Additional Information Argument
 
 Additional data can be appended with the logging message by using the the `additionInformation` argument when logging a message:
 
@@ -510,7 +510,7 @@ Filters are read in the order listed, so providing something like the following 
 ```
 
 
-## <a id="UsingtheGenericChannelFilter"></a>Using Type Shortcuts When Defining Loggers
+## <a name="UsingtheGenericChannelFilter"></a>Using Type Shortcuts When Defining Loggers
 
 In Mach-II 1.6, you have to do define the complete type to the logger you want to use `MachII.logging.loggers.MachIILog.Logger`:
 
@@ -534,7 +534,7 @@ Beginning with Mach-II Simplicity (1.8), you can use type shortcuts like this:
     </parameter>
 ```
 
-## <a id="UsingTypeShortcutsWhenDefiningLoggers"></a>Using Type Shortcuts When Defining Loggers
+## <a name="UsingTypeShortcutsWhenDefiningLoggers"></a>Using Type Shortcuts When Defining Loggers
 
 The follow shortcuts are available as of Mach-II Simplicity and will be expanded when additional loggers are added:
 
@@ -546,7 +546,7 @@ The follow shortcuts are available as of Mach-II Simplicity and will be expanded
 
 Please note well that type shortcuts **do not** work with Mach-II 1.6 and work in Mach-II 1.8 or higher.
 
-## <a id="MultipleLoggers"></a>Multiple Loggers
+## <a name="MultipleLoggers"></a>Multiple Loggers
 
 If you wish to both receive emails and have logging output entered into a log file, you can use 2 loggers at once. Note that the parameter names must be unique.
 
@@ -584,7 +584,7 @@ Here is a sample setup of how to do this (with some optional keys omitted). The 
     </property>
 ```
 
-## <a id="AdditionalResources"></a>Additional Resources
+## <a name="AdditionalResources"></a>Additional Resources
 
 -   [How do I use the MachII.util.UtilityConnector to leverage caching and logging within ColdSpring or other bean factories?] [idwiki_FAQUsingUtilityConnector]
 

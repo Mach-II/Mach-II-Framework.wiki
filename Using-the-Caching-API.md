@@ -8,11 +8,11 @@
 
 [idwiki_IntroToCaching]: Introduction-to-Caching
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 Mach-II comes bundled with an advanced and flexible enterprise ready caching sub-system. If you have not mastered the basics of the Mach-II caching package, be sure to read the [Introduction to Caching][idwiki_IntroToCaching] before reading the advanced concepts and techniques below.
 
-## <a id="AccessingtheCachefromaMachIIListenerFilterPluginEndpoint"></a>Accessing the Cache from a Mach-II Listener / Filter / Plugin / Endpoint
+## <a name="AccessingtheCachefromaMachIIListenerFilterPluginEndpoint"></a>Accessing the Cache from a Mach-II Listener / Filter / Plugin / Endpoint
 
 You can access cache strategies programatically from any Mach-II developer extended CFC. To do this, you should first create a reference to the cache in your Mach-II developer extended component `configure()` method, as follows:
 
@@ -85,7 +85,7 @@ If you use IDs instead of aliases for your cache blocks you can just modify the 
     <cfset cacheManager.clearCacheById(cacheId,arguments.event)/>
 ```
 
-## <a id="UsingthecachingaliasconceptwiththecachingAPIs"></a>Using the caching alias concept with the caching APIs
+## <a name="UsingthecachingaliasconceptwiththecachingAPIs"></a>Using the caching alias concept with the caching APIs
 
 One option for you to use if you are accessing the cache API directly is to use Java HashSet object to assign an alias to certain cache keys. Basically on each entry added to a specific cache, you would take that key and put an entry in the HashSet so you know all the associated keys. Each HashSet would contain a unique group of keys. For example:
 

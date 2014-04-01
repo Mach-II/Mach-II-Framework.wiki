@@ -7,7 +7,7 @@
 3.  [Where are the official final release DTDs located (url)?](#WherearetheofficialfinalreleaseDTDslocatedurl)
 4.  [Example](#Example)
 
-## <a id="TheImportanceofBeingValidUsetheDTD"></a>The Importance of Being Valid - Use the DTD
+## <a name="TheImportanceofBeingValidUsetheDTD"></a>The Importance of Being Valid - Use the DTD
 
 Mach-II comes bundled with a DTD file so you can validate your XML configuration files against the official known schema. This is extremely beneficial to developers because you can get instant feedback on if you are using the right attributes in a command or cannot remember an acceptable value for something like the statusType attribute in the redirect command.
 
@@ -15,7 +15,7 @@ Another important reason is there can be some un-intended behavior if certain th
 
 So if you will indulge us being on our soapbox a little longer, take our advice and add in a \<DOCTYPE\> declaration to your XML configuration files and use the DTD with your XML editor (simple text editors like notepad do not support DTD validation so this is another excuse to use real XML editor).
 
-## <a id="DefiningtheDTD"></a>Defining the DTD
+## <a name="DefiningtheDTD"></a>Defining the DTD
 
 The DTD is used to support validation of the configuration file, include one of the following DOCTYPE elements at the beginning (after the "xml" declaration):
 
@@ -33,7 +33,7 @@ The DTD is used to support validation of the configuration file, include one of 
 
 You may have to modify the path to the DTD if you are hosting the DTD on your local system.
 
-## <a id="WherearetheofficialfinalreleaseDTDslocatedurl"></a>Where are the official final release DTDs located (url)?
+## <a name="WherearetheofficialfinalreleaseDTDslocatedurl"></a>Where are the official final release DTDs located (url)?
 
 All stable/final/BER (Bleeding Edge Release) DTDs are always located at:
 
@@ -51,7 +51,7 @@ All stable/final/BER (Bleeding Edge Release) DTDs are always located at:
 | mach-ii_1_8_1.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_8_1.dtd](http://www.mach-ii.com/dtds/mach-ii_1_8_1.dtd) | Latest stable release DTD |
 | mach-ii_1_9_0.dtd | [http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd](http://www.mach-ii.com/dtds/mach-ii_1_9_0.dtd) | Latest DTD |
 
-## <a id="Example"></a>Example
+## <a name="Example"></a>Example
 ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE mach-ii PUBLIC

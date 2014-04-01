@@ -28,7 +28,7 @@
 
 Along with Filters, Listeners, and Properties, Plugins make up one of the four developer defined controller layer objects used in Mach-II applications. What makes plugins so powerful is their unique "cross-cutting" ability, which enables developers to define specific functionality that will run on any every request in the application. Plugins offer very precise control through nine plugin points that allow developers to specify exactly when in the request a certain piece of functionality will run. On each request, each of the nine plugin points is called automatically by Mach-II.
 
-## <a id="typicalUsesforaPlugin"></a>Typical Uses for a Plugin
+## <a name="typicalUsesforaPlugin"></a>Typical Uses for a Plugin
 
 -   Ensuring an user is logged before letting the event processing continue (using the `preProcess` plugin point)
 -   Putting data from session or other variables in the Event object so it is available in the Event (using the `preProcess` or `preEvent` plugin points)
@@ -39,7 +39,7 @@ Along with Filters, Listeners, and Properties, Plugins make up one of the four d
 
 Feel free to add other typical examples.
 
-## <a id="registeringaPlugin"></a>Registering a Plugin
+## <a name="registeringaPlugin"></a>Registering a Plugin
 
 First, let's take a quick look at how to register a plugin within the mach-ii.xml configuration file. The two required attributes of the `<plugin>` node are name, which specifies the handle to use to reference the plugin throughout the configuration file, and type, which should be a dot delimited path to the plugin CFC.
 
@@ -63,7 +63,7 @@ If needed, configure-time parameters can be defined when registering a plugin:
     </plugins>
 ```
 
-## <a id="configureTimeParameters"></a>Configure-Time Parameters
+## <a name="configureTimeParameters"></a>Configure-Time Parameters
 
 Configure-time parameters can be accessed within the plugin using a variety of methods made available to the plugin by its superclasses. Parameters defined in the registration XML section of your Mach-II configuration file (as demonstrated above) sets the data that the below methods access when you configure your plugin.
 
@@ -82,7 +82,7 @@ Remember, your plugin will extend from `MachII.framework.Plugin`, so by nature, 
     Your Plugin -> MachII.framework.Plugin -> MachII.framework.BaseComponent
 ```
 
-## <a id="anatomyofthePluginCFC"></a>Anatomy of the Plugin CFC
+## <a name="anatomyofthePluginCFC"></a>Anatomy of the Plugin CFC
 
 As mentioned above, the Mach-II framework calls your registered plugins at each of nine available plugin points (if they are defined). The nine plugin points that are available for implementation within the plugin are:
 
@@ -171,11 +171,11 @@ Next, notice that, apart from `configure()`, each plugin method accepts an argum
 
 Finally, notice that plugins offer a dedicated method for you to add logic at each of our nine plugin points.
 
-## <a id="loginPlugin"></a>Login Plugin
+## <a name="loginPlugin"></a>Login Plugin
 
 One of the more common uses of a plugin is to check to see if an user is logged in. A login plugin is only useful when the majority of events required authenticate and a fewer number of events are not protected by the login plugin. If you have a fewer number of events to authenticate, using a login filter is a better choice.
 
-### <a id="exampleLoginPluginCode"></a>Example Login Plugin Code
+### <a name="exampleLoginPluginCode"></a>Example Login Plugin Code
 
 The following in an example. The session facade is autowired in by ColdSpring. The plugin takes one parameter named `ignoreEvents` that is a struct of events to not protect by the login plugin. The `notLoggedInEvent` parameter takes the name of an event to announce if the user is not logged in. This event will probably just perform a redirect (e.g. `<cflocation>`) to the login event (so the URL in the browser is updated).
 
@@ -256,7 +256,7 @@ The following in an example. The session facade is autowired in by ColdSpring. T
     </cfcomponent>
 ```
 
-### <a id="registrationXML"></a>Registration XML
+### <a name="registrationXML"></a>Registration XML
 
 The XML below is an example of how the above plugin would be registered in your Mach-II configuration file. The keys in the `ignoreEvent` need to correspond to names of actual event-handlers in your configuration file. In the example below, we are indicating that `login`, `login_redirect`, `login_process` and `logout` events should not trigger the plugin to redirect an user to the login event. If you were to use this code in your application, you will need to change / add / remove the events you would want the plugin to ignore as the example below is for illustrative purposes only.
 
@@ -278,7 +278,7 @@ The `notLoggedInEvent` indicates which event-handler you would like the plugin t
     </plugin>
 ```
 
-## <a id="haltingEventProcessingfromthePreEventPluginPoint"></a>Halting Event Processing from the `PreEvent` Plugin Point
+## <a name="haltingEventProcessingfromthePreEventPluginPoint"></a>Halting Event Processing from the `PreEvent` Plugin Point
 
 To halt the processing of the current event from within the `preEvent` plugin point, use the `abortEvent()` method of the superclass. Because Mach-II has already already removed the current event from the event queue by the time the `preEvent` plugin point is called, calling the `clearEventQueue()` method on the `eventContext` argument will prevent all following events from being processed, but will not affect the current event. Depending on the business need, you may have to call both the `clearEventQueue()` and `abortEvent()` methods in succession.
 
@@ -308,7 +308,7 @@ Building on the login plugin above, the following example shows how the login ch
     </cffunction>
 ```
 
-## <a id="additionalNotesandConsiderations"></a>Additional Notes and Considerations
+## <a name="additionalNotesandConsiderations"></a>Additional Notes and Considerations
 
 -   Mach-II calls the plugins in the order they are defined in the configuration file.
 -   Mach-II only calls plugin points that are utilized. Remove any un-implemented plugin point methods (i.e. `preProcess`, etc.) to improve application performance as fewer plugin points will be called on each request. For example if your plugin only implements the `preEvent` plugin point, then remove the remaining points.

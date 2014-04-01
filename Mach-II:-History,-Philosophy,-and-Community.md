@@ -14,7 +14,7 @@ Since there's been a bit of a stir about the state of CFML frameworks recently, 
 
 First, however, a note about open source.
 
-## <a id="HeyHeyMyMy_OpenSourceCanNeverDie"></a>Hey, Hey, My, My: Open Source Can Never Die
+## <a name="HeyHeyMyMy_OpenSourceCanNeverDie"></a>Hey, Hey, My, My: Open Source Can Never Die
 
 First and foremost, once something is made open source it can never die. It's out there and if it's truly open source, you can do whatever you want with the code, in perpetuity. But when the discussion of frameworks comes up, almost without fail several people involved with the discussion make a statement along the lines of, "But what if I build my applications on Framework X and Framework X goes away? WHAT THEN?"
 
@@ -30,7 +30,7 @@ In short, whatever framework you choose, if it works for you for the application
 
 With that out of the way, let's get a bit of a Mach-II history lesson and peer into the future to see where Mach-II is going.
 
-## <a id="MachIIHistory"></a>Mach-II History
+## <a name="MachIIHistory"></a>Mach-II History
 
 Mach-II was first introduced in 2003 by Ben Edwards and Hal Helms. It was originally planned to be a new branch of Fusebox that would take advantage of CFCs, and was even originally named Fusebox MX. Ben and Hal quickly realized, however, that Mach-II was something altogether different from Fusebox and it needed a new name to reflect that fact. (If you're interested in seeing what Ben Edwards had to say about Mach-II in its early days, here's a nice interview that Fusion Authority did with Ben in 2003. For even more Mach-II history, check the history page on our wiki or our "10 Questions About Mach-II" blog post.)
 
@@ -42,7 +42,7 @@ In recent versions of Mach-II we've introduced some big marquee features--things
 
 As we approach a 2.0 release of Mach-II, we can look back and see that yes, a lot has changed in six years. We can also look forward to a 2.0 release and say with confidence that the best is yet to come.
 
-## <a id="MachIIPhilosophy"></a>Mach-II Philosophy
+## <a name="MachIIPhilosophy"></a>Mach-II Philosophy
 
 Mach-II's source code has been available since it was first released, but in my opinion the project has only really become a true open source project in the last three years. By that I mean that having source code available for an application does not magically make it an open source project in a philosophical sense.
 
@@ -52,7 +52,7 @@ This is why we (seemingly foolishly to some) announce ideas for features when th
 
 We develop Mach-II for you, but without your constant feedback, Mach-II would not be a success. We want to build what you need, and the only way we can do that is by letting you become a vital part of the process. We depend on this, and for everyone who has contributed to Mach-II in even a seemingly very small way over the past six years, know that it is greatly appreciated, it did have an impact, and it has absolutely made a difference in what we do and how we do it.
 
-## <a id="MachII_WereCommunityDriven"></a>Mach-II: We're Community Driven!
+## <a name="MachII_WereCommunityDriven"></a>Mach-II: We're Community Driven!
 
 In short, open source is much more about community than about the source code. "Community driven" isn't a catch-phrase on our t-shirts. Well, actually it is, but it's not just a catch-phrase on our t-shirts: it's how we do what we do, and why we do what we do.
 
@@ -71,4 +71,4 @@ At the risk of overstating things, without an active community, open source proj
 
 I'll close with yet another thanks to our wonderful community of users--strike that--contributors. Simply by using Mach-II you're contributing to the continued success of the project, and for that we can't thank you enough.
 
-## <a id="OnwardandupwardtoMachII20"></a>Onward and upward to Mach-II 2.0!
+## <a name="OnwardandupwardtoMachII20"></a>Onward and upward to Mach-II 2.0!

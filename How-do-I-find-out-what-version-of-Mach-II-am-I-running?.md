@@ -8,7 +8,7 @@
     -  [Release Levels](#ReleaseLevels)
     -  [Examples](#Examples)
 
-## <a id="ProgrammaticAccess"></a>Programmatic Access
+## <a name="ProgrammaticAccess"></a>Programmatic Access
 
 Starting in Mach-II 1.1.1, you can programmatically get the version number of the framework:
 
@@ -16,15 +16,15 @@ Starting in Mach-II 1.1.1, you can programmatically get the version number of th
     <cfset version = getAppManager().getPropertyManager().getVersion() />
 ```
 
-## <a id="Documentation"></a>Documentation
+## <a name="Documentation"></a>Documentation
 
 You should be able to find the version number in the `README` file of the framework.
 
-## <a id="VersionNumberSystem"></a>Version Number System
+## <a name="VersionNumberSystem"></a>Version Number System
 
 This will output a dot delimited number that corresponds to the version number and release level. The first three places are the major version, minor version and dot version numbers whereas the fourth path refers the release level.
 
-### <a id="ReleaseLevels"></a>Release Levels
+### <a name="ReleaseLevels"></a>Release Levels
 
 | **Release Level Number** | **Release Level Name** |
 | ------------------------ | ---------------------- |
@@ -42,7 +42,7 @@ This will output a dot delimited number that corresponds to the version number a
 
 The default release level number when pulled down from SVN is `0` indicating you are using a BER with unknown build number.
 
-### <a id="Examples"></a>Examples
+### <a name="Examples"></a>Examples
 
 | **Example** | **Meaning** |
 | ----------- | ----------- |

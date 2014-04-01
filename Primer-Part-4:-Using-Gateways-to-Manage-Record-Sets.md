@@ -20,9 +20,9 @@ queries and business logic out of the View and into the Model. To get
 started, we'll move queries that return more than one record into
 Gateway objects using Coldfusion Components.
 
-## <a id="Preparation"></a>Preparation
+## <a name="Preparation"></a>Preparation
 
-### <a id="WellbeginwiththeVersion2files"></a>We'll begin with the Version 2 files
+### <a name="WellbeginwiththeVersion2files"></a>We'll begin with the Version 2 files
 
 If you didn't switch to the version 2 files at the end of part 3:
 
@@ -33,12 +33,12 @@ Mach-II should be loading version 2 of mach-ii.xml using the "/02/" folders.
 
 As we step through this process, we'll begin seeing version 3 files.
 
-### <a id="Termstoknow"></a>Terms to know:
+### <a name="Termstoknow"></a>Terms to know:
 
 -   A function is also known as a method.
 -   A Coldfusion Component (CFC) will often be referred to as an Object.
 
-## <a id="Gettingorganized"></a>Getting organized
+## <a name="Gettingorganized"></a>Getting organized
 
 Open up version 2 of the contact list. It's pretty simple:
 
@@ -106,7 +106,7 @@ page.
 query over to the Model. Since this query returns a list of records it
 should be moved into what's called a Gateway object.
 
-## <a id="CFFunctionOverview"></a>CFFunction Overview
+## <a name="CFFunctionOverview"></a>CFFunction Overview
 
 If you've not used `<cffunction>` before, lets go over its attributes.
 
@@ -147,7 +147,7 @@ varScoper is a tool designed by Mike Schierberl "to identify variables
 created within a cffunction that don't have a corresponding (cfset var)
 statement."
 
-## <a id="ColdfusionComponents"></a>Coldfusion Components
+## <a name="ColdfusionComponents"></a>Coldfusion Components
 
 Here is `ContactGateway.cfc` which contains two functions.
 
@@ -192,7 +192,7 @@ Here is `ContactGateway.cfc` which contains two functions.
     </cfcomponent>
 ```
 
-### <a id="init"></a>init()
+### <a name="init"></a>init()
 
 This is the constructor method. This method will initialize the
 component, set data into the variables scope of the component and return
@@ -230,7 +230,7 @@ Finally, return the object.
     <cfreturn this />
 ```
 
-### <a id="getAllContacts"></a>getAllContacts()
+### <a name="getAllContacts"></a>getAllContacts()
 
 This runs the query "qContacts" and returns the recordset. There are
 three things to note about this function:
@@ -240,7 +240,7 @@ three things to note about this function:
 3.  the cfquery uses the datasource "\#variables.DSN\#", which was
     defined by the init() method
 
-## <a id="ObjectInstantiation"></a>Object Instantiation
+## <a name="ObjectInstantiation"></a>Object Instantiation
 
 To create an instance of the Gateway object:
 
@@ -264,7 +264,7 @@ will change the value of the actual session variable outside the CFC.
 See There are no Pointers in ColdFusion for
 more information.
 
-## <a id="CallingtheModelfromtheView"></a>Calling the Model from the View
+## <a name="CallingtheModelfromtheView"></a>Calling the Model from the View
 
 Let's go back to contacts.cfm and get the contact records from the
 Gateway object
@@ -289,7 +289,7 @@ Gateway object
 You can see all the Gateway objects at this point under the version 3
 folders.
 
-## <a id="OtherChapters"></a>Other Chapters
+## <a name="OtherChapters"></a>Other Chapters
 
 We've started moving queries out of the View and into the Model, but now
 we're creating objects in the View. Anytime the object definition

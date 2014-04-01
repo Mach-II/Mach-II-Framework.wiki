@@ -14,7 +14,7 @@
 6.  [Frequently Asked Questions](#FrequentlyAskedQuestions)
     -   [How do deeply nested directories and prefixes work?](#Howdodeeplynesteddirectoriesandprefixeswork)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 One of the Mach-II XML configuration file sections that can become rather unruly is the \<page-views\> section. A smart developer will use some sort of convention when structuring views and page-view names. However, this becomes rather tedious over time as the size of the application grows because you have to manually add each `<page-view>` in XML. It can be prone to error because it's easy to forget to add a new `<page-view>`. View loaders are a CFC that would allow a developers to load views based on convention such as using an ANT-style path matching pattern.
 
@@ -22,11 +22,11 @@ Using the pattern view loader, each directory and file name would be translated 
 
 The addition of view loaders would allow developers to auto-register page-views by convention thus reducing a normally tedious task of registering views. Also, developers could define multiple view-loaders in the page-views section or create their own loader by extending a particular Mach-II CFC.
 
-## <a id="ConfigurationSyntax"></a>Configuration Syntax
+## <a name="ConfigurationSyntax"></a>Configuration Syntax
 
 As always with new features to Mach-II, bundled view loaders will use "smart" defaults with the option to use explicit configuration for custom situations. The Mach-II 1.8 release will ship with one view loader bundled that matches views by a ANT-style wildcard pattern matching like algorithm.
 
-### <a id="SmartDefaultsSyntax"></a>Smart Defaults Syntax
+### <a name="SmartDefaultsSyntax"></a>Smart Defaults Syntax
 
 ```xml
     <page-views>
@@ -39,7 +39,7 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
     </page-views>
 ```
 
-### <a id="CustomizedConfigurationSyntax"></a>Customized Configuration Syntax
+### <a name="CustomizedConfigurationSyntax"></a>Customized Configuration Syntax
 
 ```xml
     <page-views>
@@ -80,7 +80,7 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
     </page-views>
 ```
 
-### <a id="DefinitionParameterKeyDetails"></a>Definition Parameter Key Details
+### <a name="DefinitionParameterKeyDetails"></a>Definition Parameter Key Details
 
 
 | **Attribute** | **Required** | **Datatype** | **Default** | **Description** |
@@ -91,7 +91,7 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
 |exclude|optional|list (comma delimited) or array|[zero length string]|A list or array of ANT-style patterns or static paths to exclude from the pattern search routine.|
 |throwIfNoMatches|optional|boolean|`true`|Throws an exception if no matches are found. Used to help debugging otherwise a page-view not found exception is usually generated which does not necessary point to the a problem with the view loader.|
 
-## <a id="UsingPatterns"></a>Using Patterns
+## <a name="UsingPatterns"></a>Using Patterns
 
 
 | **Wilcard** | **Description** |
@@ -100,7 +100,7 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
 |`?`|Matches exactly one character.|
 |`**`|Matches zero or more directories.|
 
-### <a id="ExamplePatterns"></a>Example Patterns
+### <a name="ExamplePatterns"></a>Example Patterns
 
 <table>
     <tbody>
@@ -172,21 +172,21 @@ As always with new features to Mach-II, bundled view loaders will use "smart" de
     </tbody>
 </table>
 
-## <a id="AdditionalImplementationInformation"></a>Additional Implementation Information
+## <a name="AdditionalImplementationInformation"></a>Additional Implementation Information
 
 -   View loaders are configured and run in the order they are defined in the XML.
 -   Static `<page-view>` cannot be overridden by views registered by a view loader.
 -   The `PatternViewLoader` generates `<page-view>` names starting with directories and file names starting with the path that starts after the pattern. Use the prefix attribute to prepend a string in front of the generated page view name.
 
-## <a id="CommonErrors"></a>Common Errors
+## <a name="CommonErrors"></a>Common Errors
 
 -   An error like `No matches found for pattern '/views/customPattern/**/*.cfm' in module ''` can occur when you include an exclude patterns that are the same or similar to the search pattern. Be sure that your exclude patterns do not duplicate your search pattern. Common debugging technique includes commenting out your exclude patterns and slowing adding them in to find the problematic exclude pattern.
 -   The view loader performs an `expandPath` operation on the value of your `applicationRoot` property. Your `applicationRoot` should not be blank. It it needs to be the root directory, then use the value of `/`.
 -   If you are using a relative path in the pattern, the pattern is relative from your `applicationRoot` property.
 
-## <a id="FrequentlyAskedQuestions"></a>Frequently Asked Questions
+## <a name="FrequentlyAskedQuestions"></a>Frequently Asked Questions
 
-### <a id="Howdodeeplynesteddirectoriesandprefixeswork"></a>How do deeply nested directories and prefixes work?
+### <a name="Howdodeeplynesteddirectoriesandprefixeswork"></a>How do deeply nested directories and prefixes work?
 
 "If the translation starts with directories and the file name that start after the ANT-style pattern end a deeply nested directory may require a prefix."
 

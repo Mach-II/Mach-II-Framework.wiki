@@ -39,11 +39,11 @@ By Kurt Wiersma (kurt@…)
 > This M2SFP feature has been filed under ticket (trac-wiki) #32, #237, #238 and #241.
 
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 Several members of the Mach II community have requested enhancements to the buildURL functionality that was introduced in Mach II 1.5 as part of our support for search engine friendly URLs. In addition to these enhancements the Team Mach II also proposes adding a new feature to make special search engine friendly URL schemes known as "routes".
 
-## <a id="BuildURLEnhancements"></a>`BuildURL` Enhancements
+## <a name="BuildURLEnhancements"></a>`BuildURL` Enhancements
 
 Based on feedback from the community, we are adding additional functionality to the way that `buildUrl()` works:
 
@@ -57,11 +57,11 @@ We've added an optional property called `urlExcludeEventParameter` that will rem
     <property name="urlExcludeEventParameter" value="true"/>
 ```
 
-## <a id="SESRoutesOverview"></a>SES Routes Overview
+## <a name="SESRoutesOverview"></a>SES Routes Overview
 
 The goal of the routes feature is to provide an easy way to specify which URL elements should be mapped to which event args when the request is processed. This way the key names of the URL parameters will not be included in route URLs. All parameter positions will be relative (positional) instead of name / value pairs when creating URLs with `buildUrl()`. These positional locations for the URL parameters are then mapped to name / value pairs. This will make route style URLs more search engine and user friendly which ultimately helps make cleaner URLs. All routes will be developer defined and customizable.
 
-### <a id="BuildingRouteswithbuildRouteUrl"></a>Building Routes with `buildRouteUrl()`
+### <a name="BuildingRouteswithbuildRouteUrl"></a>Building Routes with `buildRouteUrl()`
 
 For example if we wanted to build a URL that shows a product using `buildUrl()`, the corresponding code would be something like this:
 
@@ -89,7 +89,7 @@ The corresponding output of the source code would look like this (depending on h
 
 A route can have required and optional argument parameters when the route URL is built. Required arguments must be passed into `buildRouteUrl()` while optional arguments do not (which will default to the default values when defining the route configuration). More on how these are used below. Also, `buildRouteUrl()` supports adding query string parameters to a route if you want to define additional information on the route that should not be part of the concrete definition.
 
-### <a id="buildRouteUrlParameters"></a>`buildRouteUrl()` Parameters
+### <a name="buildRouteUrlParameters"></a>`buildRouteUrl()` Parameters
 
 **Example Syntax:**
 
@@ -104,7 +104,7 @@ A route can have required and optional argument parameters when the route URL is
 |urlParameters|optional|n/a|Name/value pairs (urlArg1=value1|urlArg2=value2) to build the url with or a struct of required and option parameters (buildRouteUrl() figures out the order for you).|
 |queryStringParameters|optional|n/a|Name/value pairs (urlArg1=value1|urlArg2=value2) to build the url with or a struct of query string parameters to append to the end of the route.|
 
-### <a id="HowArgumentsareUsed"></a>How Arguments are Used
+### <a name="HowArgumentsareUsed"></a>How Arguments are Used
 
 All arguments (required or optional) can be defined a default value (`displayType:normal`) using the Mach-II expression language. However, being a required argument for a route does not mean it has to be passed into `buildRouteUrl()`; it means that this argument will be in the build route URL string. Required arguments merely reflect that the arguments must be in all built route strings. The same rule applies for optional arguments.
 
@@ -112,7 +112,7 @@ Routes are always built in the order of route name (or url alias if defined), re
 
 If you call `buildRouteUrl("product", "productId=123456|totalPerPage=20")` then it would result in a url like `index.cfm/p/123456/normal/20/`. Because the `displayType` argument was not provided when building the route, the default is used. Routes will always have the required arguments in them. If you provide an optional argument and that argument is the third optional argument, the first and second optional arguments will be used. This is because routes must have all arguments in a predictable position and therefore we cannot skip the `displayType` value because it would change the order of arguments. In this case if we skipped it, it would indicate that the `displayType` would be `10` would be incorrect because the arguments become "out of position". Since the `displayType` was not provided when building the route, we use the default value of `normal`. However, if we call `BuildRouteUrl("product", "productId=123456|displayType=fancy")` the result would be `index.cfm/p/123456/fancy/`. This is because when Mach-II receives the request on this route, we add in the default of `10` for the `totalPerPage` argument because it was not defined and therefore announce the `showProduct` event with the arguments of `displayType` with the value `fancy` and the argument of `totalPerPage` with the value `10` in the event object.
 
-### <a id="HowQueryStringParametersareUsed"></a>How Query String Parameters are Used
+### <a name="HowQueryStringParametersareUsed"></a>How Query String Parameters are Used
 
 Query string parameters are appended to the end of the route. These parameters cannot be defined in the route as **positional elements** (without the key name) because they are not part of the optional arguments for the route definition (if we used positional arguments we would not know the key name). If you are using SES urls with the `urlDelimiter` property set to something like `/|/|/` then the output for `buildRouteUrl("music", "catId=1234", "offset=5|limit=5")` would be (using the name / value pairs like `buildUrl())` does:
 
@@ -126,11 +126,11 @@ Or using normal query string parameters using `urlDelimiter` of `?|&|=`:
     /music/1234/?offset=5&limit=5
 ```
 
-### <a id="DoIhavetouseindex_cfminmyroutes"></a>Do I have to use `index.cfm` in my routes?
+### <a name="DoIhavetouseindex_cfminmyroutes"></a>Do I have to use `index.cfm` in my routes?
 
 It is possible to drop the `index.cfm` when building URLs if you add URL rewriting at the webserver level. This is an issue that Mach-II itself cannot solve directly because it's the job of the webserver to pass the request over to your CFML engine. Without a `.cfm` file in the URL (without URL rewritting), the webserver does not pass the request to your CFML engine. So you will need to use a rewritting utility to at the minimum get the request to the CFML engine.
 
-## <a id="ConfiguringRoutes"></a>Configuring Routes
+## <a name="ConfiguringRoutes"></a>Configuring Routes
 
 Below is how a route is defined in the Mach II configuration file. You can configure as many routes as you like for your application by adding another parameter to the configuration of the new `UrlRoutesProperty`.
 
@@ -192,7 +192,7 @@ Below is how a route is defined in the Mach II configuration file. You can confi
     </property>
 ```
 
-### <a id="KeysforRoutesParameters"></a>Keys for Routes Parameters
+### <a name="KeysforRoutesParameters"></a>Keys for Routes Parameters
 
 There are a few parameter names that are "reserved" which are detailed below, however, each route is configured inside a parameter as a struct. The parameter name indicates the key which you will reference when calling `buildRouteUrl()`. Each route is made of a structure with some required and optional keys. The route name is the value defined as the parameter name.
 
@@ -207,7 +207,7 @@ There are a few parameter names that are "reserved" which are detailed below, ho
 |requiredParameters|optional|n/a|Defines a comma separated list or nested array of required arguments that must be passed when building the route. The order of the required args defines the position of the arg in the route and can also define a default value to be used if it is not passed into `buildRouteUrl()`.|
 |optionalParameters|optional|n/a|Defines a comma separated list or nested array of optional arguments that must be passed when building the route. The order of the optional args defines the position of the arg in the route. Optional arguments **must** define a default value (using the `:` syntax) so if the argument is not passed into `buildRouteUrl()` there is an optional value to use. Use the `>` syntax to indicate an URL parameter formatter. Default values for optional parameters can be Mach-II expressions (i.e. `${properties.somePropName}`) however they cannot use `event` data (i.e. `${event.someEventArg}`) as these defaults are pre-computed when the framework starts up. Use two single-quotes to denote an empty string (such as `title:''`) however when defining actual string values do not supply the single quotes (write as `title:some awesome title`). If you do supply single quotes (such as `title:'some awesome title'`) then the event-arg will contain these quotes surrounding the string.|
 
-### <a id="URLParameterFormatters_1_9"></a>URL Parameter Formatters (1.9+)
+### <a name="URLParameterFormatters_1_9"></a>URL Parameter Formatters (1.9+)
 
 URL route parameters that are strings contain characters that are not always compatible inside a URL. Some incompatible characters are spaces, punctuation and foreign accent characters. One solution is to strip and replace these incompatible characters before passing them to the `buildRouteUrl()` method.
 
@@ -225,7 +225,7 @@ You indicate you want to use a formatter by using the `>` pipe syntax:
 
 This indicates you want to use the default formatter.
 
-### <a id="CustomURLParameterFormatters"></a>Custom URL Parameter Formatters
+### <a name="CustomURLParameterFormatters"></a>Custom URL Parameter Formatters
 
 You can create your own formatters by extending the `MachII.framework.url.AbstractUrlParameterFormatter` calls. See the `DefaultUrlParameterFormatter` on how to design your formatter.
 
@@ -243,7 +243,7 @@ You define your formatter like this:
     </property>
 ```
 
-## <a id="ApacheRewriteRules"></a>Apache Rewrite Rules
+## <a name="ApacheRewriteRules"></a>Apache Rewrite Rules
 
 The URL route property will write out Apache rewrite rules for you:
 
@@ -270,7 +270,7 @@ The URL route property will write out Apache rewrite rules for you:
 |rewriteFileOn|optional|false|Turns on the rewriting file on or off.|
 |filePath|optional|false|By default uses by running `ExpandPath()` on `rewriteRules_base.cfm` for base applications and `rewriteRules_moduleNameHere.cfm`. If you choose to provide a file path, `ExpandPath()` will be run on the path.\`|
 
-## <a id="TipsonBuildingGoodURLAliases"></a>Tips on Building Good URL Aliases
+## <a name="TipsonBuildingGoodURLAliases"></a>Tips on Building Good URL Aliases
 
 Before we get started, it's important to remember that route *names* cannot be used to announce a route via a browser URL bar. **All routes are accessible via the URL alias value only.** Route names are only used internally in the framework for ease of use, whereas URL *alias* values tend to be more complicated as aliases are usually stuffed with keywords for search engine optimization. If you do not define a URL alias when defining a route, the route name value doubles as the URL alias value (i.e. the route name and URL alias values will be the same). We recommend always defining a URL alias and use the route name as a simple key to look up the route.
 
@@ -281,21 +281,21 @@ Since URL aliases are usually stuffed with keywords, we recommend a few suggesti
 -   The jury is out on whether including common words like `the`, `and`, `or`, `of`, etc. improve or detract search engine optimization.
 -   Your URL alias may be penalized for too many keywords (i.e. too long). Try to keep URL aliases at a reasonable length. Remember users see these URLs as well as search engines so be nice to both.
 
-## <a id="AdditionalCommentsandConsiderations"></a>Additional Comments and Considerations
+## <a name="AdditionalCommentsandConsiderations"></a>Additional Comments and Considerations
 
 -   Remember that URL routes maps to concrete event handlers so it still possible to access links via a route and normal URLs. We debated on whether or not to restrict access to plain URLs when a corresponding URL route exists, but that proved to be problematic in a multitude of ways. If you are retrofitting an older application with URL routes, any inbound links would 404 and be lost. We recommend using canonical links (i.e. `<link rel="canonical" href="/index.cfm/my-special-route/"/>`) for all pages that are accessed via a URL route. For more information on canonical links and what they can do for your site, there is a great video produced by [http://www.google.com/support/webmasters/bin/answer.py?hl=en&answer=139394](http://www.google.com/support/webmasters/bin/answer.py?hl=en&answer=139394) Google explaining canonical links].
 
-## <a id="Comments"></a>Comments
+## <a name="Comments"></a>Comments
 
-#### <a id="CommentbyanonymousonThu19Feb200905_17_18AMEST"></a>Comment by anonymous on Thu 19 Feb 2009 05:17:18 AM EST
+#### <a name="CommentbyanonymousonThu19Feb200905_17_18AMEST"></a>Comment by anonymous on Thu 19 Feb 2009 05:17:18 AM EST
 
 This was probably discussed before, but would it be easy to drop the index.cfm altogether?
 
-#### <a id="CommentbypeterfarrellonThu19Feb200912_11_19PMEST"></a>Comment by peterfarrell on Thu 19 Feb 2009 12:11:19 PM EST
+#### <a name="CommentbypeterfarrellonThu19Feb200912_11_19PMEST"></a>Comment by peterfarrell on Thu 19 Feb 2009 12:11:19 PM EST
 
 Yes, you can drop the `index.cfm` if you have control over URL rewriting at the webserver level. This is an issue that Mach-II itself cannot solve directly because it's the job of the webserver to pass the request over to your CFML engine. Without a .cfm file, the webserver wouldn't process the request with CFML so you need to use a rewritting utility to at the minimum get the request to the CFML engine. These functionality will be compatible with what you suggest with the just mention caveat.
 
-#### <a id="CommentbyanonymousonWed25Feb200905_12_09AMEST"></a>Comment by anonymous on Wed 25 Feb 2009 05:12:09 AM EST
+#### <a name="CommentbyanonymousonWed25Feb200905_12_09AMEST"></a>Comment by anonymous on Wed 25 Feb 2009 05:12:09 AM EST
 
 It would be VERY useful for SEO issues and maintaining immaculate URLs to be able to append additional URL params as a normal query string.
 
@@ -303,15 +303,15 @@ As the route is built, all key values would be placed in their proper order acco
 
 THIS: /music/?offset=5&limit=5 NOT THIS: /music/5/5/
 
-#### <a id="CommentbykurtwiersmaonThu26Feb200901_09_05PMEST"></a>Comment by kurtwiersma on Thu 26 Feb 2009 01:09:05 PM EST
+#### <a name="CommentbykurtwiersmaonThu26Feb200901_09_05PMEST"></a>Comment by kurtwiersma on Thu 26 Feb 2009 01:09:05 PM EST
 
 Peter and I were discussing this last comment. We are thinking we could add a third argument to buildRouteUrl() which could contain any extra URL params you want tacked onto the end. Please comment if anyone thinks would address this issue.
 
-#### <a id="CommentbyanonymousonThu26Feb200902_06_37PMEST"></a>Comment by anonymous on Thu 26 Feb 2009 02:06:37 PM EST
+#### <a name="CommentbyanonymousonThu26Feb200902_06_37PMEST"></a>Comment by anonymous on Thu 26 Feb 2009 02:06:37 PM EST
 
 I think adding extra URL params as a third argument would be perfect.
 
-#### <a id="CommentbyanonymousonFri27Feb200912_28_17PMEST"></a>Comment by anonymous on Fri 27 Feb 2009 12:28:17 PM EST
+#### <a name="CommentbyanonymousonFri27Feb200912_28_17PMEST"></a>Comment by anonymous on Fri 27 Feb 2009 12:28:17 PM EST
 
 This is makes sense, what about being able to configure my urlDelimiters to be able to do:
 
@@ -335,7 +335,7 @@ maybe I set it as:
     <property name="urlDelimiters" value="/|/|/|/|/|/" />
 ```
 
-#### <a id="CommentbyanonymousonFri27Feb200912_40_41PMEST"></a>Comment by anonymous on Fri 27 Feb 2009 12:40:41 PM EST
+#### <a name="CommentbyanonymousonFri27Feb200912_40_41PMEST"></a>Comment by anonymous on Fri 27 Feb 2009 12:40:41 PM EST
 
 Another thought - With : as the delimiter for the default value. What if I have this:
 
@@ -349,7 +349,7 @@ And I'm doing this:
     <key name="optionalArgs" value="returnEvent:adminConsole:showLogin" />
 ```
 
-#### <a id="CommentbypeterfarrellonFri27Feb200912_49_24PMEST"></a>Comment by peterfarrell on Fri 27 Feb 2009 12:49:24 PM EST
+#### <a name="CommentbypeterfarrellonFri27Feb200912_49_24PMEST"></a>Comment by peterfarrell on Fri 27 Feb 2009 12:49:24 PM EST
 
 Actually, if you are using the query string parameters for additional parameters that are not part of the route definition we won't be able to support `/music/5/5/` unless you defined `offset` and `limit` as optional parameters for the route otherwise we won't know what `5` and `5` mean (could be keys called `foo` or `bar`). If the route is this:
 
@@ -382,7 +382,7 @@ Does that make sense? I know what you are getting at regards to the url delimite
 
 Kurt, do we need to setup a way to configure the route delimiter when building the route output? I don't know if that is necessary. I think it just should use `/` unless something different is set in the `urlDelimiters`.
 
-#### <a id="CommentbypeterfarrellonFri27Feb200901_00_14PMEST"></a>Comment by peterfarrell on Fri 27 Feb 2009 01:00:14 PM EST
+#### <a name="CommentbypeterfarrellonFri27Feb200901_00_14PMEST"></a>Comment by peterfarrell on Fri 27 Feb 2009 01:00:14 PM EST
 
 In regards to the module delimiter, it doesn't matter here. The `:` in the optional arguments is just an indicator that a default value. The parser should take `adminConsole:showLogin` as a literal until a comma is found which indicates a second optional argument.
 
@@ -392,7 +392,7 @@ However, I pose that you might do this:
     <key name="optionalArgs" value="returnEvent:showLogin,returnModule:adminConsole" />
 ```
 
-#### <a id="CommentbyanonymousonFri27Feb200901_39_06PMEST"></a>Comment by anonymous on Fri 27 Feb 2009 01:39:06 PM EST
+#### <a name="CommentbyanonymousonFri27Feb200901_39_06PMEST"></a>Comment by anonymous on Fri 27 Feb 2009 01:39:06 PM EST
 
 A SES/`buildURL()` observation from my last project:
 
@@ -415,7 +415,7 @@ Maybe being able to set this would take care of that:
 
 This is definitely a power user configuration and requires a robust event naming convention and/or careful rewrite rules, but would make for cleaner urls.
 
-#### <a id="CommentbypeterfarrellonTue10Mar200910_06_38PMUTC"></a>Comment by peterfarrell on Tue 10 Mar 2009 10:06:38 PM UTC
+#### <a name="CommentbypeterfarrellonTue10Mar200910_06_38PMUTC"></a>Comment by peterfarrell on Tue 10 Mar 2009 10:06:38 PM UTC
 
 FYI, @anonymous 2/27/2009 Your suggestion has been implemented with the addition of the `<property name="urlExcludeEventParameter" value="true"/>` in your XML configuration file. See above documentation for more information.
 

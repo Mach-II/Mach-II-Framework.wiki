@@ -10,7 +10,7 @@
 [idwiki_TimeSpanCache]: Introduction-to-Caching#wiki-TimeSpanCache
 [idwiki_UtilityConnector]: How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 If you are not familiar with the Mach-II caching package, be sure to read [Introduction to Caching][idwiki_IntroductionToCaching] before reading this wiki entry.
 
@@ -19,7 +19,7 @@ The following sample demonstrates Using the MachII [TimeSpanCache][idwiki_TimeSp
 If you want to use Mach-II caching in your model layer of your application and want to utilize your caching setup in a Mach-II application, check out using the [Utility Connector][idwiki_UtilityConnector] component to pull in the right objects into your ColdSpring bean factory.
 
 
-## <a id="SettingUpaCacheStrategyUsingColdSpring"></a>Setting Up a Cache Strategy Using ColdSpring
+## <a name="SettingUpaCacheStrategyUsingColdSpring"></a>Setting Up a Cache Strategy Using ColdSpring
 
 Here is a ColdSpring configuration file i.e. services.xml:
 
@@ -60,7 +60,7 @@ Here is my `index.cfm` loading up ColdSpring and using my configured time span c
     <cfdump var="#CfCache.get(testkey)#" />
 ```
 
-## <a id="SettingUpaCacheStrategyWithoutColdSpring"></a>Setting Up a Cache Strategy Without ColdSpring
+## <a name="SettingUpaCacheStrategyWithoutColdSpring"></a>Setting Up a Cache Strategy Without ColdSpring
 
 This is just an example file. Ultimately we would want to put the cache strategy into the `application` or `server` scope so it does not get recreated on each request.
 

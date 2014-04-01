@@ -7,7 +7,7 @@
 3.  [The Solution](#TheSolution)
 4.  [Additional Considerations](#AdditionalConsiderations)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 This article is a tutorial of how to implement
 [BindablePropertyPlaceholders](What%27s-New-in-Mach-II-1.5#wiki-BindablePropertyPlaceholder).
@@ -32,7 +32,7 @@ authenticated event is a requiredRoles filter that checks the role
 permissions in the userFacade against the list of supplied roles that
 have permission to execute the event.
 
-## <a id="TheProblem"></a>The Problem
+## <a name="TheProblem"></a>The Problem
 
 When the userFacade doesn't exist, the user's session has timed out. The
 requiredRoles filter automatically informs the user that their session
@@ -44,7 +44,7 @@ be supplied as a loginPlugin argument because there are multiple
 applications involved. The events of the controller xml always needs the
 module name to know how to redirect the event.
 
-## <a id="TheSolution"></a>The Solution
+## <a name="TheSolution"></a>The Solution
 
 I used bindable property placeholders to tell the requiredRoles filter
 the moduleName and applicationText. These arguments are passed as
@@ -96,7 +96,7 @@ this:
     </cffunction>
 ```
 
-## <a id="AdditionalConsiderations"></a>Additional Considerations
+## <a name="AdditionalConsiderations"></a>Additional Considerations
 
 Also, you can only use bindable property placeholders for configure time
 parameters (parameters used when defining a filter, plugin, etc.) and

@@ -23,7 +23,7 @@ By Kurt Wiersma (kurt@…)
     -   [Comment by peterfarrell on Thu 12 Mar 2009 04:43:58 AM UTC](#CommentbypeterfarrellonThu12Mar200904_43_58AMUTC)
     -   [Comment by mattwoodward on Thu 12 Mar 2009 05:43:19 AM UTC](#CommentbymattwoodwardonThu12Mar200905_43_19AMUTC)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 Often when writing Mach II applications the developer is required to
 create a method in a listener that simply calls a method in the
@@ -36,7 +36,7 @@ event argument. Simple argument passing should be allow via the use of
 the new expression syntax for access elements in the event or properties
 objects.
 
-## <a id="ComparingtheCall_MethodCommandtoUsingtheNotifyCommand"></a>Comparing the Call-Method Command to Using the Notify Command
+## <a name="ComparingtheCall_MethodCommandtoUsingtheNotifyCommand"></a>Comparing the Call-Method Command to Using the Notify Command
 
 When creating an application developers often have a listing screen that
 lists out all the particular entities are available for the user to
@@ -101,7 +101,7 @@ value. For example `${event.id:0}` could be used to signify that if the
 "id" event argument is not defined a "0" should be used as the value of
 the expression.
 
-## <a id="UsingCall_MethodwithArgumentCollections"></a>Using Call-Method with Argument Collections
+## <a name="UsingCall_MethodwithArgumentCollections"></a>Using Call-Method with Argument Collections
 
 Another situation that is common is to have a search method in your
 service layer which takes a structure of search fields. Typically these
@@ -132,7 +132,7 @@ argument collection to the method in the service layer.
         args="argumentCollection=${event.getArgs()}" resultArg="players" />
 ```
 
-## <a id="NestedArguments"></a>Nested Arguments
+## <a name="NestedArguments"></a>Nested Arguments
 
 Sometimes the list of arguments becomes unwieldy long and cumbersome to
 work with. Call-method supports nesting arguments nodes instead of using
@@ -165,7 +165,7 @@ attribute of the argument node):
     </call-method>
 ```
 
-## <a id="ImplementationConcerns"></a>Implementation Concerns
+## <a name="ImplementationConcerns"></a>Implementation Concerns
 
 The `bean` (service layer object) is auto-wired into the call-method
 command by the ColdSpringPropery that comes bundled with Mach-II. Any
@@ -183,7 +183,7 @@ This means any system or component can register itself as an
 loaded or reloaded. This is how the ColdSpringProperty that is bundled
 with the Mach-II core works.
 
-## <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
+## <a name="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
 -   The call-method command is best used with a service layer in your
     model. We recommend avoiding make any direct calls to DAOs or
@@ -195,7 +195,7 @@ with the Mach-II core works.
     time in the `arguments` attribute and argument nodes. You must
     choose to use either positional arguments or named arguments.**
 
-## <a id="Usingcall_methodwithColdSpringinModules"></a>Using `call-method` with ColdSpring in Modules
+## <a name="Usingcall_methodwithColdSpringinModules"></a>Using `call-method` with ColdSpring in Modules
 
 If you have a Mach-II module, are using ColdSpring to manage
 dependencies in the parent application, the Mach-II module will not
@@ -227,13 +227,13 @@ file. Your ColdSpring config file can look like this:
 
 Once that is in place (and as long as you also define the parentBeanFactoryScope in your module's ColdSpring property CFC), your module will have access to all the ColdSpring managed objects in the parent application.
 
-## <a id="Comments"></a>Comments
+## <a name="Comments"></a>Comments
 
-#### <a id="CommentbyanonymousonWedNov1916_21_292008"></a>Comment by anonymous on Wed Nov 19 16:21:29 2008
+#### <a name="CommentbyanonymousonWedNov1916_21_292008"></a>Comment by anonymous on Wed Nov 19 16:21:29 2008
 
 Would you have to have coldspring to use this?
 
-#### <a id="CommentbypeterfarrellonWedNov1916_21_372008"></a>Comment by peterfarrell on Wed Nov 19 16:21:37 2008
+#### <a name="CommentbypeterfarrellonWedNov1916_21_372008"></a>Comment by peterfarrell on Wed Nov 19 16:21:37 2008
 
 @anonymous11/19/2008, yes this command would required the use of
 ColdSpring (or any other IoC framework or other system) in order to
@@ -253,13 +253,13 @@ of the box". This feature is actually an enhancement to the framework as
 well as an addition to the ColdSpringProperty to autowire additional
 targets.
 
-#### <a id="CommentbyanonymousonThu19Feb200905_38_43AMEST"></a>Comment by anonymous on Thu 19 Feb 2009 05:38:43 AM EST
+#### <a name="CommentbyanonymousonThu19Feb200905_38_43AMEST"></a>Comment by anonymous on Thu 19 Feb 2009 05:38:43 AM EST
 
 could we load up jars (using javaloader) and execute commands using
 something similar. maybe this can be expanded beyond simply calling
 cfcs...?
 
-#### <a id="CommentbypeterfarrellonThu19Feb200912_54_46PMEST"></a>Comment by peterfarrell on Thu 19 Feb 2009 12:54:46 PM EST
+#### <a name="CommentbypeterfarrellonThu19Feb200912_54_46PMEST"></a>Comment by peterfarrell on Thu 19 Feb 2009 12:54:46 PM EST
 
 @anonymous on Thu 19 Feb 2009, I don't think this is something we can
 support in this iteration. Call-method will call anything that get's
@@ -267,7 +267,7 @@ auto-wired into it so if say in this example it is in a
 ColdSpring bean factory -- it can be loaded
 into the call-method command.
 
-#### <a id="CommentbyanonymousonFri20Feb200905_03_07AMEST"></a>Comment by anonymous on Fri 20 Feb 2009 05:03:07 AM EST
+#### <a name="CommentbyanonymousonFri20Feb200905_03_07AMEST"></a>Comment by anonymous on Fri 20 Feb 2009 05:03:07 AM EST
 
 Nice feature, I may never create a listener again. :) My first thought
 was why not just use the notify command: \<notify bean="" ...\>, but I
@@ -280,7 +280,7 @@ best practices will have to be preached here as it will become very easy
 to bypass the API and call whatever bean you want. Though that could be
 handy in some cases.
 
-#### <a id="CommentbypeterfarrellonFri20Feb200905_22_30AMEST"></a>Comment by peterfarrell on Fri 20 Feb 2009 05:22:30 AM EST
+#### <a name="CommentbypeterfarrellonFri20Feb200905_22_30AMEST"></a>Comment by peterfarrell on Fri 20 Feb 2009 05:22:30 AM EST
 
 @anonymous on Fri 20 Feb 2009, Honestly it never occurred to me to use
 `notify` command (Kurt developed this feature). However after a few
@@ -305,14 +305,14 @@ box (we don't have much choice at the moment). The infrastructure behind
 the scenes is CS agnostic so any future frameworks can leverage our API
 to insert itself as callback to wire in objects.
 
-#### <a id="CommentbyanonymousonThu12Mar200901_21_03AMUTC"></a>Comment by anonymous on Thu 12 Mar 2009 01:21:03 AM UTC
+#### <a name="CommentbyanonymousonThu12Mar200901_21_03AMUTC"></a>Comment by anonymous on Thu 12 Mar 2009 01:21:03 AM UTC
 
 This seems to be moving closer to Fusebox's handling of CFCs and would allow calls to \*any\* bean managed by ColdSpring (which you acknowledge and discourage). It seems to be moving further away from Mach-II's Implicit Invocation roots. I understand the motivation but it really seems to be blurring the lines too much for my taste - and it gets closer and closer
 to writing actual control logic directly in the XML event handlers.
 
 -- Sean Corfield
 
-#### <a id="CommentbymattwoodwardonThu12Mar200903_56_48AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 03:56:48 AM UTC
+#### <a name="CommentbymattwoodwardonThu12Mar200903_56_48AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 03:56:48 AM UTC
 
 Thanks Sean--just to clarify this has an \*extremely\* limited use case
 and is just provided as a convenience method. The sole purpose of this
@@ -325,7 +325,7 @@ at some length, but in this narrow use case we decided to make this
 available as an option as a matter of practicality and offering the
 potential to eliminate a very specific type of listener method.
 
-#### <a id="CommentbypeterfarrellonThu12Mar200904_43_58AMUTC"></a>Comment by peterfarrell on Thu 12 Mar 2009 04:43:58 AM UTC
+#### <a name="CommentbypeterfarrellonThu12Mar200904_43_58AMUTC"></a>Comment by peterfarrell on Thu 12 Mar 2009 04:43:58 AM UTC
 
 Just to extend on Matt's thoughts. The big difference here versus
 Fusebox is that we are not adding any conditional logic to call-method.
@@ -333,7 +333,7 @@ So you will not be able to announce new events based on the result of
 call to your service layer. If I remember right, Fusebox has "if"
 commands and we are definitely not headed in that direction.
 
-#### <a id="CommentbymattwoodwardonThu12Mar200905_43_19AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 05:43:19 AM UTC
+#### <a name="CommentbymattwoodwardonThu12Mar200905_43_19AMUTC"></a>Comment by mattwoodward on Thu 12 Mar 2009 05:43:19 AM UTC
 
 I'll chime in again--I thought about this a bit more and you can look at
 it this way--what's the difference between this: \<notify

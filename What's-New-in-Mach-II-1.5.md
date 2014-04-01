@@ -50,7 +50,7 @@
 
 Mach-II 1.5 introduces numerous powerful new features to the Mach-II framework, and each of these features was added to help make your Mach-II applications more powerful, flexible, and easy to maintain. The new architectural features in Mach-II 1.5 make it the most significant release of the framework since its original introduction in 2003.
 
-## <a id="MachII_1_5_Goals"></a>Mach-II 1.5 Goals
+## <a name="MachII_1_5_Goals"></a>Mach-II 1.5 Goals
 
 In addition to the introduction of new features that Mach-II developers have requested, we had several other goals during the development of Mach-II 1.5.
 
@@ -61,7 +61,7 @@ In addition to the introduction of new features that Mach-II developers have req
 -   Keep the framework true to its mission. The mission of Mach-II is to provide ColdFusion developers with a powerful, easy-to-use MVC framework that is extensible through its plugin and filter architecture. We are always extremely cautious when we add new features to Mach-II, and we weighed the inclusion of each of the new Mach-II 1.5 features very carefully. We feel that the features introduced in Mach-II 1.5 represent a logical evolution without diluting the framework through the addition of ancillary features directly into the framework.
 -   Set the stage for Mach-II 2.0. We made several behind-the-scenes changes that will enable functionality we have planned for Mach-II 2.0, which we are currently targeting for early 2009.
 
-## <a id="Mach_II_1_5_FeatureOverview"></a>Mach-II 1.5 Feature Overview
+## <a name="Mach_II_1_5_FeatureOverview"></a>Mach-II 1.5 Feature Overview
 
 At a high level there are seven new features in Mach-II 1.5, along with numerous other bug fixes and performance enhancements.
 
@@ -82,23 +82,23 @@ At a high level there are seven new features in Mach-II 1.5, along with numerous
 -   **Bindable Property Placeholder Support with Parameters**
      Dynamic properties can be bound to specific values in the XML configuration file through the use of common data binding syntax, e.g. `{$property}`. One example of the use of bindable properties is in the deployment of an application to different servers that require server-specific parameters, such as when running an application on development, staging, and production servers.
 
-## <a id="Mach_II_1_5_FeaturesInDepth"></a>Mach-II 1.5 Features In Depth
+## <a name="Mach_II_1_5_FeaturesInDepth"></a>Mach-II 1.5 Features In Depth
 
 Now let's look at each of the new features in Mach-II 1.5 in more detail.
 
-### <a id="XMLIncludes"></a>XML Includes
+### <a name="XMLIncludes"></a>XML Includes
 
-#### <a id="TheProblem"></a>The Problem
+#### <a name="TheProblem"></a>The Problem
 
 As with many other frameworks, Mach-II relies on XML as its configuration language. This declarative configuration methodology is powerful and also creates an easy-to-read, single roadmap for the entire applciation. As Mach-II applications grow, however, the mach-ii.xml configuration file grows as well, which makes maintenance of the application more difficult. Even with good XML tools and IDEs maintaining large XML configuration files was more difficult than it needed to be, and having everything in a single XML file also reduces the reusability of the XML code.
 
-#### <a id="TheSolution"></a>The Solution
+#### <a name="TheSolution"></a>The Solution
 
 Mach-II 1.5 now supports the use of XML includes through the new \<include\> command, which allows developers to divide the Mach-II XML configuration file into multiple files. Not only does this make maintenance easier, it also allows for core application configuration to be separated from configuration that is specific to a particular instance of an application or sub-application. This also makes dealing with version control in a team environment more flexible.
 
 The XML \<include\> command allows for overriding of the base configuration file through the inclusion of the override attribute. When override is set to true, anything in the included XML configuration file will override the contents of the base XML configuration file.
 
-#### <a id="HowItsUsed"></a>How It's Used
+#### <a name="HowItsUsed"></a>How It's Used
 
 XML includes are easy to implement in legacy applications. The single mach-ii.xml configuration file can simply be divided into multiple configuration files and these files can then be included in the main configuration file.
 
@@ -108,7 +108,7 @@ XML includes are easy to implement in legacy applications. The single mach-ii.xm
     </includes>
 ```
 
-#### <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
+#### <a name="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
 -   XML includes are run in the order in which they are declared.
 -   You cannot declare two Mach-II elements with the same name. For example, your base config file has a "home" event-handler and your include also has a "home" event-handler. Mach-II will throw an error saying you cannot have two elements with the same name. If you want your include elements to override elements in the base config file, add the override="true" attribute to the \<include\> tag. Any conflicts between the base and include config files will be overridden with the elements from the include file.
@@ -141,17 +141,17 @@ XML includes are easy to implement in legacy applications. The single mach-ii.xm
     </mach-ii>
 ```
 
-### <a id="Modules"></a>Modules
+### <a name="Modules"></a>Modules
 
-#### <a id="TheProblem1"></a>The Problem
+#### <a name="TheProblem1"></a>The Problem
 
 With large-scale Mach-II applications there is often the desire to divide the application into logical sub-applications for easier maintenance and greater reusability of functionality across independent application. Prior to Mach-II 1.5 this was handled by creating multiple, independent Mach-II applications that all shared the same application scope through the declaration of a common application name in the related applications. While this did place all the sub-applications under a single application scope, this also lead to a great deal of redundancy in XML and other code between the related applications. For example, if a sub-application needed to share plugins, filters, or even event-handlers, it was necessary to include all the related XML code in every sub-application because the sub-applications had no true awareness of one another.
 
-#### <a id="TheSolution1"></a>The Solution
+#### <a name="TheSolution1"></a>The Solution
 
 Mach-II 1.5 modules allow developers to break large applications into peer and sub-applications without the shortfalls associated with the application key method described above. In Mach-II 1.5, a module is declared by name in the base XML configuration file, and the sub-application is controlled by an independent, complete XML configuration file. Sub-applications do, however, have access to the XML configuration file of the base application, which removes the redundancy in the XML configuration files. In addition, events in modules can be announced directly from the base application, and sub-applications can announce events in the base application, all without duplicating any XML configuration code.
 
-#### <a id="HowItsUsed1"></a>How It's Used
+#### <a name="HowItsUsed1"></a>How It's Used
 
 Modules are simple to include in Mach-II 1.5 applications through the declaration of the module with a name and the location of its configuration file. For example, to use MachBlog inside an existing Mach-II application, the following syntax is used:
 
@@ -181,7 +181,7 @@ The modules attribute has also been added to the `<event-mapping>` (called mappi
 
 A colon is used as the default delimiter, but this is configurable by setting a property called "moduleDelimiter" in your base application config file.
 
-#### <a id="AdditionalInformationandConsiderations1"></a>Additional Information and Considerations
+#### <a name="AdditionalInformationandConsiderations1"></a>Additional Information and Considerations
 
 -   Modules can be used to divide large applications into smaller logical sections.
 -   Modules can provide drop-in functionality from third-party sources.
@@ -194,17 +194,17 @@ A colon is used as the default delimiter, but this is configurable by setting a 
 -   By design, all modules use the URL syntax properties (which are used by `BuildUrl()`) set by the base config file. As long as the module uses BuildURL() throughout its' implementation, any properties that affect how URLs are built will be used by the module. Modules cannot override the URL syntax properties set by the base config file.
 -   The file attribute of the `<module>` tag supports relative paths. We use the `../` (move up a directory) and `./` (same directory) syntax from HTML and \*nix. All relative paths must start with `./` or `../` All relative paths are relative from the configuration file that defines the path to the other configuration file - not relative to your webroot or application root.
 
-### <a id="Subroutines"></a>Subroutines
+### <a name="Subroutines"></a>Subroutines
 
-#### <a id="TheProblem2"></a>The Problem
+#### <a name="TheProblem2"></a>The Problem
 
 Prior to Mach-II 1.5 it was not possible to perform inline execution of XML "snippets" or XML code that did not constitute a complete Mach-II construct such as an event-handler. This necessitated redundancy in the XML configuration file and made things such as pod layouts more cumbersome than they needed to be. In addition, it was necessary in some cases to use something such as a continuation filter to perform "event chaining" in order to create dynamic layouts.
 
-#### <a id="TheSolution2"></a>The Solution
+#### <a name="TheSolution2"></a>The Solution
 
 Mach-II 1.5 subroutines enable the inline execution of XML snippets through use of the new \<execute\> command. This does not announce a new event that is put into the event queue, but rather the subroutine code is executed immediately in the context of the current event handler. This solution reduces redundancy and increases reusability of the XML code.
 
-#### <a id="HowItsUsed2"></a>How It's Used
+#### <a name="HowItsUsed2"></a>How It's Used
 
 In versions of Mach-II prior to 1.5 it was commonplace to announce a new event for layout:
 
@@ -240,24 +240,24 @@ The subroutines are declared in the new \<subroutines\> section of the XML confi
 
 Because no new event is announced, the subroutine shares the same event context as the event in which the subroutine is executed. This eliminates the need for event chaining through the use of a continuation filter, and makes complex layouts far easier and less redundant.
 
-#### <a id="AdditionalInformationandConsiderations2"></a>Additional Information and Considerations
+#### <a name="AdditionalInformationandConsiderations2"></a>Additional Information and Considerations
 
 -   Subroutines share the same event context and event object as the event in which they are executed.
 -   There are no preSubroutine or postSubroutine plugin points.
 
-### <a id="redirectCommandEnhancements"></a>\<redirect\> Command Enhancements
+### <a name="redirectCommandEnhancements"></a>\<redirect\> Command Enhancements
 
-#### <a id="TheProblem3"></a>The Problem
+#### <a name="TheProblem3"></a>The Problem
 
 The `<redirect>` command was introduced in Mach-II 1.1.0 and allowed the ability to perform a client-side redirect when announcing a new event. This solved the issue of the URL not changing when a new event is announced, which caused issues in certain situations. For example, in an e-commerce application, if after a checkout operation is completed the URL does not change, the user could hit refresh and cause the order to be executed again.
 
 The use of `<redirect>` solves this problem by announcing a new event that causes the URL to change, but because this is a client-side redirect, the ability to persist anything other than simple name/value pairs across the redirect did not exist. This issue was typically solved through the use of a filter/plugin combination.
 
-#### <a id="TheSolution3"></a>The Solution
+#### <a name="TheSolution3"></a>The Solution
 
 Mach-II 1.5 introduces enhancements to the `<redirect>` command, both to support persistence of complex objects across redirects, and also to allow for redirects to events within other modules. The redirect command actually uses the `BuildUrlToModule()` method behind the scenes, and if a module is not defined, it assumes the current module. In addition, the ability to specify an HTTP status code has been added, giving you precise control over the specific type of redirect you wish to perform.
 
-#### <a id="HowItsUsed3"></a>How It's Used
+#### <a name="HowItsUsed3"></a>How It's Used
 
 To persist complex arguments across a redirect, simply add persist="true" to the redirect command:
 
@@ -281,23 +281,23 @@ For example, the following would perform a redirect and specify the redirect sta
 
 The three status types supported are "permanent" (HTTP status 301), "temporary" (HTTP status 302, which is the default behavior), and "PRG" for a post-redirect-get (HTTP status 303).
 
-#### <a id="AdditionalInformationandConsiderations3"></a>Additional Information and Considerations
+#### <a name="AdditionalInformationandConsiderations3"></a>Additional Information and Considerations
 
 -   Use redirect when you don't want the user to be able to resubmit things such as form data by clicking refresh in their browser.
 -   Use the new "persist" attribute to persist complex arguments across the redirect.
 -   If necessary, specify the statusType to explicitly set the type of redirect that will be performed.
 
-### <a id="NewPropertyDatatypes"></a>New Property Datatypes
+### <a name="NewPropertyDatatypes"></a>New Property Datatypes
 
-#### <a id="TheProblem4"></a>The Problem
+#### <a name="TheProblem4"></a>The Problem
 
 The use of Mach-II properties is a powerful way to make properties available throughout Mach-II applications. Simple name/value pairs can be declared in the `<properties>` section of the XML configuration file. Setting complex data types such as arrays, structs, and CFCs as properties, however, required the use of the configure() method of a plugin in order to instantiate these complex data types as properties when the application loads. While this worked, it was unnecessary cumbersome and was clearly less than ideal.
 
-#### <a id="TheSolution4"></a>The Solution
+#### <a name="TheSolution4"></a>The Solution
 
 Mach-II 1.5 introduces the ability to declare arrays and structs as properties in the XML configuration file. In addition, a new `Property.cfc` type has been added to the Mach-II framework to allow declaration of custom CFCs as Mach-II properties that will automatically be loaded when the application initializes. This eliminates the need to use the configure() method of a plugin to load complex data types as properties in Mach-II applications.
 
-#### <a id="HowItsUsed4"></a>How It's Used
+#### <a name="HowItsUsed4"></a>How It's Used
 
 Declaring structs and arrays in the XML configuration file is simple and flexible:
 
@@ -353,7 +353,7 @@ Similar to filters and plugins, `Property.cfc` also supports runtime parameters:
     </property>
 ```
 
-#### <a id="AdditionalInformationandConsiderations4"></a>Additional Information and Considerations
+#### <a name="AdditionalInformationandConsiderations4"></a>Additional Information and Considerations
 
 -   Custom CFCs used as properties must extend `MachII.framework.Property.cfc`.
 -   Don't use the new Property.cfc to instantiate your model as properties in Mach-II. The intended use of Property.cfc is to instantiate things such as utility objects, UDF libraries, etc. as properties within Mach-II.
@@ -361,19 +361,19 @@ Similar to filters and plugins, `Property.cfc` also supports runtime parameters:
 -   New `ColdSpringProperty.cfc` is available in the bleeding edge release of the ColdSpring CVS repository. This will eliminate the need to use a plugin to interact with ColdSpring.
 -   Parameters for listeners, filters, plugins and properties now supports structs and arrays just like they are defined in properties.
 
-### <a id="URLManagement"></a>URL Management
+### <a name="URLManagement"></a>URL Management
 
-#### <a id="TheProblem5"></a>The Problem
+#### <a name="TheProblem5"></a>The Problem
 
 Prior to version 1.5, Mach-II did not provide a means for interacting with URL management and URL building, which limited the ability for developers to control URL formatting, made the URL syntax more verbose than it needed to be, and did not support things such as search engine safe (SES) or friendly URLs. If developers do not have control over URL building at the web server level using something such as Apache's mod\_rewrite, in some cases this limited the ability for developers to use Mach-II when SES URLs were mandatory.
 
-#### <a id="TheSolution5"></a>The Solution
+#### <a name="TheSolution5"></a>The Solution
 
 After much deliberation, we decided that because Mach-II acts as the controller in an HTML-based MVC application, it should know how to build URLs. It was necessary to add URL building functionality to the framework in order to support features such as modules within the framework itself, so we decided to expose this functionality to developers for use on the front-end as well.
 
 To support this new functionality, the new methods `BuildUrl()` and `BuildUrlToModule()` were added to Mach-II 1.5. These methods are configurable so the developer can create URLs in virtually any desired format.
 
-#### <a id="HowItsUsed5"></a>How It's Used
+#### <a name="HowItsUsed5"></a>How It's Used
 
 Use of the new `BuildUrl()` and `BuildUrlToModule()` methods is very simple, and uses new configurable properties in building the URL. For example, to create a URL to the showLogin event, this is all that is required:
 
@@ -429,7 +429,7 @@ If you wanted to create SES urls like the example in the previous paragraph, jus
 <property name="urlDelimiters" value="/|/|/" />
 ```
 
-#### <a id="AdditionalInformationandConsiderations5"></a>Additional Information and Considerations
+#### <a name="AdditionalInformationandConsiderations5"></a>Additional Information and Considerations
 
 -   URL parsing does have some limiting behavior due to the nature of web servers and URL parsing unless you have full control over your web server
 -   Mach-II will parse the `cgi.PATH_INFO` for the SES URL data and will add this to the event object
@@ -457,17 +457,17 @@ This is probably undesirable, however this is how ColdFusion converts key names 
 
 `BuildUrl("someEvent", urlParams)#` will do this `http://www.example.com/index.cfm?event=somEvent&username=dude&lastName=Bob`
 
-### <a id="BindablePropertyPlaceholder"></a>Bindable Property Placeholder
+### <a name="BindablePropertyPlaceholder"></a>Bindable Property Placeholder
 
-#### <a id="TheProblem6"></a>The Problem
+#### <a name="TheProblem6"></a>The Problem
 
 By using parameters in Mach-II objects such as plugins, filters, and listeners, it's easy to set variables to specific values inside these objects. By nature, however, this means that the value of these parameters is hard-coded, so when these parameters need to be changed for deployment to different servers, for example, it's often necessary to change the value of these parameters in multiple places.
 
-#### <a id="TheSolution6"></a>The Solution
+#### <a name="TheSolution6"></a>The Solution
 
 The introduction of bindable property placeholders in Mach-II 1.5 allows developers to set the value of a parameter once and refer to that value using the common data binding notation (i.e. \${propertyName}) used in other frameworks such as ColdSpring. This may seem like a small enhancement, but it makes life as a developer much easier as applications are moved from development to staging to production.
 
-#### <a id="HowItsUsed6"></a>How It's Used
+#### <a name="HowItsUsed6"></a>How It's Used
 
 Use of the bindable property placeholder is simple:
 
@@ -491,14 +491,14 @@ This syntax can be used wherever parameters are supported, but cannto be used fo
 
 Is **not** valid and will not work.
 
-#### <a id="AdditionalInformationandConsiderations6"></a>Additional Information and Considerations
+#### <a name="AdditionalInformationandConsiderations6"></a>Additional Information and Considerations
 
 -   Small enhancement that provides big flexibility gains in application configuration
 -   Use wherever run-time parameters are available (listeners, filters, plugins)
 -   Future versions of Mach-II may add a scope for bindable properties, e.g. `${property.somePropertyName}`, and this may break some backwards compatibility.
 -   You could easily write an Property.cfc that defines property values depending on the server that the application is deployed (could use the `cgi.SERVER_NAME` for example).
 
-### <a id="OtherFixesandNewFeatures"></a>Other Fixes and New Features
+### <a name="OtherFixesandNewFeatures"></a>Other Fixes and New Features
 
 In addition to the new architectural features outlined above, we incorporated numerous other fixes and new features in the Mach-II 1.5 release.
 
@@ -514,7 +514,7 @@ In addition to the new architectural features outlined above, we incorporated nu
     -   Metadata bug in the PluginManager (thanks to Mark Mandel for pointing this out)
     -   The framework loaded itself twice when running in dynamic reload mode
 
-## <a id="WhatYouCanDoToHelp"></a>What You Can Do To Help
+## <a name="WhatYouCanDoToHelp"></a>What You Can Do To Help
 
 We hope that you're happy with all the new features in Mach-II 1.5. How you can help us ensure that this is the most functional, solid release of Mach-II is by doing the following:
 
@@ -524,7 +524,7 @@ We hope that you're happy with all the new features in Mach-II 1.5. How you can 
 -   Post all your findings on our Google Group ([http://groups.google.com/group/mach-ii-for-coldfusion](http://groups.google.com/group/mach-ii-for-coldfusion))
 -   Write documentation! FAQs, Quick Starts, Tutorials, Sample Applications, etc.--the more the better.
 
-## <a id="TheRoadAhead"></a>The Road Ahead
+## <a name="TheRoadAhead"></a>The Road Ahead
 
 Never resting on our laurels, we're already looking ahead to new incremental releases, more and better documentation, and new full releases of Mach-II.
 
@@ -534,7 +534,7 @@ Never resting on our laurels, we're already looking ahead to new incremental rel
 -   2.0 alpha release, scheduled for Q1 2009
     -   big features planned!
 
-## <a id="Resources"></a>Resources
+## <a name="Resources"></a>Resources
 
 -   [The Official Mach-II Web Site](http://www.mach-ii.com)
 -   [Mach-II on Google Groups](http://groups.google.com/group/mach-ii-for-coldfusion)

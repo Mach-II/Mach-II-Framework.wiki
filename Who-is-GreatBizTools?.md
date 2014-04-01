@@ -7,11 +7,11 @@
 3.  [Where We've Been](#WhereWeveBeen)
 4.  [Additional Information](#AdditionalInformation)
 
-## <a id="GBTsConnectiontoMachII"></a>GBT's Connection to Mach-II
+## <a name="GBTsConnectiontoMachII"></a>GBT's Connection to Mach-II
 
 As the commercial entity supporting the Mach-II framework, GreatBizTools creates products and services that enhance the overall effectiveness of the project. In addition, GreatBizTools promotes the efforts of Team Mach-II to improve documentation and to develop technical resource materials.
 
-## <a id="WhoWeAre"></a>Who We Are
+## <a name="WhoWeAre"></a>Who We Are
 
 [GreatBizTools, LLC](http://www.greatbiztools.com) ("GBT") is a consulting firm that specializes in designing, developing, and implementing human resource management systems. We offer practical, cost-effective business solutions through our [consulting services](http://www.greatbiztools.com/index.cfm/go/aboutUs.ourSolutions/) and [on-line and paper-based products](http://www.greatbiztools.com/index.cfm/go/productsServices.index/).
 

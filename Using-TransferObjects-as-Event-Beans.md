@@ -11,17 +11,17 @@ by Mike Rogers (r.m.rogers@…)
 5.  [Solution for Mach-II 1.8+ using ColdSpring](#SolutionforMachII1_8usingColdSpring)
     -   [Gotcha with Mach-II 1.8 Beta1](#GotchawithMachII1_8Beta1)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 [Transfer](http://www.transfer-orm.com) is an Object Relational Mapping (ORM) library for ColdFusion. Essentially it's a way for a programmer to interact with the database through an object-oriented interface instead of delving into a relational model. It also generates its own TransferObjects from your configuration file, which cuts down greatly on boring boilerplate code you have to write, which is a plus in my book.
 
 But what if you want to use one of your Transfer objects as an `event-bean`? Once you configure Transfer, you have all these wonderful TransferObjects lying around for which you've written no code (just configured them via Transfer's XML config file). Why not pull them into the `event` object and use them to hold your form requests, since those form elements are probably going to end up in your Transfer objects anyway?
 
-## <a id="TwoandaHalfSolutions"></a>Two and a Half Solutions
+## <a name="TwoandaHalfSolutions"></a>Two and a Half Solutions
 
 Well, Mach-II makes this easy-to-trivial, depending on your setup. In this article, we'll explore using TransferObjects as event-beans in a project using various versions of Mach-II. We will also make use of ColdSpring, if it's available.
 
-## <a id="SolutionforMachIIwithoutColdSpring"></a>Solution for Mach-II *without* ColdSpring
+## <a name="SolutionforMachIIwithoutColdSpring"></a>Solution for Mach-II *without* ColdSpring
 
 Since we're not using ColdSpring, we have to make a few assumptions about the layout of the project. First, we assume that the model is the area of the application that most closely works with the creation, update, and deletion of the TransferObjects. Second, we assume that there is a method in the model that creates an empty TransferObject that we can hand to Mach-II so it will populate it with the form input.
 
@@ -83,7 +83,7 @@ The Filter takes three parameters:
 
 With this code, the Filter will create a `model` object, call its `facadeMethod` to get the TransferObject and then assign it to `beanName` within the `event` object. The next line in the Mach-II configuration file calls the `event-bean` command, which takes the same `name` (which is the TransferObject) and populates it via the form inputs. Easy as pie.
 
-## <a id="SolutionforMachII1_6orlessusingColdSpring"></a>Solution for Mach-II 1.6 or less using ColdSpring
+## <a name="SolutionforMachII1_6orlessusingColdSpring"></a>Solution for Mach-II 1.6 or less using ColdSpring
 
 The ColdSpring solution for Mach-II 1.6 or less is very similar to the *non*-ColdSpring solution in that they both use Filters and are both dead easy to implement. To proceed, let's assume again that the Model object we're working with has a method that returns an empty TransferObject. With that in mind, let's go ahead and make the TransferObject directly available through ColdSpring by using the `factory-method` attribute:
 
@@ -162,7 +162,7 @@ The Filter takes two parameters:
 
 After the Filter call, the `event-bean` command picks up the `user` object from within the `event` and populates it with the form inputs, leaving your TransferObject ready to be dealt with in the `userListener`.
 
-## <a id="SolutionforMachII1_8usingColdSpring"></a>Solution for Mach-II 1.8+ using ColdSpring
+## <a name="SolutionforMachII1_8usingColdSpring"></a>Solution for Mach-II 1.8+ using ColdSpring
 
 To get TransferObjects working as `event-beans` in Mach-II 1.8 or greater using ColdSpring is by far the least amount of effort thanks to the new `call-method` command. For more information on `call-method` please see the [call-method command M2SFP](/machii/wiki/MachII1.8CallMethodCommand).
 
@@ -194,7 +194,7 @@ Now let's look at the (very simple) `event-listener` entry using the new `call-m
 
 After the `call-method` command, the `event-bean` command picks up the `user` object from within the `event` and populates it with the form inputs, again leaving your TransferObject ready to be dealt with in the `userListener`.
 
-### <a id="GotchawithMachII1_8Beta1"></a>Gotcha with Mach-II 1.8 Beta1
+### <a name="GotchawithMachII1_8Beta1"></a>Gotcha with Mach-II 1.8 Beta1
 
 If you're using Mach-II 1.8 Beta1 you must enable a specific parameter in your `mach-ii_coldspring.xml` file in order to auto-wire to the `call-method` command:
 

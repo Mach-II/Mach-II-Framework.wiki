@@ -20,13 +20,13 @@
 6.  [What You Can Do To Help](#WhatYouCanDoToHelp)
 7.  [The Road Ahead](#TheRoadAhead)
 
-## <a id="ChangestoMachII_1_6_DuringBeta"></a>Changes to Mach-II 1.6 During Beta
+## <a name="ChangestoMachII_1_6_DuringBeta"></a>Changes to Mach-II 1.6 During Beta
 
 For those using Mach-II 1.6 since the beta, a special document is being maintained that lists the changes to the framework since the release of the beta.
 
 [Mach-II 1.6 Changes During Beta](Mach-II-1.6-Changes-During-Beta-Release)
 
-## <a id="MachII_1_6_Goals"></a>Mach-II 1.6 Goals
+## <a name="MachII_1_6_Goals"></a>Mach-II 1.6 Goals
 
 In addition to the introduction of new features that Mach-II developers have requested, we had several other goals during the development of Mach-II 1.6.
 
@@ -37,7 +37,7 @@ In addition to the introduction of new features that Mach-II developers have req
 -   Keep the framework true to its mission. The mission of Mach-II is to provide CFML developers with a powerful, easy-to-use MVC framework that is extensible through its plugin and filter architecture. We are always extremely cautious when we add new features to Mach-II, and we weighed the inclusion of each of the new Mach-II 1.6 features very carefully. We feel that the features introduced in Mach-II 1.6 represent a logical evolution without diluting the framework through the addition of ancillary features directly into the framework core.
 -   Set the stage for Mach-II 2.0. We made several behind-the-scenes changes that will enable functionality we have planned for Mach-II 2.0, which we are currently targeting for mid-to-late 2009.
 
-## <a id="MachII_1_6_FeatureOverview"></a>Mach-II 1.6 Feature Overview
+## <a name="MachII_1_6_FeatureOverview"></a>Mach-II 1.6 Feature Overview
 
 Although in terms of version numbering Mach-II 1.6 is only a "point release" over Mach-II 1.5, numerous new features are introduced in Mach-II 1.6. In addition to bug fixes and general performance improvements, the new features in Mach-II 1.6 are as follows:
 
@@ -49,7 +49,7 @@ Although in terms of version numbering Mach-II 1.6 is only a "point release" ove
 -   New `onSessionStart` and `onSessionEnd` plugin points
 -   Utility Connector
 
-## <a id="CFMLEngineSupport"></a>CFML Engine Support
+## <a name="CFMLEngineSupport"></a>CFML Engine Support
 
 Mach-II 1.6 officially supports:
 
@@ -65,9 +65,9 @@ If you are running Mach-II 1.6 on Open BlueDragon you do not need to write your 
 
 As of Mach-II 1.6 we are no longer supporting compatibility with Adobe ColdFusion 6.1, so Mach-II 1.5 is the newest version of Mach-II that will run on Adobe ColdFusion 6.1. We will always support Mach-II on the newest version of Adobe ColdFusion and one version back, so as Adobe announces "end of life" for versions of ColdFusion, the next release of Mach-II will no longer be supported on, nor should it be expected to run on, versions of ColdFusion that are no longer supported by Adobe. We feel this strikes the best balance between maintaining compatibility over the most widely used versions of Adobe ColdFusion and allowing the Mach-II framework to take advantage of features added to new releases of ColdFusion.
 
-## <a id="MachII_1_6_FeaturesinDepth"></a>Mach-II 1.6 Features in Depth
+## <a name="MachII_1_6_FeaturesinDepth"></a>Mach-II 1.6 Features in Depth
 
-### <a id=""></a>Caching Package
+### <a name=""></a>Caching Package
 
 One of the major new features in Mach-II 1.6 is a built-in caching package that can be used to cache data and output cached data within Mach-II applications. The new caching package allows for highly granular caching of data as well as rendered view output, and also supports named caches that can be created and cleared programmatically. The Mach-II caching package is highly flexible and supports multiple caching strategies. Mach-II 1.6 includes Time Span and Least Recently Used (LRU) caching strategies, and due to the extensible nature of Mach-II caching package, additional strategies can be developed relatively easily.
 
@@ -83,7 +83,7 @@ Because of its flexible, modular nature, Mach-II's caching package may also be u
 
 Additional information about the Mach-II 1.6 Caching Package may be found in the [original caching specification](http://docs.google.com/Doc?id=dg34pd8q_5dr2xhbc9) as well as the [Intro to Caching](Introduction-to-Caching) wiki page.
 
-### <a id="LoggingPackage"></a>Logging Package
+### <a name="LoggingPackage"></a>Logging Package
 
 The other major new functionality added to Mach-II 1.6 is the logging package, which includes numerous minor changes to the internals of the framework to vastly expand the information logged by Mach-II internally, as well as the introduction of the logging package itself. The logging package gives developers access to a complete logging solution, including the ability to log multiple levels of messages across multiple channels and loggers. As with the Mach-II caching package, the logging package is also a completely modular, stand-alone package that may be used outside the context of Mach-II, provided a custom loader is written. The logging package may also easily be extended to incorporate logger types other than the three included with Mach-II.
 
@@ -106,7 +106,7 @@ In addition to standard logger behavior, developers may add their own logging me
 
 Additional information about the Mach-II 1.6 Logging Package may be found in the [Intro to Logging](Introduction-to-Logging) wiki page.
 
-### <a id="PublishSubscriberListenerNotification"></a>Publish/Subscriber Listener Notification
+### <a name="PublishSubscriberListenerNotification"></a>Publish/Subscriber Listener Notification
 
 Traditionally in Mach-II event handlers, listeners have been notified using the `<notify>` command. For example, if in an event handler `myListener` needs to execute `myMethod` and store the results in `myEventArg`, the following code would be used:
 
@@ -147,7 +147,7 @@ By multithreading listener notifications, each notification within the message b
 
 Additional information about the new publish/subscribe listener invocation in Mach-II 1.6 may be found in the [Intro to Message / Subscriber Listener Notification](Introduction-to-Message-Subscriber-Listener-Notification).
 
-### <a id="ImprovedApplication_cfcBootstrapper"></a>Improved Application.cfc Bootstrapper
+### <a name="ImprovedApplication_cfcBootstrapper"></a>Improved Application.cfc Bootstrapper
 
 In order to simplify the overall code involved with the `Application.cfc` bootstrapper that was introduced in Mach-II 1.1.1 as well as give developers access to all of the events available in `Application.cfc`, the following methods are now included in `mach-ii.cfc`, which application-specific `Application.cfc` files extend:
 
@@ -162,7 +162,7 @@ A new `MACHII_ONLOAD_REQUEST_TIMEOUT` variable has also been added to the framew
 
 Additional information about the Application.cfc bootstrapper improvements in Mach-II 1.6 may be found on the [using the bootstrapper wiki page](Using-the-Application.cfc-Bootstrapper).
 
-### <a id="ColdSpringProperty"></a>ColdSpring Property
+### <a name="ColdSpringProperty"></a>ColdSpring Property
 
 The ColdSpring Property (`MachII.properties.ColdspringProperty`) is a property CFC that is used to enable [ColdSpring](http://coldspringframework.org) functionality in Mach-II applications. ColdSpring is a dependency injection framework that also has aspect-oriented programming (AOP) and other functionality, and is a powerful framework to use in conjunction with Mach-II.
 
@@ -190,7 +190,7 @@ Another new feature of the ColdSpring Property is the ability to automatically i
 
 Additional information about the ColdSpring Property may be found on the [Using the New ColdSpring Property wiki page](Using-ColdSpring-With-Mach-II), as well as in the comments in the source code of the ColdspringProperty.cfc.
 
-### <a id="UtilityConnector"></a>Utility Connector
+### <a name="UtilityConnector"></a>Utility Connector
 
 The Utility Connector (`MachII.util.UtilityConnector`) is a helper component that allows you to leverage Mach-II's caching and logging packages and extend this functionality to the model/business logic layer of your application. More specifically, the Utility Connector is designed to allow developers to incorporate Mach-II's logging and caching functionality with ColdSpring or another bean factory.
 
@@ -223,7 +223,7 @@ With this configuration in place, `someBean` now has the ability to perform logg
 
 Additional information about the Utility Connector may be found in the [Using the Utility Connector wiki page](How-do-I-use-the-%60MachII.util.UtilityConnector%60-to-leverage-caching-and-logging-within-ColdSpring-or-other-bean-factories%3F).
 
-### <a id="NewPluginPoints"></a>New Plugin Points
+### <a name="NewPluginPoints"></a>New Plugin Points
 
 The following new plugin points have been added in Mach-II 1.6:
 
@@ -232,12 +232,12 @@ The following new plugin points have been added in Mach-II 1.6:
 
 This allows developers to interact with `onSessionStart` and `onSessionEnd` events in plugins. In order to have Mach-II call these plugin points, you must be using Application.cfc that extends the `MachII.mach-ii` bootstrapper. For more information on using the Application.cfc bootstrapper check out [Using the Bootstrapper](Using-the-Application.cfc-Bootstrapper) and for information pertaining to writing plugins check out [Introduction to Plugins](Introduction-to-Plugins).
 
-### <a id="MiscellaneousAdditionorChanges"></a>Miscellaneous Addition or Changes
+### <a name="MiscellaneousAdditionorChanges"></a>Miscellaneous Addition or Changes
 
 -   The `<event-arg>` command added the `overwrite` attribute which takes a boolean and defaults to true. When the `overwrite` attribute is set to false, this command works similar to `<cfparam>` by not overwriting the event-arg if it already exists in the event object.
 -   The `<redirect>` command added the `persistArgIgnore` attribute which takes a list of event-args to ignore when persisting args across a redirect. This attribute is ignored when `persistArgs` is defined. This is useful when the list of args to persist is longer than the total number of args you do not want to persist.
 
-## <a id="WhatYouCanDoToHelp"></a>What You Can Do To Help
+## <a name="WhatYouCanDoToHelp"></a>What You Can Do To Help
 
 First and foremost, thank you for using Mach-II! We continue to strive to make Mach-II the best MVC framework for CFML development, and your use of and feedback about Mach-II is a vital part of our development process.
 
@@ -252,6 +252,6 @@ If you'd like to help further, there are many ways to do so:
 
 In terms of helping us, a little goes a long way. If everyone using Mach-II spent even 10 minutes helping out with documentation, that translates into a massive number of man hours contributed to the project.
 
-## <a id="TheRoadAhead"></a>The Road Ahead
+## <a name="TheRoadAhead"></a>The Road Ahead
 
 After we recover from the 1.6 release, we're going to dive right into small release of Mach-II 1.8 which will focus of toolkit enhancements. Why 1.8? Because it's half-way between Mach-II 1.6 and Mach-II 2.0, which we're targeting for release in the first half of 2009. Why the version number change to 2.0? When you see what we have planned, we think you'll understand. ;-)

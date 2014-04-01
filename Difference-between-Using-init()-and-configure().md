@@ -10,7 +10,7 @@
 [idwiki_IntroNewProp]:   Mach-II-1.5-Feature%3A-New-Property-Datatypes
 [idwiki_IntroListeners]: Introduction-to-Listeners
 
-## <a id="Init"></a>init()
+## <a name="Init"></a>init()
 
 As you may know, it has become a best practice to define an `init()` method within CFC's to handle any setup or configuration process required by the component.
 
@@ -27,7 +27,7 @@ However, the controller layer of a Mach-II application is indeed aware of the Ma
 
 The superclasses (above) for each of these controller layer components already define and use the `init()` method for framework related processes. As a result, developer defined controller layer objects should **NOT** implement an `init()` method, as doing so would override the `init()` method defined in the parent class.
 
-## <a id="Configure"></a>configure()
+## <a name="Configure"></a>configure()
 
 Even though controller layer objects should not implement and override their parent's `init()` method, there still may be the need for configuration setup or logic in the component. As its name would suggest, the `configure()` method serves this role and is automatically called on application start-up to load an instance of the component into application memory. This way, the object will be available wherever it is needed throughout the Mach-II application. To be clear, the `configure()` method is required in each of the controller layer components outlined above, and can be used to perform any necessary setup for the component. It is worth nothing, however, that even though the `configure()` method is required, it will sometimes not need to perform any logic whatsoever (as illustrated below).
 

@@ -26,7 +26,7 @@ Starting with Mach-II 1.5, we can use property.cfc and the above variables can b
 
 So how do we do this? There are several stages.
 
-## <a id="a1_Additiontothemachii_xmlfile"></a>Addition to the machii.xml file.
+## <a name="a1_Additiontothemachii_xmlfile"></a>Addition to the machii.xml file.
 
 You will need to add a property to the machii.xml file that points to a cfc that sets up your application variables.
 
@@ -38,7 +38,7 @@ You will need to add a property to the machii.xml file that points to a cfc that
 
 This points to a file called appProperty.cfc in the property directory of your application.
 
-## <a id="a2_CreateappPropery_cfcinthepropertydirectory"></a>Create appPropery.cfc in the property directory
+## <a name="a2_CreateappPropery_cfcinthepropertydirectory"></a>Create appPropery.cfc in the property directory
 
 Create a cfc called appProperty in the property directory (you can call it anything you want but the machii.xml config file must be changed to reflect this).
 
@@ -71,7 +71,7 @@ The cfc should look something along the lines of:
     </cfcomponent>
 ```
 
-## <a id="a3_Usethevariablesinyourapp"></a>Use the variables in your app.
+## <a name="a3_Usethevariablesinyourapp"></a>Use the variables in your app.
 
 The variables you have set in step 2 can then be used throughout your app by using the `getProperty()` method
 

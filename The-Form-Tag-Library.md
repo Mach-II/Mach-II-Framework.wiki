@@ -64,7 +64,7 @@
     -   [Event Attributes](#EventAttributes)
 7.  [Additional Information and Considerations](#AdditionalInformationandConsiderations)
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 The Mach-II form tag library is an comprehensive set of data binding aware custom CFML tags that produce HTML form elements. Each tag supports all corresponding HTML form element attributes in an familiar and intuitive to use manner. The generated output of each tag is HTML 4.01/XHTML 1.0 compliant. The form tag library was introduced in Mach-II Simplicity (1.8+).
 
@@ -72,11 +72,11 @@ The big difference between other form tag libraries and the Mach-II form tag lib
 
 Since illustrated examples are the most convincing, let's look through the library with corresponding HTML output.
 
-## <a id="Enhancedevent_beanCommand"></a>Enhanced `event-bean` Command
+## <a name="Enhancedevent_beanCommand"></a>Enhanced `event-bean` Command
 
 We are also developing an enhanced `event-bean` command with nested `inner-bean` and `field` tags. This allows you to populate nested beans (beans of composition) and directly integrates with the form tag library. Check out [Event-Beans: Event more fruitier](Introduction-to-Beans#wiki-MachIIBeanSupport) for more information. The `event-bean` enhancement was developed off a concept submitted by a community member through our call for features program. Just proves that at Mach-II - we're community driven.
 
-## <a id="ConfigurationandUsingtheFormLibrary"></a>Configuration and Using the Form Library
+## <a name="ConfigurationandUsingtheFormLibrary"></a>Configuration and Using the Form Library
 
 The form library is basically a collection of CFML custom tags. Utilizing it in Mach-II views is as simple as adding an tag library import directive to the top each view that uses the library:
 
@@ -88,7 +88,7 @@ We indicated that we will use the "form" prefix in all of our tags. More on this
 
 Due to the fact that CFML engines import tag libraries at the time .cfm files are compiled, the Mach-II framework cannot "magically" include the library for you on each page.
 
-### <a id="TheformTag"></a>The `form` Tag
+### <a name="TheformTag"></a>The `form` Tag
 
 This tag renders a HTML `<form>` tag and sets a bind location so that all nested form library tags can bind to an object or the Mach-II event object automatically dynamically at runtime. It is ok if this does not make complete sense at the moment as you will see data binding in action shortly.
 
@@ -130,7 +130,7 @@ As you can see, we did not have to do the tedious process having to manually get
     </form>
 ```
 
-#### <a id="AvailableSyntaxforBindAttribute"></a>Available Syntax for Bind Attribute
+#### <a name="AvailableSyntaxforBindAttribute"></a>Available Syntax for Bind Attribute
 
 Currently, the `bind` attribute of the form tag allows for three different ways to provide a bind for the form.
 
@@ -143,7 +143,7 @@ A few notes to be aware of:
 -   If you do not specify the `bind` attribute, the `form` tag will try to bind to the Mach-II Event object.
 -   If you need to bind to multiple beans that are not in a single bean composition hierarchy (i.e. `User` has an `Address`), you will need to use the `bind` tag which allows for multiple bind contexts in a single form. See more information below.
 
-#### <a id="Auto_FocusofFirstFormField"></a>Auto-Focus of First Form Field
+#### <a name="Auto_FocusofFirstFormField"></a>Auto-Focus of First Form Field
 
 By default, the form will auto-focus the user cursor to the first form field in the form. This feature can by programmatically turned off or set to a different field `id`. If two forms exists on the page, the first form will get the auto-focus unless it is turned off. Best of all, this feature gracefully degrades if javascript is not enabled in the browser.
 
@@ -179,7 +179,7 @@ Sometimes more than one form will exist on the final output to a browser. Most c
     </form:form>
 ```
 
-#### <a id="formTagAttributes"></a>`form` Tag Attributes
+#### <a name="formTagAttributes"></a>`form` Tag Attributes
 
 
 | **Name** | **Required** | **Default** | **Description** |
@@ -197,7 +197,7 @@ Sometimes more than one form will exist on the final output to a browser. Most c
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported. Additional supported event attributes are `onsubmit()` and `onreset()`. Please remember that event attribute such as `onclick` are supported in our implementation (as they are part of the W3C specifications) however they are not much use since a `form` tag does not get any direct user interaction.
 
-### <a id="TheinputTag"></a>The `input` Tag
+### <a name="TheinputTag"></a>The `input` Tag
 
 This tag renders an HTML `input` tag with the type of `text`. We've seen it in action already in the previous section, however this tag supports all attributes that our HTML counterpart supports.
 
@@ -242,7 +242,7 @@ As you can see, the `name` attribute value was generated based off the last valu
 
 Defining the a `path` without a `name` attributes causes the tag to automatically generate a name based off the path. However on the second line, we are still using the data binding, but we are explicitly setting the name of the input to `fName`. Also, the form library automatically sets the value of the `id` of the form element to the same value as the `name` if you do not define an `id` attribute.
 
-#### <a id="inputTagAttributes"></a>`input` Tag Attributes
+#### <a name="inputTagAttributes"></a>`input` Tag Attributes
 
 
 | **Name** | **Required** | **Default** | **Description** |
@@ -257,7 +257,7 @@ Defining the a `path` without a `name` attributes causes the tag to automaticall
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="ThebuttonTag"></a>The `button` Tag
+### <a name="ThebuttonTag"></a>The `button` Tag
 
 This tag renders an HTML `input` tag with the type of `button`, `reset`, `submit`, or `image` depending on the type and attributes provided. The `button` tag supports the `path` attribute for data binding as do all the form custom tags. Here is a simple example of the `button` tag being used as a submit button in a form with the `name` and `value` attributes being explicitly provided. As with other form tags, if a `path` attribute is provided, this will set the `name`, `value`, and `id` attributes of the HTML input tag.
 
@@ -289,11 +289,11 @@ If you provide a type other than `submit` in addition to providing the `src` att
 
 The `image` input type also supports an `alt` attribute, and if this is not provided the `value` attribute is used as the value of `alt`.
 
-#### <a id="ThesrcattributeandtheHtmlHelperProperty"></a>The `src` attribute and the `HtmlHelperProperty`
+#### <a name="ThesrcattributeandtheHtmlHelperProperty"></a>The `src` attribute and the `HtmlHelperProperty`
 
 If you are using the `HtmlHelperProperty`, you can use the same shortcut paths for images with the addition of asset timestamps that the property offers. If you have not defined the `HtmlHelperProperty`, a full web path to the image for the button must be defined.
 
-#### <a id="buttonTagAttributes"></a>`button` Tag Attributes
+#### <a name="buttonTagAttributes"></a>`button` Tag Attributes
 
 
 | **Name** | **Required** | **Default** | **Description** |
@@ -308,7 +308,7 @@ If you are using the `HtmlHelperProperty`, you can use the same shortcut paths f
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="ThecheckboxTag"></a>The `checkbox` Tag
+### <a name="ThecheckboxTag"></a>The `checkbox` Tag
 
 This tag renders an HTML `input` tag with the type of `checkbox`. Let's continue with the premise outlined above and let the user select their favorite colors.
 
@@ -357,11 +357,11 @@ As you can see, the name of the checkbox elements has been generated of the path
 
 The data binding for the `checkbox` tag is **not** case sensitive.
 
-#### <a id="checkboxHiddenFields"></a>`checkbox` Hidden Fields
+#### <a name="checkboxHiddenFields"></a>`checkbox` Hidden Fields
 
 You might have noticed that the above are the hidden fields after each checkbox element. This is because HTML has a quirk in it. When a checkbox is not checked, the value is not part of the form post that the web browser sends to the server. We use the hidden field to indicate to Mach-II that checkbox was on the HTML page and that all elements were "unchecked" when we do the data binding on the server side. We use the convention of prefixing the hidden field's name with one underscore, one dash and finally one underscore (`_-_`) and then fellowed by the full name of the checkbox. This lets Mach-II know that a checkbox was visible in the form and that you want to bind a value to object on the other side (using `<event-bean>`) and to reflect the state of the checkbox whether or not the web browser posted the checkbox (because it was unchecked).
 
-#### <a id="checkboxTagAttributes"></a>`checkbox` Tag Attributes
+#### <a name="checkboxTagAttributes"></a>`checkbox` Tag Attributes
 
 
 | **Name** | **Required** | **Default** | **Description** |
@@ -375,7 +375,7 @@ You might have noticed that the above are the hidden fields after each checkbox 
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="ThecheckboxGroupTag"></a>The `checkboxGroup` Tag
+### <a name="ThecheckboxGroupTag"></a>The `checkboxGroup` Tag
 
 The `checkboxGroup` tag renders multiple HTML `input` tags with the type of `checkbox` and corresponding formatting / display information. Compared with the single `checkbox` tag above, the `checkboxGroup` tag allows for simpler syntax in the generation of multiple `checkbox` inputs.
 
@@ -438,7 +438,7 @@ The following data types are supported as either the `path` value or the `checkV
 -   A one-dimensional array of simple values.
 -   A query. You must indicate the column name using the `checkValueCol` attribute to use to build the list of check values.
 
-#### <a id="checkboxGroupTagAttributes"></a>`checkboxGroup` Tag Attributes
+#### <a name="checkboxGroupTagAttributes"></a>`checkboxGroup` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -456,7 +456,7 @@ The following data types are supported as either the `path` value or the `checkV
 |disabled|false|false (takes boolean)|Set to `true` to disable the form element.|
 |displayOrder|false|Takes a list or array|Used to control the display order when a struct is passed to the `items` attributes. Indicate a list or array or key names in order to display. Use `*` to indicate all keys minus any other key that is indicated in the list.|
 
-### <a id="TheradioTag"></a>The `radio` Tag
+### <a name="TheradioTag"></a>The `radio` Tag
 
 This tag renders an HTML `input` tag with the type of `radio`. Continuing with our example, let's show how an user could select his/her favorite season of the year.
 
@@ -484,7 +484,7 @@ Which produces HTML output like this:
     </form>
 ```
 
-#### <a id="radioTagAttributes"></a>`radio` Tag Attributes
+#### <a name="radioTagAttributes"></a>`radio` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -497,7 +497,7 @@ Which produces HTML output like this:
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="TheradioGroupTag"></a>The `radioGroup` Tag
+### <a name="TheradioGroupTag"></a>The `radioGroup` Tag
 
 The `radioGroup` tag renders multiple HTML `input` tags with the type of `radio` and corresponding formatting / display information. Compared with the single `radio` tag above, the `radioGroup` tag allows for simpler syntax in the generation of multiple `radio` inputs.
 
@@ -542,7 +542,7 @@ Note the special syntax (formatting template) outputting the radio button, label
 
 Two separate attributes, `items` and `labels`, are used to indicate the value and display label for each radio input. The `items` and `labels` attributes may be one of the following data types:
 
-#### <a id="Lists"></a>Lists
+#### <a name="Lists"></a>Lists
 
 You may specify the list delimiter by using the `delimiter` attribute of the `radioGroup` tag (comma is used as a default).
 
@@ -584,7 +584,7 @@ This would produce:
     <form>
 ```
 
-#### <a id="Structs"></a>Structs
+#### <a name="Structs"></a>Structs
 
 If a struct is provided the struct key is used as the value for the radio input, with the struct value being used as the label for the radio input. Note that if a struct is provided as the `items` attribute the `labels` attribute is redundant and therefore is ignored if provided. You can control the sorting of the struct (since structs are unordered datatypes) via the `displayOrder` attribute.
 
@@ -621,7 +621,7 @@ This would put the following using the keys (alpha-numeric ASC are the sort orde
 
 If we wanted to sort the struct by seasons in reverse, we could defined a sort order using `displayOrder="4,3,2,1"`. This attributes takes a list or array of struct **key** names. See the tag attribute table for more information on using this attribute.
 
-#### <a id="One_DimensionalArrayofSimpleValues"></a>One-Dimensional Array of Simple Values
+#### <a name="One_DimensionalArrayofSimpleValues"></a>One-Dimensional Array of Simple Values
 
 One-dimensional arrays with simple values (e.g. strings) as the array elements. This will use the array element value for both the radio button value and label.
 
@@ -642,7 +642,7 @@ One-dimensional arrays with simple values (e.g. strings) as the array elements. 
     </form:form>
 ```
 
-#### <a id="One_DimensionalArrayofStructs"></a>One-Dimensional Array of Structs
+#### <a name="One_DimensionalArrayofStructs"></a>One-Dimensional Array of Structs
 
 The one-dimensional array of structs allows you control the order with each struct having the keys named `label` (default or configurable via `labelKey` attribute) and `value` (default or configurable via the `valueKey` attribute) in each struct.
 
@@ -663,7 +663,7 @@ The one-dimensional array of structs allows you control the order with each stru
     </form:form>
 ```
 
-#### <a id="Queries"></a>Queries
+#### <a name="Queries"></a>Queries
 
 If a query is provided for `items` and contains query columns of `label` and `value`, those will be used as the label and value for each radio input. If the query does not contain columns named `label` and `value`, the `labelCol` and `valueCol` attributes of the `radioGroup` tag must be provided. As with the struct example outlined above, if a query object is used as the `items` attribute, the `labels` attribute is redundant and therefore is ignored if provided.
 
@@ -682,7 +682,7 @@ If a query is provided for `items` and contains query columns of `label` and `va
     </form:form>
 ```
 
-#### <a id="SpecialNotes"></a>Special Notes
+#### <a name="SpecialNotes"></a>Special Notes
 
 Note that if both the `items` and `labels` attributes are provided they must be of the same data type.
 
@@ -690,7 +690,7 @@ The `items` attribute is required, and is used to indicate the value used for ea
 
 The `labels` attribute, which is omitted in the example above, may be provided when a list or one-dimensional array containing simple values is used as the `items` attribute. To reiterate what was stated above, if `items` and `labels` are both provided, they must be of the same data type. Review the bullet list of data types above for cases in which `labels` is ignored.
 
-#### <a id="radioGroupTagAttributes"></a>`radioGroup` Tag Attributes
+#### <a name="radioGroupTagAttributes"></a>`radioGroup` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -707,7 +707,7 @@ The `labels` attribute, which is omitted in the example above, may be provided w
 |disabled|false|false (takes boolean)|Set to `true` to disable the form element.|
 |displayOrder|false|Takes a list or array|Used to control the display order when a struct is passed to the `items` attributes. Indicate a list or array or key names in order to display. Use `*` to indicate all keys minus any other key that is indicated in the list.|
 
-### <a id="ThepasswordTag"></a>The `password` Tag
+### <a name="ThepasswordTag"></a>The `password` Tag
 
 This tag renders an HTML `input` tag with the type of `password`. By the default, the value is not used to pre-populate the form. If you need to pre-populate the value, use the `showPassword` attribute set to `true`.
 
@@ -715,7 +715,7 @@ This tag renders an HTML `input` tag with the type of `password`. By the default
     <form:password path="password" />
 ```
 
-#### <a id="passwordTagAttributes"></a>`password` Tag Attributes
+#### <a name="passwordTagAttributes"></a>`password` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -730,7 +730,7 @@ This tag renders an HTML `input` tag with the type of `password`. By the default
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="ThefileTag"></a>The `file` Tag
+### <a name="ThefileTag"></a>The `file` Tag
 
 This tag renders an HTML `input` tag with the type of `file`. Due to security restrictions with `file` inputs the value attribute cannot be used to set the value of the input. Path binding may be used, however, and will populate the `name` and `id` attributes.
 
@@ -740,7 +740,7 @@ This tag renders an HTML `input` tag with the type of `file`. Due to security re
 
 When the `file` tag is used in a form, the `enctype` of the form is automatically set to `multipart/form-data (1.9+)`.
 
-#### <a id="fileTagAttributes"></a>`file` Tag Attributes
+#### <a name="fileTagAttributes"></a>`file` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -753,7 +753,7 @@ When the `file` tag is used in a form, the `enctype` of the form is automaticall
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-#### <a id="uploadFileFunction"></a>`uploadFile()` Function
+#### <a name="uploadFileFunction"></a>`uploadFile()` Function
 
 In order to more easily facilitate file uploads, in addition to the `file` form tag, a new `fileUpload()` function has been added to Mach-II. This function is available in any CFC that extends a Mach-II component. The `uploadFile()` function takes all the attributes of the `CFFILE` tag, and actually is a convenient wrapper around `CFFILE` that allows for better integration of file uploads into Mach-II.
 
@@ -797,7 +797,7 @@ As of Mach-II Integrity (1.9.0), the `accept` attribute accepts a list of mixed 
 
 Keep in mind that the `uploadFile` function simply provides a convenience wrapper to the `CFFILE` tag and does not provide any additional security enhancements to the `CFFILE` tag. It is still the responsibility of the individual developer to protect their systems from script attacks via `CFFILE` as described in [ articles such as this](http://www.coldfusionmuse.com/index.cfm/2009/9/18/script.insertion.attack.vector), and to handle the deletion and removal of invalid or unacceptable files once they are uploaded to the server via the `uploadFile` function.
 
-### <a id="TheselectTag"></a>The `select` Tag
+### <a name="TheselectTag"></a>The `select` Tag
 
 This tag renders an HTML `select` tag. This tag supports rendering `option` tags by passing data in via an `items` attribute. You can also nesting `option` or `options` tags within the `select` tag. The details of these additional tags are discussed further down in this documentation document.
 
@@ -838,7 +838,7 @@ The following data types are supported as either the `path` value or the `checkV
 -   A one-dimensional array of simple values.
 -   A query. You must indicate the column name using the `checkValueCol` attribute to use to build the list of check values.
 
-#### <a id="selectTagAttributes"></a>`select` Tag Attributes
+#### <a name="selectTagAttributes"></a>`select` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -860,7 +860,7 @@ The following data types are supported as either the `path` value or the `checkV
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="TheoptionTag"></a>The `option` Tag
+### <a name="TheoptionTag"></a>The `option` Tag
 
 This tag renders an HTML `option` tag. Continuing with our example using favorite holidy, we could define each holiday separately.
 
@@ -888,7 +888,7 @@ The `label` attribute is optional so you could just define a `value for each sel
 
 Since the data in the `value` attribute is used in the auto-generated `id` attribute, any spaces in that data will be removed when making the id. So if the value was `fourth of July` the id would be `favoriteHoliday_fourthofJuly`.
 
-#### <a id="optionTagAttributes"></a>`option` Tag Attributes
+#### <a name="optionTagAttributes"></a>`option` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -899,11 +899,11 @@ Since the data in the `value` attribute is used in the auto-generated `id` attri
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="TheoptionsTag"></a>The `options` Tag
+### <a name="TheoptionsTag"></a>The `options` Tag
 
 This tag renders multiple HTML `option` tags and takes lists, arrays, queries and structs. This tag must be nested inside `select` tag in order to work.
 
-#### <a id="BuildingoptionswithStructs"></a>Building `options` with Structs
+#### <a name="BuildingoptionswithStructs"></a>Building `options` with Structs
 
 Let's continue with our example, let's say we have a struct of holidays where the key name will be used as the option value and key value will be used as the option label. Looping over structs does not always produce the same output order. By default, the `options` tag performs a `StructSort` text ascending before looping over the struct. You can control the sorting of the struct (since structs are unordered datatypes) via the `displayOrder` attribute.
 
@@ -983,7 +983,7 @@ This produces the following output:
     </select>
 ```
 
-#### <a id="BuildingoptionswithLists"></a>Building `options` with Lists
+#### <a name="BuildingoptionswithLists"></a>Building `options` with Lists
 
 Using lists is easy for options as well.
 
@@ -1005,7 +1005,7 @@ This produces this following output:
     </select>
 ```
 
-#### <a id="BuildingoptionswithArrays"></a>Building `options` with Arrays
+#### <a name="BuildingoptionswithArrays"></a>Building `options` with Arrays
 
 Using arrays is simple too! This example shows an array of simple values.
 
@@ -1063,7 +1063,7 @@ This produces this following output:
     </select>
 ```
 
-#### <a id="BuildingoptionswithQueries"></a>Building `options` with Queries
+#### <a name="BuildingoptionswithQueries"></a>Building `options` with Queries
 
 Got a query? It's easy as pie! Pretend that `variables.holidays` has two columns called `id` and `season_name`. As you can see, we are indicating the column names we need for the option value and the label by using the `valueCol` and `labelcol` respectively.
 
@@ -1085,7 +1085,7 @@ This produces this following output:
     </select>
 ```
 
-#### <a id="optionsTagAttributes"></a>`options` Tag Attributes
+#### <a name="optionsTagAttributes"></a>`options` Tag Attributes
 
 
 | **Name** | **Required** | **Default** | **Description** |
@@ -1099,7 +1099,7 @@ This produces this following output:
 |displayOrder|false|Takes a list or array|Used to control the display order when a struct is passed to the `items` attributes. Indicate a list or array or key names in order to display. Use `*` to indicate all keys minus any other key that is indicated in the list.|
 |optgroup|true|n/a|The label to apply for the optgroup around this group of options.|
 
-### <a id="TheoptgroupTag"></a>The `optgroup` Tag
+### <a name="TheoptgroupTag"></a>The `optgroup` Tag
 
 This tag renders an HTML `optgroup` tag and is used to group together related options in a select list. This tag is used in conjunction of the `select` and `option` / `options` tags. Each user agent (browser) renders opt groups different
 
@@ -1148,14 +1148,14 @@ Both of the examples above produces this same output:
     </select>
 ```
 
-#### <a id="optionsTagAttributes1"></a>`options` Tag Attributes
+#### <a name="optionsTagAttributes1"></a>`options` Tag Attributes
 
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
 |label|true|n/a|The label to apply for the optgroup.|
 
-### <a id="ThetextareaTag"></a>The `textarea` Tag
+### <a name="ThetextareaTag"></a>The `textarea` Tag
 
 This tag renders an HTML `textarea`.
 
@@ -1163,7 +1163,7 @@ This tag renders an HTML `textarea`.
     <form:textarea path="notes" rows="3" cols="20" />
 ```
 
-#### <a id="textareaTagAttributes"></a>`textarea` Tag Attributes
+#### <a name="textareaTagAttributes"></a>`textarea` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -1175,7 +1175,7 @@ This tag renders an HTML `textarea`.
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="Thehiddentag"></a>The `hidden` tag
+### <a name="Thehiddentag"></a>The `hidden` tag
 
 This tag renders a HTML `input` tag with the type of `hidden`.
 
@@ -1189,7 +1189,7 @@ This produces:
     <input type="hidden" name="orderId" id="orderId" value="5679981" />
 ```
 
-#### <a id="hiddenTagAttributes"></a>`hidden` Tag Attributes
+#### <a name="hiddenTagAttributes"></a>`hidden` Tag Attributes
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
@@ -1199,7 +1199,7 @@ This produces:
 
 All [standard attributes](The-Form-Tag-Library#wiki-StandardAttributes), [event attributes](The-Form-Tag-Library#wiki-EventAttributes) (onClick, etc.) and [non-standard attributes](The-Form-Tag-Library#wiki-CustomAttributes) (`x` namespace only) are supported.
 
-### <a id="ThebindTag"></a>The `bind` Tag
+### <a name="ThebindTag"></a>The `bind` Tag
 
 **This tag was added in _after_ the release of Mach-II 1.8 Beta 1. Please the BER or a newer Beta / RC / Stable if available.**
 
@@ -1238,7 +1238,7 @@ What is going here if we step through the above code:
 -   At the end of the `bind` tag, the original bind context (i.e. `User` bean) is set as the new bind context.
 -   Additional user related form fields are processed.
 
-#### <a id="AvailableSyntaxforTargetAttributeforthebindTag"></a>Available Syntax for Target Attribute for the `bind` Tag
+#### <a name="AvailableSyntaxforTargetAttributeforthebindTag"></a>Available Syntax for Target Attribute for the `bind` Tag
 
 Currently, the `bind` attribute of the form tag allows for three different ways to provide a bind for the form.
 
@@ -1247,14 +1247,14 @@ Currently, the `bind` attribute of the form tag allows for three different ways 
 -   Pass in a bean directly using CFML -- ex. `target="#variables.someBean#"`
 -   If you do not specify the `target` attribute, the `bind` tag will bind to the Mach-II Event object directly.
 
-#### <a id="bindTagAttributes"></a>`bind` Tag Attributes
+#### <a name="bindTagAttributes"></a>`bind` Tag Attributes
 
 
 | **Name** | **Required** | **Default** | **Description** |
 | -------- | ------------ | ----------- | --------------- |
 |target|false|Mach-II Event object|Provides a bind path as a M2 EL expression or simple dot path shortcut syntax or passes in a bean via CFML. See above for available options.|
 
-## <a id="CommonQuestionsAbouttheFormTagLibrary"></a>Common Questions About the Form Tag Library
+## <a name="CommonQuestionsAbouttheFormTagLibrary"></a>Common Questions About the Form Tag Library
 
 **How do you used inline styles (i.e. `class="someStyle"`) so that we could style one specific form control in a specific way if needed?**
 
@@ -1280,7 +1280,7 @@ While not part of the standard, sometimes it is necessary to add an attribute to
     <form:form id="assessmentForm" actionEvent="router" x:autocomplete="off">
 ```
 
-## <a id="AWordAboutAutoGeneratedIDAttributeValues"></a>A Word About Auto-Generated ID Attribute Values
+## <a name="AWordAboutAutoGeneratedIDAttributeValues"></a>A Word About Auto-Generated ID Attribute Values
 
 Unless you provide an `id` attribute, most all form library custom tags (except for `form` and `hidden`) will assign a `id` to each form element and auto-generate a value based off the `name` value (and `value` if radio or option form elements). Since the `id` value cannot contain certain characters (punctuation characters), the framework will change all spaces to `_` (dash) and remove all punctuation (using the RegEx expression). We do clean up control characters such as line feeds or tabs.
 
@@ -1310,11 +1310,11 @@ Mach-II 1.8 using the following UDF to create cleaned versions for `id`:
     </cffunction>
 ```
 
-## <a id="StandardAttributesEventAttributesandCustomAttributesReference"></a>Standard Attributes, Event Attributes and Custom Attributes Reference
+## <a name="StandardAttributesEventAttributesandCustomAttributesReference"></a>Standard Attributes, Event Attributes and Custom Attributes Reference
 
 We support all tag attributes as defined by the specifications set forth by the W3C. All tags support the list in the standard attributes. Most tags (other than `form` and `option`) support event attributes. All tags will indicate if they support the event attributes. Non-standard HTML attributes are supported using the `x` namespace. URL parameters are supported with the `p` namespace (`form` tag only) and query string parameters for URL Routes are supported with the `q` namespace (`form` tag tag only).
 
-### <a id="StandardAttributes"></a>Standard Attributes
+### <a name="StandardAttributes"></a>Standard Attributes
 
 All standard attributes are optional and not required.
 
@@ -1330,13 +1330,13 @@ All standard attributes are optional and not required.
 |accesskey||
 |tabindex||
 
-### <a id="CustomAttributes"></a>Custom Attributes
+### <a name="CustomAttributes"></a>Custom Attributes
 
 Custom attributes are tag attributes that are non-standard HTML attributes for the specific tag. For example you may need to set a tag that is web browser specific, but is not part of the normal W3C approved attributes for the tag.
 
-#### <a id="SpecifyingAttributesUsingAttributeNamespaces"></a>Specifying Attributes Using Attribute Namespaces
+#### <a name="SpecifyingAttributesUsingAttributeNamespaces"></a>Specifying Attributes Using Attribute Namespaces
 
-##### <a id="CustomUrlParameters"></a>Custom Url Parameters
+##### <a name="CustomUrlParameters"></a>Custom Url Parameters
 
 As we stated above, some Mach-II developers would prefer to specify URL parameters when building URLs by defining name / value pairs instead of passing in a list or struct to the `actionParameter` attribute. Now, you're problems are solved using attribute namespaces. Using attribute namespaces leaves the door open for future enhancements to the tag and provides an easy a way around having namespace conflicts (i.e. two keys with the same name, but indicate two separate data fragments).
 
@@ -1354,7 +1354,7 @@ This would ouput code in this fashion (note that the URL string may vary dependi
 
 We strip off the namespace prefix (`p:`) from the attribute key name and use that as the URL parameter key name when building the URL. The same process applies to the other namespaces we support in the `form` tag such as the `x` and `q` namespaces. Any name / value pairs specified as namespaced attributes will overwrite any key conflicts from the `p`, `q` or `x` attributes.
 
-##### <a id="NonStandardtagattributes"></a>Non Standard tag attributes
+##### <a name="NonStandardtagattributes"></a>Non Standard tag attributes
 
 Sometimes a developer needs to use a non-standard attribute within an HTML tag. This may be either for defining some javascript functionality, or utilizing an attribute that is just not yet W3C compliant. In this case the developer should make use of the x namespace. A common example of this would be for stopping auto-complete in input fields. While not W3C compliant some browsers support the attribute `autocomplete`. This being a non-standard attribute would have to be prefixed by the x namespace as indicated below.
 
@@ -1377,7 +1377,7 @@ this would output the following html code:
 |q|Used to prefix name / value pairs used for query string parameters when building routes (valid only when using the `route` attribute) (`form` tag only).|
 |x|Uses to prefix name / value pairs for non-standard HTML attributes to be inserted into final output of the `form` tag. For example, you might use a javascript framework look for a non-standard attribute of a tag in order to perform some functionality on it.|
 
-### <a id="EventAttributes"></a>Event Attributes
+### <a name="EventAttributes"></a>Event Attributes
 
 | **Attribute Name** |
 | ------------------ |
@@ -1397,7 +1397,7 @@ this would output the following html code:
 |onKeyDown|
 |onKeyUp|
 
-## <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
+## <a name="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
 The M2SFP for this feature were filed under multiple tickets (numbers from former trac-wiki)
 -   #211 "task: Implement Form Tag Library (closed: completed)")

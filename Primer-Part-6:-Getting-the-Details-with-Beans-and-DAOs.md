@@ -19,24 +19,24 @@ We last discussed how to manage recordsets with Mach-II. Now it's
 (finally) time to discuss how to work with individual records using
 Beans and Data Access Objects (DAOs).
 
-## <a id="ObjectOverview"></a>Object Overview
+## <a name="ObjectOverview"></a>Object Overview
 
-### <a id="TheBeanObject"></a>The Bean Object
+### <a name="TheBeanObject"></a>The Bean Object
 
 A bean encapulates related data into a single "record". The data can
 come from a single table row or from multiple sources.
 
-### <a id="TheDataAccessObject"></a>The Data Access Object
+### <a name="TheDataAccessObject"></a>The Data Access Object
 
 Generally speaking, a DAO abstracts interactions with a data source. In
 working with a Bean Object, it handles Create, Read, Update and Delete
 functions.
 
-### <a id="TheListenerObject"></a>The Listener Object
+### <a name="TheListenerObject"></a>The Listener Object
 
 A Listener connects the Mach-II framework to the application's Model.
 
-## <a id="TheDevilisintheDetails"></a>The Devil is in the Details
+## <a name="TheDevilisintheDetails"></a>The Devil is in the Details
 
 Even the grandest project depends on the success of the smallest
 components. - Le Corbusier
@@ -208,7 +208,7 @@ Updated `CompanyListener.cfc`
     </cffunction>
 ```
 
-### <a id="Companybean"></a>Company bean
+### <a name="Companybean"></a>Company bean
 
 First, `getCompanyDetail` creates an instance of the Company bean and
 populates it with the COMPANY\_ID that was passed in through the
@@ -326,7 +326,7 @@ In the sample code, this line says `.init( arguments.event.getArg("COMPANY_ID") 
     </cfcomponent>
 ```
 
-### <a id="TheDataAccessObject"></a>The Data Access Object
+### <a name="TheDataAccessObject"></a>The Data Access Object
 
 Second, `getCompanyDetail` creates an instance of the `CompanyDAO`,
 injecting the DSN value through the `init()` method.
@@ -350,7 +350,7 @@ injecting the DSN value through the `init()` method.
     </cfcomponent>
 ```
 
-### <a id="Thenthemagichappens"></a>Then the magic happens
+### <a name="Thenthemagichappens"></a>Then the magic happens
 
 Third, the Company bean is passed BY REFERENCE to the `read()` method of
 `CompanyDAO`. Whatever happens inside the read() method affects the same
@@ -415,7 +415,7 @@ EDIT 2008-01-21: Sean Woods pointed out the difference between this
 been updated to return a boolean value to indicate whether or not the
 bean was populated.
 
-### <a id="Anddataisreturned"></a>And data is returned
+### <a name="Anddataisreturned"></a>And data is returned
 
 If read() is successful, the instance of the company bean is now
 populated with data from the datasource.
@@ -427,7 +427,7 @@ the life of the event as defined in the event-handler.
 
 `<notify listener="CompanyListener" method="getCompanyDetail" resultArg="companyBean" />`
 
-### <a id="TheView"></a>The View
+### <a name="TheView"></a>The View
 
 Now that we have a populated Company bean, we can output the company's
 detail in the page-view companyDetail.
@@ -465,7 +465,7 @@ Narf Ltd.
 
 > 234 Anywhere St. Fort Worth, TX 55555 Phone: 800-555-2345
 
-### <a id="AcallsBcallsCcalls"></a>A calls B calls C calls …
+### <a name="AcallsBcallsCcalls"></a>A calls B calls C calls …
 
 It's a lot to absorb when you're new to the game. Hopefully the benefits
 of creating more files than we had in the Procedural version will make
@@ -479,7 +479,7 @@ You can see these changes in action by using the version 4 files.
     navigation.
     [http://localhost/mach-ii-primer/m2/index.cfm?event=showCompanies](http://localhost/mach-ii-primer/m2/index.cfm?event=showCompanies)
 
-## <a id="OtherChapters"></a>Other Chapters
+## <a name="OtherChapters"></a>Other Chapters
 
 Next we'll go over how to Create, Update and Delete records using Beans
 and DAOs.

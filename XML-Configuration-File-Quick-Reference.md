@@ -68,7 +68,7 @@
     -   [parameter](#parameter)
     -   [parameters](#parameters)
 
-## <a id="Introduction"></a>Introduction
+## <a name="Introduction"></a>Introduction
 
 Since its inception, part of the core mission of team Mach-II and the
 Mach-II framework has been to promote the development of flexible,
@@ -84,7 +84,7 @@ developers, as well as a reference for existing developers.
 This document was written against Mach-II 1.6. Tags and attributes that
 apply to higher versions are noted.
 
-## <a id="TheImportanceofBeingValid-UsetheDTD"></a>The Importance of Being Valid - Use the DTD
+## <a name="TheImportanceofBeingValid-UsetheDTD"></a>The Importance of Being Valid - Use the DTD
 
 Mach-II comes bundled with a DTD file so you can validate your XML
 configuration files against the official known schema. This is extremely
@@ -111,7 +111,7 @@ notepad do not support DTD validation so this is another excuse to use
 real XML editor). If you don't know how to add in the doctype, see our
 handy FAQ on [Using the DTD](How-do-I-use-the-Mach-II-DTD-in-my-configuration-file%3F).
 
-## <a id="TagOverview"></a>Tag Overview
+## <a name="TagOverview"></a>Tag Overview
 
 | **Element**                                  | **Attributes**                                                                    | **Description**
 | -------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------
@@ -162,9 +162,9 @@ handy FAQ on [Using the DTD](How-do-I-use-the-Mach-II-DTD-in-my-configuration-fi
 
 # Tag Detail
 
-## <a id="Commands"></a>Commands
+## <a name="Commands"></a>Commands
 
-### <a id="announce"></a>announce
+### <a name="announce"></a>announce
 
 The `<announce>` command is called from within an
 [\<event-handler\>](#event-handler)
@@ -184,7 +184,7 @@ node, and adds a new event to the event queue for processing.
     </event-handler>
 ```
 
-### <a id="cache"></a>cache
+### <a name="cache"></a>cache
 
 | **Attribute**   | **Values**                      | **Required**   | **Default**   | **Description**
 | --------------- | ------------------------------- | -------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -216,7 +216,7 @@ The `<cache>` command does not cache data that:
     (this affects users of the deprecated `resultKey` and `contentKey`
     features)
 
-### <a id="cache-clear"></a>cache-clear
+### <a name="cache-clear"></a>cache-clear
 
 | **Attribute**   | **Values**                     | **Required**   | **Default**   | **Description**
 | --------------- | ------------------------------ | -------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -298,7 +298,7 @@ Must resolve to an array or comma delimited list (`event.clearAliases`):
     </event-handler>
 ```
 
-#### <a id="criterion"></a>criterion
+#### <a name="criterion"></a>criterion
 
 In Mach-II Simplicity (1.8), you can specify a collection (list or
 array) for a single criterion. This allows you to loop over a list or
@@ -353,7 +353,7 @@ If you have a static array, you may do this:
 | value           |              | optional       | the value of name attribute   | can also be a M2 EL expression
 | collection      |              | optional       |                               | use this attribute to specify a M2 EL expression that will contain a list or array of items or you may directly write a list inside
 
-### <a id="call-method"></a>call-method
+### <a name="call-method"></a>call-method
 
 Calls a method in the service layer and optionally put the result in a
 event argument. **This command is available starting in Mach-II 1.8+.**
@@ -417,7 +417,7 @@ If you use nested `arg` tags within the `call-method` command, you must
 either choose name/value pairs or positional arguments. A combination of
 both is not supported.
 
-### <a id="event-arg"></a>event-arg
+### <a name="event-arg"></a>event-arg
 
 An `<event-arg>` node sets an argument in the current event being
 handled. This event argument can then be accessed throughout the life of
@@ -484,7 +484,7 @@ Defining complex datatypes (1.8+) - array:
 
 >  As of Mach-II 1.9, you can nest M2EL syntax in complex datatypes like structs and arrays.
 
-### <a id="event-bean"></a>event-bean
+### <a name="event-bean"></a>event-bean
 
 An `<event-bean>` node creates a bean in the event and populate the bean
 with properties from the event.
@@ -507,7 +507,7 @@ with properties from the event.
 
 > The `type` attribute is only optional if you want to use a bean from an event-arg. Omitting the `type` attribute automatically sets the `reinit` attribute to `false`.
 
-#### <a id="inner-bean"></a>inner-bean
+#### <a name="inner-bean"></a>inner-bean
 
 New in Mach II 1.8 is the ability to handle beans composed of other
 beans. This done using the inner-bean tag in the xml file. This feature
@@ -533,7 +533,7 @@ using the field tag below.
     </event-bean>
 ```
 
-#### <a id="field"></a>field
+#### <a name="field"></a>field
 
 The second field tag in the above example shows how you can use Mach II
 EL to concatenate several form fields together in put that in the user
@@ -549,7 +549,7 @@ field tag inside of an inner-bean tag.
 
 For more information on beans, see our [Introduction to Beans](Introduction-to-Beans)
 
-### <a id="event-mapping"></a>event-mapping
+### <a name="event-mapping"></a>event-mapping
 
 | **Attribute**   | **Values**   | **Required**   | **Default**   | **Description**
 | --------------- | ------------ | -------------- | ------------- | -------------------------------------------------------
@@ -605,7 +605,7 @@ Remember, commands within event-handlers and subroutines are processed
 in the order they are defined. Place event-mapping commands before any
 code they may announce an event that relies on the event-mapping.
 
-### <a id="execute"></a>execute
+### <a name="execute"></a>execute
 
 An `<execute>` command is defined within an `<event-handler>` node, and
 executes a [subroutine](#subroutine)
@@ -620,7 +620,7 @@ executes a [subroutine](#subroutine)
     </properties>
 ```
 
-### <a id="filter"></a>filter
+### <a name="filter"></a>filter
 
 An `<filter>` command is defined within an `<event-handler>` node and
 runs an [event-filter](#event-filter)
@@ -674,7 +674,7 @@ For more information on filters, see [Introduction to Event-Filters](Introductio
 
 > Filter commands cannot next other event-handler commands in them as they will be ignored. The only child nodes filter commands can contain is are `<parameter>` nodes.
 
-### <a id="notify"></a>notify
+### <a name="notify"></a>notify
 
 The `<notify>` command is called from within an `<event-handler>` node
 and is used to call one method from one listener. Note that one event
@@ -694,7 +694,7 @@ handler can call multiple `<notify>` commands.
     </event-handler>
 ```
 
-### <a id="publish"></a>publish
+### <a name="publish"></a>publish
 
 From within an event handler `<publish>` publishes a message to its
 subscribers which typically executes a call to one or more listener
@@ -711,7 +711,7 @@ objects
     </event-handler>
 ```
 
-### <a id="redirect"></a>redirect
+### <a name="redirect"></a>redirect
 
 The `<redirect>` command redirects the request to a new event
 
@@ -761,23 +761,23 @@ Dynamic event name (1.8+):
 
 For more information on URL routes, please read about [SES Improvements in Mach-II 1.8](Search-Engine-Safe-and-URL-Improvements).
 
-#### <a id="Warning-ConfigMode"></a>Warning - Config Mode
+#### <a name="Warning-ConfigMode"></a>Warning - Config Mode
 
 >  If the `MACHII_CONFIG_MODE` in your Application.cfc (bootstrapper) is set to `1` (always reload), redirect persist will not function correctly because it loses the reference to the persistence cache when the application is reloaded. Set your `MACHII_CONFIG_MODE` to `0` or `-1`.
 
-#### <a id="Warning-IncorrectURLs"></a>Warning - Incorrect URLs
+#### <a name="Warning-IncorrectURLs"></a>Warning - Incorrect URLs
 
 >  Just like the `buildUrl()` method and related methods, the redirect command generates URLs based on the values of properties set in your XML configuration file. If redirect URLs are incorrect, your settings are incorrect. Please read [properties that affect how URLs are constructed](URL-Management-Features#wiki-PropertiesThatAffectHowURLsAreConstructed) for more information. Usually the most common developer error is that the value of urlBase is incorrect. The urlBase property must be an absolute path (no domain required). For example, if your application lives at `http://www.example.com/myapp/index.cfm` then change the value to "/myapp/index.cfm". This causes all generated urls ti be relative thus causing strange urls parsed by the browser such as appending a clicked link on top of another link or have an incorrect path if your application do not live at the root of your domain (the default value of the urlBase property).
 
-#### <a id="Warning-ImmediateEndingofRequests"></a>Warning - Immediate Ending of Requests
+#### <a name="Warning-ImmediateEndingofRequests"></a>Warning - Immediate Ending of Requests
 
 >  Redirects in Mach-II are no different than `<cflocation>`. When a redirect is encountered, the browser is immediately sent headers to request a new URL. Any events that are in the Mach-II event queue will **not** be processed because the CFML engine aborts the request after `<cflocation>`.
 
-#### <a id="Warning-RoutesandRedirectPersist"></a>Warning - Routes and Redirect Persist
+#### <a name="Warning-RoutesandRedirectPersist"></a>Warning - Routes and Redirect Persist
 
 >  If you are using normal redirect persists in which the persist id in append to the URL, redirect persist will not work with URL routes. You must either use redirect persist using the cookies option or not just use redirect persist in conjunction with URL routes.
 
-### <a id="view-page"></a>view-page
+### <a name="view-page"></a>view-page
 
 Specifies a [\<page-view\>](#page-view) to display and optionally place in an event-arg.
 
@@ -795,9 +795,9 @@ Specifies a [\<page-view\>](#page-view) to display and optionally place in an ev
 | prepend         | boolean      | optional       | specifies if the rendered output should be prepended to the contentArg (Mach-II 1.9+ only)
 
 
-## <a id="Properties"></a>Properties
+## <a name="Properties"></a>Properties
 
-### <a id="array"></a>array
+### <a name="array"></a>array
 
 An `<array>` node is defined within a
 [\<property\>](#property) node, and
@@ -819,7 +819,7 @@ creates an array to store as an application property.
     </properties>
 ```
 
-### <a id="element"></a>element
+### <a name="element"></a>element
 
 An `<element>` node is defined within an
 [\<array\>](#array) node, and creates a
@@ -845,7 +845,7 @@ new item in the array
     </properties>
 ```
 
-### <a id="key"></a>key
+### <a name="key"></a>key
 
 The `<key>` node is defined within a `<struct>` node, and creates a new
 [key](#key) in the
@@ -872,7 +872,7 @@ The `<key>` node is defined within a `<struct>` node, and creates a new
     </properties>
 ```
 
-### <a id="property"></a>property
+### <a name="property"></a>property
 
 A `<property>` node defines an property (variable) to be used throughout
 the application. This can be a name/value pair, struct or array, or CFC
@@ -892,7 +892,7 @@ the application. This can be a name/value pair, struct or array, or CFC
     </properties>
 ```
 
-#### <a id="PropertyTypeShortcuts"></a>Property Type Shortcuts
+#### <a name="PropertyTypeShortcuts"></a>Property Type Shortcuts
 
 As of Mach-II 1.9, you can use a shortcut for the property type when
 referencing Mach-II property files that are shipped with the core
@@ -909,12 +909,12 @@ framework.
 | `LoggingProperty`               | `MachII.logging.LoggingProperty`
 | `GlobalizationLoaderProperty`   | `MachII.globalization.GlobalizationLoaderProperty`
 
-### <a id="properties"></a>properties
+### <a name="properties"></a>properties
 
 The `<properties>` node is the parent node to all `<property>` nodes
 within the configuration file.
 
-### <a id="struct"></a>struct
+### <a name="struct"></a>struct
 
 A `<struct>` element builds a struct of key value pairs via xml. Note
 this struct does support nested structs and arrays.
@@ -934,7 +934,7 @@ this struct does support nested structs and arrays.
     </struct>
 ```
 
-### <a id="value"></a>value
+### <a name="value"></a>value
 
 The `<value>` node specifies the value of an
 [array](#array)
@@ -958,9 +958,9 @@ The `<value>` node specifies the value of an
     </struct>
 ```
 
-## <a id="PluginsFilters"></a>Plugins & Filters
+## <a name="PluginsFilters"></a>Plugins & Filters
 
-### <a id="plugin"></a>plugin
+### <a name="plugin"></a>plugin
 
 The `<plugin>` command registers a plugin CFC to be processed by Mach-II
 at each of nine request plugin points
@@ -978,7 +978,7 @@ at each of nine request plugin points
     </plugins>
 ```
 
-### <a id="plugins"></a>plugins
+### <a name="plugins"></a>plugins
 
 The `<plugins>` node is the parent node to all `<plugins>` nodes within
 the configuration file.
@@ -987,7 +987,7 @@ the configuration file.
 | --------------- | ------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | runParent       | `after`, `before`, `none` (defaults to `after`)   | false          | Defines if or when parent (base application) plugins should be run. This attribute **only** applies to Mach-II module XML configuration files and has no effect if defined in a base application. A value of `after` will run the defined module plugins first then the parent plugins, a value of `before` will run the parent plugins first then the module plugins and a value of `none` will run only the module plugins with no parent plugins whatsoever. The default value is `after` if not defined and the XML configuration file is a module.
 
-### <a id="event-filter"></a>event-filter
+### <a name="event-filter"></a>event-filter
 
 An `<event-filter>` node registers an event-filter CFC for use
 throughout the configuration file.
@@ -1024,15 +1024,15 @@ With configure parameters:
     </event-filters>
 ```
 
-### <a id="event-filters"></a><event-filters>
+### <a name="event-filters"></a><event-filters>
 
 `<element-filters>` is the parent node node for all [\`\<element-filter\>\`](#event-filters)
 nodes.
 
 
-## <a id="Listeners"></a>Listeners
+## <a name="Listeners"></a>Listeners
 
-### <a id="listener"></a>listener
+### <a name="listener"></a>listener
 
 A `<listener>` node registers a [listener](#listener) for use throughout the mach-ii.xml configuration file.
 
@@ -1069,16 +1069,16 @@ With configure time parameters:
     </listeners>
 ```
 
-### <a id="listeners"></a>listeners
+### <a name="listeners"></a>listeners
 
 The `<listeners>` node is the parent to all
 [\`\<listener\>\`](#listener) nodes
 within the configuration file.
 
 
-## <a id="Event-Handlers"></a>Event-Handlers
+## <a name="Event-Handlers"></a>Event-Handlers
 
-### <a id="event-handler"></a>event-handler
+### <a name="event-handler"></a>event-handler
 
 An `<event-handler>` node defines the commands necessary to handle any
 event in the application.
@@ -1099,7 +1099,7 @@ event in the application.
     </event-handler>
 ```
 
-### <a id="event-handlers"></a>event-handlers
+### <a name="event-handlers"></a>event-handlers
 
 `<event-handlers>` is the parent node node for all
 [\`\<event-handler\>\`](#event-handler)
@@ -1110,9 +1110,9 @@ nodes.
 | secureDefault   | true, false   | optional       | null          | Defines whether the event-handlers contained within this node should be secure or non-secures (http/https). This is a global setting unless set individually by the event-handler node.
 
 
-## <a id="IncludesModules"></a>Includes & Modules
+## <a name="IncludesModules"></a>Includes & Modules
 
-### <a id="include"></a>include
+### <a name="include"></a>include
 
 The `<include>` command is called from within an `<includes>` node, and
 includes another Mach-II configuration file into another `mach-ii.xml`
@@ -1136,7 +1136,7 @@ the include in which the path must start with `./` to indicate it is a
 relative. You can also use `../` within a path to indicate that you want
 to move up a directory.
 
-#### <a id="Warning_IncludeFileMustBeaDTDCompliantFile"></a>Warning: Include File Must Be a DTD Compliant File
+#### <a name="Warning_IncludeFileMustBeaDTDCompliantFile"></a>Warning: Include File Must Be a DTD Compliant File
 
 All include files must have a root node of `<mach-ii>` just like all
 other Mach-II XML configuration files. Other child nodes are optional
@@ -1162,12 +1162,12 @@ listeners / plugins -- it is not required that all nodes are present).
         </properties>
     </mach-ii>
 ```
-### <a id="includes"></a>includes
+### <a name="includes"></a>includes
 
 `<includes>` is the parent node node for all
 [\`\<include\>\`](#include) nodes.
 
-### <a id="module"></a>module
+### <a name="module"></a>module
 
 An `<module>` node defines one or more pier or sub-applications to be
 used within the current application.
@@ -1183,15 +1183,15 @@ used within the current application.
     </modules>
 ```
 
-### <a id="modules"></a>modules
+### <a name="modules"></a>modules
 
 The `<modules>` element is the parent node to all the `<module>` nodes
 within the application.
 
 
-## <a id="Message-Subscribers"></a>Message-Subscribers
+## <a name="Message-Subscribers"></a>Message-Subscribers
 
-### <a id="message"></a>message (in message-subscriber)
+### <a name="message"></a>message (in message-subscriber)
 
 The `<message>` node defines one or more listeners which will respond to
 a given publish command in any event handler.
@@ -1215,12 +1215,12 @@ a given publish command in any event handler.
     </message-subscribers>
 ```
 
-### <a id="message-subscribers"></a>message-subscribers
+### <a name="message-subscribers"></a>message-subscribers
 
 The `<message-subscribers>` element is the parent node to all the
 `<message>` nodes within the application.
 
-### <a id="subscribe"></a>subscribe
+### <a name="subscribe"></a>subscribe
 
 A `<subscribe>` node defines a listener or bean and method as a
 subscriber to a particular message. Support for beans (using
@@ -1255,9 +1255,9 @@ callback architecture provided by the framework.
 >  Nested `<arg>` nodes are only supported in Mach-II Simplicity (1.8) and higher.
 
 
-## <a id="Views"></a>Views
+## <a name="Views"></a>Views
 
-### <a id="page-view"></a>page-view
+### <a name="page-view"></a>page-view
 
 A `<page-view>` node registers a .cfm template for use throughout the
 configuration file.
@@ -1273,13 +1273,13 @@ configuration file.
     </page-views>
 ```
 
-### <a id="page-views"></a>page-views
+### <a name="page-views"></a>page-views
 
 The `<page-views>` node is the parent node to all
 [\`\<page-view\>\`](#page-view) nodes
 within the configuration file.
 
-### <a id="view-loader"></a>view-loader
+### <a name="view-loader"></a>view-loader
 
 A `<view-loader>` node registers a component that loads page-views by
 convention to be used throughout the configuration file. Configuration
@@ -1315,9 +1315,9 @@ Complex registration example using the `PatternViewLoader`:
     </view-loader>
 ```
 
-## <a id="Subroutines"></a>Subroutines
+## <a name="Subroutines"></a>Subroutines
 
-### <a id="subroutine"></a>subroutine
+### <a name="subroutine"></a>subroutine
 
 `<subroutines>` were introduced in Mach-II 1.5 and define a series of
 Mach-II configuration commands to be executed inline
@@ -1337,15 +1337,15 @@ Mach-II configuration commands to be executed inline
     </subroutines>
 ```
 
-### <a id="subroutines"></a>subroutines
+### <a name="subroutines"></a>subroutines
 
 The `<subroutines>` node is the parent node to all `<subroutine>` nodes
 within the configuration file.
 
 
-## <a id="General"></a>General
+## <a name="General"></a>General
 
-### <a id="mach-ii"></a>mach-ii
+### <a name="mach-ii"></a>mach-ii
 
 The `<mach-ii>` command is root element for all Mach-II configuration
 files.
@@ -1360,7 +1360,7 @@ files.
     </mach-ii>
 ```
 
-### <a id="parameter"></a>parameter
+### <a name="parameter"></a>parameter
 
 The `<parameter>` node sends custom parameters to controller layer objects (Filters, Plugins, Listeners, Properties) for use within the CFC.
 
@@ -1378,6 +1378,6 @@ The `<parameter>` node sends custom parameters to controller layer objects (Filt
 Parameters can also nest [struct](#struct) and [array](#array) datatypes.
 
 
-### <a id="parameters"></a>parameters
+### <a name="parameters"></a>parameters
 
 The `<parameters>` node is the parent node to all [\`\<parameter\>\`](#parameter) nodes within the configuration file.

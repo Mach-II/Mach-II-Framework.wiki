@@ -17,7 +17,7 @@
 [idwiki_MachII18CallMethodCall]: M2SFP-1.8-Call-Method-Command
 [idwiki_FAQUsingThreadingAdapater]: Using-the-Threading-Adapter-Package
 
-## <a id="Overview"></a>Overview
+## <a name="Overview"></a>Overview
 
 Mach-II 1.6 allows multiple listener notifications via a single `publish` command. Any listeners that have a registered interest in a particular published message will receive the message which allows you to invoke multiple listener methods by publishing a single message. Message / subscriber listener notification provides more of a decoupled notification semantic over using the older `notify` command which is more of a direct listener notification semantic.
 
@@ -25,7 +25,7 @@ Publishing messages decouples listeners from the event handlers whereas using th
 
 This enhancement was developed under the Mach-II specification and feedback process (M2SFP).
 
-## <a id="UsingMessageSubscriberListenerNotification"></a>Using Message / Subscriber Listener Notification
+## <a name="UsingMessageSubscriberListenerNotification"></a>Using Message / Subscriber Listener Notification
 
 Traditionally in Mach-II event handlers, listeners have been notified using the \<notify\> command. For example, if in an event handler myListener needs to execute myMethod and store the results in myEventArg, the following code would be used:
 
@@ -96,9 +96,9 @@ See [Using the Threading Adapter][idwiki_FAQUsingThreadingAdapater] for more inf
 
 By multithreading listener notifications, each notification within the message block will be executed simultaneously in an independent thread, which typically results in improved performance. The waitForThreads attribute indicates that all threads within the message block must complete before the execution of the event handler resumes. If one of the listener notifications is a background process, such as starting a lengthy report generation process, performing logging, etc. then waiting for all the threads to complete may not be necessary.
 
-## <a id="AttributesExplained"></a>Attributes Explained
+## <a name="AttributesExplained"></a>Attributes Explained
 
-### <a id="message"></a>`<message>`
+### <a name="message"></a>`<message>`
 
 | **Name** | **Type** | **Required** | **Default** | **Description** |
 |----------|----------|--------------|------------|------------------|
@@ -107,7 +107,7 @@ By multithreading listener notifications, each notification within the message b
 |waitForThreads|boolean|false|true|Whether or not we should wait for all subscribes to finish before returned any remaining commands in an event or subroutine. Defaults to true.|
 |timeout|numeric|false|0|The amount of time in seconds to wait for all subscribers to complete processing. Zero (0) means to wait indefinitely (or unless the request timeout is exceeded).|
 
-### <a id="subscribe"></a>`<subscribe>`
+### <a name="subscribe"></a>`<subscribe>`
 
 | **Name** | **Type** | **Required** | **Default** | **Description** |
 |----------|----------|--------------|-------------|-----------------|
@@ -118,11 +118,11 @@ By multithreading listener notifications, each notification within the message b
 
 The `listener` or `bean` attributes cannot be used in conjunction with each other. You must use one or the other when you subscribe a listener or bean to a published message.
 
-## <a id="AdvancedTechniques"></a>Advanced Techniques
+## <a name="AdvancedTechniques"></a>Advanced Techniques
 
 These advanced techniques will show how to notify a message-subscriber programmatically within a listener, filter, or plugin.
 
-### <a id="Listener"></a>Listener
+### <a name="Listener"></a>Listener
 
 In the listener, the AppManager is going to be the API access point for accessing the MessageHandler and EventContext objects. By design, we don't make the EventContext available in listeners (I'll leave out the laundry list of reasons) but the message handler needs it in this case. The MessageHandler is used to retrieve a specific Message object. The EventContext object is needed to pass as an argument in in the message handler. The MessageHandler.handleMessage() function returns a boolean if it was able to successfully broadcast all the messages
 
@@ -132,7 +132,7 @@ In the listener, the AppManager is going to be the API access point for accessin
     <cfset var result = messageHandler.handleMessage(arguments.event, eventContext) />
 ```
 
-### <a id="Filter"></a>Filter
+### <a name="Filter"></a>Filter
 
 In the filter, we still need to use the AppManager object to access the MessageHandler, but the EventContext is already available as an argument so there is not need to retrieve it through the API as in the previous example.
 
@@ -141,7 +141,7 @@ In the filter, we still need to use the AppManager object to access the MessageH
     <cfset var result = messageHandler.handleMessage(arguments.event, arguments.eventContext) />
 ```
 
-### <a id="Plugin"></a>Plugin
+### <a name="Plugin"></a>Plugin
 
 The EventContext is available as an argument to all of the plugin points, so the code to access the MessageHandler is going to be the same as with the Filter.
 
@@ -150,7 +150,7 @@ The EventContext is available as an argument to all of the plugin points, so the
     <cfset var result = messageHandler.handleMessage(arguments.event, arguments.eventContext) />
 ```
 
-## <a id="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
+## <a name="AdditionalInformationandConsiderations"></a>Additional Information and Considerations
 
 -   Favor using "need" instead of "get" for message names. This is because the messages are indirect and thus "shout out" - "I need XZY" instead of "getting stuff directly".
 -   `waitForThreads` and `timeout` attributes of the `<message>` tag are ignored if `multithreaded` is false.

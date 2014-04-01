@@ -26,7 +26,7 @@ The `MachII.util.UtilityConnector` is a helper component that allows you to leve
 
 The following example connects Mach-II managed logging and caching subsystems for use in ColdSpring.
 
-## <a id="SettinguptheUtilityConnector"></a>Setting up the UtilityConnector
+## <a name="SettinguptheUtilityConnector"></a>Setting up the UtilityConnector
 
 Define `UtilityConnector` bean defintion:
 
@@ -42,7 +42,7 @@ You must be using the `ColdspringProperty` that is located at `MachII.properties
     Please be sure that you are using the ColdspringProperty located in 'MachII.properties.ColdspringProperty'.
 ```
 
-## <a id="UsingtheLoggingPackage"></a>Using the Logging Package
+## <a name="UsingtheLoggingPackage"></a>Using the Logging Package
 
 We are assuming that you have setup and defined some loggers in your Mach-II configuration file using the `MachII.logging.LoggingProperty`.
 
@@ -54,9 +54,9 @@ Define `LogFactory` bean definition:
         factory-method="getLogFactory" />
 ```
 
-### <a id="GettingalogintoaColdSpringmanagedbean"></a>Getting a log into a ColdSpring managed bean
+### <a name="GettingalogintoaColdSpringmanagedbean"></a>Getting a log into a ColdSpring managed bean
 
-#### <a id="Option211"></a>Option 1
+#### <a name="Option211"></a>Option 1
 
 This option allows you dynamically set the channel name into the log.
 
@@ -85,7 +85,7 @@ In your `dot.path.to.SomeBean`, you need to get a log from the LogFactory and se
 
 As demonstrated in the code above, we are dynamically getting the full dot path to the CFC via the CFC's metadata using `getMetadata(this).name`. If a difference channel name is required, this could easily be replaced with other logic.
 
-#### <a id="Option222"></a>Option 2
+#### <a name="Option222"></a>Option 2
 
 This option forces you to hard code the channel name in your ColdSpring configuration file.
 
@@ -116,7 +116,7 @@ In your `dot.path.to.SomeBean` add a getter/setter for the log:
     </cffunction>
 ```
 
-### <a id="Usingalog"></a>Using a log
+### <a name="Usingalog"></a>Using a log
 
 Now you can call `getLog()` to get the now configured log and begin logging:
 
@@ -134,13 +134,13 @@ Now you can call `getLog()` to get the now configured log and begin logging:
     </cftry>
 ```
 
-## <a id="UsingtheCachingPackage"></a>Using the Caching Package
+## <a name="UsingtheCachingPackage"></a>Using the Caching Package
 
 This allows you to get a cache strategy that is already configured by the `MachII.caching.CachingProperty` in your Mach-II configuration file.
 
-### <a id="GettingacachestrategyintoColdSpringmanagedbean"></a>Getting a cache strategy into ColdSpring managed bean
+### <a name="GettingacachestrategyintoColdSpringmanagedbean"></a>Getting a cache strategy into ColdSpring managed bean
 
-#### <a id="Option311"></a>Option 1
+#### <a name="Option311"></a>Option 1
 
 Define a `CacheStrategyManager` bean definition:
 
@@ -162,11 +162,11 @@ Set a cache named 'products' to a ColdSpring managed bean:
     </bean>
 ```
 
-#### <a id="Option312"></a>Option 2
+#### <a name="Option312"></a>Option 2
 
 You can setup your own caching strategies to be injected into your target bean, however these strategies will not be managed by the `CacheStrategyManager` and will not show up in the Mach-II dashboard application.
 
-### <a id="Inyourtargetbean"></a>In your target bean
+### <a name="Inyourtargetbean"></a>In your target bean
 
 In your `dot.path.to.SomeBean` add a getter/setter for the cache strategy:
 
@@ -186,11 +186,11 @@ In your `dot.path.to.SomeBean` add a getter/setter for the cache strategy:
     </cffunction>
 ```
 
-### <a id="Usingthecachestrategy"></a>Using the cache strategy
+### <a name="Usingthecachestrategy"></a>Using the cache strategy
 
 Now you can use the cache strategy within your ColdSpring managed bean. See the [cache strategy API](/machii/wiki/UsingTheCachingApi) for more information on using cache strategies.
 
-## <a id="AdditionalMethods"></a>Additional Methods
+## <a name="AdditionalMethods"></a>Additional Methods
 
 | **Method Name** | **Return Type** | **Description** |
 | --------------- | --------------- | ---------------
@@ -206,11 +206,11 @@ Now you can use the cache strategy within your ColdSpring managed bean. See the 
 |getCacheStrategyManager()|`MachII.caching.CacheStrategyManager`|The Mach-II Cache Strategy Manager.|
 |getCacheStrategyByName(name)|`MachII.caching.strategies.CacheStrategy`|A Mach-II caching strategy by name.|
 
-## <a id="Warnings"></a>Warnings
+## <a name="Warnings"></a>Warnings
 
 >  ***Do not inject the UtilityConnector into beans, use the 'factory' like methods instead.***
 
-## <a id="ImplementationInformation"></a>Implementation Information
+## <a name="ImplementationInformation"></a>Implementation Information
 
 As of Mach-II Integrity (1.9+), Team Mach-II changed the way that the Mach-II `AppManager` is wired into the Utility Connector. We now use a custom built ColdSpring Bean Factory Post Processor to inject the `AppManager` into the Utility Connector.
 
