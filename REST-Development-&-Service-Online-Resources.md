@@ -4,7 +4,6 @@ Here are some of our favorite links to learn about REST as an architecture. Ther
 
 ## Introduction to REST/SOA
 
--   [How I Explained REST to My Wife](http://tomayko.com/writings/rest-to-my-wife)
 -   [InfoQ: Introduction to REST](http://www.infoq.com/articles/rest-introduction)
 -   [Learn REST: A Tutorial](http://rest.elkstein.org/)
 -   [REST on Wikipedia](http://en.wikipedia.org/wiki/RESTful)
