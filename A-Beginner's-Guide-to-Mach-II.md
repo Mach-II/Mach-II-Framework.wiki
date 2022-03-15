@@ -110,7 +110,7 @@ Views are basically just the CFM template(s) that determines the user-interface 
 
 ### <a name="Plugins"></a>Plugins
 
-When a plugin is defined, it runs at the specified plugin point on every event. There are seven plugin points available which are preProcess, postProcess, preEvent, postEvent, preView, postView and handleException. Any single plugin could include one, several or all of these plugin points. Once again, a plugin is actually a specialized CFC in Mach-II that extends the base plugin component and his required to have a `configure()` method. Plugins are good for code that cuts across the entire application, for instance you may commonly utilize plugins for integrating third-party tools within your Mach-II application. You will also find that a number of Mach-II developers share their plugins with the community.
+When a plugin is defined, it runs at the specified plugin point on every event. There are seven plugin points available which are preProcess, postProcess, preEvent, postEvent, preView, postView and handleException. Any single plugin could include one, several or all of these plugin points. Once again, a plugin is actually a specialized CFC in Mach-II that extends the base plugin component and is required to have a `configure()` method. Plugins are good for code that cuts across the entire application, for instance you may commonly utilize plugins for integrating third-party tools within your Mach-II application. You will also find that a number of Mach-II developers share their plugins with the community.
 
 
 ## <a name="BuildingaSimpleMachIIApplication"></a>Building a Simple Mach-II Application
